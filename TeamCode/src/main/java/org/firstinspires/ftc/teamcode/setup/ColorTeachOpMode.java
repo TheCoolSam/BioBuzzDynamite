@@ -1,0 +1,93 @@
+package org.firstinspires.ftc.teamcode.setup;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
+import org.firstinspires.ftc.teamcode.scoring.BallColorClassifier;
+
+import java.util.Locale;
+
+/**
+ * Teaches the color sensor what pollen and nectar look like (about 3 minutes). Nothing moves.
+ *
+ * <ol>
+ *   <li>Ball path empty: press X (records the empty reading for 1 s).</li>
+ *   <li>D-pad up/down picks POLLEN / NECTAR RED / NECTAR BLUE. Hold that ball against the sensor hole on the
+ *       ramp wall and press A. Turn the ball a little and press A again. 3 to 5 presses per ball.</li>
+ *   <li>Press Y: checks the colours are clearly different, saves to the Control Hub, then shows the live
+ *       answer so you can test every ball. B clears the selected ball's samples.</li>
+ * </ol>
+ * Only teach the nectar colours you have; at least one nectar and the pollen are needed.
+ */
+@TeleOp(name = "Setup 2: Color Sensor Teach", group = "Setup")
+public final class ColorTeachOpMode extends LinearOpMode {
+    private static final String[] CLASSES = {"pollen", "nectar red", "nectar blue"};
+    private static final BallType[] TYPES = {BallType.POLLEN, BallType.NECTAR, BallType.NECTAR};
+
+    @Override
+    public void runOpMode() {
+        BallColorSensor sensor = new BallColorSensor(null);
+        String status;
+        try { sensor.initialize(hardwareMap); status = "Sensor OK"; }
+        catch (RuntimeException e) { status = "No color sensor named \"" + BallColorSensor.NAME + "\" (REV Color Sensor V3) in the configuration"; }
+        telemetry.addLine(status);
+        telemetry.addLine("Press START, then follow the steps on screen.");
+        telemetry.update();
+        waitForStart();
+        if (status.startsWith("No")) { while (opModeIsActive()) { telemetry.addLine(status); telemetry.update(); idle(); } return; }
+
+        BallColorClassifier.Teacher teacher = new BallColorClassifier.Teacher();
+        BallColorClassifier built = BringUpStorage.colors();
+        int selected = 0, emptyCount = 0;
+        boolean pa = false, pb = false, px = false, py = false, pu = false, pd = false;
+        String message = built != null ? "Loaded the saved colours. Re-teach to replace them." : "Step 1: ball path empty, press X.";
+
+        while (opModeIsActive()) {
+            BallColorClassifier.Sample s = sensor.read();
+            if (gamepad1.dpad_up && !pu) selected = (selected + CLASSES.length - 1) % CLASSES.length;
+            if (gamepad1.dpad_down && !pd) selected = (selected + 1) % CLASSES.length;
+            if (gamepad1.x && !px) {
+                for (int i = 0; i < 25 && opModeIsActive(); i++) { teacher.addEmpty(sensor.read().distanceMm); emptyCount++; sleep(40); }
+                message = "Empty recorded. Step 2: pick a ball with the D-pad, hold it at the hole, press A.";
+            }
+            if (gamepad1.a && !pa) {
+                double r = 0, g = 0, b = 0, d = 0;
+                int n = 10;
+                for (int i = 0; i < n && opModeIsActive(); i++) { BallColorClassifier.Sample k = sensor.read(); r += k.r; g += k.g; b += k.b; d += k.distanceMm; sleep(20); }
+                teacher.add(CLASSES[selected], TYPES[selected], new BallColorClassifier.Sample(r / n, g / n, b / n, d / n));
+                message = String.format(Locale.US, "Got %s sample %d. Turn the ball a little, press A again (3-5 total).",
+                        CLASSES[selected], teacher.count(CLASSES[selected]));
+            }
+            if (gamepad1.b && !pb) {
+                BallColorClassifier.Teacher fresh = new BallColorClassifier.Teacher();
+                teacher = fresh; emptyCount = 0;
+                message = "Cleared everything. Start again with X (empty).";
+            }
+            if (gamepad1.y && !py) {
+                try {
+                    built = teacher.build();
+                    message = BringUpStorage.write(BringUpStorage.COLORS, built.toText())
+                            ? "SAVED. Test: hold each ball at the hole and watch 'Reads as'." : "Built, but saving FAILED (see log).";
+                } catch (RuntimeException e) {
+                    message = "Not saved: " + e.getMessage();
+                }
+            }
+            pa = gamepad1.a; pb = gamepad1.b; px = gamepad1.x; py = gamepad1.y; pu = gamepad1.dpad_up; pd = gamepad1.dpad_down;
+
+            telemetry.addLine(message);
+            telemetry.addLine();
+            for (int i = 0; i < CLASSES.length; i++)
+                telemetry.addData((i == selected ? ">> " : "   ") + CLASSES[i], "%d samples", teacher.count(CLASSES[i]));
+            telemetry.addData("Empty readings", emptyCount);
+            telemetry.addData("Live", "r %.3f  g %.3f  b %.3f  distance %.0f mm", s.r, s.g, s.b, s.distanceMm);
+            if (built != null) {
+                BallType t = built.classify(s);
+                telemetry.addData("Reads as", built.present(s) ? (t == null ? "BALL, UNKNOWN COLOUR" : t.toString()) : "no ball");
+                telemetry.addData("Saved", built.describe());
+            }
+            telemetry.addLine("X empty | D-pad pick ball | A sample | Y build+save | B clear");
+            telemetry.update();
+        }
+    }
+}

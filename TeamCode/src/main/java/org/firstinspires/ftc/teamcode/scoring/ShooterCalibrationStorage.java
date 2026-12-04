@@ -30,6 +30,9 @@ public final class ShooterCalibrationStorage {
         public double nectarCompression = 0.50;
         public double hoodPosition = 0.35;
         public double targetRpm = 3000.0;
+        /** Per-ball flywheel speeds. Files saved before these existed fall back to {@link #targetRpm}. */
+        public double pollenRpm = 3000.0;
+        public double nectarRpm = 3000.0;
         public double openLoopPower = 0.90; // the power the team ran the 6000 rpm flywheel at in OnBot Java
         public double ticksPerRev = 28.0;
         // Starting point only (software speed loop, hub units): F ~= 32767 * power / tps at 12 V,
@@ -56,6 +59,8 @@ public final class ShooterCalibrationStorage {
                 data.hoodPosition = read(props, "hoodPosition", data.hoodPosition);
                 if (schema >= 2) {
                     data.targetRpm = read(props, "targetRpm", data.targetRpm);
+                    data.pollenRpm = read(props, "pollenRpm", data.targetRpm);
+                    data.nectarRpm = read(props, "nectarRpm", data.targetRpm);
                     data.openLoopPower = read(props, "openLoopPower", data.openLoopPower);
                     data.ticksPerRev = read(props, "ticksPerRev", data.ticksPerRev);
                     if (schema >= 3) {
@@ -92,6 +97,8 @@ public final class ShooterCalibrationStorage {
             props.setProperty("nectarCompression", Double.toString(data.nectarCompression));
             props.setProperty("hoodPosition", Double.toString(data.hoodPosition));
             props.setProperty("targetRpm", Double.toString(data.targetRpm));
+            props.setProperty("pollenRpm", Double.toString(data.pollenRpm));
+            props.setProperty("nectarRpm", Double.toString(data.nectarRpm));
             props.setProperty("openLoopPower", Double.toString(data.openLoopPower));
             props.setProperty("ticksPerRev", Double.toString(data.ticksPerRev));
             props.setProperty("p", Double.toString(data.p));

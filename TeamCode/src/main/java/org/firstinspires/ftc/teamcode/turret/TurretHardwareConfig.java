@@ -2,9 +2,17 @@ package org.firstinspires.ftc.teamcode.turret;
 
 /** All wiring/calibration decisions live here. Defaults intentionally prohibit motion. */
 public final class TurretHardwareConfig {
-    public enum Backend { UNSELECTED, ANALOG_ABSOLUTE, PWM_ABSOLUTE }
-    public static final Backend BACKEND = Backend.UNSELECTED;
-    public static final String SERVO_NAME = "turretYaw";
+    /**
+     * ANALOG_SERVO_FEEDBACK: the turret Axon's own feedback wire (analog port {@link #ENCODER_NAME}) read through
+     * the pinion with turn counting ({@link MultiTurnServoFeedback}). The turret must be CENTRED at INIT.
+     */
+    public enum Backend { UNSELECTED, ANALOG_ABSOLUTE, PWM_ABSOLUTE, ANALOG_SERVO_FEEDBACK }
+    public static final Backend BACKEND = Backend.ANALOG_SERVO_FEEDBACK;
+    /** Servo turns per turret turn: printed 80T pinion (YAW_PINION_80T) on the AndyMark 200T turntable gear. */
+    public static final double SERVO_TURNS_PER_TURRET_TURN = 200.0 / 80.0;
+    /** Largest believable servo move between two loops (0.3 turn = 108 deg; full speed is about 10 deg/loop). */
+    public static final double SERVO_FEEDBACK_MAX_STEP_TURNS = 0.3;
+    public static final String SERVO_NAME = "pinion";
     public static final boolean CR_MODE_AND_NEUTRAL_VERIFIED = false;
     // Set from loaded Axon CR firmware and measured pulse/stop behavior, never inferred.
     public static final AxonCrCalibration CR_CALIBRATION = null;
@@ -20,7 +28,8 @@ public final class TurretHardwareConfig {
     public static final int MOTOR_SIGN = 1; // SDK FORWARD, then multiply normalized power
     public static final int ENCODER_SIGN = 1;
     // Zero = signed raw angle at physical forward. NaN means NOT CALIBRATED.
-    public static final double ENCODER_ZERO_OFFSET_RAD = Double.NaN;
+    // ANALOG_SERVO_FEEDBACK: the turret is centred at INIT and that reading IS zero, so the offset is 0.
+    public static final double ENCODER_ZERO_OFFSET_RAD = BACKEND == Backend.ANALOG_SERVO_FEEDBACK ? 0.0 : Double.NaN;
     public static final boolean WIRING_AND_TRANSFER_CONFIRMED = false;
     public static final boolean OUTPUT_SIDE_ONE_TO_ONE_CONFIRMED = false;
     // Must come from verified device transfer function, not AnalogInput.getMaxVoltage().

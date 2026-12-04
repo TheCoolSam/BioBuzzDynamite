@@ -96,6 +96,23 @@ public final class RevTurretIO implements TurretIO {
         }
         final AnalogInput input = map.get(AnalogInput.class, TurretHardwareConfig.ENCODER_NAME);
         analogHealth.reset();
+        if (TurretHardwareConfig.BACKEND == TurretHardwareConfig.Backend.ANALOG_SERVO_FEEDBACK) {
+            // Servo feedback is one SERVO turn; count turns through the pinion to get the turret angle.
+            final MultiTurnServoFeedback counter = new MultiTurnServoFeedback(
+                    TurretHardwareConfig.SERVO_TURNS_PER_TURRET_TURN, TurretHardwareConfig.SERVO_FEEDBACK_MAX_STEP_TURNS);
+            return new AbsoluteTurretSensor() {
+                @Override public AbsoluteTurretSensor.Reading read() {
+                    AbsoluteTurretSensor.Reading servoTurn = AnalogAbsoluteConversion.convert(input.getVoltage(), input.getMaxVoltage(),
+                            TurretHardwareConfig.ANALOG_ZERO_TURN_VOLTS,
+                            TurretHardwareConfig.ANALOG_FULL_TURN_VOLTS,
+                            analogHealth,
+                            TurretHardwareConfig.WIRING_AND_TRANSFER_CONFIRMED);
+                    if (!servoTurn.fault.isEmpty()) return servoTurn;
+                    double turret = counter.update(servoTurn.turns);
+                    return new AbsoluteTurretSensor.Reading(servoTurn.raw, servoTurn.units, turret, counter.fault());
+                }
+            };
+        }
         return new AbsoluteTurretSensor() {
             @Override public AbsoluteTurretSensor.Reading read() {
                 return AnalogAbsoluteConversion.convert(input.getVoltage(), input.getMaxVoltage(),

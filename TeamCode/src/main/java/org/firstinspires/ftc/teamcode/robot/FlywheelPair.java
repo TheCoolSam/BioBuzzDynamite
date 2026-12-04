@@ -47,6 +47,17 @@ public final class FlywheelPair {
     /** The integral only builds when the error is smaller than this fraction of the target (no spin-up wind-up). */
     public static double I_ZONE = 0.15;
 
+    /**
+     * Shot recovery: after a ball drains the flywheel, run full power until it is nearly back to speed,
+     * then hand back to PIDF. Only arms once the flywheel has reached speed, so spin-up from rest is
+     * unchanged. Software velocity mode only.
+     */
+    public static boolean RECOVERY_BOOST = true;
+    /** Boost starts when speed falls this fraction below target (0.04 = 4 %). */
+    public static double RECOVERY_DROP = 0.04;
+    /** Boost ends when speed is back within this fraction of target (0.015 = 1.5 %). */
+    public static double RECOVERY_RELEASE = 0.015;
+
     private static final double MISMATCH_SEC = 0.5;
     private static final double HUB_FULL_SCALE = 32767.0;
     private static final double NOMINAL_VOLTS = 12.0;
@@ -68,6 +79,8 @@ public final class FlywheelPair {
     private double lastPower;
     private double volts = NOMINAL_VOLTS;
     private long lastVoltsNanos = -1;
+    private boolean recoveryArmed;
+    private boolean boosting;
 
     private FlywheelPair(DcMotorEx first, DcMotorEx second, String secondName, List<VoltageSensor> batteries) {
         this.first = first;
@@ -182,6 +195,16 @@ public final class FlywheelPair {
         double derivative = 0;
         if (dt > 0 && Double.isFinite(lastError)) derivative = (error - lastError) / dt;
         lastError = error;
+        if (speed >= target * (1 - RECOVERY_RELEASE)) {
+            recoveryArmed = true;
+            boosting = false;
+        } else if (RECOVERY_BOOST && recoveryArmed && error > RECOVERY_DROP * target) {
+            boosting = true;
+        }
+        if (boosting && RECOVERY_BOOST) {
+            lastPower = 1.0;
+            return lastPower;
+        }
         double power = (gains.f * target + gains.p * error + gains.d * derivative) * scale / HUB_FULL_SCALE + integral;
         // Never brake the flywheel with reverse power: let it coast down to a lower target.
         lastPower = Math.max(0.0, Math.min(1.0, power));
@@ -203,7 +226,12 @@ public final class FlywheelPair {
         return volts;
     }
 
+    /** True while the shot-recovery boost is driving full power. */
+    public boolean isBoosting() { return boosting && RECOVERY_BOOST; }
+
     private void resetLoop() {
+        recoveryArmed = false;
+        boosting = false;
         integral = 0;
         lastError = Double.NaN;
         lastUpdateNanos = -1;

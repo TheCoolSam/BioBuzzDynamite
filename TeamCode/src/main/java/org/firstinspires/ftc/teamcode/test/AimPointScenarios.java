@@ -52,6 +52,13 @@ public final class AimPointScenarios {
         double dyaw = Math.abs(r.yawDeg - r.tagYawDeg) + Math.abs(r.elevationDeg - r.tagElevationDeg);
         check(dyaw > 0.5, "a rotated tag with an offset really moves the aim point");
 
+        AimPoint.Result corrected = AimPoint.compute(pose, ox, oy, oz, true);
+        near(corrected.tagYawDeg, -r.tagYawDeg, 1e-9, "upside-down mount reverses tag yaw");
+        near(corrected.tagElevationDeg, -r.tagElevationDeg, 1e-9, "upside-down mount reverses tag elevation");
+        near(corrected.yawDeg, -r.yawDeg, 1e-9, "upside-down mount reverses point yaw after applying the tag offset");
+        near(corrected.elevationDeg, -r.elevationDeg, 1e-9, "upside-down mount reverses point elevation");
+        near(corrected.slantRangeIn, r.slantRangeIn, 1e-9, "mount roll preserves range");
+
         // Yaw of the tag changes where the same tag-frame offset ends up.
         AimPoint.Result facing = AimPoint.compute(new double[]{0, 0, 60, 0, 0, 0}, 4, 0, 0);
         AimPoint.Result turned = AimPoint.compute(new double[]{0, 0, 60, 0, 60, 0}, 4, 0, 0);

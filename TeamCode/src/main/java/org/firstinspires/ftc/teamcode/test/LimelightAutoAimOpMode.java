@@ -56,6 +56,7 @@ public class LimelightAutoAimOpMode extends OpMode {
     private final DashboardTunables.Num tagId = dash.num("TAG_ID_(-1_any)", -1);
     private final DashboardTunables.Num pipeline = dash.num("PIPELINE", 0);
     private final DashboardTunables.Num maxStaleMs = dash.num("MAX_STALE_MS", 100);
+    private final DashboardTunables.Flag cameraUpsideDown = dash.flag("CAMERA_UPSIDE_DOWN", true);
     private final DashboardTunables.Flag useResultTx = dash.flag("USE_NON_TAG_TX", false);
     // Aim at a point defined in the TAG's frame (inches), e.g. the top of the hive opening, instead of the tag centre.
     // Signs of the tag axes are verified on the robot: change one number and watch "Aim point elevation".
@@ -80,6 +81,7 @@ public class LimelightAutoAimOpMode extends OpMode {
     private boolean emergencyStop = false;
     private boolean pA, pLb, pUp, pDown, pLeft, pRight;
     private int appliedPipeline = Integer.MIN_VALUE;
+    private boolean appliedCameraUpsideDown = true;
 
     // vision bookkeeping
     private double lastResultTimestamp = Double.NaN;
@@ -141,6 +143,11 @@ public class LimelightAutoAimOpMode extends OpMode {
 
         handleGamepad(started);
         applyPipelineIfChanged();
+        if (appliedCameraUpsideDown != cameraUpsideDown.v()) {
+            appliedCameraUpsideDown = cameraUpsideDown.v();
+            armed = false;
+            aim.reset();
+        }
         aim.setConfig(currentConfig());
 
         // ---- vision
@@ -217,12 +224,13 @@ public class LimelightAutoAimOpMode extends OpMode {
         }
 
         List<LLResultTypes.FiducialResult> tags = r.getFiducialResults();
+        int cameraAxisSign = appliedCameraUpsideDown ? -1 : 1;
         StringBuilder sb = new StringBuilder();
         LLResultTypes.FiducialResult best = null;
         int wanted = (int) tagId.v();
         if (tags != null) {
             for (LLResultTypes.FiducialResult t : tags) {
-                sb.append(String.format("#%d tx %.1f  ", t.getFiducialId(), t.getTargetXDegrees()));
+                sb.append(String.format("#%d tx %.1f  ", t.getFiducialId(), cameraAxisSign * t.getTargetXDegrees()));
                 boolean match = wanted < 0 || t.getFiducialId() == wanted;
                 if (match && (best == null
                         || Math.abs(t.getTargetXDegrees()) < Math.abs(best.getTargetXDegrees()))) {
@@ -234,13 +242,13 @@ public class LimelightAutoAimOpMode extends OpMode {
         if (best != null) {
             fix.visible = true;
             fix.limelightTx = best.getTargetXDegrees();
-            fix.txDeg = fix.limelightTx;
-            fix.tyDeg = best.getTargetYDegrees();
+            fix.txDeg = cameraAxisSign * fix.limelightTx;
+            fix.tyDeg = cameraAxisSign * best.getTargetYDegrees();
             fix.id = best.getFiducialId();
             double[] pose6 = pose6(best);
             fix.pose6 = pose6;
             if (pose6 != null) {
-                fix.point = AimPoint.compute(pose6, pointX.v(), pointY.v(), pointZ.v());
+                fix.point = AimPoint.compute(pose6, pointX.v(), pointY.v(), pointZ.v(), appliedCameraUpsideDown);
                 if (aimAtPoint.v()) {
                     if (fix.point.valid) {
                         fix.txDeg = fix.point.yawDeg;
@@ -258,8 +266,8 @@ public class LimelightAutoAimOpMode extends OpMode {
         }
         if (useResultTx.v()) {
             fix.visible = true;
-            fix.txDeg = r.getTx();
-            fix.tyDeg = r.getTy();
+            fix.txDeg = cameraAxisSign * r.getTx();
+            fix.tyDeg = cameraAxisSign * r.getTy();
             fix.note = "Using result tx (non-tag pipeline)";
             return fix;
         }
@@ -347,7 +355,7 @@ public class LimelightAutoAimOpMode extends OpMode {
         multi.addData("Aiming at", aimAtPoint.v() ? String.format("POINT (%.1f, %.1f, %.1f) in, tag frame", pointX.v(), pointY.v(), pointZ.v())
                 : "TAG CENTRE (AIM_AT_POINT off)");
         if (fix.point != null && fix.point.valid) {
-            multi.addData("Yaw: tag centre / aim point", "%.2f / %.2f deg  (Limelight tx %.2f)",
+            multi.addData("Yaw: tag centre / aim point", "%.2f / %.2f deg  (raw Limelight tx %.2f)",
                     fix.point.tagYawDeg, fix.point.yawDeg, fix.limelightTx);
             multi.addData("Elevation: tag centre / aim point", "%.2f / %.2f deg", fix.point.tagElevationDeg, fix.point.elevationDeg);
             multi.addData("Tag pose in camera", "x %.1f y %.1f z %.1f in | pitch %.1f yaw %.1f roll %.1f deg",

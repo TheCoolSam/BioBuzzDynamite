@@ -50,6 +50,30 @@ public final class RevRobotIO implements RobotIO {
     private final HubBulkCache bulk;
     private boolean lastPinpointHealthy = false;
     private double lastPinpointCheckSec = Double.NEGATIVE_INFINITY;
+    // No feedback wires: hood/compression positions estimated from the servo commands.
+    private CommandedServoModel hoodModel, gapModel;
+    // Colour sensor in place of the entry/stage/exit sensors.
+    private org.firstinspires.ftc.teamcode.setup.BallColorSensor colorSensor;
+    private final ColorEntryTracker colorTracker = ColorEntryTracker.defaults();
+    private final ShotDetector shotDetector = ShotDetector.defaults();
+    private int loadedCount, countedEntries;
+    private boolean unknownBall;
+    private double lastEntrySec = Double.NEGATIVE_INFINITY, lastFeederCommand, lastRpmCommand;
+    /** Keep the "staged" estimate in step with the coordinator's inventory (call every loop). */
+    public void syncLoadedCount(int controlledCount) { loadedCount = Math.max(0, controlledCount); }
+    /** Latest colour reading, for telemetry (null without the colour sensor). */
+    public String colorStatus() {
+        if (colorSensor == null) return null;
+        org.firstinspires.ftc.teamcode.scoring.BallColorClassifier.Sample s = colorSensor.last();
+        if (!colorSensor.taught()) return "NOT TAUGHT (run Setup 2: Color Sensor Teach)";
+        return s == null ? "no reading" : String.format(java.util.Locale.US, "%s | %.0f mm | balls counted %d",
+                !colorTracker.entry() ? "empty" : unknownBall ? "UNKNOWN COLOUR (counted as " + settings.unknownBallAs + ")" : String.valueOf(colorTracker.type()),
+                s.distanceMm, colorTracker.count());
+    }
+    public boolean hasFeeder() { return feeder != null; }
+    public String launcherStatus() {
+        return (feeder == null ? "NO FEEDER: transfer feeds | " : "") + (settings.launcherSetupMeasured ? "hood stops measured" : "HOOD STOPS NOT MEASURED (Setup 3 step 1)") + " | shots: " + settings.shotTableSource;
+    }
     public RevRobotIO(HardwareMap map,RobotHardwareConfig.Settings settings,long epochNanos) {
         if(settings==null)throw new IllegalStateException("Hardware configuration undecided");
         settings.validate();this.settings=settings;
@@ -83,18 +107,31 @@ public final class RevRobotIO implements RobotIO {
             flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
             flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,settings.flywheelPidf);
             intake=motor(map,settings.intake);transfer=motor(map,settings.transfer);
-            feeder=map.get(CRServo.class,settings.feeder);feeder.setPower(0);
+            // Feeder optional: without it the transfer pushes the staged ball into the flywheel (it already runs during FEED ONE).
+            try {feeder=map.get(CRServo.class,settings.feeder);feeder.setPower(0);}catch(RuntimeException noFeeder) {feeder=null;}
             intake.setDirection(settings.intakeReverse?DcMotorSimple.Direction.REVERSE:DcMotorSimple.Direction.FORWARD);
             transfer.setDirection(settings.transferReverse?DcMotorSimple.Direction.REVERSE:DcMotorSimple.Direction.FORWARD);
-            feeder.setDirection(settings.feederReverse?DcMotorSimple.Direction.REVERSE:DcMotorSimple.Direction.FORWARD);
+            if(feeder!=null)feeder.setDirection(settings.feederReverse?DcMotorSimple.Direction.REVERSE:DcMotorSimple.Direction.FORWARD);
             hood=map.get(Servo.class,settings.hood);compression=map.get(Servo.class,settings.compression);
-            pitchSensor=map.get(AnalogInput.class,settings.pitchSensor);gapSensor=map.get(AnalogInput.class,settings.gapSensor);
-            pitchHealth=AnalogVoltageHealth.railsAndRange(settings.pitchFeedback.minInput(),settings.pitchFeedback.maxInput());
-            gapHealth=AnalogVoltageHealth.railsAndRange(settings.gapFeedback.minInput(),settings.gapFeedback.maxInput());
-            entry=sensor(map,settings.entrySensor);stage=sensor(map,settings.stageSensor);exit=sensor(map,settings.exitSensor);
-            entryDebounce=new BooleanDebouncer(settings.sensorDebounceSec);
-            stageDebounce=new BooleanDebouncer(settings.sensorDebounceSec);exitDebounce=new BooleanDebouncer(settings.sensorDebounceSec);
+            if(settings.commandedLauncherFeedback()) {
+                hoodModel=new CommandedServoModel(settings.hoodServoUnitsPerSec);
+                gapModel=new CommandedServoModel(settings.compressionServoUnitsPerSec);
+            } else {
+                pitchSensor=map.get(AnalogInput.class,settings.pitchSensor);gapSensor=map.get(AnalogInput.class,settings.gapSensor);
+                pitchHealth=AnalogVoltageHealth.railsAndRange(settings.pitchFeedback.minInput(),settings.pitchFeedback.maxInput());
+                gapHealth=AnalogVoltageHealth.railsAndRange(settings.gapFeedback.minInput(),settings.gapFeedback.maxInput());
+            }
+            if(!settings.colorInventory()) {
+                entry=sensor(map,settings.entrySensor);stage=sensor(map,settings.stageSensor);exit=sensor(map,settings.exitSensor);
+                entryDebounce=new BooleanDebouncer(settings.sensorDebounceSec);
+                stageDebounce=new BooleanDebouncer(settings.sensorDebounceSec);exitDebounce=new BooleanDebouncer(settings.sensorDebounceSec);
+            }
             settings.entryClassifier.initialize(map);
+            if(settings.colorInventory()) {
+                if(!(settings.entryClassifier instanceof org.firstinspires.ftc.teamcode.setup.BallColorSensor))
+                    throw new IllegalStateException("Colour-sensor inventory needs the BallColorSensor classifier");
+                colorSensor=(org.firstinspires.ftc.teamcode.setup.BallColorSensor)settings.entryClassifier;
+            }
             target=new LimelightTargetSource(map.get(Limelight3A.class,settings.limelight),settings.camera,
                     settings.cameraPipeline,settings.allianceCellIds,settings.cellClassifier);target.start();
             if(settings.pickupPlanningEnabled) {
@@ -130,23 +167,33 @@ public final class RevRobotIO implements RobotIO {
         source.capture(now,odometryHealthy);
         RobotState robot=estimator.update(source,now);
         turret.read(dt);
-        double pitch=Double.NaN,gap=Double.NaN;
-        try {
-            double pitchVoltage=pitchSensor.getVoltage(),gapVoltage=gapSensor.getVoltage();
-            if(pitchHealth.check(pitchVoltage,pitchSensor.getMaxVoltage()).isEmpty())
-                pitch=settings.pitchFeedback.map(pitchVoltage);
-            if(gapHealth.check(gapVoltage,gapSensor.getMaxVoltage()).isEmpty())
-                gap=settings.gapFeedback.map(gapVoltage);
-        }catch(RuntimeException sensorFailure) {
-            pitchHealth.reset();gapHealth.reset();pitchRate.reset();gapRate.reset();
+        double pitch=Double.NaN,gap=Double.NaN,pitchVelocity,gapVelocity;
+        if(hoodModel!=null) {
+            // Estimated from the servo commands: position and rate through the measured stop maps.
+            hoodModel.update(now);gapModel.update(now);
+            pitch=settings.pitchFeedback.map(hoodModel.position());
+            gap=settings.gapFeedback.map(gapModel.position());
+            pitchVelocity=rateThrough(settings.pitchFeedback,hoodModel);
+            gapVelocity=rateThrough(settings.gapFeedback,gapModel);
+        } else {
+            try {
+                double pitchVoltage=pitchSensor.getVoltage(),gapVoltage=gapSensor.getVoltage();
+                if(pitchHealth.check(pitchVoltage,pitchSensor.getMaxVoltage()).isEmpty())
+                    pitch=settings.pitchFeedback.map(pitchVoltage);
+                if(gapHealth.check(gapVoltage,gapSensor.getMaxVoltage()).isEmpty())
+                    gap=settings.gapFeedback.map(gapVoltage);
+            }catch(RuntimeException sensorFailure) {
+                pitchHealth.reset();gapHealth.reset();pitchRate.reset();gapRate.reset();
+            }
+            pitchVelocity=pitchRate.update(pitch,now);
+            gapVelocity=gapRate.update(gap,now);
         }
-        double pitchVelocity=pitchRate.update(pitch,now);
-        double gapVelocity=gapRate.update(gap,now);
         if(!Double.isFinite(pitch)) {pitchRate.reset();pitchVelocity=Double.NaN;}
         if(!Double.isFinite(gap)) {gapRate.reset();gapVelocity=Double.NaN;}
         launcher=new LauncherFeedback(now,pitch,pitchVelocity,gap,gapVelocity);
         double rpm=Double.NaN;
         try {rpm=flywheel.getVelocity()*60/settings.flywheelTicksPerRev;}catch(RuntimeException sensorFailure) { }
+        shotDetector.update(now,lastFeederCommand>0,rpm,lastRpmCommand);
         history.add(robot);
         if(turret.sample.valid)turretHistory.add(now,turret.getAngleRad(),robot.getResetGeneration());
         TargetEstimate aim=null;
@@ -160,16 +207,34 @@ public final class RevRobotIO implements RobotIO {
         boolean entryBlocked=false,staged=false,exited=false,inventoryHealthy=true;
         org.firstinspires.ftc.teamcode.planning.pickup.BallType type=null;
         try {
-            entryBlocked=entryDebounce.update(entry.getState()!=settings.entryActiveLow,now);
-            staged=stageDebounce.update(stage.getState()!=settings.stageActiveLow,now);
-            exited=exitDebounce.update(exit.getState()!=settings.exitActiveLow,now);
-            type=entryBlocked?settings.entryClassifier.classify():null;
+            if(colorSensor!=null) {
+                colorSensor.read();
+                colorTracker.update(now,colorSensor.present(),colorSensor.classify());
+                if(colorTracker.count()>countedEntries) {countedEntries=colorTracker.count();lastEntrySec=now;}
+                entryBlocked=colorTracker.entry();
+                type=colorTracker.type();
+                // Never fault on a colour it cannot read: count it as the fallback type (shown on the DS).
+                if(entryBlocked&&type==null) {type=settings.unknownBallAs;unknownBall=true;}
+                else if(!entryBlocked)unknownBall=false;
+                // A counted ball reaches the feeder a moment after it passes the sensor.
+                // Without a feeder the transfer itself pushes balls into the flywheel, so stop it the moment a
+                // ball reaches the sensor: that ball waits there (staged) until FEED ONE.
+                staged=feeder==null?(loadedCount>0||entryBlocked)
+                        :loadedCount>0&&!entryBlocked&&now-lastEntrySec>=settings.stageDelaySec;
+                exited=shotDetector.exit();
+                inventoryHealthy=true;   // an untaught sensor reads every ball as the fallback type; it never stops the robot
+            } else {
+                entryBlocked=entryDebounce.update(entry.getState()!=settings.entryActiveLow,now);
+                staged=stageDebounce.update(stage.getState()!=settings.stageActiveLow,now);
+                exited=exitDebounce.update(exit.getState()!=settings.exitActiveLow,now);
+                type=entryBlocked?settings.entryClassifier.classify():null;
+            }
         }catch(RuntimeException sensorFailure) {inventoryHealthy=false;}
         boolean timing=TurretEncoderSample.validDt(dt)&&(System.nanoTime()-lastReadNanos)*1e-9<=.2;
         boolean yaw=Health.yawHealthy(turret.sample.valid,turret.safety.directionFault(),
                 !turret.motorFault.isEmpty()&&!turret.safety.directionFault());
         Health health=new Health(!fault&&timing,robot.isFresh(now,.2),yaw,
-                Double.isFinite(rpm)&&Double.isFinite(pitch)&&Double.isFinite(gap),inventoryHealthy);
+                Double.isFinite(rpm)&&(hoodModel!=null||Double.isFinite(pitch)&&Double.isFinite(gap)),inventoryHealthy);
         lastHealth=health;
         healthy=health.allHealthy();
         return new Snapshot(robot,now,turret.getAngleRad(),turret.getVelocityRadPerSec(),rpm,health,
@@ -209,6 +274,8 @@ public final class RevRobotIO implements RobotIO {
                 if (!launcherFeedSafe) {
                     // Fail-soft: inhibit feeder motor to avoid misfire without killing the OpMode
                     command.feeder = 0;
+                    // Without a feeder the transfer is what pushes the ball in, so hold it back too.
+                    if (feeder == null) command.transfer = 0;
                 }
             }
         }
@@ -221,12 +288,22 @@ public final class RevRobotIO implements RobotIO {
             flywheel.setVelocity(command.rpm*settings.flywheelTicksPerRev/60);
             intake.setPower(clamp(command.intake,settings.mechanismPowerCap));
             transfer.setPower(clamp(command.transfer,settings.mechanismPowerCap));
-            feeder.setPower(clamp(command.feeder,settings.mechanismPowerCap));
-            if(Double.isFinite(command.hood))hood.setPosition(command.hood);
-            if(Double.isFinite(command.compression))compression.setPosition(command.compression);
+            if(feeder!=null)feeder.setPower(clamp(command.feeder,settings.mechanismPowerCap));
+            if(Double.isFinite(command.hood)) {hood.setPosition(command.hood);if(hoodModel!=null)hoodModel.command(command.hood);}
+            if(Double.isFinite(command.compression)) {compression.setPosition(command.compression);if(gapModel!=null)gapModel.command(command.compression);}
+            lastFeederCommand=command.feeder;lastRpmCommand=command.rpm;
         } catch(RuntimeException failure) {fault=true;stop();throw failure;}
     }
     private static double clamp(double power,double cap) {return Math.max(-cap,Math.min(cap,power));}
+    /** Physical rate (per second) of an estimated servo moving through a calibrated map. */
+    private static double rateThrough(CalibratedAxis axis,CommandedServoModel model) {
+        double p=model.position(),v=model.velocity();
+        if(!Double.isFinite(p))return Double.NaN;
+        if(v==0)return 0;
+        double h=0.01*Math.signum(v),a=axis.map(p),b=axis.map(p+h);
+        if(!Double.isFinite(b)) {b=a;a=axis.map(p-h);}
+        return Double.isFinite(a)&&Double.isFinite(b)?(b-a)/0.01*Math.abs(v):Double.NaN;
+    }
     @Override public boolean enterDriveRecovery() {
         stop();
         if(fault||recoveryDrive==null||!recoveryDrive.healthy())return false;

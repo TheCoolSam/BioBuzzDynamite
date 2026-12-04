@@ -204,3 +204,23 @@ data the programmers need to turn "distance to the goal" into a hood and rpm set
 - **Servo does not move:** check `SERVOS_ENABLED` in Dashboard and the hardware status in INIT.
 - **Different results every day:** battery voltage, ball wear, and wheel wear all change the shot.
   Log the volts every session.
+
+## Shot recovery boost and per-ball speeds (Nov 26)
+
+**Recovery boost** (`FlywheelPair`, on by default, used by TeleOp, Simple Auto and the bench):
+after a ball goes through, the flywheel drops below its target. When it is more than `BOOST_DROP`
+(4 %) slow, the loop runs **full power** until it is back within `BOOST_RELEASE` (1.5 %), then PIDF
+takes over again. It only arms after the flywheel has reached speed once, so spin-up from rest is
+unchanged. This recovers much faster than raising P, which makes the speed wobble.
+
+- Watch the bench's ball-dip numbers (recovery time) with `RECOVERY_BOOST` on and off.
+- If the speed overshoots after a shot, raise `BOOST_RELEASE` a little (e.g. 0.025).
+- If small speed wobbles trigger the boost, raise `BOOST_DROP` (e.g. 0.06).
+- The bench changes these only while it runs. To keep new values, edit the defaults at the top of
+  `FlywheelPair.java`. The boost is switched off automatically during PIDF auto-tune.
+
+**Per-ball speeds in the bench tuner:** `TARGET_RPM` is replaced by `POLLEN_RPM` and `NECTAR_RPM`.
+Press **Y on gamepad 1** to switch ball: the flywheel speed and the compression both switch, and the
+Driver Station shows `BALL: POLLEN (3000 rpm)`. Auto-tune tunes the ball that is selected.
+`SAVE_CALIBRATION` saves both speeds; the old single `targetRpm` is saved as the pollen speed so the
+Simple Auto keeps working. Old calibration files load both speeds from their single RPM.

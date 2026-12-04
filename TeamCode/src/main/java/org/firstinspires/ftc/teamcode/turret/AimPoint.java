@@ -22,9 +22,9 @@ public final class AimPoint {
 
     public static final class Result {
         public boolean valid;
-        /** Bearing to the point, positive = right of the camera axis (same sign as Limelight tx). */
+        /** Bearing to the point, positive = right of the corrected camera axis. */
         public double yawDeg = Double.NaN;
-        /** Angle above the camera axis, positive = up (same sign as Limelight ty). */
+        /** Angle above the corrected camera axis, positive = up. */
         public double elevationDeg = Double.NaN;
         public double horizontalRangeIn = Double.NaN;
         public double slantRangeIn = Double.NaN;
@@ -42,6 +42,11 @@ public final class AimPoint {
      * @param offZ  offset along tag-frame Z, inches
      */
     public static Result compute(double[] pose6, double offX, double offY, double offZ) {
+        return compute(pose6, offX, offY, offZ, false);
+    }
+
+    /** For a 180-degree camera roll, correct both transverse axes after applying the tag offset. */
+    public static Result compute(double[] pose6, double offX, double offY, double offZ, boolean cameraUpsideDown) {
         Result r = new Result();
         if (pose6 == null || pose6.length < 6) { r.reason = "NO POSE"; return r; }
         for (int i = 0; i < 6; i++) if (!finite(pose6[i])) { r.reason = "POSE NOT FINITE"; return r; }
@@ -56,14 +61,15 @@ public final class AimPoint {
         double pz = pose6[2] + rot[6] * offX + rot[7] * offY + rot[8] * offZ;
         if (pz <= 0) { r.reason = "AIM POINT BEHIND CAMERA"; return r; }
 
-        r.yawDeg = Math.toDegrees(Math.atan2(px, pz));
+        int cameraAxisSign = cameraUpsideDown ? -1 : 1;
+        r.yawDeg = Math.toDegrees(Math.atan2(cameraAxisSign * px, pz));
         r.horizontalRangeIn = Math.hypot(px, pz);
-        r.elevationDeg = Math.toDegrees(Math.atan2(-py, r.horizontalRangeIn));
+        r.elevationDeg = Math.toDegrees(Math.atan2(-cameraAxisSign * py, r.horizontalRangeIn));
         r.slantRangeIn = Math.sqrt(px * px + py * py + pz * pz);
 
-        r.tagYawDeg = Math.toDegrees(Math.atan2(pose6[0], pose6[2]));
+        r.tagYawDeg = Math.toDegrees(Math.atan2(cameraAxisSign * pose6[0], pose6[2]));
         r.tagHorizontalRangeIn = Math.hypot(pose6[0], pose6[2]);
-        r.tagElevationDeg = Math.toDegrees(Math.atan2(-pose6[1], r.tagHorizontalRangeIn));
+        r.tagElevationDeg = Math.toDegrees(Math.atan2(-cameraAxisSign * pose6[1], r.tagHorizontalRangeIn));
         r.valid = true;
         return r;
     }

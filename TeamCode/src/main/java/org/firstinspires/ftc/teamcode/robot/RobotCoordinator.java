@@ -82,6 +82,12 @@ public final class RobotCoordinator {
         this.turret=turret;this.assist=assist;this.hive=hive;this.aimTolerance=aimTolerance;this.maxMotion=maxMotion;this.maxTurretRate=maxTurretRate;
     }
     public void stop() {io.stop();scoring.cancel();plan=null;}
+    private boolean entryWithoutIntake;
+    /**
+     * The colour sensor sits near the top of the ball path, so balls pass it while the transfer stages them
+     * for shooting (intake off). With this on, an entry is counted whenever the robot is enabled.
+     */
+    public void setEntryWithoutIntake(boolean on) { entryWithoutIntake = on; }
     public void setIntakePower(double measuredPower) {
         if(!Double.isFinite(measuredPower)||measuredPower<=0||measuredPower>1)throw new IllegalArgumentException("Measured intake power required");
         intakePower=measuredPower;
@@ -174,7 +180,7 @@ public final class RobotCoordinator {
                 if(input.expectedPickupType!=null&&snapshot.entryType!=input.expectedPickupType) {
                     inventory.markUncertain();fault=true;reason="PICKUP TYPE MISMATCH; RECONCILE";io.stop();return;
                 }
-                long reservation=input.intake&&input.enabled?inventory.reserve(snapshot.entryType):-1;
+                long reservation=(input.intake||entryWithoutIntake)&&input.enabled?inventory.reserve(snapshot.entryType):-1;
                 if(reservation<0||!inventory.confirmEntry(reservation)) {
                     inventory.markUncertain();fault=true;reason="UNEXPECTED / UNKNOWN PIECE ENTRY";io.stop();return;
                 }

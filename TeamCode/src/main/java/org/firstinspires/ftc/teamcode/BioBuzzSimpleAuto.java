@@ -55,7 +55,7 @@ import java.util.Map;
  * <p>NOTHING here has been run on the real robot. Verify wheel directions, then mechanism directions,
  * with the robot on blocks, before the first floor run (see doc/SIMPLE_AUTO_GUIDE.md).
  */
-@Autonomous(name = "BIOBUZZ Simple Auto", group = "Competition", preselectTeleOp = "BIOBUZZ TeleOp")
+@Autonomous(name = "BIOBUZZ Simple Auto", group = "Competition", preselectTeleOp = "BIOBUZZ Match")
 public final class BioBuzzSimpleAuto extends OpMode {
     private static final PwmControl.PwmRange AXON_PWM_RANGE = new PwmControl.PwmRange(500, 2500, 20000);
     private static final String[] ROUTE_NAMES = {"0 LEAVE ONLY", "1 PRELOAD SHOT + PARK", "2 PRELOAD + PICKUP + SECOND SHOT + PARK"};

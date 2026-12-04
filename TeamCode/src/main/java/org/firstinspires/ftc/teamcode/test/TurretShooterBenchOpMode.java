@@ -45,7 +45,16 @@ public class TurretShooterBenchOpMode extends OpMode {
 
     // ---------------------------------------------------------------- tunables (shown in Dashboard)
     private final DashboardTunables dash = new DashboardTunables(DASH_CATEGORY);
-    private final DashboardTunables.Num targetRpm = dash.num("TARGET_RPM", 3000.0);
+    // One flywheel speed per ball. Gamepad 1 Y switches ball (and with it RPM and compression).
+    private final DashboardTunables.Num pollenRpm = dash.num("POLLEN_RPM", 3000.0);
+    private final DashboardTunables.Num nectarRpm = dash.num("NECTAR_RPM", 3000.0);
+    private final DashboardTunables.Flag recoveryBoost = dash.flag("RECOVERY_BOOST", FlywheelPair.RECOVERY_BOOST);
+    private final DashboardTunables.Num boostDrop = dash.num("BOOST_DROP", FlywheelPair.RECOVERY_DROP);
+    private final DashboardTunables.Num boostRelease = dash.num("BOOST_RELEASE", FlywheelPair.RECOVERY_RELEASE);
+    private boolean previousBallButton;
+    private static final boolean BOOST_DEFAULT = FlywheelPair.RECOVERY_BOOST;
+    private static final double DROP_DEFAULT = FlywheelPair.RECOVERY_DROP;
+    private static final double RELEASE_DEFAULT = FlywheelPair.RECOVERY_RELEASE;
     private final DashboardTunables.Num openLoopPower = dash.num("OPEN_LOOP_POWER", 0.90);
     private final DashboardTunables.Num kP = dash.num("P", 15.0);
     private final DashboardTunables.Num kI = dash.num("I", 15.0);
@@ -127,7 +136,8 @@ public class TurretShooterBenchOpMode extends OpMode {
         savedHood = saved.hoodPosition;
         savedPollen = saved.pollenCompression;
         savedNectar = saved.nectarCompression;
-        targetRpm.local(saved.targetRpm);
+        pollenRpm.local(saved.pollenRpm);
+        nectarRpm.local(saved.nectarRpm);
         openLoopPower.local(saved.openLoopPower);
         ticksPerRev.local(saved.ticksPerRev);
         kP.local(saved.p);
@@ -268,13 +278,30 @@ public class TurretShooterBenchOpMode extends OpMode {
 
     @Override
     public void stop() {
+        // The boost settings are shared statics: put the defaults back so bench experiments never reach TeleOp.
+        FlywheelPair.RECOVERY_BOOST = BOOST_DEFAULT;
+        FlywheelPair.RECOVERY_DROP = DROP_DEFAULT;
+        FlywheelPair.RECOVERY_RELEASE = RELEASE_DEFAULT;
         if (flywheel != null) flywheel.setPower(0);
         disableServos();
         dash.unregister();
     }
 
     private void clampDashboardSettings() {
-        targetRpm.local(clamp(targetRpm.v(), 0, MAX_RPM_LIMIT));
+        pollenRpm.local(clamp(pollenRpm.v(), 0, MAX_RPM_LIMIT));
+        nectarRpm.local(clamp(nectarRpm.v(), 0, MAX_RPM_LIMIT));
+        boostDrop.local(clamp(boostDrop.v(), 0.01, 0.5));
+        boostRelease.local(clamp(boostRelease.v(), 0.0, boostDrop.v()));
+        // Boost would distort the auto-tune step tests, so it is off while tuning.
+        FlywheelPair.RECOVERY_BOOST = recoveryBoost.v() && !tuning();
+        FlywheelPair.RECOVERY_DROP = boostDrop.v();
+        FlywheelPair.RECOVERY_RELEASE = boostRelease.v();
+        boolean ballButton = gamepad1.y;
+        if (ballButton && !previousBallButton) {
+            nectarBall.local(!nectarBall.v());
+            statusMessage = "Ball switched to " + activeBall() + " (" + Math.round(activeRpm()) + " rpm)";
+        }
+        previousBallButton = ballButton;
         openLoopPower.local(clamp(openLoopPower.v(), 0, 1));
         hoodPosition.local(clamp(hoodPosition.v(), 0, 1));
         pollenCompression.local(clamp(pollenCompression.v(), 0, 1));
@@ -344,6 +371,8 @@ public class TurretShooterBenchOpMode extends OpMode {
 
     private String activeBall() { return nectarBall.v() ? "NECTAR" : "POLLEN"; }
 
+    private double activeRpm() { return nectarBall.v() ? nectarRpm.v() : pollenRpm.v(); }
+
     private double activeCompression() {
         return nectarBall.v() ? nectarCompression.v() : pollenCompression.v();
     }
@@ -372,12 +401,12 @@ public class TurretShooterBenchOpMode extends OpMode {
 
     private void applyManualFlywheel() {
         boolean useVelocity = velocityMode.v();
-        boolean on = flywheelOn.v() && (!useVelocity || targetRpm.v() > 0) && flywheel != null;
+        boolean on = flywheelOn.v() && (!useVelocity || activeRpm() > 0) && flywheel != null;
         if (on && useVelocity && !applyPidf(kP.v(), kI.v(), kD.v(), kF.v())) {
             flywheelOn.local(false);
             on = false;
         }
-        commandFlywheel(on, useVelocity, targetRpm.v(), openLoopPower.v());
+        commandFlywheel(on, useVelocity, activeRpm(), openLoopPower.v());
     }
 
     private void commandFlywheel(boolean on, boolean useVelocity, double rpm, double power) {
@@ -525,7 +554,8 @@ public class TurretShooterBenchOpMode extends OpMode {
         }
         try {
             double encoderScale = ticksPerRev.v();
-            FlywheelAutoTuner next = new FlywheelAutoTuner(targetRpm.v(), encoderScale, MAX_RPM_LIMIT);
+            FlywheelPair.RECOVERY_BOOST = false;
+            FlywheelAutoTuner next = new FlywheelAutoTuner(activeRpm(), encoderScale, MAX_RPM_LIMIT);
             next.start(now);
             tuningTicksPerRev = encoderScale;
             autoTune = next;
@@ -568,7 +598,7 @@ public class TurretShooterBenchOpMode extends OpMode {
         commandFlywheel(false, false, 0, 0);
         RobotLog.ii(LOG_TAG, "Auto-tune finished: %s", autoTune.message());
         if (autoTune.phase() == FlywheelAutoTuner.Phase.DONE) {
-            targetRpm.local(autoTune.targetRpm());
+            if (nectarBall.v()) nectarRpm.local(autoTune.targetRpm()); else pollenRpm.local(autoTune.targetRpm());
             kP.local(autoTune.resultP());
             kI.local(autoTune.resultI());
             kF.local(autoTune.resultF());
@@ -599,7 +629,9 @@ public class TurretShooterBenchOpMode extends OpMode {
         data.pollenCompression = pollenCompression.v();
         data.nectarCompression = nectarCompression.v();
         data.hoodPosition = hoodPosition.v();
-        data.targetRpm = targetRpm.v();
+        data.pollenRpm = pollenRpm.v();
+        data.nectarRpm = nectarRpm.v();
+        data.targetRpm = pollenRpm.v();   // older readers (Simple Auto preload) use the pollen speed
         data.openLoopPower = openLoopPower.v();
         data.ticksPerRev = ticksPerRev.v();
         data.p = kP.v();
@@ -622,7 +654,9 @@ public class TurretShooterBenchOpMode extends OpMode {
     // ================================================================ telemetry
     private void publishTelemetry() {
         if (USE_BENCH_SERVOS) {
-            telemetry.addLine("D-pad up/down: hood | left/right: compression");
+            telemetry.addLine("D-pad up/down: hood | left/right: compression | Y: switch ball");
+            telemetry.addData("BALL", "%s  (%.0f rpm)%s", activeBall(), activeRpm(),
+                    flywheel != null && flywheel.isBoosting() ? "  RECOVERY BOOST" : "");
             telemetry.addData("Hood / compression", "%.3f / %.3f (%s)%s",
                     hoodPosition.v(), activeCompression(), activeBall(), servosEngaged ? "" : " | servos off");
         }

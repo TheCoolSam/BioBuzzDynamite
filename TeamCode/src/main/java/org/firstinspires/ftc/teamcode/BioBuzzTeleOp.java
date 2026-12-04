@@ -103,6 +103,8 @@ public class BioBuzzTeleOp extends OpMode {
                 scoring.setLauncherLimits(settings.launcherLimits);
                 robot.setFeedStagesIsolated(settings.feedStagesIsolated);
                 robot.setIntakePower(settings.intakePower);
+                robot.setEntryWithoutIntake(settings.colorInventory());
+                io.syncLoadedCount(inventory.controlledCount());
                 robot.setTurretPivot(settings.camera.pivotForward(), settings.camera.pivotLeft());
                 robot.setTargetMaxAgeSec(settings.hiveMaxAgeSec);
                 if (settings.shotTable == null) {
@@ -285,6 +287,7 @@ public class BioBuzzTeleOp extends OpMode {
         if (robot != null) {
             RobotCoordinator.Input command = input();
             recoverInventory(command);
+            if (io != null) io.syncLoadedCount(robot.inventory.controlledCount());
             robot.cycle(command, seconds(now), dt);
             annotateOutcome(seconds(now), command.enabled);
 
@@ -410,6 +413,8 @@ public class BioBuzzTeleOp extends OpMode {
         }
 
         telemetry.addData("Intake", autoIntake ? "RUNNING until full (touchpad = stop)" : "off (hold R2, or tap touchpad to run until full)");
+        if (io != null && io.colorStatus() != null) telemetry.addData("Ball sensor", io.colorStatus());
+        if (io != null) telemetry.addData("Launcher setup", io.launcherStatus());
         if (shotTrim != null) telemetry.addData("Shot trims (driver 2)", shotTrim.describe());
         telemetry.addData("Auto Pose Handoff", PoseStorage.hasPose() ? "ACTIVE" : "STANDBY");
         telemetry.addData("Scoring", robot.scoring.state());

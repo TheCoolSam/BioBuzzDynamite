@@ -46,8 +46,10 @@ public final class RobotHardwareConfig {
         s.outputSideLauncherSensingVerified = true;
         s.feedStagesIsolated = true;
 
-        s.pitchSensor = "pitchSensor";
-        s.gapSensor = "gapSensor";
+        // No hood/compression feedback wires on this robot: positions come from the servo commands
+        // (CommandedServoModel) through the stops measured in the Shot Map Wizard.
+        s.pitchSensor = "";
+        s.gapSensor = "";
         s.flywheel = "flywheel";
         s.flywheel2 = FlywheelPair.SECOND_NAME;
         s.hood = "hood";
@@ -55,9 +57,12 @@ public final class RobotHardwareConfig {
         s.intake = "intake";
         s.transfer = "transfer";
         s.feeder = "feeder";
-        s.entrySensor = "entrySensor";
-        s.stageSensor = "stageSensor";
-        s.exitSensor = "exitSensor";
+        // One REV Color Sensor V3 behind the ramp wall replaces the entry/stage/exit beam sensors:
+        // entry + ball type from the colour sensor, "staged" from the ball count, exit from the flywheel dip.
+        s.entrySensor = "";
+        s.stageSensor = "";
+        s.exitSensor = "";
+        s.colorSensor = org.firstinspires.ftc.teamcode.setup.BallColorSensor.NAME;
         s.limelight = "limelight";
         s.huskyLens = "huskyLens";
 
@@ -84,36 +89,57 @@ public final class RobotHardwareConfig {
         // "Shooter & Hood Bench Tuner" numbers (open-loop F measurement, then check shot recovery).
         s.flywheelPidf = new PIDFCoefficients(15.0, 15.0, 0.0, 12.5);
         s.turretProfile = new TurretControlProfile(-2.9, 2.9, -2.8, 2.8, 2.5, 2.0, 1.2, 0.05, 0.01, 1.0, 0.1, 0.1, 0.6, 6.0, 20.0);
+        // feed pulse is set below, once the shot table's measured release delays are known.
         s.scoringTiming = new ScoringController.Timing(1.5, 0.15, 0.3, 0.15, 1.0, 0.2, 1);
 
-        s.pitchFeedback = new CalibratedAxis(new double[]{0.0, 3.3}, new double[]{0.2, 0.6});
-        s.gapFeedback = new CalibratedAxis(new double[]{0.0, 3.3}, new double[]{30.0, 50.0});
+        // Hood/compression maps and release geometry from the measured stops (Shot Map Wizard step 1).
+        LauncherSetup launcher = org.firstinspires.ftc.teamcode.setup.BringUpStorage.launcher();
+        s.launcherSetupMeasured = launcher != null;
+        if (launcher == null) launcher = LauncherSetup.unmeasured();
+        s.pitchFeedback = launcher.pitchFromServo();
+        s.gapFeedback = launcher.gapFromServo();
         s.launcherLimits = new LauncherFeedback.Limits(Math.toRadians(2.0), Math.toRadians(5.0), 1.0, 5.0, 0.05, 0.1);
+        s.launcherGeometry = launcher.geometry();
 
-        LauncherGeometry.Release[][] grid = new LauncherGeometry.Release[2][2];
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                grid[i][j] = new LauncherGeometry.Release(2.0 + 4.0 * i + 2.0 * j, (double) j, 10.0 + 3.0 * i + j, 0.2 + 0.4 * i);
+        // Shot table: the Shot Map Wizard's files; until they exist, the bench tuner's one shot per ball
+        // (same RPM/hood/compression at every distance) so the TeleOp still runs and shoots stationary.
+        s.shotTable = null;
+        s.shotTableSource = "none";
+        String pollenCsv = org.firstinspires.ftc.teamcode.setup.BringUpStorage.shots(BallType.POLLEN);
+        String nectarCsv = org.firstinspires.ftc.teamcode.setup.BringUpStorage.shots(BallType.NECTAR);
+        if (pollenCsv != null && nectarCsv != null) {
+            try {
+                s.shotTable = ShotCalibrationCsv.load(new java.io.StringReader(pollenCsv), new java.io.StringReader(nectarCsv), s.launcherGeometry);
+                s.shotTableSource = "Shot Map Wizard";
+            } catch (Exception badFile) {
+                s.shotTableSource = "wizard files unreadable (" + badFile.getMessage() + "), using bench values";
             }
         }
-        s.launcherGeometry = new LauncherGeometry(
-            new double[]{0.2, 0.6},
-            new double[]{30.0, 50.0},
-            grid,
-            new CalibratedAxis(new double[]{0.2, 0.4, 0.6}, new double[]{0.1, 0.3, 0.9}),
-            new CalibratedAxis(new double[]{30.0, 50.0}, new double[]{0.2, 0.8}),
-            0.1
-        );
-
-        List<CalibratedShotTable.Point> points = new ArrayList<CalibratedShotTable.Point>();
-        for (BallType type : BallType.values()) {
-            for (int i = 0; i < 2; i++) {
-                ShotRecipe recipe = new ShotRecipe(type, 1200 + 400 * i, i == 0 ? 0.2 : 0.6, type == BallType.POLLEN ? 30.0 : 50.0,
-                        s.launcherGeometry, 0.05, 40, 0.05, 20, 140);
-                points.add(new CalibratedShotTable.Point(20.0 + 120.0 * i, recipe, 0.5, 0.01, 0.05, 0.005, 35.0, 0.25));
+        if (s.shotTable == null) {
+            ShooterCalibrationStorage.Data bench = ShooterCalibrationStorage.load();
+            double pitchDeg = launcher.pitchDegForServo(bench.hoodPosition);
+            if (!Double.isFinite(pitchDeg)) pitchDeg = -25.0;
+            List<CalibratedShotTable.Point> points = new ArrayList<CalibratedShotTable.Point>();
+            for (BallType type : BallType.values()) {
+                double rpm = type == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm;
+                double gap = launcher.gapMmForServo(type == BallType.POLLEN ? bench.pollenCompression : bench.nectarCompression);
+                for (double range : new double[]{24.0, 144.0}) {
+                    ShotRecipe recipe = new ShotRecipe(type, rpm, Math.toRadians(pitchDeg), gap, s.launcherGeometry, 0.25, 80, 0.1, 24.0, 144.0);
+                    double flight = ShotMapSearch.flightSec(range, rpm, pitchDeg, 72.0 / 25.4, 0.5);
+                    points.add(new CalibratedShotTable.Point(range, recipe, flight, 0.25 * flight, 0.12, 0.05, 35.0, 2.0));
+                }
             }
+            s.shotTable = new CalibratedShotTable(points);
+            if (s.shotTableSource.equals("none")) s.shotTableSource = "bench values (run the Shot Map Wizard)";
         }
-        s.shotTable = new CalibratedShotTable(points);
+        // Release delay bounds from the table: the feed pulse and the moving-shot solver must cover them.
+        double maxRelease = 0, maxReleaseUnc = 0;
+        for (CalibratedShotTable.Point p : s.shotTable.points()) {
+            maxRelease = Math.max(maxRelease, p.releaseDelaySec);
+            maxReleaseUnc = Math.max(maxReleaseUnc, p.releaseUncertaintySec);
+        }
+        s.measuredReleaseDelaySec = maxRelease;
+        s.measuredReleaseUncertaintySec = maxReleaseUnc;
 
         s.rpmRetargetFraction = 0.05;
         s.hoodRetargetTolerance = 0.01;
@@ -121,15 +147,20 @@ public final class RobotHardwareConfig {
         s.exitLatencySec = 0.03;
         s.impactSettleSec = 0.20;
 
+        // Feed pulse long enough to cover the measured release delay; exit (flywheel dip) must follow within the exit window.
+        double feed = Math.max(0.15, s.measuredReleaseDelaySec + s.measuredReleaseUncertaintySec + 0.05);
+        s.scoringTiming = new ScoringController.Timing(1.5, feed, Math.max(0.3, feed + 0.2), 0.15, 1.0, 0.2, 1);
+        double rel = Math.max(0.01, s.measuredReleaseDelaySec), relUnc = Math.max(0.005, s.measuredReleaseUncertaintySec);
         if (stationaryOnly) {
             s.stationaryShots = new MotionShotSolver.StationarySettings(0.05, 0.05, 0.05, 3.0, 0.05);
             s.movingShots = null;
             s.burst = null;
         } else {
             MotionConfidence.Limits motionLimits = new MotionConfidence.Limits(0.2, 40.0, 3.0, 30.0, 3.0, 0.5, 0.03, 0.1, 0.1, 0.1, 0.001, 0.01);
-            s.movingShots = new MotionShotSolver.Settings(0.05, 0.005, 4.0, 0.0, 0.5, 0.5, 30.0, 3.0, 10.0, 0.01, motionLimits);
+            s.movingShots = new MotionShotSolver.Settings(rel, relUnc, LauncherSetup.RELEASE_FORWARD_IN, LauncherSetup.RELEASE_LEFT_IN,
+                    0.5, 0.5, 30.0, 3.0, 10.0, 0.01, motionLimits);
             s.stationaryShots = null;
-            s.burst = new BurstPolicy(4, 0.12, 0.20, 0.05, 0.005, null, true, true);
+            s.burst = new BurstPolicy(4, 0.12, 0.20, rel, relUnc, null, true, true);
         }
 
         CellTargetGeometry cells = new CellTargetGeometry(Arrays.asList(
@@ -140,7 +171,8 @@ public final class RobotHardwareConfig {
         s.cellClassifier = (fiducial) -> HiveTracker.State.SIDE_A_UP;
         s.cameraPipeline = 0;
         s.allianceCellIds = new int[]{1, 2};
-        s.entryClassifier = new HuskyLensEntryClassifier(s.pieces, 140.0);
+        // Ball type from the colour sensor taught in "Setup 2: Color Sensor Teach" (unknown until taught).
+        s.entryClassifier = new org.firstinspires.ftc.teamcode.setup.BallColorSensor(org.firstinspires.ftc.teamcode.setup.BringUpStorage.colors());
 
         s.recoveryDrive = DriveHardwareConfig.measured();
 
@@ -161,7 +193,8 @@ public final class RobotHardwareConfig {
         s.startHeading = 0.0;
         s.confirmedPreload = Collections.singletonList(BallType.POLLEN);
 
-        s.pickupPlanningEnabled = true;
+        // No HuskyLens on this robot: floor pickup planning off (it needs the floor camera).
+        s.pickupPlanningEnabled = false;
         s.floor = HomographyFloorProjection.fromCoefficients(new double[]{1, 0, 0, 0, 1, 0, 0, 0, 1});
         s.pieces = new PieceTrackerConstants(1, 2, 3, AllianceColor.RED, 0.0, 6.0, 0.40, 0.65, 5.0, ObservationAnchor.LOWER_CENTER, true).withMeasuredTiming(0.02, 0.05);
         s.tipModel = (context) -> 0.95;
@@ -178,6 +211,21 @@ public final class RobotHardwareConfig {
         public String flywheel = "", flywheel2 = "", hood = "", compression = "", intake = "", transfer = "", feeder = "";
         public String entrySensor = "", stageSensor = "", exitSensor = "", limelight = "";
         public String huskyLens = "", pitchSensor = "", gapSensor = "";
+        /** REV Color Sensor V3 replacing entry/stage/exit sensors ("" = use the three digital sensors). */
+        public String colorSensor = "";
+        /** Servo speeds used to estimate hood/compression position when there is no feedback wire (units/s, a bit slow on purpose). */
+        public double hoodServoUnitsPerSec = 1.5, compressionServoUnitsPerSec = 1.0;
+        /** Seconds a counted ball needs to get from the colour sensor to the feeder before it is "staged". */
+        public double stageDelaySec = 0.3;
+        /** A ball whose colour the sensor cannot read is counted as this type (never a fault). */
+        public BallType unknownBallAs = BallType.POLLEN;
+        public boolean launcherSetupMeasured;
+        public String shotTableSource = "";
+        public double measuredReleaseDelaySec = Double.NaN, measuredReleaseUncertaintySec = Double.NaN;
+        /** True when hood/compression positions come from the servo commands instead of analog feedback. */
+        public boolean commandedLauncherFeedback() { return pitchSensor == null || pitchSensor.trim().isEmpty(); }
+        /** True when the colour sensor stands in for the entry/stage/exit sensors. */
+        public boolean colorInventory() { return colorSensor != null && !colorSensor.trim().isEmpty(); }
         public String calibrationRevision = "";
         public boolean outputSideLauncherSensingVerified, feedStagesIsolated;
         public LauncherGeometry launcherGeometry;
@@ -234,9 +282,15 @@ public final class RobotHardwareConfig {
                 throw new IllegalStateException("Measured output-side feedback, geometry, cell point, release solver and revision required");
             if (!benchAccepted) throw new IllegalStateException("Physical bench acceptance required");
             if (alliance == null || alliance == AllianceColor.UNKNOWN) throw new IllegalStateException("Match alliance required for field-centric driver mapping");
-            String[] names = {pitchSensor, gapSensor, flywheel, flywheel2, hood, compression, intake, transfer, feeder, entrySensor, stageSensor, exitSensor, limelight,
+            List<String> names = new ArrayList<String>(Arrays.asList(flywheel, flywheel2, hood, compression, intake, transfer, feeder, limelight,
                     PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR, PedroConstants.FRONT_RIGHT_MOTOR,
-                    PedroConstants.BACK_RIGHT_MOTOR, PedroConstants.PINPOINT_NAME, TurretHardwareConfig.SERVO_NAME, TurretHardwareConfig.ENCODER_NAME};
+                    PedroConstants.BACK_RIGHT_MOTOR, PedroConstants.PINPOINT_NAME, TurretHardwareConfig.SERVO_NAME, TurretHardwareConfig.ENCODER_NAME));
+            if (!commandedLauncherFeedback()) { names.add(pitchSensor); names.add(gapSensor); }
+            if (colorInventory()) names.add(colorSensor);
+            else { names.add(entrySensor); names.add(stageSensor); names.add(exitSensor); }
+            if (commandedLauncherFeedback() && !(hoodServoUnitsPerSec > 0 && compressionServoUnitsPerSec > 0))
+                throw new IllegalStateException("Servo speeds required to estimate hood/compression without feedback");
+            if (colorInventory() && !(stageDelaySec > 0)) throw new IllegalStateException("Stage delay required with the colour sensor");
             Set<String> unique = new HashSet<String>();
             for (String n : names) if (n == null || n.trim().isEmpty() || !unique.add(n)) throw new IllegalStateException("Unique measured hardware names required");
             if (pickupPlanningEnabled && (huskyLens == null || huskyLens.trim().isEmpty() || !unique.add(huskyLens)))

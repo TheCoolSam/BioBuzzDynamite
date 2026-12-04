@@ -45,6 +45,10 @@ For manual tuning and servo calibration, see [Shooter tuning guide](SHOOTER_TUNI
 Assumes the Limelight is mounted **on the turret**: `tx = 0` means the shooter points at the tag.
 If it is on the chassis this is not the right controller.
 
+For BioBuzz's 180-degree mount, leave `CAMERA_UPSIDE_DOWN` enabled in **Dashboard → Auto Aim**.
+Set **Input → Stream Orientation → Upside-Down** in the Limelight page to turn the preview upright.
+The Dashboard setting corrects the aiming angles and the Limelight setting rotates the video.
+
 ### BIOBUZZ AprilTags (Competition Manual section 9.9)
 
 - 36h11 family, **3.25 in = 82.55 mm** (set the Limelight `Marker Size` to 82.55).
