@@ -28,6 +28,12 @@ public final class MatchSettings {
     public double podX, podY;
     public boolean swingArmPods, pinpointTuned;
     public boolean flywheelReversed;
+    /**
+     * Limelight on the turret, measured in "Vision Calibration": how far the camera points LEFT of the turret axis,
+     * its upward pitch (NaN = not measured: no up/down CELL detection, no field model), and the lens distance in
+     * front of the turret axis.
+     */
+    public double cameraYawOffsetDeg = 0, cameraPitchDeg = Double.NaN, cameraForwardIn = 0;
     /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
     public boolean turretDone, servosDone, odometryDone;
 
@@ -52,6 +58,9 @@ public final class MatchSettings {
         s.swingArmPods = flag(p, "swingArmPods");
         s.pinpointTuned = flag(p, "pinpointTuned");
         s.flywheelReversed = flag(p, "flywheelReversed");
+        s.cameraYawOffsetDeg = num(p, "cameraYawOffsetDeg", 0);
+        s.cameraPitchDeg = num(p, "cameraPitchDeg", Double.NaN);
+        s.cameraForwardIn = num(p, "cameraForwardIn", 0);
         s.turretDone = flag(p, "turretDone");
         s.servosDone = flag(p, "servosDone");
         s.odometryDone = flag(p, "odometryDone");

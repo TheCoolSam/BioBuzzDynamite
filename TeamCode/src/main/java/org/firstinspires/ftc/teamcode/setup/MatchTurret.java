@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.setup;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
@@ -11,21 +12,54 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
+import org.firstinspires.ftc.teamcode.turret.PositionalTurretController;
+import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
+import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
+import org.firstinspires.ftc.teamcode.turret.TurretFeedbackCalibration;
 import org.firstinspires.ftc.teamcode.turret.TurretHardwareConfig;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveFieldModel;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveTagMap;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveTargetSelector;
+import org.firstinspires.ftc.teamcode.vision.hive.TagObservation;
 import org.firstinspires.ftc.teamcode.turret.TurretTravel;
 import org.firstinspires.ftc.teamcode.turret.VisionAimController;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Turret and Limelight, no feedback wire. The camera rides on the turret, so aiming is just "turn until the tag
- * is in the middle". The pinion may be configured as a Servo (angle known) or a Continuous Rotation Servo
- * (angle estimated). Start every OpMode with the turret on its centre mark.
+ * Turret and Limelight. The camera rides on the turret.
+ *
+ * <p><b>With the Axon 4th-wire feedback</b> (an AnalogInput named {@value #FEEDBACK_NAME}, calibrated and verified in
+ * "Turret Feedback Calibration"): the angle is MEASURED ({@link PositionalTurretFeedback}), aiming uses
+ * {@link #aimMeasured} (camera for fine aim, the learned field model when the tag is out of view, chassis assist near
+ * the limits), and bad feedback stops the turret.
+ *
+ * <p><b>Without it</b>: the angle is only what was commanded. The competition TeleOp then holds the turret straight
+ * ({@link #feedbackReady()} is false). The older {@link #move} path is kept for the tuning OpMode's sign checks.
+ *
+ * <p>Tag choice for both: {@link HiveTargetSelector} (our alliance's CELLs only, lock with hysteresis, stale frames
+ * rejected, up/down CELL belief).
  */
 public final class MatchTurret {
     public static final PwmControl.PwmRange AXON = new PwmControl.PwmRange(500, 2500, 20000);
     private static final double FULL = 210, LOST_SEC = 1.5;
+    public static final String FEEDBACK_NAME = "turretFeedback", FEEDBACK_FILE = "biobuzz_turret_feedback.txt";
+
+    public enum AimMode { HOLD_CENTER, MANUAL, AUTO }
+
+    private AnalogInput feedbackInput;
+    private final TurretFeedbackCalibration feedbackCal;
+    private PositionalTurretFeedback feedback;
+    private PositionalTurretController control;
+    private TurretAimSolver solver;
+    private final HiveTargetSelector selector;
+    private final HiveFieldModel field = new HiveFieldModel();
+    private HiveTargetSelector.Result target = new HiveTargetSelector.Result();
+    private HiveTagMap.Cell lastCell;
+    private TurretAimSolver.Output assist = new TurretAimSolver.Output();
+    private PositionalTurretController.Output lastControl = new PositionalTurretController.Output();
 
     private final MatchSettings settings;
     private final VisionAimController aim = new VisionAimController();
@@ -35,7 +69,6 @@ public final class MatchTurret {
     private Limelight3A camera;
     private int group = -1, onlyTag = -1, centralTag = -1;
     private double centralDeg, hiveDeg = Double.NaN;
-    private long groupNanos;
     private double sinceTag = 99;
     private boolean locked;
 
@@ -59,6 +92,98 @@ public final class MatchTurret {
         catch (RuntimeException e) { camera = null; missing.add("limelight"); }
         // Positional: the servo's own travel is the limit. Continuous: only an estimate, so stop well short.
         travel = new TurretTravel(cr != null ? 105 : Math.max(10, Math.min(130, settings.turretSpanDeg / 2 - 3)));
+
+        HiveTargetSelector.Config vc = new HiveTargetSelector.Config();
+        vc.cameraSign = settings.cameraSign;
+        vc.cameraYawOffsetDeg = settings.cameraYawOffsetDeg;
+        vc.cameraPitchDeg = settings.cameraPitchDeg;
+        selector = new HiveTargetSelector(vc);
+        field.cameraForwardIn = settings.cameraForwardIn;
+
+        // Measured angle: only with a positional servo, the feedback wire in the config, and a usable calibration.
+        feedbackCal = TurretFeedbackCalibration.fromText(BringUpStorage.read(FEEDBACK_FILE));
+        try { feedbackInput = map.get(AnalogInput.class, FEEDBACK_NAME); } catch (RuntimeException e) { feedbackInput = null; }
+        if (servo != null && feedbackInput != null && feedbackCal.usable()) {
+            feedback = new PositionalTurretFeedback(feedbackCal, feedbackInput.getMaxVoltage());
+            control = new PositionalTurretController(feedbackCal.minDeg, feedbackCal.maxDeg);
+            TurretAimSolver.Config sc = new TurretAimSolver.Config();
+            sc.minDeg = feedbackCal.minDeg;
+            sc.maxDeg = feedbackCal.maxDeg;
+            solver = new TurretAimSolver(sc);
+        }
+    }
+
+    // ---------------------------------------------------------------- measured-angle turret
+    /** Why the turret is (or is not) under measured control, for the screen. */
+    public String feedbackStatus() {
+        if (servo == null) return cr != null ? "continuous servo: no measured control" : "no turret servo";
+        if (feedbackInput == null) return "NO FEEDBACK: add AnalogInput \"" + FEEDBACK_NAME + "\" (Axon 4th wire) to the config";
+        if (!feedbackCal.usable()) return "FEEDBACK NOT CALIBRATED: " + feedbackCal.problems().get(0);
+        if (!feedbackCal.verified) return "FEEDBACK CALIBRATED BUT NOT VERIFIED (Turret Feedback Calibration, last page)";
+        return feedback.describe();
+    }
+
+    /** Measured closed-loop control is allowed: calibrated, verified, and the feedback is healthy now. */
+    public boolean feedbackReady() { return feedback != null && feedbackCal.verified && feedback.ok(); }
+
+    /** Reads the feedback wire. Call once per loop before {@link #aimMeasured}. */
+    public void readFeedback(double nowSec) {
+        if (feedback == null) return;
+        double v;
+        try { v = feedbackInput.getVoltage(); } catch (RuntimeException e) { feedback.noReading(nowSec); return; }
+        feedback.update(v, nowSec);
+    }
+
+    public double measuredDeg() { return feedback == null ? Double.NaN : feedback.angleDeg(); }
+
+    public HiveTargetSelector.Result target() { return target; }
+
+    /** Chassis turn the turret is asking for (deg/s, + = left); 0 = none. */
+    public double chassisAssistDegPerSec() { return assist.chassisDegPerSec; }
+
+    public void emergencyStop() {
+        if (control != null) control.emergencyStop();
+        if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable();
+    }
+
+    /**
+     * Measured-angle turret. Does nothing unless {@link #feedbackReady()} (the servo keeps its last command).
+     *
+     * @param manualLeftDegPerSec driver's turn rate for MANUAL, + = left
+     * @param leadLeftDeg         aim this far left of the target (moving shots, driver trim)
+     * @return status for the screen
+     */
+    public String aimMeasured(AimMode mode, double manualLeftDegPerSec, double leadLeftDeg, double robotX, double robotY,
+                              double headingDeg, boolean localizationOk, boolean driverTurning, double dt) {
+        assist = new TurretAimSolver.Output();
+        if (feedback == null || !feedbackCal.verified) return feedbackStatus();
+        double measured = feedback.angleDeg(), vel = feedback.velocityDegPerSec();
+        boolean ok = feedback.ok();
+        PositionalTurretController.Output out;
+        if (mode == AimMode.MANUAL) out = control.update(PositionalTurretController.Mode.MANUAL, manualLeftDegPerSec, ok, measured, vel, dt);
+        else if (mode == AimMode.HOLD_CENTER) out = control.update(PositionalTurretController.Mode.HOLD_CENTER, 0, ok, measured, vel, dt);
+        else {
+            if (target.cell != null) lastCell = target.cell;
+            HiveTagMap.Cell cell = target.cell != null ? target.cell : selector.upCell() != null ? selector.upCell() : lastCell;
+            if (target.state == HiveTargetSelector.State.LOCKED && Double.isFinite(target.errorDeg)) {
+                // Camera: fine aim. Teach the field model at the same time.
+                if (ok && localizationOk) field.observe(target.cell, robotX, robotY, headingDeg, measured, target.errorDeg, target.horizontalIn);
+                assist = solver.solve(measured + target.errorDeg + leadLeftDeg, measured, localizationOk, driverTurning, dt);
+                out = control.update(PositionalTurretController.Mode.AUTO_CAMERA, target.errorDeg + leadLeftDeg, ok, measured, vel, dt);
+            } else if (target.state != HiveTargetSelector.State.TARGET_DOWN && localizationOk && field.known(cell)) {
+                // Out of view: point where the field model says the CELL is.
+                assist = solver.solve(field.bearingDeg(cell, robotX, robotY, headingDeg) + leadLeftDeg, measured, true, driverTurning, dt);
+                out = control.update(PositionalTurretController.Mode.AUTO_ANGLE, assist.commandDeg, ok, measured, vel, dt);
+            } else out = control.update(PositionalTurretController.Mode.AUTO_ANGLE, Double.NaN, ok, measured, vel, dt);
+        }
+        lastControl = out;
+        if (out.disable) { if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable(); }
+        else if (Double.isFinite(out.commandDeg)) {
+            servo.setPosition(Math.max(0, Math.min(1, feedbackCal.commandAtAngle(out.commandDeg))));
+            feedback.commanded(out.commandDeg);
+        }
+        return String.format(Locale.US, "%s | %s%s%s", out.status, feedback.describe(), out.atLimit ? " | AT LIMIT" : "",
+                assist.assisting ? String.format(Locale.US, " | chassis assist %.0f deg/s", assist.chassisDegPerSec) : "");
     }
 
     public boolean continuous() { return cr != null; }
@@ -95,38 +220,30 @@ public final class MatchTurret {
         txDeg = rangeIn = Double.NaN;
         centralTag = -1;
         centralDeg = 99;
+        List<TagObservation> frame = new ArrayList<TagObservation>();
+        double now = System.nanoTime() / 1e9;
         LLResult r = camera == null ? null : camera.getLatestResult();
-        if (r == null || !r.isValid() || r.getStaleness() > 100 || r.getFiducialResults() == null) return;
-        int first = alliance == AllianceColor.BLUE ? 38 : 30, last = alliance == AllianceColor.RED ? 37 : 45;
-        // Each HIVE cell has a group of 4 tags (30-33, 34-37, ...). Aim at the middle of one group and stay on it:
-        // another group only takes over after this one has been out of view for a while.
-        double[] tx = new double[4], dist = new double[4];
-        int[] seen = new int[4], ranged = new int[4];
-        for (LLResultTypes.FiducialResult t : r.getFiducialResults()) {
-            int id = t.getFiducialId();
-            if (id < first || id > last || (onlyTag >= 0 && id != onlyTag)) continue;
-            int g = (id - 30) / 4;
-            tx[g] += t.getTargetXDegrees();
-            seen[g]++;
-            if (Math.abs(t.getTargetXDegrees()) < centralDeg) { centralDeg = Math.abs(t.getTargetXDegrees()); centralTag = id; }
-            if (t.getTargetPoseCameraSpace() != null) {
-                Position p = t.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
-                double d = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
-                if (d > 5) { dist[g] += d; ranged[g]++; }
+        if (r != null && r.isValid() && r.getFiducialResults() != null) {
+            double frameTime = now - r.getStaleness() / 1000.0;
+            for (LLResultTypes.FiducialResult t : r.getFiducialResults()) {
+                int id = t.getFiducialId();
+                if (onlyTag >= 0 && id != onlyTag) continue;
+                double x = Double.NaN, y = Double.NaN, z = Double.NaN;
+                if (t.getTargetPoseCameraSpace() != null) {
+                    Position p = t.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
+                    x = p.x; y = p.y; z = p.z;
+                }
+                frame.add(new TagObservation(id, t.getTargetXDegrees(), t.getTargetYDegrees(), x, y, z, frameTime));
+                if (HiveTagMap.ours(id, alliance) && Math.abs(t.getTargetXDegrees()) < centralDeg) { centralDeg = Math.abs(t.getTargetXDegrees()); centralTag = id; }
             }
         }
-        long now = System.nanoTime();
-        int best = -1;
-        for (int g = 0; g < 4; g++) if (seen[g] > 0 && (best < 0 || Math.abs(tx[g] / seen[g]) < Math.abs(tx[best] / seen[best]))) best = g;
-        if (best < 0) return;
-        if (group >= 0 && best != group) {
-            if (seen[group] > 0) best = group;
-            else if (now - groupNanos < 700_000_000L) return;
+        target = selector.update(frame, now, alliance);
+        group = target.cell == null ? -1 : target.cell.ordinal();
+        // Older callers: + = right, only while locked on a fresh frame.
+        if (target.state == HiveTargetSelector.State.LOCKED && Double.isFinite(target.errorDeg)) {
+            txDeg = -(target.errorDeg - settings.cameraYawOffsetDeg);
+            rangeIn = target.rangeIn;
         }
-        group = best;
-        groupNanos = now;
-        txDeg = settings.cameraSign * tx[best] / seen[best];
-        if (ranged[best] > 0) rangeIn = dist[best] / ranged[best];
     }
 
     /**
@@ -153,7 +270,7 @@ public final class MatchTurret {
         c.maxPower = 0.6;
         c.aimOffsetDeg = leftDeg;
         aim.setConfig(c);
-        if (manualDegPerSec != 0) group = -1;   // the driver is choosing: take whatever is in the middle afterwards
+        if (manualDegPerSec != 0) selector.reset();   // the driver is choosing: take whatever is in the middle afterwards
         boolean seen = Double.isFinite(txDeg);
         VisionAimController.Output out = aim.update(seen, txDeg, dt);
         sinceTag = seen ? 0 : sinceTag + dt;
@@ -208,10 +325,10 @@ public final class MatchTurret {
     public String calibrate(Waiter w) {
         // Watch one single tag the whole time: a different tag says nothing about which way the turret turned.
         onlyTag = -1;
-        group = -1;
+        selector.reset();
         for (int i = 0; i < 20 && onlyTag < 0; i++) { look(AllianceColor.UNKNOWN); onlyTag = centralTag; if (!w.sleep(30)) return "Stopped"; }
         if (onlyTag < 0) return "FAILED: no HIVE tag in view";
-        try { return measure(w); } finally { onlyTag = -1; group = -1; }
+        try { return measure(w); } finally { onlyTag = -1; selector.reset(); }
     }
 
     private String measure(Waiter w) {
