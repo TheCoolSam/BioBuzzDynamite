@@ -408,7 +408,7 @@ public final class SimpleAutoScenarios {
         vc.mode = FlywheelReadyDetector.Mode.VELOCITY; vc.targetRpm = 9000;
         r = simulate(c, rp, vc, new SimFlywheel(4800, 0.7));
         check(r.finishTime < 30, "unreachable velocity target cannot hang the auto (" + r.finishTime + ")");
-        check(r.pulses > 0, "unreachable target: shoots after the spin-up timeout");
+        check(r.pulses == 0 && r.lastEvent.contains("skipped"), "unreachable target: shots skipped and reported, never fed into a slow wheel (" + r.pulses + ", " + r.lastEvent + ")");
     }
 
     // ------------------------------------------------------------------------------------------ deadlines

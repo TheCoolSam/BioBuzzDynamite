@@ -162,7 +162,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     // Shot timing
     private final DashboardTunables.Num minSpinup = num("MIN_SPINUP_SEC", 1.0, true);
     private final DashboardTunables.Num timedSpinup = num("TIMED_SPINUP_SEC", 3.0, true);
-    private final DashboardTunables.Num spinupMax = num("SPINUP_MAX_SEC", 4.0, true);
+    private final DashboardTunables.Num spinupMax = num("SPINUP_MAX_SEC", 4.6, true);
     private final DashboardTunables.Num feedPulse = num("FEED_PULSE_SEC", 0.35, true);
     private final DashboardTunables.Num minRecover = num("MIN_RECOVER_SEC", 0.15, true);
     private final DashboardTunables.Num recoverMax = num("RECOVER_MAX_SEC", 1.5, true);

@@ -22,7 +22,7 @@ public final class SimpleAutoRunner {
         public double parkByElapsedSec = 25.5;
         public double noNewShotAfterSec = 24.0;
         public double slewPerSec = 3.0;
-        public double spinupMaxSec = 4.0;
+        public double spinupMaxSec = 4.6;
         /**
          * When the shooter never becomes ready (speed, target, compression): false = SKIP the shot(s) and move on
          * (competition default: never shoot when not ready); true = old behaviour, shoot anyway.
