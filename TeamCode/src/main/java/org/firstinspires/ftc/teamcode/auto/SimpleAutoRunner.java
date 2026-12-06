@@ -23,6 +23,11 @@ public final class SimpleAutoRunner {
         public double noNewShotAfterSec = 24.0;
         public double slewPerSec = 3.0;
         public double spinupMaxSec = 4.0;
+        /**
+         * When the shooter never becomes ready (speed, target, compression): false = SKIP the shot(s) and move on
+         * (competition default: never shoot when not ready); true = old behaviour, shoot anyway.
+         */
+        public boolean fireWhenNotReady = false;
         public double readyHoldSec = 0.20;
         public double feedPulseSec = 0.35;
         public double minRecoverSec = 0.15;
@@ -269,6 +274,7 @@ public final class SimpleAutoRunner {
                 if (readyFor >= p.readyHoldSec) {
                     startFeed();
                 } else if (phaseElapsed >= p.spinupMaxSec) {
+                    if (!p.fireWhenNotReady) { lastStatus = "SPIN-UP TIMEOUT: not ready, shot skipped"; return true; }
                     lastStatus = "SPIN-UP TIMEOUT: shooting anyway";
                     startFeed();
                 } else {
@@ -291,6 +297,7 @@ public final class SimpleAutoRunner {
                 if (phaseElapsed >= p.minRecoverSec && atSpeed) {
                     startFeed();
                 } else if (phaseElapsed >= p.recoverMaxSec) {
+                    if (!p.fireWhenNotReady) { lastStatus = "RECOVERY TIMEOUT: not ready, remaining shots skipped"; return true; }
                     lastStatus = "RECOVERY TIMEOUT: feeding next ball anyway";
                     startFeed();
                 }

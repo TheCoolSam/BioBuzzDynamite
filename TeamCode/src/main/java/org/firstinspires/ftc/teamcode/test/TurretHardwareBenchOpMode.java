@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
@@ -7,6 +8,8 @@ import com.qualcomm.robotcore.util.RobotLog;
 import org.firstinspires.ftc.teamcode.turret.*;
 
 /** Dedicated bench gate. No drive, vision, planner, homing, or automatic sweep execution. */
+// Superseded Dec 2026 by BIOBUZZ Match / BIOBUZZ Auto (see doc/SOFTWARE_OVERHAUL_DEC2026.md). Kept for reference and tests.
+@Disabled
 @TeleOp(name = "Turret Hardware Bench", group = "Test")
 public final class TurretHardwareBenchOpMode extends OpMode {
     private RevTurretIO io;

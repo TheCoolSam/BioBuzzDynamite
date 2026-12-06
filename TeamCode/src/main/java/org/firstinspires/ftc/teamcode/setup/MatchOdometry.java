@@ -67,6 +67,10 @@ public final class MatchOdometry {
     /** Degrees, + = left, 0 = the direction set by {@link #setForward()}. NaN if unavailable. */
     public double headingDeg() { return heading - forwardDeg; }
 
+    /** Position since power-up (or the auto start), inches, Pinpoint frame; NaN-free only while usable(). */
+    public double x() { return usable() ? x : Double.NaN; }
+    public double y() { return usable() ? y : Double.NaN; }
+
     /** Turning speed, deg/s, + = left. */
     public double yawRateDeg() { return yawRate; }
 

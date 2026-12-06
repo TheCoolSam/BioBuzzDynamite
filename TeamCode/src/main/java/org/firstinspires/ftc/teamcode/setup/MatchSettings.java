@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.setup;
 
+import org.firstinspires.ftc.teamcode.scoring.CompressionController;
+import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
 
 import java.io.IOException;
@@ -34,6 +36,10 @@ public final class MatchSettings {
      * front of the turret axis.
      */
     public double cameraYawOffsetDeg = 0, cameraPitchDeg = Double.NaN, cameraForwardIn = 0;
+    /** Intake and transfer power (0..1), set in "Mechanism Test". 1 = full, as run at the Dec 5 event. */
+    public double intakePower = 1, transferPower = 1;
+    /** Transfer stall current, amps, measured in "Mechanism Test"; NaN = not measured (current jam check off). */
+    public double transferStallAmps = Double.NaN;
     /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
     public boolean turretDone, servosDone, odometryDone;
 
@@ -61,6 +67,9 @@ public final class MatchSettings {
         s.cameraYawOffsetDeg = num(p, "cameraYawOffsetDeg", 0);
         s.cameraPitchDeg = num(p, "cameraPitchDeg", Double.NaN);
         s.cameraForwardIn = num(p, "cameraForwardIn", 0);
+        s.intakePower = Math.max(0, Math.min(1, num(p, "intakePower", 1)));
+        s.transferPower = Math.max(0, Math.min(1, num(p, "transferPower", 1)));
+        s.transferStallAmps = num(p, "transferStallAmps", Double.NaN);
         s.turretDone = flag(p, "turretDone");
         s.servosDone = flag(p, "servosDone");
         s.odometryDone = flag(p, "odometryDone");
@@ -74,6 +83,27 @@ public final class MatchSettings {
                 + "\nyReversed=" + yReversed + "\nflywheelReversed=" + flywheelReversed + "\nturretDone=" + turretDone
                 + "\npodX=" + podX + "\npodY=" + podY
                 + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone + "\n");
+    }
+
+    public static final String COMPRESSION_FILE = "biobuzz_compression.txt";
+
+    /**
+     * Compression calibration: the measured file if there is one; otherwise, once the hood + compression page of
+     * BIOBUZZ Tuning is done, the bench pollen/nectar positions the team tuned, with the 0.3 s settle the Dec 5 code
+     * used (NOT measured; the screen says so). Otherwise unusable (compression not driven).
+     */
+    public CompressionController.Calibration compression(ShooterCalibrationStorage.Data bench) {
+        CompressionController.Calibration c = CompressionController.Calibration.fromText(BringUpStorage.read(COMPRESSION_FILE));
+        if (c.usable() || !servosDone || bench == null) return c;
+        CompressionController.Calibration legacy = new CompressionController.Calibration();
+        legacy.pollenPosition = bench.pollenCompression;
+        legacy.nectarPosition = bench.nectarCompression;
+        legacy.safeMin = Math.min(bench.pollenCompression, bench.nectarCompression);
+        legacy.safeMax = Math.max(bench.pollenCompression, bench.nectarCompression);
+        legacy.fullMoveSec = 0.3;
+        legacy.extraSec = 0;
+        legacy.verified = false;
+        return legacy;
     }
 
     public static ShotTable shots() { return ShotTable.fromText(BringUpStorage.read(SHOTS)); }

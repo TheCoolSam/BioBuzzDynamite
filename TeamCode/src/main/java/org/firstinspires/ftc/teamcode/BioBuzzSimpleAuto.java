@@ -37,6 +37,8 @@ import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
 import org.firstinspires.ftc.teamcode.setup.MatchOdometry;
+import org.firstinspires.ftc.teamcode.scoring.CompressionController;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveTargetSelector;
 import org.firstinspires.ftc.teamcode.setup.MatchSettings;
 import org.firstinspires.ftc.teamcode.setup.MatchTurret;
 import org.firstinspires.ftc.teamcode.test.DashboardTunables;
@@ -66,8 +68,22 @@ import java.util.Map;
  * <p>NOTHING here has been run on the real robot. Verify wheel directions, then mechanism directions,
  * with the robot on blocks, before the first floor run (see doc/SIMPLE_AUTO_GUIDE.md).
  */
-@Autonomous(name = "BIOBUZZ Simple Auto", group = "Competition", preselectTeleOp = "BIOBUZZ Match")
-public final class BioBuzzSimpleAuto extends OpMode {
+public abstract class BioBuzzSimpleAuto extends OpMode {
+    /** Route this OpMode always runs (0 leave + park, 1 preload shot + park); -1 = pick in INIT. */
+    protected abstract int fixedRoute();
+
+    /** No-shot auto: works without the shooter or the Limelight. */
+    @Autonomous(name = "BIOBUZZ Auto: Leave + Park", group = "Competition", preselectTeleOp = "BIOBUZZ Match")
+    public static final class LeavePark extends BioBuzzSimpleAuto { @Override protected int fixedRoute() { return 0; } }
+
+    /**
+     * Preload shot, then park. The shot only happens when the flywheel is at speed, the compression has had time to
+     * arrive, and a valid, locked CELL of our alliance is within AIM_TOLERANCE_DEG; otherwise it is skipped and the
+     * robot still parks.
+     */
+    @Autonomous(name = "BIOBUZZ Auto: Preload + Park", group = "Competition", preselectTeleOp = "BIOBUZZ Match")
+    public static final class PreloadPark extends BioBuzzSimpleAuto { @Override protected int fixedRoute() { return 1; } }
+
     private static final PwmControl.PwmRange AXON_PWM_RANGE = new PwmControl.PwmRange(500, 2500, 20000);
     private static final String[] ROUTE_NAMES = {"0 LEAVE ONLY", "1 PRELOAD SHOT + PARK", "2 PRELOAD + PICKUP + SECOND SHOT + PARK"};
 
@@ -139,6 +155,10 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private final DashboardTunables.Num ticksPerRev = num("TICKS_PER_REV", 28.0, false);
     private final DashboardTunables.Num hoodPos = num("HOOD", 0.35, false);
     private final DashboardTunables.Num compressionPos = num("COMPRESSION", 0.30, false);
+    /** Preload shot needs a locked, valid CELL this close to the turret's aim (deg). */
+    private final DashboardTunables.Num aimTolerance = num("AIM_TOLERANCE_DEG", 4.0, true);
+    private CompressionController comp;
+    private String shotGate = "";
     // Shot timing
     private final DashboardTunables.Num minSpinup = num("MIN_SPINUP_SEC", 1.0, true);
     private final DashboardTunables.Num timedSpinup = num("TIMED_SPINUP_SEC", 3.0, true);
@@ -265,6 +285,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
         match = MatchSettings.load();
         shotTable = MatchSettings.shots();
         turret = new MatchTurret(hardwareMap, match, hardwareProblems);
+        comp = new CompressionController(match.compression(ShooterCalibrationStorage.load()));
         odometry = new MatchOdometry(hardwareMap, match, hardwareProblems, false);
         hood = servo("hood");
         compression = servo("compression");
@@ -291,7 +312,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
         if (!lb) {
             if (gamepad1.x) blue.local(true);
             if (gamepad1.b) blue.local(false);
-            if (press(0, gamepad1.a)) route.local(Math.round(route.v()) == 0 ? 1 : 0);              // Cross: shoot preload yes/no
+            if (fixedRoute() < 0 && press(0, gamepad1.a)) route.local(Math.round(route.v()) == 0 ? 1 : 0);   // Cross: shoot preload yes/no
             if (press(1, gamepad1.dpad_up)) parkFwd.local(parkFwd.v() + 1);
             if (press(2, gamepad1.dpad_down)) parkFwd.local(Math.max(0, parkFwd.v() - 1));
             double side = blue.v() ? -1 : 1;   // stored as the Red number; Blue mirrors it
@@ -299,6 +320,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
             if (press(4, gamepad1.dpad_left)) parkStrafe.local(parkStrafe.v() - side);
             if (press(5, gamepad1.y)) parkStrafe.local(0);                                         // Triangle: no sideways move
         }
+        if (fixedRoute() >= 0) route.local(fixedRoute());
         MatchSetup.setAlliance(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);   // carries into TeleOp
         handleSave();
 
@@ -316,7 +338,9 @@ public final class BioBuzzSimpleAuto extends OpMode {
 
         multi.addLine("=== BIOBUZZ AUTO: set up, then press START ===");
         multi.addData("Alliance", "%s   (Square blue, Circle red)", blue.v() ? "BLUE" : "RED");
-        multi.addData("Shoot preload", "%s   (Cross)", shoot ? "YES, then park" : "NO, just leave + park");
+        multi.addData("Shoot preload", "%s%s", shoot ? "YES (only if ready and aimed), then park" : "NO, just leave + park", fixedRoute() < 0 ? "   (Cross)" : "");
+        if (shoot) multi.addData("Shot needs", "flywheel at speed, compression %s, our CELL locked within %.0f deg | turret %s",
+                comp.calibrated() ? "ready" : "NOT CALIBRATED (not checked)", aimTolerance.v(), turret.feedbackReady() ? "measured" : "straight (robot must face the CELL)");
         multi.addData("1. Forward", "%.0f in   (D-pad up/down)", parkFwd.v());
         multi.addData("2. Sideways", "%s   (D-pad left/right, Triangle = 0)",
                 strafeNow == 0 ? "none" : String.format(Locale.US, "%.0f in %s", Math.abs(strafeNow), strafeNow > 0 ? "RIGHT" : "LEFT"));
@@ -423,7 +447,11 @@ public final class BioBuzzSimpleAuto extends OpMode {
         odometry.update(getRuntime());
         turret.look(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);
         if (Double.isFinite(turret.rangeIn)) tagRange = turret.rangeIn;
-        turret.center(Math.max(0.001, dt));   // turret stays straight: the ramp only feeds the shooter there
+        double nowSec = getRuntime();
+        turret.readFeedback(nowSec);
+        if (turret.feedbackReady()) turret.aimMeasured(MatchTurret.AimMode.AUTO, 0, 0, odometry.x(), odometry.y(), odometry.headingDeg(), odometry.usable(), false, Math.max(0.001, dt));
+        else turret.center(Math.max(0.001, dt));   // no measured angle: turret stays straight
+        comp.select(BallType.POLLEN, CompressionController.Step.SHOOT, nowSec);
         double[] shot = shotTable.at(BallType.POLLEN, tagRange);
         if (shot != null && Math.abs(shot[0] - shotRpm.v()) > 5) shotRpm.local(shot[0]);
         if (shot != null && Math.abs(shot[1] - hoodPos.v()) > 0.002) hoodPos.local(shot[1]);
@@ -437,7 +465,12 @@ public final class BioBuzzSimpleAuto extends OpMode {
             runner.followed(done);
         }
         runner.measured(odometry.usable() ? odometry.alongIn() : Double.NaN, odometry.usable() ? odometry.rightIn() : Double.NaN);
-        SimpleAutoRunner.Command cmd = runner.update(dt, atSpeed);
+        // Interlocks: never shoot at an invalid target or with the compression still moving.
+        HiveTargetSelector.Result tgt = turret.target();
+        boolean aimed = tgt.shootable && Double.isFinite(tgt.errorDeg) && Math.abs(tgt.errorDeg) <= aimTolerance.v();
+        boolean compOk = !comp.calibrated() || comp.ready(nowSec);
+        shotGate = !atSpeed ? "flywheel not at speed" : !compOk ? "compression moving" : !aimed ? "no valid locked target (" + tgt.state + ")" : "READY";
+        SimpleAutoRunner.Command cmd = runner.update(dt, atSpeed && compOk && aimed);
         lastCommand = cmd;
 
         if (cmd.done && settleToTarget(dt)) return;
@@ -607,7 +640,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private void applyServoPositions() {
         if (!servosEnabled) return;
         if (hood != null) hood.setPosition(clamp01(hoodPos.v()));
-        if (compression != null) compression.setPosition(clamp01(compressionPos.v()));
+        if (compression != null) compression.setPosition(clamp01(comp.calibrated() && Double.isFinite(comp.commanded()) ? comp.commanded() : compressionPos.v()));
     }
 
     private void applyDriveDirections() {
@@ -838,6 +871,8 @@ public final class BioBuzzSimpleAuto extends OpMode {
     // ================================================================ telemetry
     private void showRunTelemetry() {
         if (!settleStatus.isEmpty()) multi.addData("Final spot", settleStatus);
+        if (!shotGate.isEmpty()) multi.addData("Shot gate", shotGate);
+        multi.addData("Target", turret.target().describe());
         multi.addLine("=== BIOBUZZ SIMPLE AUTO ===");
         if (configError != null) {
             multi.addData("NOT RUNNING", configError);

@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.test;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.limelightvision.LLResult;
@@ -39,6 +40,8 @@ import java.util.List;
  * <p>Controls: A arm (toggle) | hold RIGHT BUMPER = deadman | B = e-stop (latched) |
  * BACK+START clears e-stop | LB flips AIM_SIGN | D-pad U/D = kP, L/R = kD.
  */
+// Superseded Dec 2026 by BIOBUZZ Match / BIOBUZZ Auto (see doc/SOFTWARE_OVERHAUL_DEC2026.md). Kept for reference and tests.
+@Disabled
 @TeleOp(name = "Limelight Auto Aim", group = "Bench")
 public class LimelightAutoAimOpMode extends OpMode {
     private static final String LIMELIGHT_NAME = "limelight";

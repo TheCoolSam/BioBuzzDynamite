@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.*;
 import com.qualcomm.robotcore.util.RobotLog;
 import org.firstinspires.ftc.teamcode.robot.*;
@@ -17,6 +18,8 @@ import java.util.*;
  * Integrated calibrated scoring TeleOp.
  * Streamlined single-driver competition controls with auto-prespin, auto-burst, and hands-off pickup assist.
  */
+// Superseded Dec 2026 by BIOBUZZ Match / BIOBUZZ Auto (see doc/SOFTWARE_OVERHAUL_DEC2026.md). Kept for reference and tests.
+@Disabled
 @TeleOp(name = "BIOBUZZ TeleOp", group = "Competition")
 public class BioBuzzTeleOp extends OpMode {
     public static final int MAX_INVENTORY_CAPACITY = 4;

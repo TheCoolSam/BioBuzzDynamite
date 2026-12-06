@@ -24,7 +24,7 @@ import java.util.Map;
 
 /**
  * All match tuning in one place, gamepad 1, in page order. L1/R1 change page; the screen says what each button
- * does. Everything saves on the Control Hub and is used by "BIOBUZZ Match" and "BIOBUZZ Simple Auto".
+ * does. Everything saves on the Control Hub and is used by "BIOBUZZ Match" and the BIOBUZZ autos.
  */
 @TeleOp(name = "BIOBUZZ Tuning", group = "Competition")
 public final class MatchTuningOpMode extends LinearOpMode {

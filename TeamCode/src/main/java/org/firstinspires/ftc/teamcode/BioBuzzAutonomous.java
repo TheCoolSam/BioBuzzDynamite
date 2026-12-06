@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.*;
 import org.firstinspires.ftc.teamcode.robot.*;
 import org.firstinspires.ftc.teamcode.scoring.ScoringController;
 
 /** Explicit measured fixed route; faults switch to park only while localization/path remain safe. */
+// Superseded Dec 2026 by BIOBUZZ Match / BIOBUZZ Auto (see doc/SOFTWARE_OVERHAUL_DEC2026.md). Kept for reference and tests.
+@Disabled
 @Autonomous(name="BIOBUZZ Fixed Route",group="Competition",preselectTeleOp="BIOBUZZ TeleOp")
 public final class BioBuzzAutonomous extends BioBuzzTeleOp {
     private FixedRouteAuto auto;
