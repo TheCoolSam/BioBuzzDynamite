@@ -41,7 +41,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
         BallColorClassifier built = BringUpStorage.colors();
         int selected = 0, emptyCount = 0;
         boolean pa = false, pb = false, px = false, py = false, pu = false, pd = false;
-        String message = built != null ? "Loaded the saved colours. Re-teach to replace them." : "Step 1: ball path empty, press X.";
+        String message = built != null ? "Loaded the saved colours. Re-teach to replace them." : "Step 1: ball path empty, press Square.";
 
         while (opModeIsActive()) {
             BallColorClassifier.Sample s = sensor.read();
@@ -49,20 +49,28 @@ public final class ColorTeachOpMode extends LinearOpMode {
             if (gamepad1.dpad_down && !pd) selected = (selected + 1) % CLASSES.length;
             if (gamepad1.x && !px) {
                 for (int i = 0; i < 25 && opModeIsActive(); i++) { teacher.addEmpty(sensor.read().distanceMm); emptyCount++; sleep(40); }
-                message = "Empty recorded. Step 2: pick a ball with the D-pad, hold it at the hole, press A.";
+                message = "Empty recorded. Step 2: pick a ball with the D-pad, hold it at the hole, press Cross.";
             }
             if (gamepad1.a && !pa) {
                 double r = 0, g = 0, b = 0, d = 0;
                 int n = 10;
                 for (int i = 0; i < n && opModeIsActive(); i++) { BallColorClassifier.Sample k = sensor.read(); r += k.r; g += k.g; b += k.b; d += k.distanceMm; sleep(20); }
-                teacher.add(CLASSES[selected], TYPES[selected], new BallColorClassifier.Sample(r / n, g / n, b / n, d / n));
-                message = String.format(Locale.US, "Got %s sample %d. Turn the ball a little, press A again (3-5 total).",
-                        CLASSES[selected], teacher.count(CLASSES[selected]));
+                BallColorClassifier.Sample ball = new BallColorClassifier.Sample(r / n, g / n, b / n, d / n);
+                com.qualcomm.robotcore.util.RobotLog.ii("ColorTeach", "%s r %.4f g %.4f b %.4f distance %.1f mm, empty %.1f mm",
+                        CLASSES[selected], ball.r, ball.g, ball.b, ball.distanceMm, teacher.emptyMm());
+                if (emptyCount == 0) message = "Record empty first: take the ball away, press Square.";
+                else if (!teacher.looksLikeBall(ball)) message = String.format(Locale.US,
+                        "NOT COUNTED: %.0f mm, about the same as empty (%.0f mm). Hold the ball closer, press Cross again.", ball.distanceMm, teacher.emptyMm());
+                else {
+                    teacher.add(CLASSES[selected], TYPES[selected], ball);
+                    message = String.format(Locale.US, "Got %s sample %d. Turn the ball a little, press Cross again (3-5 total).",
+                            CLASSES[selected], teacher.count(CLASSES[selected]));
+                }
             }
             if (gamepad1.b && !pb) {
                 BallColorClassifier.Teacher fresh = new BallColorClassifier.Teacher();
                 teacher = fresh; emptyCount = 0;
-                message = "Cleared everything. Start again with X (empty).";
+                message = "Cleared everything. Start again with Square (empty).";
             }
             if (gamepad1.y && !py) {
                 try {
@@ -71,6 +79,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
                             ? "SAVED. Test: hold each ball at the hole and watch 'Reads as'." : "Built, but saving FAILED (see log).";
                 } catch (RuntimeException e) {
                     message = "Not saved: " + e.getMessage();
+                    com.qualcomm.robotcore.util.RobotLog.ii("ColorTeach", message);
                 }
             }
             pa = gamepad1.a; pb = gamepad1.b; px = gamepad1.x; py = gamepad1.y; pu = gamepad1.dpad_up; pd = gamepad1.dpad_down;
@@ -86,7 +95,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
                 telemetry.addData("Reads as", built.present(s) ? (t == null ? "BALL, UNKNOWN COLOUR" : t.toString()) : "no ball");
                 telemetry.addData("Saved", built.describe());
             }
-            telemetry.addLine("X empty | D-pad pick ball | A sample | Y build+save | B clear");
+            telemetry.addLine("Square empty | D-pad pick ball | Cross sample | Triangle build+save | Circle clear");
             telemetry.update();
         }
     }

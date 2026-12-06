@@ -9,6 +9,10 @@ measures it, and prints Java for you to paste. You do not tune gains by hand.
 > [Test](https://pedropathing.com/docs/pathing/tuning/test)). Anything the robot does that differs from
 > this guide is a bug in the guide; trust the robot and the Pedro docs.
 
+> **Dec 4: nothing needs pasting any more.** Pinpoint Tuner and Foresight Tuner save their results on the Control Hub and
+> `BIOBUZZ Simple Auto` uses them at the next INIT. Wheel directions come from `BIOBUZZ Tuning` page 1, so Mecanum Tuner is
+> optional. Ignore the "copy the Java" steps and step 5 below; those are only for `BIOBUZZ TeleOp` and `BIOBUZZ Fixed Route`.
+
 ## What was missing before
 
 Your project already had Pedro and the AutoTune library, but not the AutoTune *procedures* (the tuners).

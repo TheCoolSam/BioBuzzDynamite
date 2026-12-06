@@ -1,19 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.auto.HeadingHold;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
 import org.firstinspires.ftc.teamcode.match.MatchSetup;
@@ -21,79 +16,76 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.BasicDrive;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
-import org.firstinspires.ftc.teamcode.scoring.LauncherSetup;
+import org.firstinspires.ftc.teamcode.scoring.MovingLead;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
-import org.firstinspires.ftc.teamcode.scoring.ShotMapSearch;
+import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+import org.firstinspires.ftc.teamcode.scoring.ShotTrim;
+import org.firstinspires.ftc.teamcode.scoring.ShotTrimStorage;
 import org.firstinspires.ftc.teamcode.setup.BallColorSensor;
 import org.firstinspires.ftc.teamcode.setup.BringUpStorage;
 import org.firstinspires.ftc.teamcode.setup.DriveDirections;
-import org.firstinspires.ftc.teamcode.turret.TurretHardwareConfig;
-import org.firstinspires.ftc.teamcode.turret.TurretTravel;
-import org.firstinspires.ftc.teamcode.turret.VisionAimController;
+import org.firstinspires.ftc.teamcode.setup.MatchOdometry;
+import org.firstinspires.ftc.teamcode.setup.MatchSettings;
+import org.firstinspires.ftc.teamcode.setup.MatchTurret;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Match TeleOp for the robot as built: no Pedro tuning, no turret encoder, no feeder. A missing device is
- * listed on the Driver Station and the rest keeps working.
+ * The match TeleOp. Needs no Pedro tuning, turret encoder or feeder; a missing device is listed and the rest
+ * keeps working. Run "BIOBUZZ Tuning" first: tracking, hood and compression stay off until it is done.
  *
- * <p><b>Put the turret on its centre mark before INIT.</b> INIT: X = blue, B = red.
+ * <p><b>Turret on its centre mark before INIT, robot still.</b> INIT: Square = blue, Circle = red.
  *
- * <p>Driver 1: sticks drive. R2 intake, L2 eject, L1 slow. Y field-centric on/off, X "this way is forward",
- * A heading hold on/off.
- * <br>Driver 2: A flywheel on/off, RB hold = FIRE (only feeds at speed), LB hold = run transfer by hand,
- * Y pollen/nectar, D-pad left/right shot distance, up/down hood trim, left stick turret, L2 hold = auto-aim,
- * B = stop shooter. BACK + A = turret is on its mark, BACK + X = flip turret direction, BACK + Y = flip aim
- * direction (both saved).
+ * <p>PS5 controllers. Driver 1: left stick drives (robot-centric), right stick turns. R2 intake + transfer, L2 both
+ * backwards, R1 SHOOT (feeds once the flywheel is at speed), HOLD SQUARE = transfer + intake forward no matter what
+ * (pushes the ball into the flywheel even if it is not at speed), L1 slow, Cross keeps the intake on, Circle flywheel
+ * off, D-pad down straight-line hold, D-pad right switches ball, D-pad up turret tracking on/off. Pit only: Create +
+ * Square forgets driver 2's corrections, Create + D-pad up/down changes the lead for moving shots.
+ * <br>Driver 2: TRIANGLE switches AUTO / MANUAL. AUTO: the turret follows the tags; call each shot: Cross made, Circle
+ * missed, D-pad up long, D-pad down short, D-pad left/right landed left/right. MANUAL: left stick turns the turret,
+ * right stick moves the hood up/down, R1 shoots (same rules as driver 1's R1).
+ * <br>The turret tracks without an alliance (any HIVE); picking one (INIT: Square blue, Circle red) only filters tags.
  */
 @TeleOp(name = "BIOBUZZ Match", group = "Competition")
 public final class BioBuzzMatchTeleOp extends OpMode {
-    /** Stop this far from the mark. The turret physically reaches 130 deg; the margin covers estimate error. */
-    private static final double TURRET_LIMIT_DEG = 105;
-    /** Positional pinion servo only: turret degrees for the servo's full 0..1 travel (measured: 260). */
-    private static final double TURRET_SPAN_DEG = 260;
-    /** Continuous pinion servo only: turret speed at full power. Estimate; too high only stops early. */
-    private static final double TURRET_FULL_DEG_PER_SEC = 210;
-    private static final double TURRET_STICK_DEG_PER_SEC = 60;
-    private static final boolean CAMERA_UPSIDE_DOWN = true;
-    private static final double READY_FRACTION = 0.04;
-    private static final String SAVE_FILE = "biobuzz_match.txt";
-    private static final PwmControl.PwmRange AXON = new PwmControl.PwmRange(500, 2500, 20000);
+    private static final double READY_FRACTION = 0.04, COMPRESSION_SETTLE_SEC = 0.3;
+    private static final double POLLEN_SQUEEZE_SEC = 0.7, POLLEN_OPEN_SEC = 0.4;   // R1 pollen cycle
+    private double fireStartedAt;
+    private boolean wasShooting;
 
     private final DcMotor[] drive = new DcMotor[4];
     private DcMotor intake, transfer;
     private FlywheelPair flywheel;
-    private Servo hood, compression, turretServo;
-    private CRServo turretCr;
+    private Servo hood, compression;
     private BallColorSensor color;
-    private Limelight3A limelight;
-    private GoBildaPinpointDriver pinpoint;
+    private MatchTurret turret;
+    private MatchOdometry odometry;
     private final List<String> missing = new ArrayList<String>();
 
+    private MatchSettings settings;
     private ShooterCalibrationStorage.Data bench;
-    private LauncherSetup launcher;
-    private List<ShotMapSearch.Point> pollenShots, nectarShots;
-    private final TurretTravel travel = new TurretTravel(TURRET_LIMIT_DEG);
-    private final VisionAimController aim = new VisionAimController();
-    private int turretSign = 1, aimSign = 1;
+    private ShotTable shots;
+    private ShotTrim trim;
 
     private BallType ball = BallType.POLLEN;
-    private int shotIndex;
-    private boolean flywheelOn, fieldCentric, headingHoldOn;
-    private double hoodTrim, headingZero, lastTurnSec, lastSec;
+    private boolean flywheelOn, latch, holdOn = true, tracking = false, wasLoaded, wasReady, manual;   // turret stays straight; driver 2 Triangle = manual, driver 1 D-pad up = auto aim
+    private double hoodTrim, lastHeldAt = -9;
+    private boolean squeeze;
+    private double range = 60, lastShotRange = 60, lastSec, lastTurnSec, settledAt, lastRumble, lastCall = -1;
+    private int holdFaults, otherBallVotes;
     private HeadingHold hold;
+    private MovingLead lead = MovingLead.of(0, 0, 0, 0);
     private String note = "";
-    private final boolean[] was = new boolean[16];
+    private final boolean[] was = new boolean[32];
 
     @Override public void init() {
+        settings = MatchSettings.load();
         bench = ShooterCalibrationStorage.load();
-        launcher = BringUpStorage.launcher();
-        pollenShots = sorted(BallType.POLLEN);
-        nectarShots = sorted(BallType.NECTAR);
-        loadSigns();
+        shots = MatchSettings.shots();
+        trim = ShotTrimStorage.load();
+        for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
         String[] names = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR,
                 PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR};
@@ -111,45 +103,44 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         } catch (RuntimeException e) { flywheel = null; missing.add("flywheel"); }
         hood = servo("hood");
         compression = servo("compression");
-        // The pinion may be configured as a normal or a continuous servo; use whichever it is.
-        try { turretCr = hardwareMap.get(CRServo.class, TurretHardwareConfig.SERVO_NAME); turretCr.setPower(0); }
-        catch (RuntimeException notContinuous) { turretCr = null; turretServo = servo(TurretHardwareConfig.SERVO_NAME); }
-        if (turretCr instanceof PwmControl) ((PwmControl) turretCr).setPwmRange(AXON);
         try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); }
         catch (RuntimeException e) { color = null; missing.add(BallColorSensor.NAME); }
-        try { limelight = hardwareMap.get(Limelight3A.class, "limelight"); limelight.pipelineSwitch(0); limelight.start(); }
-        catch (RuntimeException e) { limelight = null; missing.add("limelight"); }
-        try { pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, PedroConstants.PINPOINT_NAME); pinpoint.resetPosAndIMU(); }
-        catch (RuntimeException e) { pinpoint = null; missing.add(PedroConstants.PINPOINT_NAME); }
-
-        VisionAimController.Config c = new VisionAimController.Config();
-        c.maxPower = 0.25;
-        aim.setConfig(c);
+        turret = new MatchTurret(hardwareMap, settings, missing);
+        odometry = new MatchOdometry(hardwareMap, settings, missing, true);
     }
 
     @Override public void init_loop() {
         MatchSetup.pickFromGamepad(gamepad1.x, gamepad1.b);
         telemetry.addLine("TURRET ON ITS CENTRE MARK?  Nothing moves until START.");
-        telemetry.addData("Alliance (X blue / B red)", MatchSetup.alliance());
+        telemetry.addData("ALLIANCE: press Square = BLUE, Circle = RED", MatchSetup.alliance());
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
+        telemetry.addData("Not tuned yet", notTuned());
+    }
+
+    private String notTuned() {
+        String s = (settings.servosDone ? "" : "hood+compression (they stay limp)  ") + (settings.turretDone ? "" : "turret (no tracking)  ")
+                + (settings.odometryDone ? "" : "Pinpoint pods (no moving shots)  ") + (shots.size(BallType.POLLEN) > 0 ? "" : "pollen shots  ")
+                + (color != null && color.taught() ? "" : "ball colours (Setup 2)");
+        return s.isEmpty() ? "nothing" : s;
     }
 
     @Override public void start() {
-        travel.zero();
-        applyServos();
+        turret.start();
+        shooterServos(range);
         // Position first, then power, so nothing runs to the end of its travel.
-        if (turretServo != null) turretServo.setPosition(0.5);
-        for (Servo s : new Servo[]{hood, compression, turretServo}) if (s instanceof PwmControl) ((PwmControl) s).setPwmEnable();
+        if (settings.servosDone) for (Servo s : new Servo[]{hood, compression}) if (s instanceof PwmControl) ((PwmControl) s).setPwmEnable();
         lastSec = getRuntime();
     }
 
     @Override public void loop() {
         double now = getRuntime(), dt = Math.max(0.001, now - lastSec);
         lastSec = now;
+        odometry.update(now);
         driveLoop(now);
-        shooterLoop();
         turretLoop(dt);
-        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: auto-aim off" : MatchSetup.alliance());
+        shooterLoop(now);
+        helperLoop(now);
+        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "not picked: aiming at any HIVE" : MatchSetup.alliance());
         if (!missing.isEmpty()) telemetry.addData("MISSING", missing);
         if (!note.isEmpty()) telemetry.addLine(note);
     }
@@ -159,137 +150,173 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         set(intake, 0);
         set(transfer, 0);
         if (flywheel != null) flywheel.setPower(0);
-        if (turretCr != null) turretCr.setPower(0);
-        if (limelight != null) limelight.stop();
+        if (turret != null) turret.stop();
     }
 
-    // ---------------------------------------------------------------- driver 1
+    // ---------------------------------------------------------------- driving
     private void driveLoop(double now) {
         double x = stick(gamepad1.left_stick_x), y = stick(-gamepad1.left_stick_y), yaw = stick(-gamepad1.right_stick_x);
-        double heading = Double.NaN;
-        if (pinpoint != null) {
-            try { pinpoint.update(); heading = pinpoint.getHeading(AngleUnit.DEGREES); } catch (RuntimeException ignored) { }
-        }
-        if (edge(0, gamepad1.x) && Double.isFinite(heading)) headingZero = heading;
-        if (edge(1, gamepad1.y)) fieldCentric = !fieldCentric;
-        if (edge(2, gamepad1.a)) { headingHoldOn = !headingHoldOn; hold = null; }
+        double heading = odometry.headingDeg();
+        if (edge(4, gamepad1.dpad_down && !gamepad1.back)) { holdOn = !holdOn; hold = null; holdFaults = 0; }
 
-        if (fieldCentric && Double.isFinite(heading)) {
-            double h = Math.toRadians(heading - headingZero), right = x * Math.cos(h) + y * Math.sin(h);
-            y = y * Math.cos(h) - x * Math.sin(h);
-            x = right;
-        }
+        // Keeps the robot pointing the same way while it drives, so it goes straight.
         if (yaw != 0) { lastTurnSec = now; hold = null; }
-        else if (headingHoldOn && now - lastTurnSec > 0.3 && Double.isFinite(heading)) {
+        else if (holdOn && now - lastTurnSec > 0.3 && Double.isFinite(heading)) {
             if (hold == null) { hold = new HeadingHold(new HeadingHold.Config()); hold.setTarget(heading); }
             if (x != 0 || y != 0) yaw = hold.correction(heading);
             else hold.setTarget(heading);
-            if (hold.faulted()) { headingHoldOn = false; note = "Heading hold off: " + hold.faultReason(); hold = null; }
+            if (hold.faulted()) {   // hit by a robot: carry on from the new heading. Again and again: something is wrong.
+                hold = null;
+                if (++holdFaults >= 4) { holdOn = false; note = "Straight-line hold turned itself off (D-pad down: on)"; }
+            }
         }
+        double scale = gamepad1.left_bumper ? 0.45 : 1.0;
         double[] p = BasicDrive.powers(clip(x), clip(y), clip(yaw), 1);
-        // powers() normalises to the cap only when a wheel saturates, so light sticks stay gentle.
-        double scale = gamepad1.left_bumper ? 0.4 : 1.0;
         for (int i = 0; i < 4; i++) set(drive[i], p == null ? 0 : p[i] * scale);
-        telemetry.addData("Drive", "%s | heading hold %s", fieldCentric ? "FIELD-CENTRIC" : "robot-centric", headingHoldOn ? "ON" : "off");
+        telemetry.addData("Drive", "robot-centric | straight-line hold %s", holdOn ? "on" : "OFF");
+    }
+
+    // ---------------------------------------------------------------- turret
+    private static final double MANUAL_MAX_DEG_PER_SEC = 100, MANUAL_ACCEL = 500;
+    private static boolean manualFlip;   // stays until the app restarts
+    private double manualRate;
+
+    private void turretLoop(double dt) {
+        AllianceColor a = MatchSetup.alliance();
+        if (edge(5, gamepad1.dpad_up && !gamepad1.back)) tracking = !tracking;
+        if (edge(21, gamepad2.y)) { manual = !manual; gamepad2.rumbleBlips(manual ? 2 : 1); }
+        turret.look(a);   // UNKNOWN: any HIVE's tags
+        if (Double.isFinite(turret.rangeIn)) range = turret.rangeIn;
+        lead = MovingLead.of(odometry.speedForward(), odometry.speedLeft(), turret.angleDeg(), settings.leadScale);
+        if (manual) {
+            // Options flips the stick if the turret goes the wrong way. Cross (hold) brings it back to the middle.
+            if (edge(22, gamepad2.options)) { manualFlip = !manualFlip; gamepad2.rumbleBlips(manualFlip ? 2 : 1); }
+            if (gamepad2.a) { manualRate = 0; turret.center(dt); }
+            else {
+                // Smooth stick: small dead zone, gentle near the middle (fine aim), full speed at the edge,
+                // and the speed ramps instead of jumping so the servo keeps up and does not overshoot.
+                double x = gamepad2.left_stick_x, mag = Math.max(0, (Math.abs(x) - 0.08) / 0.92);
+                double want = Math.signum(x) * (0.3 * mag + 0.7 * mag * mag * mag) * MANUAL_MAX_DEG_PER_SEC;
+                if (gamepad2.dpad_right) want = 15;   // D-pad left/right: slow, steady nudge
+                if (gamepad2.dpad_left) want = -15;
+                if (manualFlip) want = -want;
+                double maxStep = MANUAL_ACCEL * dt;
+                manualRate += Math.max(-maxStep, Math.min(maxStep, want - manualRate));
+                if (want == 0 && Math.abs(manualRate) < 20) manualRate = 0;   // stop right away when let go
+                turret.move(manualRate, false, 0, 0, dt);
+            }
+            hoodTrim = Math.max(-0.4, Math.min(0.4, hoodTrim - stick(gamepad2.right_stick_y) * 0.25 * dt));
+        } else if (tracking) turret.move(0, true, odometry.yawRateDeg(), lead.leftDeg + Math.toDegrees(trim.aimRad()), dt, odometry.headingDeg());
+        else turret.center(dt);
+        if (manual) telemetry.addData("Driver 2 turret", "L stick turn%s | D-pad L/R slow | hold Cross = middle | Options = flip stick", manualFlip ? " (FLIPPED)" : "");
+        telemetry.addData("Turret", "%s %s%s", manual ? "MANUAL (driver 2)" : "AUTO", turret.describe(),
+                manual || tracking ? (!settings.turretDone ? " | NOT CALIBRATED" : "") : " | LOCKED STRAIGHT");
     }
 
     // ---------------------------------------------------------------- shooter, intake, transfer
-    private void shooterLoop() {
-        boolean combo = gamepad2.back;
-        if (edge(3, gamepad2.a) && !combo) flywheelOn = !flywheelOn;
-        if (edge(4, gamepad2.y) && !combo) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; shotIndex = 0; }
-        if (edge(5, gamepad2.dpad_right)) shotIndex++;
-        if (edge(6, gamepad2.dpad_left)) shotIndex--;
-        if (edge(7, gamepad2.dpad_up)) hoodTrim += 0.01;
-        if (edge(8, gamepad2.dpad_down)) hoodTrim -= 0.01;
-        if (gamepad2.b) flywheelOn = false;
-        shotIndex = Math.max(0, Math.min(Math.max(0, shots().size() - 1), shotIndex));
+    private void shooterLoop(double now) {
+        if (edge(7, gamepad1.dpad_right)) setBall(ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN, now);
+        if (edge(10, gamepad1.a && !gamepad1.options)) { latch = !latch; gamepad1.rumbleBlips(latch ? 2 : 1); }
 
-        double target = targetRpm(), rpm = 0;
+        // The colour sensor sees the next ball: it picks the compression and speed, and spins the flywheel up.
+        boolean taught = color != null && color.taught(), loaded = false;
+        if (taught) {
+            try {
+                color.read();
+                loaded = color.present();
+                BallType seen = color.classify();
+                // Three readings in a row, so one odd reading between two touching balls does not move the compression.
+                otherBallVotes = loaded && seen != null && seen != ball ? otherBallVotes + 1 : 0;
+                if (otherBallVotes >= 3) { setBall(seen, now); otherBallVotes = 0; }
+            } catch (RuntimeException e) { taught = false; loaded = false; }   // unplugged: same as not taught
+            wasLoaded = loaded;
+        }
+        if (gamepad1.b) { flywheelOn = false; latch = false; }
+
+        // Pollen only gets in with the compression open (nectar setting). Squeeze it once it is in (at the sensor),
+        // keep squeezing while R1 pushes it into the wheel, then open again for the next ball.
+        // Without a taught sensor: squeeze pollen while R1 is held.
+        boolean shooting = gamepad1.right_bumper || (manual && gamepad2.right_bumper);
+        if (loaded || shooting) lastHeldAt = now;
+        boolean squeezeNow = ball == BallType.POLLEN && (taught ? now - lastHeldAt < 0.6 : shooting);
+        // Holding R1 on pollen: squeeze (shoot this ball), then open (let the next one in), and repeat, so a
+        // full path of pollen does not stay squeezed shut after the first shot.
+        if (shooting && !wasShooting) fireStartedAt = now;
+        wasShooting = shooting;
+        if (shooting && ball == BallType.POLLEN) squeezeNow = (now - fireStartedAt) % (POLLEN_SQUEEZE_SEC + POLLEN_OPEN_SEC) < POLLEN_SQUEEZE_SEC;
+        if (squeezeNow && !squeeze) settledAt = now + COMPRESSION_SETTLE_SEC;   // let it close before feeding
+        squeeze = squeezeNow;
+
+        double shotRange = range * lead.rangeScale, target = shooterServos(shotRange) * trim.rpmScale(range), rpm = 0;
         if (flywheel != null) {
             double tpr = bench.ticksPerRev > 0 ? bench.ticksPerRev : 28;
             rpm = Math.abs(flywheel.getVelocity()) * 60 / tpr;
             if (flywheelOn) flywheel.setVelocity(target * tpr / 60); else flywheel.setPower(0);
         }
-        boolean ready = flywheelOn && Math.abs(rpm - target) <= READY_FRACTION * target;
-        boolean feeding = gamepad2.right_bumper && ready && !gamepad2.b;
+        boolean ready = flywheelOn && Math.abs(rpm - target) <= READY_FRACTION * target && now >= settledAt;
+        boolean fire = gamepad1.right_bumper || (manual && gamepad2.right_bumper), push = gamepad1.x && !gamepad1.back;
+        if (fire && !flywheelOn && !gamepad1.b) flywheelOn = true;
+        boolean feeding = fire && ready || push;
+        if (feeding && !push) lastShotRange = range;
+        // Ready to shoot: once each time it gets up to speed.
+        if (ready && !wasReady && now - lastRumble > 0.6) { gamepad1.rumble(1, 1, 250); telemetry.speak("ready"); lastRumble = now; }
+        wasReady = ready;
 
-        boolean ballAtSensor = false;
-        if (color != null && color.taught()) {
-            try {
-                color.read();
-                ballAtSensor = color.present();
-                BallType seen = color.classify();
-                if (seen != null && seen != ball && !feeding) { ball = seen; shotIndex = Math.min(shotIndex, Math.max(0, shots().size() - 1)); }
-            } catch (RuntimeException ignored) { }
-        }
-        // There is no feeder: the transfer pushes balls into the flywheel. While collecting, it runs only until
-        // a ball reaches the colour sensor (and not at all if the sensor is not taught).
-        boolean collecting = gamepad1.right_trigger > 0.3, eject = gamepad1.left_trigger > 0.3;
-        boolean canLift = color != null && color.taught() && !ballAtSensor;
+        // No feeder: the transfer pushes balls into the flywheel, so only R1 may run it with a ball at the wheel.
+        // While collecting it stops once a ball reaches the colour sensor. Without the sensor it stops while the wheel spins.
+        boolean canLift = taught ? !loaded : !flywheelOn && rpm < 300;
+        boolean eject = gamepad1.left_trigger > 0.3, collecting = gamepad1.right_trigger > 0.3 || latch;
         set(intake, eject ? -1 : collecting || feeding ? 1 : 0);
-        set(transfer, eject ? -1 : feeding || gamepad2.left_bumper || (collecting && canLift) ? 1 : 0);
-        applyServos();
+        set(transfer, eject ? -1 : feeding || (collecting && canLift && !fire) ? 1 : 0);
 
-        telemetry.addData("Ball", "%s%s", ball, color == null || !color.taught() ? "  (sensor not taught: Y switches)" : ballAtSensor ? "  (loaded)" : "");
-        telemetry.addData("Flywheel", "%s  %.0f / %.0f rpm%s", flywheelOn ? "ON" : "off", rpm, target, ready ? "  READY" : "");
-        telemetry.addData("Shot", shots().isEmpty() ? "bench setting (no shot map yet)"
-                : String.format(Locale.US, "%.0f in  (%d of %d, D-pad left/right)", shots().get(shotIndex).rangeInches, shotIndex + 1, shots().size()));
-        telemetry.addData("Hood trim", "%+.2f", hoodTrim);
+        telemetry.addData("Ball", "%s (compression %s)%s", ball, squeeze ? "SQUEEZED for pollen" : "open (nectar)",
+                !taught ? "  SENSOR NOT TAUGHT: run Setup 2, or D-pad right switches" : loaded ? "  LOADED" : "");
+        if (taught && color.last() != null) telemetry.addData("Colour sensor", "%s  %.0f mm",
+                color.classify() == null ? (loaded ? "ball, colour unknown" : "no ball") : color.classify(), color.last().distanceMm);
+        telemetry.addData("Flywheel", "%s  %.0f / %.0f rpm%s", flywheelOn ? "on" : "OFF", rpm, target, ready ? "  READY" : "");
+        telemetry.addData("Distance", "%.0f in%s", range, Double.isFinite(turret.rangeIn) ? "" : "  (no tag: last one seen)");
     }
 
-    private List<ShotMapSearch.Point> shots() {
-        return launcher == null ? Collections.<ShotMapSearch.Point>emptyList() : ball == BallType.POLLEN ? pollenShots : nectarShots;
+    private void setBall(BallType type, double now) {
+        ball = type;
+        settledAt = now + COMPRESSION_SETTLE_SEC;   // let the compression servo arrive before feeding
     }
 
-    private double targetRpm() {
-        return shots().isEmpty() ? (ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm) : shots().get(shotIndex).rpm;
-    }
-
-    private void applyServos() {
-        double h = bench.hoodPosition;
-        if (!shots().isEmpty()) {
-            double mapped = launcher.pitchServo().map(Math.toRadians(shots().get(shotIndex).pitchDeg));
-            if (Double.isFinite(mapped)) h = mapped;
+    /** Sets hood and compression for this ball and distance; returns the flywheel speed. */
+    private double shooterServos(double shotRange) {
+        double[] shot = shots.at(ball, shotRange);
+        if (settings.servosDone) {
+            if (hood != null) hood.setPosition(Math.max(0, Math.min(1, (shot == null ? bench.hoodPosition : shot[1]) + (manual ? hoodTrim : 0))));
+            if (compression != null) compression.setPosition(squeeze ? bench.pollenCompression : bench.nectarCompression);
         }
-        if (hood != null) hood.setPosition(clip01(h + hoodTrim));
-        if (compression != null) compression.setPosition(clip01(ball == BallType.POLLEN ? bench.pollenCompression : bench.nectarCompression));
+        return shot != null ? shot[0] : ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm;
     }
 
-    // ---------------------------------------------------------------- turret
-    private void turretLoop(double dt) {
-        boolean combo = gamepad2.back;
-        if (edge(9, combo && gamepad2.a)) { travel.zero(); note = "Turret zeroed at its mark"; }
-        if (edge(10, combo && gamepad2.x)) { turretSign = -turretSign; saveSigns(); }
-        if (edge(11, combo && gamepad2.y)) { aimSign = -aimSign; aim.reset(); saveSigns(); }
-
-        double tx = targetTx();
-        VisionAimController.Output out = aim.update(Double.isFinite(tx), tx, dt);
-        double s = stick(gamepad2.left_stick_x), rate = s * TURRET_STICK_DEG_PER_SEC;
-        boolean auto = s == 0 && gamepad2.left_trigger > 0.3;
-        if (auto) rate = aimSign * out.demand * TURRET_FULL_DEG_PER_SEC;
-        double allowed = travel.step(rate, dt);
-        if (turretCr != null) turretCr.setPower(clip(turretSign * allowed / TURRET_FULL_DEG_PER_SEC));
-        if (turretServo != null) turretServo.setPosition(clip01(0.5 + turretSign * travel.angleDeg() / TURRET_SPAN_DEG));
-
-        telemetry.addData("Turret", "%s%.0f deg%s | %s", turretCr != null ? "about " : "", travel.angleDeg(), travel.atLimit() ? " AT LIMIT" : "",
-                !Double.isFinite(tx) ? "no tag" : out.locked ? "LOCKED" : String.format(Locale.US, "tag %.1f deg off", tx));
+    // ---------------------------------------------------------------- driver 2 calls the shots
+    private void helperLoop(double now) {
+        // A double tap within 0.4 s is one call.
+        boolean free = now - lastCall > 0.4, called = false;
+        if (edge(11, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); called = true; }
+        if (edge(12, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); called = true; }
+        if (edge(13, gamepad2.dpad_up && !manual) && free) { trim.shotLong(lastShotRange); called = true; }
+        if (edge(14, gamepad2.dpad_down && !manual) && free) { trim.shotShort(lastShotRange); called = true; }
+        if (edge(15, gamepad2.dpad_left && !manual) && free) { trim.shotLeft(); called = true; }
+        if (edge(16, gamepad2.dpad_right && !manual) && free) { trim.shotRight(); called = true; }
+        if (called) lastCall = now;
+        boolean pit = gamepad1.back;
+        if (edge(17, pit && gamepad1.x)) trim.reset();
+        if (edge(19, pit && gamepad1.dpad_up)) setLead(0.1);
+        if (edge(20, pit && gamepad1.dpad_down)) setLead(-0.1);
+        // One blip: call counted. Two: the aim was corrected.
+        if (trim.takeDirty()) { ShotTrimStorage.save(trim); gamepad2.rumbleBlips(2); } else if (called) gamepad2.rumbleBlips(1);
+        telemetry.addData("Corrections", trim.describe());
+        if (manual) telemetry.addData("Manual hood", "%+.2f (driver 2 right stick)", hoodTrim);
     }
 
-    /** Degrees to this alliance's nearest HIVE tag (+ = right), or NaN. One pipeline; the IDs are filtered here. */
-    private double targetTx() {
-        AllianceColor a = MatchSetup.alliance();
-        if (limelight == null || a == AllianceColor.UNKNOWN) return Double.NaN;
-        LLResult r = limelight.getLatestResult();
-        if (r == null || !r.isValid() || r.getStaleness() > 100 || r.getFiducialResults() == null) return Double.NaN;
-        int first = a == AllianceColor.RED ? 30 : 38;
-        double best = Double.NaN;
-        for (LLResultTypes.FiducialResult t : r.getFiducialResults()) {
-            int id = t.getFiducialId();
-            double x = (CAMERA_UPSIDE_DOWN ? -1 : 1) * t.getTargetXDegrees();
-            if (id >= first && id < first + 8 && !(Math.abs(x) >= Math.abs(best))) best = x;
-        }
-        return best;
+    private void setLead(double change) {
+        settings.leadScale = Math.max(0, Math.min(3, settings.leadScale + change));
+        settings.save();
+        note = String.format(Locale.US, "Moving-shot lead %.1f (saved)", settings.leadScale);
     }
 
     // ---------------------------------------------------------------- helpers
@@ -307,32 +334,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private Servo servo(String name) {
         try {
             Servo s = hardwareMap.get(Servo.class, name);
-            if (s instanceof PwmControl) { ((PwmControl) s).setPwmRange(AXON); ((PwmControl) s).setPwmDisable(); }
+            if (s instanceof PwmControl) { ((PwmControl) s).setPwmRange(MatchTurret.AXON); ((PwmControl) s).setPwmDisable(); }
             return s;
         } catch (RuntimeException e) { missing.add(name); return null; }
-    }
-
-    private static List<ShotMapSearch.Point> sorted(BallType type) {
-        List<ShotMapSearch.Point> p;
-        try { p = ShotMapSearch.parse(BringUpStorage.shots(type)); } catch (RuntimeException bad) { p = new ArrayList<ShotMapSearch.Point>(); }
-        Collections.sort(p, (a, b) -> Double.compare(a.rangeInches, b.rangeInches));
-        return p;
-    }
-
-    private void loadSigns() {
-        String t = BringUpStorage.read(SAVE_FILE);
-        if (t == null) return;
-        if (t.contains("turretSign=-1")) turretSign = -1;
-        if (t.contains("aimSign=-1")) aimSign = -1;
-    }
-
-    private void saveSigns() {
-        note = BringUpStorage.write(SAVE_FILE, "turretSign=" + turretSign + "\naimSign=" + aimSign + "\n") ? "Direction saved" : "Direction changed (NOT saved)";
     }
 
     private boolean edge(int i, boolean now) { boolean p = now && !was[i]; was[i] = now; return p; }
     private static void set(DcMotor m, double p) { if (m != null) m.setPower(p); }
     private static double stick(double v) { return Math.abs(v) < 0.05 ? 0 : v; }
     private static double clip(double v) { return Math.max(-1, Math.min(1, v)); }
-    private static double clip01(double v) { return Math.max(0, Math.min(1, v)); }
 }

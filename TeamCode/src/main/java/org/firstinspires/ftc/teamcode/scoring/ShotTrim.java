@@ -10,24 +10,31 @@ import java.util.Locale;
  * and MISS only count, so the hit rate is visible. The trims are small and bounded, are saved
  * between matches, and are also written to the shot log so the shot table can be re-fitted later.
  *
+ * <p>One odd shot changes nothing. A correction needs {@link #AGREE} misses the same way in a row (for that range
+ * band); a made shot or a miss the other way starts the count again.
+ *
  * <p>Bands: NEAR below {@link #NEAR_MAX_IN}, MID up to {@link #MID_MAX_IN}, FAR beyond. A shot
  * that is consistently long only from far away is fixed far away, without touching near shots.
  */
 public final class ShotTrim {
     public static final double NEAR_MAX_IN = 60.0;
     public static final double MID_MAX_IN = 100.0;
-    /** One press changes the flywheel speed by this fraction (1.5 %). */
-    public static final double RPM_STEP = 0.015;
+    /** One correction changes the flywheel speed by this fraction (2 %). */
+    public static final double RPM_STEP = 0.02;
     /** Trims never exceed +/- this fraction of the calibrated speed (10 %). */
     public static final double RPM_LIMIT = 0.10;
-    /** One press turns the aim by this much (0.5 degrees). */
-    public static final double AIM_STEP_RAD = Math.toRadians(0.5);
+    /** One correction turns the aim by this much (1 degree). */
+    public static final double AIM_STEP_RAD = Math.toRadians(1.0);
+    /** Misses in a row, the same way, before anything is corrected. */
+    public static final int AGREE = 2;
     /** Aim trim never exceeds +/- 5 degrees. */
     public static final double AIM_LIMIT_RAD = Math.toRadians(5.0);
 
     public static final String[] BAND_NAMES = {"NEAR", "MID", "FAR"};
 
     private final double[] rpmFraction = new double[3];
+    /** Misses in a row: one count per range band, then left/right. The sign is the correction they ask for. */
+    private final int[] inARow = new int[4];
     private double aimRad;
     private int made, missed;
     private boolean dirty;
@@ -57,13 +64,15 @@ public final class ShotTrim {
     /** The last shot landed left of the target: aim further right. */
     public synchronized void shotLeft() { nudgeAim(-1); }
 
-    public synchronized void made() { made++; }
+    public synchronized void made() { made++; java.util.Arrays.fill(inARow, 0); }
 
+    /** Missed, but nobody saw where: only counted. LONG, SHORT, LEFT and RIGHT already count as a miss. */
     public synchronized void missed() { missed++; }
 
     public synchronized void reset() {
         for (int i = 0; i < 3; i++) rpmFraction[i] = 0;
         aimRad = 0;
+        java.util.Arrays.fill(inARow, 0);
         dirty = true;
     }
 
@@ -95,12 +104,23 @@ public final class ShotTrim {
                 made, total, total > 0 ? String.format(Locale.US, " (%.0f%%)", 100.0 * made / total) : "");
     }
 
+    /** Counts a miss; true when enough in a row agree. */
+    private boolean agreed(int i, int sign) {
+        missed++;
+        inARow[i] = inARow[i] * sign > 0 ? inARow[i] + sign : sign;
+        if (Math.abs(inARow[i]) < AGREE) return false;
+        inARow[i] = 0;
+        return true;
+    }
+
     private void nudgeRpm(int band, int sign) {
+        if (!agreed(band, sign)) return;
         rpmFraction[band] = clamp(rpmFraction[band] + sign * RPM_STEP, RPM_LIMIT);
         dirty = true;
     }
 
     private void nudgeAim(int sign) {
+        if (!agreed(3, sign)) return;
         aimRad = clamp(aimRad + sign * AIM_STEP_RAD, AIM_LIMIT_RAD);
         dirty = true;
     }

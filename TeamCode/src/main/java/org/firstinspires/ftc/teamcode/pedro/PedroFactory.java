@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.pedropathing.algorithm.Algorithm;
 import com.pedropathing.algorithm.Foresight;
+import com.pedropathing.algorithm.ForesightConfig;
 import com.pedropathing.drivetrain.Drivetrain;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.localization.Localizer;
 import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.pedropathing.revhub.localizers.PinpointConfig;
 import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.revhub.localizers.ThreeWheelIMULocalizer;
 import com.pedropathing.revhub.localizers.ThreeWheelLocalizer;
@@ -40,6 +42,13 @@ public final class PedroFactory {
         return new Follower(localizer(hardwareMap), new Mecanum(hardwareMap, PedroTuned.drivetrainConfig), foresight());
     }
 
+    /** Follower from the saved AutoTune results. Call only when {@link PedroSaved#missing()} is empty. */
+    public static Follower createSaved(HardwareMap hardwareMap) {
+        String missing = PedroSaved.missing();
+        if (!missing.isEmpty()) throw new IllegalStateException(missing);
+        return new Follower(localizer(hardwareMap), tuningDrivetrain(hardwareMap), foresight());
+    }
+
     // ---------------------------------------------------------------- AutoTune access
     // Pedro's AutoTune (see Tuning.java and doc/PEDRO_AUTOTUNE_GUIDE.md) has to build the drivetrain and
     // localizer BEFORE HARDWARE_AND_TUNING_CONFIRMED can honestly be set, so these skip that gate.
@@ -54,6 +63,7 @@ public final class PedroFactory {
     /** AutoTune only. Builds the mecanum drivetrain without the confirmation gate. */
     public static Drivetrain tuningDrivetrain(HardwareMap hardwareMap) {
         if (hardwareMap == null) throw new IllegalArgumentException("hardwareMap is required");
+        PedroSaved.applyWheels();
         return new Mecanum(hardwareMap, PedroTuned.drivetrainConfig);
     }
 
@@ -72,11 +82,13 @@ public final class PedroFactory {
                 return new ThreeWheelIMULocalizer(hardwareMap, PedroTuned.threeWheelImuConfig);
             case PINPOINT:
             default:
-                return new PinpointLocalizer(hardwareMap, PedroTuned.pinpointConfig);
+                PinpointConfig saved = PedroSaved.pinpoint();
+                return new PinpointLocalizer(hardwareMap, saved != null ? saved : PedroTuned.pinpointConfig);
         }
     }
 
     private static Foresight foresight() {
-        return new Foresight(PedroTuned.foresightConfig);
+        ForesightConfig saved = PedroSaved.foresight();
+        return new Foresight(saved != null ? saved : PedroTuned.foresightConfig);
     }
 }

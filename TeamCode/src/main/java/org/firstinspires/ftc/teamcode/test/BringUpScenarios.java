@@ -44,7 +44,36 @@ public final class BringUpScenarios {
         shotMap();
         turretTurns();
         turretTravel();
+        shotTable();
+        movingLead();
         System.out.println("BRING-UP CHECKS PASSED (" + passed + ")");
+    }
+
+    private static void shotTable() {
+        org.firstinspires.ftc.teamcode.scoring.ShotTable t = new org.firstinspires.ftc.teamcode.scoring.ShotTable();
+        check(t.at(BallType.POLLEN, 50) == null, "no shots saved: none invented");
+        t.put(BallType.POLLEN, 40, 2000, 0.2);
+        t.put(BallType.POLLEN, 80, 3000, 0.4);
+        near(t.at(BallType.POLLEN, 60)[0], 2500, 1e-9, "speed blended between distances");
+        near(t.at(BallType.POLLEN, 60)[1], 0.3, 1e-9, "hood blended between distances");
+        near(t.at(BallType.POLLEN, 10)[0], 2000, 1e-9, "closer than the nearest: nearest");
+        near(t.at(BallType.POLLEN, 200)[0], 3000, 1e-9, "past the farthest: farthest");
+        check(t.at(BallType.NECTAR, 60) == null, "balls are separate");
+        check(t.at(BallType.POLLEN, Double.NaN) == null, "no distance, no shot");
+        t.put(BallType.POLLEN, 42, 2100, 0.2);
+        check(t.size(BallType.POLLEN) == 2, "same spot replaces");
+        org.firstinspires.ftc.teamcode.scoring.ShotTable back = org.firstinspires.ftc.teamcode.scoring.ShotTable.fromText("junk\nPOLLEN,x,1,2\n" + t.toText());
+        near(back.at(BallType.POLLEN, 42)[0], 2100, 1e-9, "survives save and load, bad lines skipped");
+        rejects(() -> t.put(BallType.POLLEN, Double.NaN, 2000, 0.2), "no distance is refused");
+    }
+
+    private static void movingLead() {
+        near(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(0, 0, 30, 1).leftDeg, 0, 1e-9, "standing still: no lead");
+        check(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(0, -40, 0, 1).leftDeg > 5, "driving right: aim left");
+        check(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(40, 0, 0, 1).rangeScale < 1, "driving at the target: softer shot");
+        check(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(40, 0, 90, 1).leftDeg < -5, "turret right, driving forward: aim right");
+        near(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(40, 40, 0, 0).leftDeg, 0, 1e-9, "scale 0 turns it off");
+        near(org.firstinspires.ftc.teamcode.scoring.MovingLead.of(Double.NaN, 0, 0, 1).leftDeg, 0, 1e-9, "bad speed: no lead");
     }
 
     private static void turretTravel() {
@@ -89,7 +118,11 @@ public final class BringUpScenarios {
             t.add("nectar blue", BallType.NECTAR, s(0.10, 0.20, 0.55 + 0.01 * i, 10 + i));
         }
         BallColorClassifier c = t.build();
-        near(c.presentBelowMm(), (80 + 13) / 2.0, 1e-9, "presence threshold halfway between empty and farthest ball");
+        near(c.presentBelowMm(), (82 + 13) / 2.0, 1e-9, "presence threshold halfway between typical empty and farthest ball");
+        t.addEmpty(11);
+        t.add("pollen", BallType.POLLEN, s(0.2, 0.2, 0.2, 81));
+        BallColorClassifier odd = t.build();
+        check(odd.presentBelowMm() > 40 && odd.classify(s(0.41, 0.43, 0.10, 10)) == BallType.POLLEN, "one missed ball and one odd empty reading do not spoil the teaching");
         check(c.classify(s(0.41, 0.43, 0.10, 10)) == BallType.POLLEN, "yellow reads pollen");
         check(c.classify(s(0.52, 0.16, 0.12, 10)) == BallType.NECTAR, "red reads nectar");
         check(c.classify(s(0.10, 0.21, 0.56, 10)) == BallType.NECTAR, "blue reads nectar");

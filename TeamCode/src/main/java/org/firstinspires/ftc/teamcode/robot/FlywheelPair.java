@@ -125,6 +125,8 @@ public final class FlywheelPair {
     }
 
     public void setDirection(DcMotorSimple.Direction direction) {
+        // Saved by "BIOBUZZ Tuning" when the wheel spins backwards; applies to every OpMode.
+        if (org.firstinspires.ftc.teamcode.setup.MatchSettings.load().flywheelReversed) direction = opposite(direction);
         first.setDirection(direction);
         if (second != null) second.setDirection(SECOND_OPPOSITE ? opposite(direction) : direction);
     }

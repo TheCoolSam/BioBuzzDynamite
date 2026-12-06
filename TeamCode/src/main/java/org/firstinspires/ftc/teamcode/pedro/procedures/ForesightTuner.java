@@ -13,6 +13,8 @@ import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.pedro.PedroSaved;
+
 import java.util.*;
 import java.util.function.Function;
 
@@ -90,6 +92,11 @@ public class ForesightTuner extends Procedure {
         measured("Strafe Translational", "the secondary kP", strafeTranslationalSecondary, true);
         measured("Forward Translational", "coast kV", coast, false);
         measured("Forward Translational", "brake kV", brake, false);
+
+        // Team change: saved on the Control Hub, so the Java tab does not need to be pasted.
+        PedroSaved.saveForesight(forwardTranslationalPrimary, forwardTranslationalSecondary, strafeTranslationalPrimary, strafeTranslationalSecondary,
+                coast, brake, heading, headingLinear, headingQuadratic, forwardLinear, strafeLinear, forwardQuadratic, strafeQuadratic,
+                forwardVelocity, strafeVelocity, forwardDeceleration, strafeDeceleration);
 
         result("maxAchievableForwardVelocity", forwardVelocity);
         result("maxAchievableStrafeVelocity", strafeVelocity);

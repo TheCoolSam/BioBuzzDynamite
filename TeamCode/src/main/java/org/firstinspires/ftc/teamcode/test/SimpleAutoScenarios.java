@@ -99,6 +99,47 @@ public final class SimpleAutoScenarios {
         return c;
     }
 
+    /** One 24 in leg at 24 in/s: how long it drives when the robot really moves at {@code speed} in/s (NaN = not measured). */
+    private static double legSeconds(double speed, double yScale) {
+        SimpleAutoPlan.Config c = new SimpleAutoPlan.Config();
+        c.route = SimpleAutoPlan.ROUTE_LEAVE;
+        c.parkForwardIn = 24 * yScale;
+        c.inPerSecForward = 24;
+        SimpleAutoRunner.Params p = new SimpleAutoRunner.Params();
+        SimpleAutoRunner runner = new SimpleAutoRunner(SimpleAutoPlan.build(c), p);
+        double t = 0, at = 100;
+        for (int i = 0; i < 1000; i++) {
+            runner.measured(at, 0);
+            SimpleAutoRunner.Command cmd = runner.update(DT, false);
+            if (cmd.done) return t;
+            at += cmd.y * speed * DT;
+            t += DT;
+        }
+        return Double.NaN;
+    }
+
+    private static void measuredLegs() {
+        double timed = legSeconds(Double.NaN, 1);
+        check(legSeconds(48, 1) < timed - 0.3, "a faster robot stops at the distance, not the timer");
+        check(legSeconds(16, 1) > timed + 0.3, "a slower robot keeps going to the distance");
+        check(legSeconds(16, -1) > timed + 0.3, "backwards too");
+        check(Math.abs(legSeconds(0, 1) - timed) < 0.05, "no movement measured (pod unplugged): the timer ends the leg");
+        SimpleAutoPlan.Config two = new SimpleAutoPlan.Config();
+        two.route = SimpleAutoPlan.ROUTE_LEAVE;
+        two.parkForwardIn = 24;
+        two.parkStrafeIn = 12;
+        SimpleAutoRunner r = new SimpleAutoRunner(SimpleAutoPlan.build(two), new SimpleAutoRunner.Params());
+        r.followed(false);
+        SimpleAutoPlan.Step first = r.update(DT, false).leg;
+        check(first != null && first.inches == 24, "follower gets the first leg");
+        r.followed(true);
+        SimpleAutoPlan.Step second = r.update(DT, false).leg;
+        check(second != null && second != first && second.inches == 12, "finished leg goes on to the second, not past it");
+        r.followed(true);
+        check(r.update(DT, false).done, "second leg finished: plan complete");
+        check(legSeconds(8, 1) < 2 * timed + 0.3, "never longer than twice the timer");
+    }
+
     public static void main(String[] args) {
         validation();
         planShapes();
@@ -108,6 +149,7 @@ public final class SimpleAutoScenarios {
         deadlines();
         safetyAndSlew();
         headingHold();
+        measuredLegs();
         System.out.println("SIMPLE AUTO CHECKS PASSED (" + checks + ")");
     }
 

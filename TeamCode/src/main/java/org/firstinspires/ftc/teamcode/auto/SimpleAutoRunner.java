@@ -35,6 +35,8 @@ public final class SimpleAutoRunner {
         public double x, y, yaw;
         public boolean flywheelOn, feed, intake, done;
         public String label = "";
+        /** The drive leg being driven right now, else null. */
+        public SimpleAutoPlan.Step leg;
         /** What the current step is doing right now. */
         public String status = "";
         /** Most recent notable event (timeouts, skipped steps). Sticks until the next one. */
@@ -54,6 +56,8 @@ public final class SimpleAutoRunner {
     /** Drive legs end when the commanded power, integrated over time, reaches the leg length (full-power seconds). */
     private double driveProgress;
     private double forwardEquivSec, strafeEquivSec;
+    /** Measured position (inches), NaN = not measured: legs are then timed. */
+    private double measuredForward = Double.NaN, measuredRight = Double.NaN, legStartForward, legStartRight;
 
     private Phase phase;
     private double phaseElapsed;
@@ -86,6 +90,36 @@ public final class SimpleAutoRunner {
     /** Total full-power-equivalent seconds driven along each axis so far. Used to calibrate speeds. */
     public double forwardEquivalentSeconds() { return forwardEquivSec; }
     public double strafeEquivalentSeconds() { return strafeEquivSec; }
+
+    /** Call before each {@link #update} with odometry, or NaN without: legs then end by distance, not time. */
+    public void measured(double forwardIn, double rightIn) { measuredForward = forwardIn; measuredRight = rightIn; }
+
+    /** A path follower does the driving: call before each {@link #update}; done = it has finished the current leg. */
+    public void followed(boolean done) { follower = true; followerDone = done; }
+
+    private boolean follower, followerDone;
+
+    /**
+     * Distance decides when it is measured. If the robot has barely moved by the time the leg should have
+     * ended (pod unplugged, or pushing a wall), the timer ends it; it never runs longer than twice the timer.
+     */
+    private static final double SLOW_IN = 6, MIN_SLOW = 0.35, SETTLE_SEC = 0.3, STOP_EARLY_IN = 0.25;
+    private double settle;
+
+    /** Inches left in this leg, NaN when not measured. */
+    private double remainingIn(SimpleAutoPlan.Step s) {
+        if (follower || s.inches <= 0) return Double.NaN;
+        double moved = (measuredForward - legStartForward) * s.y + (measuredRight - legStartRight) * s.x;
+        return Double.isFinite(moved) ? s.inches - moved : Double.NaN;
+    }
+
+    private boolean legDone(SimpleAutoPlan.Step s) {
+        if (follower) return followerDone;
+        double moved = (measuredForward - legStartForward) * s.y + (measuredRight - legStartRight) * s.x;
+        boolean timeUp = driveProgress >= s.seconds;
+        if (s.inches <= 0 || Double.isNaN(moved) || Double.isInfinite(moved)) return timeUp;
+        return moved >= s.inches - STOP_EARLY_IN || timeUp && (moved < 0.25 * s.inches || driveProgress >= 2 * s.seconds);
+    }
 
     public Command update(double dt, boolean flywheelAtSpeed) {
         if (!(dt >= 0) || Double.isInfinite(dt)) dt = 0;
@@ -142,17 +176,32 @@ public final class SimpleAutoRunner {
                 if (stepElapsed >= s.seconds) { gotoStep(index + 1); return continueNext(dt, flywheelAtSpeed, out); }
                 break;
             case DRIVE: {
-                applySlew(s.x, s.y, s.yaw, dt, out);
+                // Stop briefly between legs so the last leg's speed does not carry into this one.
+                if (settle > 0 && !follower) {
+                    settle -= dt;
+                    outX = outY = outYaw = 0;
+                    enterStep(s);   // measure this leg from where the robot actually stopped
+                    out.flywheelOn = flywheelWanted();
+                    out.event = lastStatus;
+                    return out;
+                }
+                // Slow down over the last SLOW_IN inches so the robot stops on the mark instead of sliding past.
+                double f = 1;
+                double left = remainingIn(s);
+                if (Double.isFinite(left)) f = Math.max(MIN_SLOW, Math.min(1, left / SLOW_IN));
+                applySlew(s.x * f, s.y * f, s.yaw * f, dt, out);
                 double mag = Math.max(Math.abs(out.x), Math.max(Math.abs(out.y), Math.abs(out.yaw)));
                 driveProgress += mag * dt;
                 forwardEquivSec += Math.abs(out.y) * dt;
                 strafeEquivSec += Math.abs(out.x) * dt;
                 // The second clause cannot normally trigger; it stops a drive that somehow never progresses.
-                if (driveProgress >= s.seconds || stepElapsed >= s.seconds + 3.0 / p.slewPerSec + 1.0) {
+                if (legDone(s) || stepElapsed >= 2 * s.seconds + 3.0 / p.slewPerSec + 1.0) {
                     outX = outY = outYaw = 0;
+                    settle = SETTLE_SEC;
                     gotoStep(index + 1);
                     return continueNext(dt, flywheelAtSpeed, out);
                 }
+                out.leg = s;
                 out.flywheelOn = flywheelWanted();
                 out.event = lastStatus;
                 return out;
@@ -194,12 +243,15 @@ public final class SimpleAutoRunner {
         index = next;
         stepElapsed = 0;
         stepEntered = false;
+        followerDone = false;   // that was the previous leg
     }
 
     private void enterStep(SimpleAutoPlan.Step s) {
         stepEntered = true;
         stepElapsed = 0;
         driveProgress = 0;
+        legStartForward = measuredForward;
+        legStartRight = measuredRight;
         if (s.kind == SimpleAutoPlan.Kind.SHOOT) {
             phase = Phase.SPINUP;
             phaseElapsed = 0;

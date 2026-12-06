@@ -35,12 +35,19 @@ public final class SimpleAutoPlan {
         /** Drive command, -1..1 of the configured drive power. x right, y forward, yaw counterclockwise. */
         public final double x, y, yaw;
         public final double seconds;
+        /** Length of a drive leg; used instead of the time when the runner is given measured positions. */
+        public final double inches;
         public final boolean intake;
         /** Final parking legs: the runner jumps here when time is running out. */
         public final boolean park;
         public final int shots;
 
         Step(Kind kind, String label, double x, double y, double yaw, double seconds, boolean intake, boolean park, int shots) {
+            this(kind, label, x, y, yaw, seconds, 0, intake, park, shots);
+        }
+
+        Step(Kind kind, String label, double x, double y, double yaw, double seconds, double inches, boolean intake, boolean park, int shots) {
+            this.inches = inches;
             this.kind = kind; this.label = label; this.x = x; this.y = y; this.yaw = yaw;
             this.seconds = seconds; this.intake = intake; this.park = park; this.shots = shots;
         }
@@ -113,7 +120,8 @@ public final class SimpleAutoPlan {
     private static void addLeg(List<Step> steps, Config c, String label, double strafeIn, double forwardIn, boolean intake, boolean park) {
         if (strafeIn == 0 && forwardIn == 0) return;
         double seconds = strafeIn != 0 ? Math.abs(strafeIn) / c.inPerSecStrafe : Math.abs(forwardIn) / c.inPerSecForward;
-        steps.add(new Step(Kind.DRIVE, label, Math.signum(strafeIn), Math.signum(forwardIn), 0, seconds, intake, park, 0));
+        steps.add(new Step(Kind.DRIVE, label, Math.signum(strafeIn), Math.signum(forwardIn), 0, seconds,
+                Math.abs(strafeIn != 0 ? strafeIn : forwardIn), intake, park, 0));
     }
 
     /**

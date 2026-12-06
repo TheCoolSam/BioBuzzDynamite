@@ -1,0 +1,82 @@
+package org.firstinspires.ftc.teamcode.setup;
+
+import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+
+import java.io.IOException;
+import java.io.StringReader;
+import java.util.Properties;
+
+/** Everything "BIOBUZZ Tuning" measures that the TeleOp and the auto use. Saved on the Control Hub. */
+public final class MatchSettings {
+    private static final String FILE = "biobuzz_match.txt", SHOTS = "biobuzz_match_shots.txt";
+
+    /** Servo direction that turns the turret right; camera sign (-1: image is upside down). */
+    public int turretSign = 1, cameraSign = -1;
+    /** Positional pinion: turret degrees for the servo's whole 0..1 travel. Axon 355 deg / 2.5. */
+    public double turretSpanDeg = 142;
+    /** Continuous pinion: turret degrees per second at full power. */
+    public double turretDegPerSec = 210;
+    /** Continuous pinion: power that only just gets the turret moving. */
+    public double turretMinPower;
+    /** How hard the turret chases the tag: degrees per second for each degree off. */
+    public double aimGain = 4;
+    /** Moving shots: 0 = off, 1 = normal. */
+    public double leadScale = 1;
+    /** Pinpoint pods plugged into each other's ports, and their directions. */
+    public boolean podsSwapped, xReversed, yReversed;
+    /** From Pedro's Pinpoint Tuner: pod offsets in inches, and the pod type. */
+    public double podX, podY;
+    public boolean swingArmPods, pinpointTuned;
+    public boolean flywheelReversed;
+    /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
+    public boolean turretDone, servosDone, odometryDone;
+
+    public static MatchSettings load() {
+        MatchSettings s = new MatchSettings();
+        String text = BringUpStorage.read(FILE);
+        if (text == null) return s;
+        Properties p = new Properties();
+        try { p.load(new StringReader(text)); } catch (IOException | IllegalArgumentException e) { return s; }
+        s.turretSign = num(p, "turretSign", 1) < 0 ? -1 : 1;
+        s.cameraSign = num(p, "cameraSign", -1) < 0 ? -1 : 1;
+        s.turretSpanDeg = num(p, "turretSpanDeg", s.turretSpanDeg);
+        s.turretDegPerSec = num(p, "turretDegPerSec", s.turretDegPerSec);
+        s.turretMinPower = Math.max(0, Math.min(0.5, num(p, "turretMinPower", 0)));
+        s.aimGain = num(p, "aimGain", s.aimGain);
+        s.leadScale = num(p, "leadScale", s.leadScale);
+        s.podsSwapped = flag(p, "podsSwapped");
+        s.xReversed = flag(p, "xReversed");
+        s.yReversed = flag(p, "yReversed");
+        s.podX = num(p, "podX", 0);
+        s.podY = num(p, "podY", 0);
+        s.swingArmPods = flag(p, "swingArmPods");
+        s.pinpointTuned = flag(p, "pinpointTuned");
+        s.flywheelReversed = flag(p, "flywheelReversed");
+        s.turretDone = flag(p, "turretDone");
+        s.servosDone = flag(p, "servosDone");
+        s.odometryDone = flag(p, "odometryDone");
+        return s;
+    }
+
+    public boolean save() {
+        return BringUpStorage.write(FILE, "turretSign=" + turretSign + "\ncameraSign=" + cameraSign
+                + "\nturretSpanDeg=" + turretSpanDeg + "\nturretDegPerSec=" + turretDegPerSec + "\naimGain=" + aimGain + "\nturretMinPower=" + turretMinPower
+                + "\nleadScale=" + leadScale + "\npodsSwapped=" + podsSwapped + "\nxReversed=" + xReversed
+                + "\nyReversed=" + yReversed + "\nflywheelReversed=" + flywheelReversed + "\nturretDone=" + turretDone
+                + "\npodX=" + podX + "\npodY=" + podY
+                + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone + "\n");
+    }
+
+    public static ShotTable shots() { return ShotTable.fromText(BringUpStorage.read(SHOTS)); }
+
+    public static boolean saveShots(ShotTable t) { return BringUpStorage.write(SHOTS, t.toText()); }
+
+    private static boolean flag(Properties p, String key) { return Boolean.parseBoolean(p.getProperty(key)); }
+
+    private static double num(Properties p, String key, double fallback) {
+        try {
+            double v = Double.parseDouble(p.getProperty(key, ""));
+            return Double.isFinite(v) ? v : fallback;
+        } catch (NumberFormatException e) { return fallback; }
+    }
+}

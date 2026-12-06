@@ -30,6 +30,10 @@ public class MecanumTuner extends Procedure {
         Direction backLeftDirection = testMotor(Wheel.BACK_LEFT, "Back Left", backLeftName.get());
         Direction backRightDirection = testMotor(Wheel.BACK_RIGHT, "Back Right", backRightName.get());
 
+        // Team change: saved on the Control Hub for every OpMode.
+        org.firstinspires.ftc.teamcode.pedro.PedroSaved.saveWheels(frontLeftDirection == Direction.REVERSE,
+                backLeftDirection == Direction.REVERSE, frontRightDirection == Direction.REVERSE, backRightDirection == Direction.REVERSE);
+
         result("frontLeftName", frontLeftName.get());
         result("frontRightName", frontRightName.get());
         result("backLeftName", backLeftName.get());

@@ -2,6 +2,9 @@ package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.pedropathing.api.Paths;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -26,9 +29,16 @@ import org.firstinspires.ftc.teamcode.auto.SimpleAutoStorage;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
 import org.firstinspires.ftc.teamcode.match.MatchSetup;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
+import org.firstinspires.ftc.teamcode.pedro.PedroFactory;
+import org.firstinspires.ftc.teamcode.pedro.PedroSaved;
+import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.BasicDrive;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
+import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+import org.firstinspires.ftc.teamcode.setup.MatchOdometry;
+import org.firstinspires.ftc.teamcode.setup.MatchSettings;
+import org.firstinspires.ftc.teamcode.setup.MatchTurret;
 import org.firstinspires.ftc.teamcode.test.DashboardTunables;
 
 import java.util.ArrayList;
@@ -38,8 +48,9 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Simple Auto: an autonomous that needs only what is physically on the robot. No Pedro, no turret
- * gate, no sensors, no odometry. Drive legs are timed from speeds you measure.
+ * Simple Auto: leave the wall, shoot the preload, park. Pedro drives once its tuners have been run. Until then a
+ * tuned Pinpoint ("BIOBUZZ Tuning") holds heading and distance, and without one the legs are timed.
+ * The turret follows the HIVE tag once it has been calibrated. Turret on its centre mark before INIT.
  *
  * <p>Routes (pick with D-pad up/down in INIT, or ROUTE in the Dashboard):
  * 0 leave the zone, 1 shoot the preload then park, 2 preload + pickup + second shot + park.
@@ -78,7 +89,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     }
 
     // Route
-    private final DashboardTunables.Num route = num("ROUTE", 1, true);
+    private final DashboardTunables.Num route = num("ROUTE", 0, true);
     private final DashboardTunables.Flag blue = flag("BLUE_ALLIANCE", false, true);
     /**
      * Pit only, robot on blocks: lets the INIT wheel test spin the drive motors. Never saved, always
@@ -86,27 +97,27 @@ public final class BioBuzzSimpleAuto extends OpMode {
      */
     private final DashboardTunables.Flag pitWheelTest = flag("PIT_WHEEL_TEST", false, false);
     private final DashboardTunables.Num startDelay = num("START_DELAY_SEC", 0.0, true);
-    private final DashboardTunables.Num shots = num("SHOTS", 3, true);
+    private final DashboardTunables.Num shots = num("SHOTS", 1, true);
     // Drive
     private final DashboardTunables.Num drivePower = num("DRIVE_POWER", 0.40, true);
     private final DashboardTunables.Num ipsForward = num("IN_PER_SEC_FORWARD", 30.0, true);
     private final DashboardTunables.Num ipsStrafe = num("IN_PER_SEC_STRAFE", 24.0, true);
     private final DashboardTunables.Num slew = num("SLEW_PER_SEC", 3.0, true);
-    private final DashboardTunables.Num shotMoveFwd = num("SHOT_MOVE_FORWARD_IN", 0.0, true);
+    private final DashboardTunables.Num shotMoveFwd = num("SHOT_MOVE_FORWARD_IN", 24.0, true);
     private final DashboardTunables.Num shotMoveStrafe = num("SHOT_MOVE_STRAFE_IN", 0.0, true);
     private final DashboardTunables.Num pickupFwd = num("PICKUP_FORWARD_IN", 24.0, true);
     private final DashboardTunables.Num pickupStrafe = num("PICKUP_STRAFE_IN", 0.0, true);
     private final DashboardTunables.Num pickupSettle = num("PICKUP_SETTLE_SEC", 0.3, true);
-    private final DashboardTunables.Num parkFwd = num("PARK_FORWARD_IN", 30.0, true);
-    private final DashboardTunables.Num parkStrafe = num("PARK_STRAFE_IN", 0.0, true);
+    private final DashboardTunables.Num parkFwd = num("PARK_FORWARD_IN", 2.0, true);
+    private final DashboardTunables.Num parkStrafe = num("PARK_STRAFE_IN", 22.0, true);
     private final DashboardTunables.Flag revFL = flag("REVERSE_FRONT_LEFT", true, true);
     private final DashboardTunables.Flag revBL = flag("REVERSE_BACK_LEFT", true, true);
     private final DashboardTunables.Flag revFR = flag("REVERSE_FRONT_RIGHT", false, true);
     private final DashboardTunables.Flag revBR = flag("REVERSE_BACK_RIGHT", false, true);
     // Heading hold: keeps the robot pointed straight while a leg drives. OFF until you verify the IMU (guide step 2).
     private final DashboardTunables.Flag headingHold = flag("HEADING_HOLD", false, true);
-    private final DashboardTunables.Num headingKp = num("HEADING_KP", 0.02, true);
-    private final DashboardTunables.Num headingMax = num("HEADING_MAX", 0.20, true);
+    private final DashboardTunables.Num headingKp = num("HEADING_KP", 0.05, true);
+    private final DashboardTunables.Num headingMax = num("HEADING_MAX", 0.60, true);
     private final DashboardTunables.Num headingFaultDeg = num("HEADING_FAULT_DEG", 20.0, true);
     private final DashboardTunables.Flag headingReverse = flag("REVERSE_HEADING", false, true);
     // Control Hub mounting. Each is 0 UP, 1 DOWN, 2 FORWARD, 3 BACKWARD, 4 LEFT, 5 RIGHT.
@@ -117,7 +128,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private final DashboardTunables.Num measuredStrafe = num("MEASURED_STRAFE_IN", 0.0, false);
     private final DashboardTunables.Flag applyMeasured = flag("APPLY_MEASURED_SPEEDS", false, false);
     // Shooter (defaults come from the bench tuner's file; not saved here)
-    private final DashboardTunables.Flag openLoop = flag("OPEN_LOOP", true, true);
+    private final DashboardTunables.Flag openLoop = flag("OPEN_LOOP", false, true);
     private final DashboardTunables.Flag useEncoder = flag("USE_ENCODER_FOR_READY", true, true);
     private final DashboardTunables.Num shotPower = num("SHOT_POWER", 0.30, false);
     private final DashboardTunables.Num shotRpm = num("SHOT_RPM", 3000, false);
@@ -162,6 +173,18 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private HeadingHold hold;
     private double lastHeadingDeg = Double.NaN;
     private double lastHoldYaw;
+    private boolean holdOnPinpoint;
+    /** Null until Pedro has been tuned. */
+    private Follower follower;
+    private String pedroStatus = "";
+    private SimpleAutoPlan.Step following;
+    private double followStart, targetX, targetY;
+    private MatchSettings match;
+    private MatchOdometry odometry;
+    private MatchTurret turret;
+    private ShotTable shotTable;
+    /** Last distance to the tag, inches; NaN until one is seen. */
+    private double tagRange = Double.NaN;
     private final List<String> hardwareProblems = new ArrayList<String>();
 
     // ---------------------------------------------------------------- run state
@@ -186,7 +209,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private double lastPidfSig = Double.NaN;
     private DcMotor.RunMode flywheelMode;
     private double lastFlywheelSetpoint = Double.NaN;
-    private boolean prevUp, prevDown, prevOptions;
+    private boolean prevUp, prevDown, prevOptions, prevLeft, prevRight, prevFwd, prevBack;
     private double lastDt = 0.02;
     private double finishedAt = Double.NaN;
     /** B selects RED in INIT; if it is still held at START it must be released before it can e-stop. */
@@ -233,84 +256,83 @@ public final class BioBuzzSimpleAuto extends OpMode {
             flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
             flywheel.setPower(0);
             flywheelMode = DcMotor.RunMode.RUN_WITHOUT_ENCODER;
-            if (!flywheel.hasSecond()) hardwareProblems.add("flywheel: " + flywheel.status());
         } catch (Exception e) {
             hardwareProblems.add("flywheel not found");
         }
         intake = motor("intake");
         transfer = motor("transfer");
-        feeder = crServo("feeder");
+        try { feeder = hardwareMap.get(CRServo.class, "feeder"); feeder.setPower(0); } catch (RuntimeException none) { feeder = null; }
+        match = MatchSettings.load();
+        shotTable = MatchSettings.shots();
+        turret = new MatchTurret(hardwareMap, match, hardwareProblems);
+        odometry = new MatchOdometry(hardwareMap, match, hardwareProblems, false);
         hood = servo("hood");
         compression = servo("compression");
         try { battery = hardwareMap.voltageSensor.iterator().next(); } catch (RuntimeException ignored) { }
         try { imu = hardwareMap.get(IMU.class, "imu"); } catch (Exception e) { imu = null; imuStatus = "no device named \"imu\""; }
         applyImuOrientation();
 
+        // Last, so Pedro's Pinpoint and motor settings are the ones that stay.
+        pedroStatus = PedroSaved.missing();
+        if (pedroStatus.isEmpty()) {
+            try { follower = PedroFactory.createSaved(hardwareMap); }
+            catch (RuntimeException e) { follower = null; pedroStatus = e.getMessage(); }
+        }
         dashStatus = dash.register();
         loopTimer.reset();
-        multi.addLine("BIOBUZZ Simple Auto ready. Pick alliance (X blue / B red) and route (D-pad up/down).");
+        multi.addLine("BIOBUZZ Simple Auto ready. Pick alliance (Square blue / Circle red) and route (D-pad up/down).");
         multi.update();
     }
 
     @Override
     public void init_loop() {
-        // Alliance and route from the gamepad. Held LB is the wheel test, so the buttons do not double up.
+        // Simple controls on gamepad 1. Held L1 is the pit wheel test (only when PIT_WHEEL_TEST is on).
         boolean lb = gamepad1.left_bumper && pitWheelTest.v();
         if (!lb) {
             if (gamepad1.x) blue.local(true);
             if (gamepad1.b) blue.local(false);
+            if (press(0, gamepad1.a)) route.local(Math.round(route.v()) == 0 ? 1 : 0);              // Cross: shoot preload yes/no
+            if (press(1, gamepad1.dpad_up)) parkFwd.local(parkFwd.v() + 1);
+            if (press(2, gamepad1.dpad_down)) parkFwd.local(Math.max(0, parkFwd.v() - 1));
+            double side = blue.v() ? -1 : 1;   // stored as the Red number; Blue mirrors it
+            if (press(3, gamepad1.dpad_right)) parkStrafe.local(parkStrafe.v() + side);
+            if (press(4, gamepad1.dpad_left)) parkStrafe.local(parkStrafe.v() - side);
+            if (press(5, gamepad1.y)) parkStrafe.local(0);                                         // Triangle: no sideways move
         }
-        // Carry the pick into TeleOp (same buttons there: X blue, B red).
-        MatchSetup.setAlliance(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);
-        boolean up = gamepad1.dpad_up, down = gamepad1.dpad_down;
-        if (up && !prevUp) route.local(Math.min(2, Math.round(route.v()) + 1));
-        if (down && !prevDown) route.local(Math.max(0, Math.round(route.v()) - 1));
-        prevUp = up;
-        prevDown = down;
+        MatchSetup.setAlliance(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);   // carries into TeleOp
         handleSave();
 
-        applyDriveDirections();
+        if (follower == null) {
+            applyDriveDirections();
+            wheelTest();
+        }
         applyImuOrientation();
-        wheelTest();
+        odometry.update(getRuntime());
 
         SimpleAutoPlan.Config cfg = planConfig();
-        SimpleAutoRunner.Params params = runnerParams();
         List<String> problems = SimpleAutoPlan.validate(cfg);
+        double strafeNow = parkStrafe.v() * (blue.v() ? -1 : 1);
+        boolean shoot = Math.round(route.v()) != 0;
 
-        multi.addLine("=== INIT: choose, check, then press START ===");
-        multi.addData("Alliance (X blue / B red)", blue.v() ? "BLUE" : "RED");
-        multi.addData("Route (D-pad up/down)", routeName((int) Math.round(route.v())));
-        multi.addData("Start delay / shots", "%.1f s / %d", startDelay.v(), (int) Math.round(shots.v()));
-        if (!problems.isEmpty()) {
-            for (String p : problems) multi.addData("PROBLEM", p);
-            multi.addLine("Fix the problem(s) above in the Dashboard. START will not move the robot until the plan is valid.");
-        } else {
-            List<SimpleAutoPlan.Step> steps = SimpleAutoPlan.build(cfg);
-            for (SimpleAutoPlan.Step s : steps) multi.addData(stepIcon(s), describe(s));
-            double best = SimpleAutoPlan.bestCaseSeconds(steps, params);
-            double worst = SimpleAutoPlan.worstCaseSeconds(steps, params);
-            multi.addData("Plan time best / worst", "%.1f s / %.1f s (limit 30)", best, worst);
-            if (worst > params.parkByElapsedSec) {
-                multi.addData("WARNING", "worst case passes the park-by time (%.1f s). If shots time out, the second shot or pickup may be dropped.", params.parkByElapsedSec);
-            }
-        }
+        multi.addLine("=== BIOBUZZ AUTO: set up, then press START ===");
+        multi.addData("Alliance", "%s   (Square blue, Circle red)", blue.v() ? "BLUE" : "RED");
+        multi.addData("Shoot preload", "%s   (Cross)", shoot ? "YES, then park" : "NO, just leave + park");
+        multi.addData("1. Forward", "%.0f in   (D-pad up/down)", parkFwd.v());
+        multi.addData("2. Sideways", "%s   (D-pad left/right, Triangle = 0)",
+                strafeNow == 0 ? "none" : String.format(Locale.US, "%.0f in %s", Math.abs(strafeNow), strafeNow > 0 ? "RIGHT" : "LEFT"));
+        multi.addData("Save", "Options   (%s)", saveStatus.isEmpty() ? "not saved: these numbers reset if the app restarts" : saveStatus);
+        multi.addLine(follower != null || odometry.usable() ? "Distance: measured by Pinpoint (accurate)"
+                : "Distance: TIMED, NOT ACCURATE. Fix: BIOBUZZ Tuning page 2 (push forward, push left).");
+        for (String p : problems) multi.addData("PROBLEM", p);
         for (String h : hardwareProblems) multi.addData("HARDWARE", h);
-        multi.addData("Flywheel mode", openLoop.v()
-                ? String.format(Locale.US, "OPEN LOOP power %.2f (ready: %s)", shotPower.v(), useEncoder.v() ? "encoder plateau" : "fixed timer")
-                : String.format(Locale.US, "VELOCITY %.0f rpm, PIDF %.2f/%.2f/%.2f/%.2f", shotRpm.v(), kP.v(), kI.v(), kD.v(), kF.v()));
-        multi.addData("Hood / compression", "%.2f / %.2f (from the Bench Tuner's SAVED values: change them there and press Options)", hoodPos.v(), compressionPos.v());
-        multi.addData("Heading hold", headingHold.v() ? "ON" : "off (verify the IMU, then tick HEADING_HOLD)");
-        multi.addData("IMU", imuStatus + (imu != null && Double.isFinite(readHeading()) ? String.format(Locale.US, " | yaw %.1f deg (turn the robot counterclockwise by hand: it must INCREASE)", lastHeadingDeg) : ""));
-        multi.addLine(pitWheelTest.v()
-                ? ">> PIT WHEEL TEST ON (robot on blocks!): hold LB + X=FL Y=FR A=BL B=BR, or RB=all forward, RT=strafe right. Turn PIT_WHEEL_TEST off before a match."
-                : "Nothing moves in INIT. (Wheel test: Dashboard PIT_WHEEL_TEST, pit only.)");
-        multi.addLine("OPTIONS saves auto tuning to the Control Hub.");
-        multi.addData("Saved values", storageStatus.isEmpty() ? "none loaded (code defaults)" : storageStatus);
-        if (!saveStatus.isEmpty()) multi.addData("Last save", saveStatus);
-        multi.addData("Dashboard", dashStatus + " | " + dash.editSummary());
+        multi.addLine("Robot square against the wall, turret straight, 4 pollen touching it.");
+        if (pitWheelTest.v()) multi.addLine(">> PIT WHEEL TEST ON (robot on blocks!): hold L1 + Square/Triangle/Cross/Circle. Turn it off before a match.");
         dash.pushIfDirty();
         multi.update();
     }
+
+    private final boolean[] held = new boolean[8];
+    private boolean press(int i, boolean now) { boolean p = now && !held[i]; held[i] = now; return p; }
 
     @Override
     public void start() {
@@ -332,7 +354,30 @@ public final class BioBuzzSimpleAuto extends OpMode {
         }
         detector = new FlywheelReadyDetector(detectorConfig());
         hold = null;
-        if (headingHold.v()) {
+        turret.start();
+        if (follower != null) {
+            follower.setPose(Pose.zero());
+            follower.update();
+            odometry.autoStartedAtZero();
+        } else {
+            odometry.update(getRuntime());
+            odometry.autoStarted();
+        }
+        holdOnPinpoint = follower == null && Double.isFinite(odometry.headingDeg());
+        startAlong = odometry.alongIn();
+        startRight = odometry.rightIn();
+        targetForward = 0; targetRight = 0;
+        for (SimpleAutoPlan.Step st : runPlan) if (st.kind == SimpleAutoPlan.Kind.DRIVE) { targetForward += st.y * st.inches; targetRight += st.x * st.inches; }
+        settleSec = 0; settleGood = 0; settleDone = false;
+        if (follower != null) {
+            hold = null;   // Pedro holds the heading
+        } else if (holdOnPinpoint) {
+            HeadingHold.Config hc = new HeadingHold.Config();
+            hc.kP = headingKp.v();
+            hc.maxCorrection = headingMax.v();
+            hc.faultDeg = headingFaultDeg.v();
+            try { hold = new HeadingHold(hc); hold.setTarget(0); } catch (RuntimeException bad) { hold = null; }
+        } else if (headingHold.v()) {
             if (imu == null || imuStatus.startsWith("ERROR") || imuStatus.startsWith("no device")) {
                 imuStatus = "HEADING HOLD REQUESTED BUT IMU UNUSABLE: driving without it";
             } else {
@@ -352,7 +397,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
             }
         }
         enableServos();   // sends hood/compression positions, then powers the servos (no jump to end of travel)
-        applyDriveDirections();
+        if (follower == null) applyDriveDirections();
         applyMechanismDirections();
         loopTimer.reset();
     }
@@ -368,16 +413,34 @@ public final class BioBuzzSimpleAuto extends OpMode {
         if (gamepad1.b && !bMustRelease) estop = true;
         if (configError != null || runner == null || estop || finished) {
             stopAll();
+            if (turret != null && finished && !estop) turret.center(Math.max(0.001, dt));
+            else if (turret != null) turret.hold();
             if (!estop && finished) handleCalibration();
             showRunTelemetry();
             return;
         }
 
+        odometry.update(getRuntime());
+        turret.look(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);
+        if (Double.isFinite(turret.rangeIn)) tagRange = turret.rangeIn;
+        turret.center(Math.max(0.001, dt));   // turret stays straight: the ramp only feeds the shooter there
+        double[] shot = shotTable.at(BallType.POLLEN, tagRange);
+        if (shot != null && Math.abs(shot[0] - shotRpm.v()) > 5) shotRpm.local(shot[0]);
+        if (shot != null && Math.abs(shot[1] - hoodPos.v()) > 0.002) hoodPos.local(shot[1]);
+
         double rpm = readRpm();
         detector.update(dt, rpm, lastCommand.flywheelOn);
-        SimpleAutoRunner.Command cmd = runner.update(dt, detector.ready());
+        // Velocity mode: the target can change with the distance, so compare with it directly.
+        boolean atSpeed = openLoop.v() ? detector.ready() : Math.abs(Math.abs(rpm) - shotRpm.v()) <= 0.04 * shotRpm.v();
+        if (follower != null) {
+            boolean done = following != null && getRuntime() - followStart > 0.2 && (follower.holding() || !follower.isBusy());
+            runner.followed(done);
+        }
+        runner.measured(odometry.usable() ? odometry.alongIn() : Double.NaN, odometry.usable() ? odometry.rightIn() : Double.NaN);
+        SimpleAutoRunner.Command cmd = runner.update(dt, atSpeed);
         lastCommand = cmd;
 
+        if (cmd.done && settleToTarget(dt)) return;
         if (cmd.done) {
             finished = true;
             finishedAt = runner.elapsed();
@@ -389,9 +452,11 @@ public final class BioBuzzSimpleAuto extends OpMode {
         applyServoPositions();
         lastHoldYaw = 0;
         if (hold != null && (cmd.x != 0 || cmd.y != 0)) {
-            lastHoldYaw = hold.correction(readHeading());
+            lastHoldYaw = hold.correction(holdOnPinpoint ? odometry.headingDeg() : readHeading());
         }
-        applyDrive(cmd, lastHoldYaw);
+        if (follower != null) followLeg(cmd.leg);
+        else if (cmd.x == 0 && cmd.y == 0 && cmd.yaw == 0 && holdOnPinpoint && hold != null && !hold.faulted()) straighten();
+        else applyDrive(cmd, lastHoldYaw);
         applyFlywheel(cmd.flywheelOn);
         applyMechanisms(cmd);
 
@@ -405,6 +470,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     @Override
     public void stop() {
         stopAll();
+        if (turret != null) turret.stop();
         dash.unregister();
     }
 
@@ -476,7 +542,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
     private void handleSave() {
         boolean options = gamepad1.options;
         if (options && !prevOptions) {
-            Map<String, String> out = new LinkedHashMap<String, String>();
+            Map<String, String> out = SimpleAutoStorage.load();
             for (Map.Entry<String, DashboardTunables.Num> e : persistNums.entrySet()) out.put(e.getKey(), Double.toString(e.getValue().v()));
             for (Map.Entry<String, DashboardTunables.Flag> e : persistFlags.entrySet()) out.put(e.getKey(), Boolean.toString(e.getValue().v()));
             saveStatus = SimpleAutoStorage.save(out) ? "SAVED " + out.size() + " values" : "SAVE FAILED (see logcat)";
@@ -512,17 +578,6 @@ public final class BioBuzzSimpleAuto extends OpMode {
         }
     }
 
-    private CRServo crServo(String name) {
-        try {
-            CRServo s = hardwareMap.get(CRServo.class, name);
-            s.setPower(0);
-            return s;
-        } catch (Exception e) {
-            hardwareProblems.add("continuous servo \"" + name + "\" not found (configure it as a Continuous Rotation Servo)");
-            return null;
-        }
-    }
-
     private Servo servo(String name) {
         try {
             Servo s = hardwareMap.get(Servo.class, name);
@@ -542,6 +597,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
      * last/default position (the hood slammed to the end of travel, then dropped back).
      */
     private void enableServos() {
+        if (!match.servosDone) return;   // never tuned: the saved numbers are guesses that could jam the hood
         servosEnabled = true;
         applyServoPositions();
         if (hood instanceof PwmControl) ((PwmControl) hood).setPwmEnable();
@@ -639,6 +695,51 @@ public final class BioBuzzSimpleAuto extends OpMode {
         return lastRpm;
     }
 
+    private double startAlong, startRight, targetForward, targetRight, settleSec, settleGood;
+    private boolean settleDone;
+    private String settleStatus = "";
+
+    /**
+     * The legs are done: nudge the robot onto the exact planned spot (and heading) with the Pinpoint, so
+     * sliding or drift does not matter. Returns true while it is still correcting.
+     */
+    private boolean settleToTarget(double dt) {
+        if (settleDone || follower != null || !odometry.usable() || runner.elapsed() > 29.0) { settleDone = true; return false; }
+        double eF = targetForward - (odometry.alongIn() - startAlong);
+        double eR = targetRight - (odometry.rightIn() - startRight);
+        double eH = -odometry.headingDeg();
+        eH -= 360 * Math.round(eH / 360);
+        if (!Double.isFinite(eF + eR + eH)) { settleDone = true; return false; }
+        settleSec += dt;
+        boolean close = Math.abs(eF) < 0.4 && Math.abs(eR) < 0.4 && Math.abs(eH) < 2;
+        settleGood = close ? settleGood + dt : 0;
+        settleStatus = String.format(Locale.US, "off by %.1f in forward, %.1f in right, %.1f deg", eF, eR, -eH);
+        if (settleGood > 0.25 || settleSec > 3.0) { settleDone = true; stopDrive(); return false; }
+        double y = push(eF), x = push(eR);
+        double yaw = Math.abs(eH) < 1 ? 0 : Math.signum(eH) * Math.max(0.10, Math.min(0.25, 0.02 * Math.abs(eH)));
+        double[] p = BasicDrive.powers(x, y, yaw, 1);
+        for (int i = 0; i < 4; i++) if (drive[i] != null && p != null) drive[i].setPower(p[i]);
+        multi.addData("FINAL CORRECTION", settleStatus);
+        multi.update();
+        return true;
+    }
+
+    /** Power for an error in inches: enough to move, gentle near the mark. */
+    private static double push(double errIn) {
+        if (Math.abs(errIn) < 0.3) return 0;
+        return Math.signum(errIn) * Math.max(0.13, Math.min(0.30, 0.05 * Math.abs(errIn)));
+    }
+
+    /** Stopped between legs or at the end: turn in place back to the start heading if it twisted. */
+    private void straighten() {
+        double err = -odometry.headingDeg();
+        err -= 360 * Math.round(err / 360);
+        if (!Double.isFinite(err) || Math.abs(err) < 1.5 || Math.abs(err) > 30) { stopDrive(); return; }
+        double yaw = Math.signum(err) * Math.max(0.12, Math.min(0.30, 0.02 * Math.abs(err)));   // + = turn left
+        double[] p = BasicDrive.powers(0, 0, yaw, 1);
+        for (int i = 0; i < 4; i++) if (drive[i] != null && p != null) drive[i].setPower(p[i]);
+    }
+
     private void applyDrive(SimpleAutoRunner.Command cmd, double holdYaw) {
         double cap = Math.max(0.0, Math.min(1.0, drivePower.v()));
         double yaw = Math.max(-1.0, Math.min(1.0, cmd.yaw + holdYaw));
@@ -697,13 +798,27 @@ public final class BioBuzzSimpleAuto extends OpMode {
     }
 
     private void applyMechanisms(SimpleAutoRunner.Command cmd) {
-        if (intake != null) intake.setPower(cmd.intake ? clamp(intakePower.v()) : 0);
+        if (intake != null) intake.setPower(cmd.intake || cmd.feed ? clamp(intakePower.v()) : 0);
         double feed = cmd.feed ? 1.0 : 0.0;
         if (transfer != null) transfer.setPower(feed * clamp(transferPower.v()));
         if (feeder != null) feeder.setPower(feed * clamp(feederPower.v()));
     }
 
+    /** Starts a Pedro line for each new leg; between legs Pedro holds the robot where the last one ended. */
+    private void followLeg(SimpleAutoPlan.Step leg) {
+        if (leg != null && leg != following) {
+            targetX += leg.y * leg.inches;   // Pedro: x forward, y left
+            targetY -= leg.x * leg.inches;
+            Pose from = follower.pose();
+            follower.follow(Paths.line(new Pose(from.x(), from.y(), 0), new Pose(targetX, targetY, 0)).constant(0));
+            followStart = getRuntime();
+        }
+        following = leg;
+        follower.update();
+    }
+
     private void stopDrive() {
+        if (follower != null) { try { follower.stop(); follower.update(); } catch (RuntimeException ignored) { } }
         for (DcMotor m : drive) if (m != null) { try { m.setPower(0); } catch (RuntimeException ignored) { } }
     }
 
@@ -722,6 +837,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
 
     // ================================================================ telemetry
     private void showRunTelemetry() {
+        if (!settleStatus.isEmpty()) multi.addData("Final spot", settleStatus);
         multi.addLine("=== BIOBUZZ SIMPLE AUTO ===");
         if (configError != null) {
             multi.addData("NOT RUNNING", configError);
@@ -730,7 +846,7 @@ public final class BioBuzzSimpleAuto extends OpMode {
             multi.update();
             return;
         }
-        if (estop) multi.addData("STATE", "E-STOPPED (B). Everything is off.");
+        if (estop) multi.addData("STATE", "E-STOPPED (Circle). Everything is off.");
         else if (finished) multi.addData("STATE", "FINISHED at " + String.format(Locale.US, "%.1f s", finishedAt));
         else multi.addData("STATE", "RUNNING");
         if (runner != null) {

@@ -9,6 +9,8 @@ import com.pedropathing.tuning.autotune.TuningOpMode;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
+import org.firstinspires.ftc.teamcode.pedro.PedroSaved;
+
 import java.util.*;
 
 public class PinpointTuner extends Procedure {
@@ -38,9 +40,15 @@ public class PinpointTuner extends Procedure {
         }
 
         boolean forwardPodReversed = runOpMode(new PinpointForwardDirection(pinpointName.get(), podType.get(), customPodScalar));
+        if (PinpointForwardDirection.sideways)
+            abort("Pushing forward moved the sideways pod. Swap the two pod plugs on the Pinpoint (forward pod in X), then run this again.");
         boolean strafePodReversed = runOpMode(new PinpointStrafeDirection(pinpointName.get(), podType.get(), customPodScalar));
 
         List<Double> offsets = runOpMode(new PinpointOffsets(pinpointName.get(), podType.get(), customPodScalar, forwardPodReversed, strafePodReversed));
+
+        // Team change: saved on the Control Hub, so the Java tab does not need to be pasted.
+        if (!customPodScalar.isPresent())
+            PedroSaved.savePinpoint(forwardPodReversed, strafePodReversed, offsets.get(0), offsets.get(1), podType.get() == PodType.SWING_ARM);
 
         result("name", pinpointName.get());
 
@@ -107,6 +115,8 @@ class PinpointCustomPodScalar extends TuningOpMode<Double> {
 }
 
 class PinpointForwardDirection extends TuningOpMode<Boolean> {
+    /** True if the last forward push was seen by the sideways pod: the plugs are swapped. */
+    static boolean sideways;
     String name;
     PinpointTuner.PodType podType;
     OptionalDouble customPodScalar;
@@ -150,6 +160,7 @@ class PinpointForwardDirection extends TuningOpMode<Boolean> {
             localizer.update();
             if (!isStopRequested()) {
                 x = localizer.pose().x();
+                sideways = Math.abs(localizer.pose().y()) > Math.abs(x);
             }
         }
 

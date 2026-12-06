@@ -41,6 +41,8 @@ public final class BallColorClassifier {
         double dist(Sample s) { return Math.hypot(s.cr() - cr, s.cg() - cg); }
     }
 
+    /** A ball must read at least this much closer than the empty path. */
+    public static final double CLEAR_MM = 5;
     /** Minimum chroma spread so one perfectly repeatable teach sample does not make the class razor thin. */
     public static final double MIN_SPREAD = 0.015;
     /** The nearest class must be this much closer than the nearest class of the other type. */
@@ -80,13 +82,34 @@ public final class BallColorClassifier {
             return i < 0 ? 0 : samples.get(i).size();
         }
 
+        /** Typical (median) empty distance, NaN before any empty reading. One odd reading does not move it. */
+        public double emptyMm() {
+            if (empty.isEmpty()) return Double.NaN;
+            List<Double> sorted = new ArrayList<Double>(empty);
+            Collections.sort(sorted);
+            return sorted.get(sorted.size() / 2);
+        }
+
+        /** False when this reading looks like no ball was there. Such samples are ignored. */
+        public boolean looksLikeBall(Sample s) {
+            return s != null && s.distanceMm < emptyMm() - CLEAR_MM;
+        }
+
         public BallColorClassifier build() {
+            if (empty.isEmpty()) throw new IllegalStateException("Record the empty reading first");
             List<ColorClass> out = new ArrayList<ColorClass>();
             double farthestBall = 0;
             boolean pollen = false, nectar = false;
             for (int i = 0; i < names.size(); i++) {
-                List<Sample> list = samples.get(i);
-                if (list.size() < 2) throw new IllegalStateException("Teach at least 2 samples of " + names.get(i));
+                List<Sample> list = new ArrayList<Sample>();
+                double nearest = Double.POSITIVE_INFINITY;
+                for (Sample s : samples.get(i)) {
+                    if (looksLikeBall(s)) list.add(s);
+                    nearest = Math.min(nearest, s.distanceMm);
+                }
+                if (list.isEmpty()) throw new IllegalStateException(String.format(Locale.US,
+                        "Empty reads %.0f mm and %s reads %.0f mm: not clearly different. Hold the ball closer to the sensor.", emptyMm(), names.get(i), nearest));
+                if (list.size() < 2) throw new IllegalStateException("Teach at least 2 good samples of " + names.get(i));
                 double sr = 0, sg = 0;
                 for (Sample s : list) { sr += s.cr(); sg += s.cg(); }
                 sr /= list.size(); sg /= list.size();
@@ -100,11 +123,6 @@ public final class BallColorClassifier {
                 if (types.get(i) == BallType.POLLEN) pollen = true; else nectar = true;
             }
             if (!pollen || !nectar) throw new IllegalStateException("Teach both pollen and nectar");
-            if (empty.isEmpty()) throw new IllegalStateException("Record the empty reading first");
-            double emptyMin = Double.POSITIVE_INFINITY;
-            for (double d : empty) emptyMin = Math.min(emptyMin, d);
-            if (!(emptyMin > farthestBall + 5)) throw new IllegalStateException(String.format(Locale.US,
-                    "Empty reading %.0f mm is not clearly farther than the balls (%.0f mm). Check the sensor faces the hole.", emptyMin, farthestBall));
             for (int a = 0; a < out.size(); a++) for (int b = 0; b < out.size(); b++) {
                 ColorClass x = out.get(a), y = out.get(b);
                 if (x.type == y.type) continue;
@@ -112,7 +130,7 @@ public final class BallColorClassifier {
                 if (gap < 2 * (x.spread + y.spread)) throw new IllegalStateException(String.format(Locale.US,
                         "%s and %s look too alike to the sensor (gap %.3f). Re-teach closer to the sensor or in steadier light.", x.name, y.name, gap));
             }
-            return new BallColorClassifier(out, (emptyMin + farthestBall) / 2);
+            return new BallColorClassifier(out, (emptyMm() + farthestBall) / 2);
         }
     }
 
