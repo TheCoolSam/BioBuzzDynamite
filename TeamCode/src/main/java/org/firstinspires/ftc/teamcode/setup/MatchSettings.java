@@ -82,7 +82,9 @@ public final class MatchSettings {
                 + "\nleadScale=" + leadScale + "\npodsSwapped=" + podsSwapped + "\nxReversed=" + xReversed
                 + "\nyReversed=" + yReversed + "\nflywheelReversed=" + flywheelReversed + "\nturretDone=" + turretDone
                 + "\npodX=" + podX + "\npodY=" + podY
-                + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone + "\n");
+                + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone
+                + "\ncameraYawOffsetDeg=" + cameraYawOffsetDeg + "\ncameraPitchDeg=" + cameraPitchDeg + "\ncameraForwardIn=" + cameraForwardIn
+                + "\nintakePower=" + intakePower + "\ntransferPower=" + transferPower + "\ntransferStallAmps=" + transferStallAmps + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";
