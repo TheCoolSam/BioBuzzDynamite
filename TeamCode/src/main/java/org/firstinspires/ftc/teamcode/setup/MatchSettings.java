@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.setup;
 
+import org.firstinspires.ftc.teamcode.turret.TurretSetup;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveCalibration;
+
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
@@ -40,6 +43,15 @@ public final class MatchSettings {
     public double intakePower = 1, transferPower = 1;
     /** Transfer stall current, amps, measured in "Mechanism Test"; NaN = not measured (current jam check off). */
     public double transferStallAmps = Double.NaN;
+    /**
+     * Moving shots (MovingShot): average ball speed over the flight (NaN = not calibrated: stop to shoot), feeder-to-release
+     * delay, muzzle distance in front of the turret pivot, and the fastest robot speed at which moving shots were VALIDATED.
+     */
+    public double ballSpeedInPerSec = Double.NaN, releaseDelaySec = 0, muzzleForwardIn = 0, maxMovingShotInPerSec = 15;
+    /** Allowed sideways aim error at the opening, inches (half the opening minus half a ball, measured). */
+    public double aimToleranceIn = 3.0;
+    /** Hood servo: seconds for a full 0..1 move (estimate until measured). */
+    public double hoodFullMoveSec = 0.6;
     /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
     public boolean turretDone, servosDone, odometryDone;
 
@@ -70,6 +82,12 @@ public final class MatchSettings {
         s.intakePower = Math.max(0, Math.min(1, num(p, "intakePower", 1)));
         s.transferPower = Math.max(0, Math.min(1, num(p, "transferPower", 1)));
         s.transferStallAmps = num(p, "transferStallAmps", Double.NaN);
+        s.ballSpeedInPerSec = num(p, "ballSpeedInPerSec", Double.NaN);
+        s.releaseDelaySec = num(p, "releaseDelaySec", 0);
+        s.muzzleForwardIn = num(p, "muzzleForwardIn", 0);
+        s.maxMovingShotInPerSec = num(p, "maxMovingShotInPerSec", 15);
+        s.aimToleranceIn = num(p, "aimToleranceIn", 3.0);
+        s.hoodFullMoveSec = num(p, "hoodFullMoveSec", 0.6);
         s.turretDone = flag(p, "turretDone");
         s.servosDone = flag(p, "servosDone");
         s.odometryDone = flag(p, "odometryDone");
@@ -84,7 +102,9 @@ public final class MatchSettings {
                 + "\npodX=" + podX + "\npodY=" + podY
                 + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone
                 + "\ncameraYawOffsetDeg=" + cameraYawOffsetDeg + "\ncameraPitchDeg=" + cameraPitchDeg + "\ncameraForwardIn=" + cameraForwardIn
-                + "\nintakePower=" + intakePower + "\ntransferPower=" + transferPower + "\ntransferStallAmps=" + transferStallAmps + "\n");
+                + "\nintakePower=" + intakePower + "\ntransferPower=" + transferPower + "\ntransferStallAmps=" + transferStallAmps
+                + "\nballSpeedInPerSec=" + ballSpeedInPerSec + "\nreleaseDelaySec=" + releaseDelaySec + "\nmuzzleForwardIn=" + muzzleForwardIn
+                + "\nmaxMovingShotInPerSec=" + maxMovingShotInPerSec + "\naimToleranceIn=" + aimToleranceIn + "\nhoodFullMoveSec=" + hoodFullMoveSec + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";
@@ -107,6 +127,10 @@ public final class MatchSettings {
         legacy.verified = false;
         return legacy;
     }
+
+    public static TurretSetup turretSetup() { return TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE)); }
+
+    public static HiveCalibration hive() { return HiveCalibration.fromText(BringUpStorage.read(HiveCalibration.FILE)); }
 
     public static ShotTable shots() { return ShotTable.fromText(BringUpStorage.read(SHOTS)); }
 

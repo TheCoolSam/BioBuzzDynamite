@@ -1,0 +1,355 @@
+package org.firstinspires.ftc.teamcode.setup;
+
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.robotcore.hardware.AnalogInput;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PwmControl;
+import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.teamcode.match.AllianceColor;
+import org.firstinspires.ftc.teamcode.turret.CrTurretController;
+import org.firstinspires.ftc.teamcode.turret.PositionalTurretController;
+import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
+import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
+import org.firstinspires.ftc.teamcode.turret.TurretFeedbackCalibration;
+import org.firstinspires.ftc.teamcode.turret.TurretSetup;
+import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
+import org.firstinspires.ftc.teamcode.turret.feedback.AxonMultiTurnFeedback;
+import org.firstinspires.ftc.teamcode.turret.feedback.FeedbackCrossCheck;
+import org.firstinspires.ftc.teamcode.turret.feedback.TurretMeasurement;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveCalibration;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting;
+import org.firstinspires.ftc.teamcode.vision.hive.PoseHistory;
+import org.firstinspires.ftc.teamcode.vision.hive.TagObservation;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * The turret, its feedback, the Limelight and HIVE targeting, as ONE owner, shared by BIOBUZZ Match and both autos.
+ * Nothing else commands the turret servo in those OpModes.
+ *
+ * <p>Backend (Setup 4, {@link TurretSetup}): positional Axon (today, about +-70 deg), Axon CR + 4th wire, or Axon CR +
+ * AndyMark am-5200. Chosen once at INIT from the saved setup; never switched during a match.
+ *
+ * <p>Without a trusted turret angle:
+ * <ul>
+ *   <li>Positional servo without feedback (today): the turret is commanded straight and the code treats its angle as
+ *       0; the CHASSIS does the aiming (assist), only while the driver holds shoot and is not turning.</li>
+ *   <li>CR backends with bad/unreferenced feedback: the turret is STOPPED (PWM off), never sent "back to centre",
+ *       automatic shooting is blocked and chassis assist is cleared until it is re-referenced or recovers.</li>
+ * </ul>
+ */
+public final class TurretSystem {
+    public static final PwmControl.PwmRange AXON = new PwmControl.PwmRange(500, 2500, 20000);
+
+    public enum Mode { AUTO, MANUAL, HOLD_CENTER }
+
+    public static final class Request {
+        public double nowSec, dt = 0.02;
+        public AllianceColor alliance = AllianceColor.UNKNOWN;
+        public Mode mode = Mode.AUTO;
+        /** MANUAL: deg/s, + left. */
+        public double manualDegPerSec;
+        /** Moving-shot lead and driver trim, deg, + left. */
+        public double leadLeftDeg;
+        public double robotX = Double.NaN, robotY = Double.NaN, headingDeg = Double.NaN;
+        public boolean localized;
+        /** The driver is turning the chassis (assist must stay off). */
+        public boolean driverTurning;
+        /** The driver allows the chassis to help (holding shoot). */
+        public boolean assistAllowed;
+        /** Allowed lateral aim error at the opening, inches. */
+        public double aimToleranceIn = 3.0;
+    }
+
+    public static final class Aim {
+        public TurretMeasurement measurement;
+        public HiveTargeting.Result target = new HiveTargeting.Result();
+        /** Turret angle used for aiming (measured, or 0 for a turret held straight); NaN = unknown. */
+        public double turretDeg = Double.NaN, turretVelDegPerSec;
+        /** Where the target is, turret degrees (+ left), with lead; NaN = none. */
+        public double wantDeg = Double.NaN;
+        public double errorDeg = Double.NaN, toleranceDeg = Double.NaN;
+        public boolean aimOk;
+        public String aimWhy = "no target";
+        /** Chassis turn wanted, deg/s, + left (0 = none). Only non-zero while assist is allowed. */
+        public double chassisDegPerSec;
+        public String status = "";
+    }
+
+    private final TurretSetup setup;
+    private final List<String> missing;
+    private Servo servo;
+    private CRServo cr;
+    private Limelight3A camera;
+    private AnalogInput axonIn, encIn;
+    private DcMotorEx quad;
+    private AxonMultiTurnFeedback axon;
+    private AbsoluteEncoderFeedback encoder;
+    private FeedbackCrossCheck crossCheck;
+    private CrTurretController crControl;
+    private PositionalTurretFeedback posFeedback;
+    private PositionalTurretController posControl;
+    private TurretFeedbackCalibration posCal;
+    private TurretAimSolver solver;
+    private final HiveTargeting targeting;
+    private final PoseHistory history = new PoseHistory(80);
+    private TurretMeasurement measurement = TurretMeasurement.invalid(TurretMeasurement.Source.NONE, 0, false, "not read");
+    private boolean stopped, pwmOn;
+    private String setupProblem = "";
+    private double lastQuadCounts = Double.NaN;
+
+    public TurretSystem(HardwareMap map, TurretSetup setup, HiveCalibration hive, List<String> missing) {
+        this.setup = setup;
+        this.missing = missing;
+        targeting = new HiveTargeting(new HiveTargeting.Config(), hive);
+        if (!setup.usable()) setupProblem = setup.problems().get(0);
+        try { camera = map.get(Limelight3A.class, "limelight"); camera.pipelineSwitch(0); camera.start(); }
+        catch (RuntimeException e) { camera = null; missing.add("limelight"); }
+
+        if (setup.continuous()) {
+            try {
+                cr = map.get(CRServo.class, setup.servoName);
+                if (cr instanceof PwmControl) { ((PwmControl) cr).setPwmRange(AXON); ((PwmControl) cr).setPwmDisable(); }
+            } catch (RuntimeException e) { cr = null; missing.add(setup.servoName + " (Continuous Rotation Servo)"); }
+            if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG || setup.crossCheckAxon) {
+                try { axonIn = map.get(AnalogInput.class, setup.axonFeedbackName); } catch (RuntimeException e) { axonIn = null; missing.add(setup.axonFeedbackName + " (Analog Input)"); }
+                axon = new AxonMultiTurnFeedback(setup.axon);
+            }
+            if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
+                if (setup.encoder.usesAnalog()) try { encIn = map.get(AnalogInput.class, setup.encoderAnalogName); } catch (RuntimeException e) { encIn = null; missing.add(setup.encoderAnalogName + " (Analog Input)"); }
+                if (setup.encoder.usesQuadrature()) try { quad = map.get(DcMotorEx.class, setup.encoderQuadMotorName); } catch (RuntimeException e) { quad = null; missing.add(setup.encoderQuadMotorName + " (motor port for the encoder)"); }
+                encoder = new AbsoluteEncoderFeedback(setup.encoder);
+                if (setup.crossCheckAxon) crossCheck = new FeedbackCrossCheck(3, 8, 0.4);
+            }
+            if (setup.usable()) {
+                CrTurretController.Config k = setup.effectiveControl();
+                crControl = new CrTurretController(k);
+                TurretAimSolver.Config sc = new TurretAimSolver.Config();
+                sc.minDeg = k.softMinDeg; sc.maxDeg = k.softMaxDeg;
+                solver = new TurretAimSolver(sc);
+            }
+        } else {
+            try {
+                servo = map.get(Servo.class, setup.servoName);
+                if (servo instanceof PwmControl) { ((PwmControl) servo).setPwmRange(AXON); ((PwmControl) servo).setPwmDisable(); }
+            } catch (RuntimeException e) { servo = null; missing.add(setup.servoName); }
+            posCal = TurretFeedbackCalibration.fromText(BringUpStorage.read(MatchTurret.FEEDBACK_FILE));
+            try { axonIn = map.get(AnalogInput.class, MatchTurret.FEEDBACK_NAME); } catch (RuntimeException e) { axonIn = null; }
+            if (servo != null && axonIn != null && posCal.usable() && posCal.verified) {
+                posFeedback = new PositionalTurretFeedback(posCal, axonIn.getMaxVoltage());
+                posControl = new PositionalTurretController(posCal.minDeg, posCal.maxDeg);
+                TurretAimSolver.Config sc = new TurretAimSolver.Config();
+                sc.minDeg = posCal.minDeg; sc.maxDeg = posCal.maxDeg;
+                solver = new TurretAimSolver(sc);
+            } else {
+                // No measured angle: the chassis aims (turret straight). A wide "turret range" of 0 makes every target
+                // need the chassis, which is exactly right here.
+                TurretAimSolver.Config sc = new TurretAimSolver.Config();
+                sc.minDeg = -1; sc.maxDeg = 1; sc.assistEnterFraction = 0.5; sc.assistExitFraction = 0.2; sc.assistGain = 3; sc.assistMaxDegPerSec = 120;
+                solver = new TurretAimSolver(sc);
+            }
+        }
+    }
+
+    public TurretSetup setup() { return setup; }
+
+    public HiveTargeting targeting() { return targeting; }
+
+    /** True when this backend needs the driver to confirm the centre mark before the turret may move. */
+    public boolean needsCentreConfirm() {
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG) return axon != null && !axon.referenced();
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) return setup.encoder.mode == AbsoluteEncoderFeedback.Mode.QUADRATURE && !measurement.referenced;
+        return false;
+    }
+
+    /** "The turret is on its centre mark now." Returns what happened. */
+    public String confirmCentre(double nowSec) {
+        readFeedback(nowSec);
+        boolean ok = false;
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG && axon != null) ok = axon.referenceAt(0);
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK && encoder != null) ok = encoder.referenceAt(0, lastQuadCounts);
+        if (axon != null && setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) axon.referenceAt(measurement.usable() ? measurement.angleDeg : 0);
+        if (crossCheck != null) crossCheck.clear();
+        if (crControl != null) crControl.clearStop();
+        return ok ? "centre confirmed" : setup.continuous() ? "could not confirm: " + measurement.fault : "this turret needs no centre confirm";
+    }
+
+    /** INIT loop: keep the feedback counting (it must see every turn before START). */
+    public void initLoop(double nowSec) { readFeedback(nowSec); }
+
+    public void start() {
+        if (servo != null) {
+            servo.setPosition(posCal != null && posCal.usable() ? clamp01(posCal.commandAtAngle(0)) : 0.5);
+            if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
+        }
+    }
+
+    public void emergencyStop() {
+        stopped = true;
+        if (crControl != null) crControl.emergencyStop();
+        if (posControl != null) posControl.emergencyStop();
+        powerOff();
+        if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable();
+    }
+
+    public void clearEmergencyStop() {
+        stopped = false;
+        if (crControl != null) crControl.clearStop();
+        if (posControl != null) posControl.clearStop();
+        if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
+    }
+
+    public boolean stopped() { return stopped; }
+
+    public void stop() {
+        powerOff();
+        if (camera != null) camera.stop();
+    }
+
+    private void powerOff() {
+        if (cr != null) { cr.setPower(0); if (cr instanceof PwmControl) ((PwmControl) cr).setPwmDisable(); }
+        pwmOn = false;
+    }
+
+    // ---------------------------------------------------------------- feedback
+    private TurretMeasurement readFeedback(double now) {
+        TurretMeasurement secondary = null;
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG) {
+            measurement = axon == null ? TurretMeasurement.invalid(TurretMeasurement.Source.AXON_CR_ANALOG, now, false, "no feedback")
+                    : axon.update(axonIn == null ? Double.NaN : volts(axonIn), now);
+        } else if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
+            double v = encIn == null ? Double.NaN : volts(encIn);
+            double q = Double.NaN;
+            if (quad != null) try { q = quad.getCurrentPosition(); } catch (RuntimeException e) { q = Double.NaN; }
+            lastQuadCounts = q;
+            measurement = encoder.update(v, q, now);
+            if (axon != null) secondary = axon.update(axonIn == null ? Double.NaN : volts(axonIn), now);
+            if (crossCheck != null && crossCheck.update(measurement, secondary, now))
+                measurement = TurretMeasurement.invalid(measurement.source, now, false, "AndyMark and Axon disagree: " + crossCheck.describe());
+        } else if (posFeedback != null) {
+            try { posFeedback.update(axonIn.getVoltage(), now); } catch (RuntimeException e) { posFeedback.noReading(now); }
+            measurement = new TurretMeasurement(TurretMeasurement.Source.AXON_POSITIONAL, posFeedback.angleDeg(), posFeedback.velocityDegPerSec(), now,
+                    posFeedback.ok(), true, posFeedback.ok() ? "" : posFeedback.describe());
+        } else {
+            measurement = TurretMeasurement.invalid(TurretMeasurement.Source.NONE, now, false, "no turret feedback: held straight");
+        }
+        return measurement;
+    }
+
+    private static double volts(AnalogInput a) {
+        try { return a.getVoltage(); } catch (RuntimeException e) { return Double.NaN; }
+    }
+
+    // ---------------------------------------------------------------- the loop
+    public Aim update(Request r) {
+        Aim a = new Aim();
+        TurretMeasurement m = readFeedback(r.nowSec);
+        a.measurement = m;
+        boolean heldStraight = !setup.continuous() && posFeedback == null;
+        a.turretDeg = m.usable() ? m.angleDeg : heldStraight && !stopped ? 0 : Double.NaN;
+        a.turretVelDegPerSec = m.usable() ? m.velocityDegPerSec : 0;
+        history.add(r.nowSec, r.robotX, r.robotY, r.headingDeg, a.turretDeg);
+
+        // Camera -> targeting.
+        List<TagObservation> frame = new ArrayList<TagObservation>();
+        double capture = r.nowSec;
+        LLResult res = null;
+        if (camera != null) try { res = camera.getLatestResult(); } catch (RuntimeException e) { res = null; }
+        if (res != null && res.isValid() && res.getFiducialResults() != null) {
+            capture = r.nowSec - res.getStaleness() / 1000.0;
+            for (LLResultTypes.FiducialResult t : res.getFiducialResults()) {
+                double x = Double.NaN, y = Double.NaN, z = Double.NaN;
+                if (t.getTargetPoseCameraSpace() != null) {
+                    Position p = t.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
+                    x = p.x; y = p.y; z = p.z;
+                }
+                frame.add(new TagObservation(t.getFiducialId(), t.getTargetXDegrees(), t.getTargetYDegrees(), x, y, z, capture));
+            }
+        }
+        a.target = targeting.update(frame, capture, r.nowSec, history, new double[]{r.robotX, r.robotY, r.headingDeg, a.turretDeg}, r.localized, r.alliance);
+
+        // Where to point.
+        boolean hasTarget = Double.isFinite(a.target.turretAngleDeg);
+        if (hasTarget) a.wantDeg = a.target.turretAngleDeg + r.leadLeftDeg;
+        boolean headingOk = Double.isFinite(r.headingDeg);
+        TurretAimSolver.Output so = new TurretAimSolver.Output();
+        double searchDeg = a.target.searchTurretDeg;
+        if (solver != null && r.mode == Mode.AUTO && Double.isFinite(a.turretDeg)) {
+            double want = hasTarget ? a.wantDeg : searchDeg;
+            so = solver.solve(want, a.turretDeg, headingOk, r.driverTurning || !r.assistAllowed, r.dt);
+        }
+        a.chassisDegPerSec = r.assistAllowed && !r.driverTurning && !stopped && Double.isFinite(a.turretDeg) ? so.chassisDegPerSec : 0;
+        if (heldStraight && hasTarget && r.assistAllowed && !r.driverTurning && headingOk) {
+            // Turret straight: chassis turns to null the error, smoothly (P with a cap; no jumps).
+            a.chassisDegPerSec = Math.max(-120, Math.min(120, 4 * a.wantDeg));
+        }
+
+        // Drive the turret.
+        String drive;
+        if (stopped) drive = "EMERGENCY STOP (driver 2 Share releases)";
+        else if (setup.continuous()) drive = driveCr(r, a, so, hasTarget, searchDeg);
+        else drive = drivePositional(r, a, so, hasTarget, searchDeg);
+
+        // Aim verdict.
+        a.toleranceDeg = Double.isFinite(a.target.horizontalIn) && a.target.horizontalIn > 6
+                ? Math.max(0.8, Math.min(4, Math.toDegrees(Math.atan2(r.aimToleranceIn, a.target.horizontalIn)))) : 2;
+        a.errorDeg = hasTarget && Double.isFinite(a.turretDeg) ? a.wantDeg - a.turretDeg : Double.NaN;
+        String why;
+        if (stopped) why = "turret e-stop";
+        else if (!Double.isFinite(a.turretDeg)) why = "turret angle unknown: " + m.fault;
+        else if (!a.target.shootable) why = a.target.notShootableWhy;
+        else if (!(Math.abs(a.errorDeg) <= a.toleranceDeg)) why = String.format(Locale.US, "aiming (%.1f deg off, need %.1f)", a.errorDeg, a.toleranceDeg);
+        else if (Math.abs(a.turretVelDegPerSec) > 40) why = "turret still moving";
+        else why = "";
+        a.aimOk = why.isEmpty();
+        a.aimWhy = why;
+        a.status = String.format(Locale.US, "%s | %s | %s", setup.backend, drive, m.describe());
+        return a;
+    }
+
+    private String driveCr(Request r, Aim a, TurretAimSolver.Output so, boolean hasTarget, double searchDeg) {
+        if (cr == null || crControl == null) { powerOff(); return cr == null ? "no CR servo" : "SETUP NOT USABLE: " + setupProblem; }
+        CrTurretController.Mode mode;
+        double value;
+        if (r.mode == Mode.MANUAL) { mode = CrTurretController.Mode.MANUAL_VELOCITY; value = r.manualDegPerSec; }
+        else if (r.mode == Mode.HOLD_CENTER) { mode = CrTurretController.Mode.POSITION; value = 0; }
+        else if (Double.isFinite(so.commandDeg)) { mode = CrTurretController.Mode.POSITION; value = so.commandDeg; }
+        else { mode = CrTurretController.Mode.HOLD; value = 0; }
+        CrTurretController.Output o = crControl.update(mode, value, a.measurement, r.dt);
+        if (o.fault || o.power == 0 && !a.measurement.usable()) { powerOff(); return o.status; }
+        if (!pwmOn && cr instanceof PwmControl) { ((PwmControl) cr).setPwmEnable(); pwmOn = true; }
+        cr.setPower(Math.max(-1, Math.min(1, o.power)));
+        return o.status + (hasTarget ? "" : Double.isFinite(searchDeg) ? " (looking toward the HIVE)" : " (no HIVE seen yet: holding)");
+    }
+
+    private String drivePositional(Request r, Aim a, TurretAimSolver.Output so, boolean hasTarget, double searchDeg) {
+        if (servo == null) return "no turret servo";
+        if (posControl == null) {
+            servo.setPosition(0.5);
+            return "HELD STRAIGHT (no feedback): chassis aims while you hold shoot";
+        }
+        PositionalTurretController.Output o;
+        double meas = a.measurement.usable() ? a.measurement.angleDeg : Double.NaN, vel = a.measurement.usable() ? a.measurement.velocityDegPerSec : 0;
+        boolean ok = a.measurement.usable();
+        if (r.mode == Mode.MANUAL) o = posControl.update(PositionalTurretController.Mode.MANUAL, r.manualDegPerSec, ok, meas, vel, r.dt);
+        else if (r.mode == Mode.HOLD_CENTER) o = posControl.update(PositionalTurretController.Mode.HOLD_CENTER, 0, ok, meas, vel, r.dt);
+        else o = posControl.update(PositionalTurretController.Mode.AUTO_ANGLE, so.commandDeg, ok, meas, vel, r.dt);
+        if (o.disable) { if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable(); }
+        else if (Double.isFinite(o.commandDeg)) {
+            servo.setPosition(clamp01(posCal.commandAtAngle(o.commandDeg)));
+            posFeedback.commanded(o.commandDeg);
+        }
+        return o.status + (hasTarget ? "" : Double.isFinite(searchDeg) ? " (looking toward the HIVE)" : "");
+    }
+
+    private static double clamp01(double v) { return Math.max(0, Math.min(1, v)); }
+}
