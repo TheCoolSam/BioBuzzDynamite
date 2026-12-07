@@ -212,7 +212,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (edge(23, gamepad2.back)) {
             turretStop = !turretStop;
             gamepad2.rumbleBlips(turretStop ? 3 : 1);
-            if (turretStop) turret.emergencyStop();
+            if (turretStop) turret.emergencyStop(); else turret.clearEmergencyStop();
         }
         if (measured && !turretStop) {
             if (edge(5, gamepad1.dpad_up && !gamepad1.back)) tracking = !tracking;

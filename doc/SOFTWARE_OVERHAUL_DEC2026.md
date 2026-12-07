@@ -89,8 +89,11 @@ Nothing in this overhaul has run on the robot yet. "Unit-tested" means simulated
 - **Intake / transfer:** separate powers and an optional stall-current jam threshold (Setup 7). Motors
   are driven by power, so a motor swap (e.g. 1150 rpm intake, 435 rpm transfer) needs only a re-tune.
 - **Autos:** `BIOBUZZ Auto: Leave + Park` and `BIOBUZZ Auto: Preload + Park`. The preload shot only feeds
-  when flywheel at speed, compression ready, and (if the turret has feedback) the target is locked and
-  within 4 deg. Otherwise it skips and parks.
+  when flywheel at speed, compression ready, and our CELL is locked within 4 deg of the camera centre (always,
+  with or without turret feedback). With the turret held straight, the robot turns in place at the shot spot (at
+  most 15 deg, inside the heading-hold fault limit) to bring the CELL to the centre. Otherwise it skips and parks.
+- **Alliance in auto INIT:** until Square or Circle is pressed in that INIT, the screen shows "ALLIANCE NOT
+  PICKED" and gamepad 1 rumbles; the auto then runs with the last saved alliance.
 
 ## TeleOp controls that changed (BIOBUZZ Match)
 

@@ -234,6 +234,9 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private double finishedAt = Double.NaN;
     /** B selects RED in INIT; if it is still held at START it must be released before it can e-stop. */
     private boolean bMustRelease;
+    /** Square or Circle was pressed in THIS INIT. Until then the alliance is only the last saved one. */
+    private boolean alliancePicked;
+    private double lastPickNag = -9;
 
     // ================================================================ lifecycle
     @Override
@@ -310,8 +313,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         // Simple controls on gamepad 1. Held L1 is the pit wheel test (only when PIT_WHEEL_TEST is on).
         boolean lb = gamepad1.left_bumper && pitWheelTest.v();
         if (!lb) {
-            if (gamepad1.x) blue.local(true);
-            if (gamepad1.b) blue.local(false);
+            if (gamepad1.x) { blue.local(true); alliancePicked = true; }
+            if (gamepad1.b) { blue.local(false); alliancePicked = true; }
             if (fixedRoute() < 0 && press(0, gamepad1.a)) route.local(Math.round(route.v()) == 0 ? 1 : 0);   // Cross: shoot preload yes/no
             if (press(1, gamepad1.dpad_up)) parkFwd.local(parkFwd.v() + 1);
             if (press(2, gamepad1.dpad_down)) parkFwd.local(Math.max(0, parkFwd.v() - 1));
@@ -336,11 +339,16 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         double strafeNow = parkStrafe.v() * (blue.v() ? -1 : 1);
         boolean shoot = Math.round(route.v()) != 0;
 
+        if (!alliancePicked) {
+            multi.addLine("!!! ALLIANCE NOT PICKED: press Square (BLUE) or Circle (RED) !!!");
+            multi.addLine("!!! Otherwise the auto runs as " + (blue.v() ? "BLUE" : "RED") + " (last saved) and may park the wrong way !!!");
+            if (getRuntime() - lastPickNag > 2) { gamepad1.rumbleBlips(2); lastPickNag = getRuntime(); }
+        }
         multi.addLine("=== BIOBUZZ AUTO: set up, then press START ===");
-        multi.addData("Alliance", "%s   (Square blue, Circle red)", blue.v() ? "BLUE" : "RED");
+        multi.addData("Alliance", "%s%s   (Square blue, Circle red)", blue.v() ? "BLUE" : "RED", alliancePicked ? "" : " (NOT PICKED, last saved)");
         multi.addData("Shoot preload", "%s%s", shoot ? "YES (only if ready and aimed), then park" : "NO, just leave + park", fixedRoute() < 0 ? "   (Cross)" : "");
         if (shoot) multi.addData("Shot needs", "flywheel at speed, compression %s, our CELL locked within %.0f deg | turret %s",
-                comp.calibrated() ? "ready" : "NOT CALIBRATED (not checked)", aimTolerance.v(), turret.feedbackReady() ? "measured" : "straight (robot must face the CELL)");
+                comp.calibrated() ? "ready" : "NOT CALIBRATED (not checked)", aimTolerance.v(), turret.feedbackReady() ? "measured" : "straight (robot turns up to " + Math.round(chassisAimMaxDeg()) + " deg to face the CELL)");
         multi.addData("1. Forward", "%.0f in   (D-pad up/down)", parkFwd.v());
         multi.addData("2. Sideways", "%s   (D-pad left/right, Triangle = 0)",
                 strafeNow == 0 ? "none" : String.format(Locale.US, "%.0f in %s", Math.abs(strafeNow), strafeNow > 0 ? "RIGHT" : "LEFT"));
@@ -487,7 +495,10 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         if (hold != null && (cmd.x != 0 || cmd.y != 0)) {
             lastHoldYaw = hold.correction(holdOnPinpoint ? odometry.headingDeg() : readHeading());
         }
+        boolean chassisAim = follower == null && runner.shooting() && !turret.feedbackReady()
+                && cmd.x == 0 && cmd.y == 0 && cmd.yaw == 0 && tgt.state == HiveTargetSelector.State.LOCKED && Double.isFinite(tgt.errorDeg);
         if (follower != null) followLeg(cmd.leg);
+        else if (chassisAim) aimChassis(tgt.errorDeg);
         else if (cmd.x == 0 && cmd.y == 0 && cmd.yaw == 0 && holdOnPinpoint && hold != null && !hold.faulted()) straighten();
         else applyDrive(cmd, lastHoldYaw);
         applyFlywheel(cmd.flywheelOn);
@@ -772,6 +783,28 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         double[] p = BasicDrive.powers(0, 0, yaw, 1);
         for (int i = 0; i < 4; i++) if (drive[i] != null && p != null) drive[i].setPower(p[i]);
     }
+
+    /**
+     * Turret held straight (no measured angle): at the shot spot, turn the robot in place so the locked CELL is in
+     * the middle of the picture. errorDeg + = target LEFT of the camera centre; never turns more than
+     * {@link #CHASSIS_AIM_MAX_DEG} from the start heading (straighten() / the heading hold turn it back for the park).
+     */
+    private void aimChassis(double errorDeg) {
+        double heading = odometry.headingDeg();
+        if (Math.abs(errorDeg) < 1.0
+                || (Double.isFinite(heading) && Math.abs(heading) > chassisAimMaxDeg() && Math.signum(errorDeg) == Math.signum(heading))) {
+            stopDrive();
+            return;
+        }
+        double yaw = Math.signum(errorDeg) * Math.max(0.10, Math.min(0.25, 0.015 * Math.abs(errorDeg)));   // + = turn left
+        double[] p = BasicDrive.powers(0, 0, yaw, 1);
+        for (int i = 0; i < 4; i++) if (drive[i] != null && p != null) drive[i].setPower(p[i]);
+    }
+
+    /** Stays inside the heading-hold fault limit so the park legs can still turn back. */
+    private double chassisAimMaxDeg() { return Math.max(0, Math.min(CHASSIS_AIM_MAX_DEG, headingFaultDeg.v() - 5)); }
+
+    private static final double CHASSIS_AIM_MAX_DEG = 25;
 
     private void applyDrive(SimpleAutoRunner.Command cmd, double holdYaw) {
         double cap = Math.max(0.0, Math.min(1.0, drivePower.v()));

@@ -146,6 +146,12 @@ public final class MatchTurret {
         if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable();
     }
 
+    /** Releases {@link #emergencyStop()}: the controller accepts commands again and the servo is powered. */
+    public void clearEmergencyStop() {
+        if (control != null) control.clearStop();
+        if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
+    }
+
     /**
      * Measured-angle turret. Does nothing unless {@link #feedbackReady()} (the servo keeps its last command).
      *
@@ -296,7 +302,18 @@ public final class MatchTurret {
     public void hold() { if (cr != null) cr.setPower(0); }
 
     /** Back to the centre mark (end of the auto, so TeleOp starts from it). */
-    public void center(double dt) { locked = false; drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt)); }
+    public void center(double dt) {
+        locked = false;
+        if (servo != null && feedback != null && feedbackCal.usable()) {
+            // Calibrated: go to the measured zero, and tell the feedback check so it can see the turret follow
+            // (otherwise it keeps comparing with the last aimed angle and never recovers from NOT FOLLOWING).
+            travel.zero();
+            servo.setPosition(Math.max(0, Math.min(1, feedbackCal.commandAtAngle(0))));
+            feedback.commanded(0);
+            return;
+        }
+        drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt));
+    }
 
     private void drive(double degPerSec) {
         // Friction: add the power that only just moves the turret, fading out near zero so it does not buzz when aimed.

@@ -92,6 +92,8 @@ public final class SimpleAutoRunner {
     public int shotsFired() { return shotsFired; }
     public int stepIndex() { return index; }
     public boolean abandoned() { return abandoned; }
+    /** The current step is a preload/second SHOOT (robot stopped at the shot spot). */
+    public boolean shooting() { return !finished && index < steps.size() && steps.get(index).kind == SimpleAutoPlan.Kind.SHOOT; }
     /** Total full-power-equivalent seconds driven along each axis so far. Used to calibrate speeds. */
     public double forwardEquivalentSeconds() { return forwardEquivSec; }
     public double strafeEquivalentSeconds() { return strafeEquivSec; }
