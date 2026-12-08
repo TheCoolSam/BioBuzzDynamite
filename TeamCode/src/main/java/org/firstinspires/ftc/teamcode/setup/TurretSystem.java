@@ -290,6 +290,23 @@ public final class TurretSystem {
         lastPower = 0;
     }
 
+    /** Setup 4c only: read the feedback once this loop (no power change). */
+    public TurretMeasurement measure(double nowSec) { return readFeedback(nowSec); }
+
+    /**
+     * Setup 4c only: apply a raw CR power (bounded by the setup's max power) after {@link #measure}. NaN, e-stop, no
+     * CR servo or unusable feedback = power off. Never used by the match code.
+     */
+    public void applyRaw(double power) {
+        if (stopped || cr == null || measurement == null || !measurement.usable() || !Double.isFinite(power)) { powerOff(); return; }
+        double cap = setup.control.maxPower;
+        double p = Math.max(-cap, Math.min(cap, power));
+        if (!pwmOn && cr instanceof PwmControl) ((PwmControl) cr).setPwmEnable();
+        pwmOn = true;
+        lastPower = p;
+        cr.setPower(p);
+    }
+
     /** True while the turret can neither be trusted nor driven (for the fault-domain report). */
     public boolean faulted() { return stopped || controllerFault || setup.continuous() && (cr == null || crControl == null); }
 
