@@ -497,6 +497,9 @@ public final class TurretSystem {
 
     public double lastCaptureSec() { return lastCapture; }
 
+    /** Limelight frame identity of the last frame (result timestamp), NaN if unknown. */
+    public double lastFrameId() { return lastFrameId; }
+
     /** The last update() saw a frame it had not seen before. */
     public boolean lastFrameNew() { return lastFrameNew; }
     private String planWhy = "";

@@ -111,6 +111,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private final ShotLog log = new ShotLog();
     private final MovingShot.Config moving = new MovingShot.Config();
     private JointShotOptimizer optimizer;
+    private final org.firstinspires.ftc.teamcode.analytics.LoopProfiler profiler = new org.firstinspires.ftc.teamcode.analytics.LoopProfiler("turret+vision", "drive", "shooter", "helpers");
+    private final org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor throughput = new org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor();
+    private final org.firstinspires.ftc.teamcode.analytics.MatchLog matchLog = new org.firstinspires.ftc.teamcode.analytics.MatchLog(String.valueOf(System.currentTimeMillis() / 1000), 1800, 9000, 4000);
     private JointShotOptimizer.Plan plan = new JointShotOptimizer.Plan();
     private double lastRpm = Double.NaN;
 
@@ -227,14 +230,18 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         odometry.update(now);
         boolean stop1 = edge(32, gamepad1.back && gamepad1.b), stop2 = edge(23, gamepad2.back);
         if (stop1 || stop2) setStop(!mechStop);
-        turretLoop(now, dt);
-        driveLoop(now);
-        shooterLoop(now, dt);
-        helperLoop(now);
-        faultLoop();
-        rumbleLoop(now);
-        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: aiming at any HIVE" : MatchSetup.alliance());
-        telemetry.addData("Loop", "%.0f ms avg, %.0f ms max", loopAvg * 1000, loopMax * 1000);
+        profiler.loopStart(now);
+        profiler.begin(0); turretLoop(now, dt); profiler.end(0);
+        profiler.begin(1); driveLoop(now); profiler.end(1);
+        profiler.begin(2); shooterLoop(now, dt); profiler.end(2);
+        profiler.begin(3); helperLoop(now); faultLoop(); rumbleLoop(now); profiler.end(3);
+        recordLoop(now, dt);
+        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: the turret targets nothing (pick it in the auto INIT)" : MatchSetup.alliance());
+        telemetry.addData("Loop", profiler.describe());
+        telemetry.addData("Throughput", throughput.describe());
+        String advice = org.firstinspires.ftc.teamcode.analytics.ZoneAdvisor.advise(range, optimizer.envelope(out.ball != null ? out.ball : ball), aim.turretDeg,
+                turret.setup().continuous() ? turret.setup().effectiveControl().softMaxDeg : 60);
+        if (!advice.isEmpty()) telemetry.addData("Position tip", advice);
         if (!missing.isEmpty()) telemetry.addData("MISSING", missing);
         if (!note.isEmpty()) telemetry.addLine(note);
     }
@@ -245,6 +252,25 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (flywheel != null) flywheel.setPower(0);
         if (turret != null) turret.stop();
         if (log.size() > 0) BringUpStorage.write("biobuzz_shotlog_" + System.currentTimeMillis() / 1000 + ".csv", log.toCsv());
+        if (matchLog.samples() > 0) BringUpStorage.write("biobuzz_log_" + matchLog.matchId() + ".csv", matchLog.toCsv());
+    }
+
+    /**
+     * R18: bounded in-memory record (written once in stop()); R16: where the time between shots goes. The pose row is
+     * every loop (for replay), the sample row ~10 Hz or on a release.
+     */
+    private void recordLoop(double now, double dt) {
+        throughput.update(now, out.state.name(), out.waitingFor, gamepad1.right_bumper || gamepad1.x, out.shotReleased);
+        matchLog.pose(now, odometry.x(), odometry.y(), odometry.poseHeadingDeg(), aim.turretDeg);
+        if (turret.lastFrameNew()) matchLog.frame(turret.lastCaptureSec(), turret.lastFrameId(), now, turret.lastFrame());
+        if (matchLog.sampleDue(now, out.shotReleased)) {
+            matchLog.sample(now, new double[]{now, odometry.x(), odometry.y(), odometry.poseHeadingDeg(), odometry.speedForward(), odometry.speedLeft(), odometry.yawRateDeg(),
+                    aim.turretDeg, aim.turretVelDegPerSec, aim.wantDeg, aim.target.ageSec, range, aim.target.bearingSigmaDeg,
+                    plan.rpm, plan.hood, plan.aimLeftDeg, plan.allowed ? 1 : 0, lastRpm, battery == null ? Double.NaN : battery.getVoltage(), dt * 1000,
+                    out.shotReleased ? 1 : 0},
+                    new String[]{aim.plan.name(), String.valueOf(aim.target.source), String.valueOf(aim.target.state), out.state.name(), String.valueOf(out.ballState),
+                            faults.summary(), String.valueOf(out.releaseEvidence)});
+        }
     }
 
     // ---------------------------------------------------------------- driving
@@ -350,6 +376,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         q.pivotLeftIn = turret.targeting().calibration().camera.pivotLeftIn;
         q.currentRpm = lastRpm; q.currentHood = holdHood;
         q.rpmScale = trim.rpmScale(range);
+        q.bearingSigmaDeg = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA ? Double.NaN : aim.target.bearingSigmaDeg;
         return optimizer.plan(q);
     }
 
@@ -383,6 +410,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         plan = shotPlan(forSettings);
         double targetRpm = Double.isFinite(plan.rpm) ? plan.rpm : (forSettings == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm) * trim.rpmScale(range);
         double hoodPos = Math.max(0, Math.min(1, (Double.isFinite(plan.hood) ? plan.hood : bench.hoodPosition) + (manual ? hoodTrim : 0)));
+        // R16: no rpm chatter from a noisy distance: small changes (under 1.5 %) keep the current setpoint.
+        if (!out.freezeShotSettings && Double.isFinite(holdRpm) && Math.abs(targetRpm - holdRpm) < 0.015 * holdRpm) targetRpm = holdRpm;
         if (out.freezeShotSettings && Double.isFinite(holdRpm)) { targetRpm = holdRpm; hoodPos = holdHood; } else { holdRpm = targetRpm; holdHood = hoodPos; }
         if (settings.servosDone && hood != null) hood.setPosition(hoodSettle.command(hoodPos, now));
         comp.select(forSettings, out.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, now);

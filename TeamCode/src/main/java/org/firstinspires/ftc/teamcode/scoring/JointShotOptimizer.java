@@ -42,6 +42,21 @@ public final class JointShotOptimizer {
         public double reliabilityTie = 0.05;
         /** Feature flag: use Setup 8 surface candidates (off until the team has trials). */
         public boolean useSurface = true;
+        /**
+         * R15 moving-shot envelope, validated step by step (stationary -> slow strafe -> slow longitudinal -> rotation
+         * -> combined). Per-axis maxima in in/s (NaN = the overall MovingShot limit); combined motion (both axes above
+         * 2 in/s, or translation with rotation) only once validated.
+         */
+        public double maxStrafeInPerSec = Double.NaN, maxLongitudinalInPerSec = Double.NaN;
+        public boolean combinedValidated;
+        /**
+         * Conservative miss region for moving shots: speed x (release jitter + flight uncertainty) plus distance x
+         * bearing uncertainty plus measured dispersion must stay under maxMissIn (opening half-width minus the ball
+         * radius, measured). Jitter / uncertainty defaults are PLACEHOLDERS until the shot log measures them.
+         */
+        public double releaseJitterSec = 0.03, flightUncertaintyFraction = 0.10, dispersionIn = 0, maxMissIn = 3.0;
+        /** Early (predictive) feed before conventional readiness: OFF until validated (R15). */
+        public boolean predictiveRelease;
     }
 
     public static final class Request {
@@ -57,6 +72,8 @@ public final class JointShotOptimizer {
          * distance = pivot distance x this (Match passes tagRange / horizontalIn). 1 = same quantity.
          */
         public double tableScale = 1;
+        /** Target bearing 1-sigma, deg (vision / world model), NaN = unknown (moving shots then need a fresh frame). */
+        public double bearingSigmaDeg = Double.NaN;
         /** Multiplicative rpm trim (driver / per-distance trim), 1 = none. */
         public double rpmScale = 1;
     }
@@ -69,6 +86,8 @@ public final class JointShotOptimizer {
         public Source source = Source.NONE;
         public boolean moving, inEnvelope;
         public int evaluations;
+        /** Conservative miss radius at the opening for a moving shot, inches (engineering estimate, not a probability). */
+        public double missRadiusIn = Double.NaN;
         public String describe() {
             return String.format(Locale.US, "%s %.0f rpm hood %.3f lead %+.1f eff %.0f in ready %.2fs%s%s", source, rpm, hood, aimLeftDeg, effectiveRangeIn, readySec,
                     Double.isFinite(reliability) ? String.format(Locale.US, " forgiving %.2f", reliability) : "", allowed ? "" : " BLOCKED: " + why);
@@ -103,6 +122,10 @@ public final class JointShotOptimizer {
         p.moving = speed >= 1 || Math.abs(q.yawRateDegPerSec) >= 5;
         if (!Double.isFinite(q.rangeIn) || q.rangeIn <= 1) { fallback(p, q, Double.NaN); p.allowed = false; p.why = "no distance to the target"; return p; }
 
+        if (p.moving) {
+            String gate = motionGate(q);
+            if (!gate.isEmpty()) { fallback(p, q, q.rangeIn * scale(q)); p.allowed = false; p.why = gate; return p; }
+        }
         // Stationary envelope of the table for this ball.
         double[] env = envelope(q.type);
         double eff = q.rangeIn, lead = 0;
@@ -144,8 +167,31 @@ public final class JointShotOptimizer {
             p.allowed = false;
             p.why = String.format(Locale.US, "%.0f in is outside the measured shots (%.0f-%.0f in)", p.effectiveRangeIn, env[0], env[1]);
         } else p.allowed = true;
+        if (p.allowed && p.moving) {
+            double v = Math.hypot(q.vForward, q.vLeft);
+            double flight = Double.isFinite(p.flightSec) ? p.flightSec : 0;
+            double timing = v * (c.releaseJitterSec + c.flightUncertaintyFraction * flight);
+            double bearing = Double.isFinite(q.bearingSigmaDeg) ? q.rangeIn * Math.tan(Math.toRadians(q.bearingSigmaDeg)) : 0;
+            p.missRadiusIn = Math.sqrt(timing * timing + bearing * bearing) + c.dispersionIn;
+            if (p.missRadiusIn > c.maxMissIn) {
+                p.allowed = false;
+                p.why = String.format(Locale.US, "moving shot too uncertain (%.1f in > %.1f): slow down", p.missRadiusIn, c.maxMissIn);
+            }
+        }
         if (!p.allowed) p.aimLeftDeg = p.moving ? lead : 0;
         return p;
+    }
+
+    /** "" if this motion is inside the validated envelope, else why not. */
+    String motionGate(Request q) {
+        double strafe = Math.abs(q.vLeft), along = Math.abs(q.vForward), yaw = Math.abs(q.yawRateDegPerSec);
+        double maxS = Double.isFinite(c.maxStrafeInPerSec) ? c.maxStrafeInPerSec : c.moving.maxValidatedSpeedInPerSec;
+        double maxL = Double.isFinite(c.maxLongitudinalInPerSec) ? c.maxLongitudinalInPerSec : c.moving.maxValidatedSpeedInPerSec;
+        if (strafe > maxS) return String.format(Locale.US, "strafing %.0f in/s: validated up to %.0f", strafe, maxS);
+        if (along > maxL) return String.format(Locale.US, "driving %.0f in/s toward/away: validated up to %.0f", along, maxL);
+        boolean combined = strafe > 2 && along > 2 || (strafe > 2 || along > 2) && yaw > 10;
+        if (combined && !c.combinedValidated) return "combined motion not validated yet: move along one direction or stop";
+        return "";
     }
 
     /** {rpm, hood, reliability, fromSurface(0/1)} or null. Also counts evaluations into p. */
