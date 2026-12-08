@@ -113,6 +113,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private JointShotOptimizer optimizer;
     private final org.firstinspires.ftc.teamcode.analytics.LoopProfiler profiler = new org.firstinspires.ftc.teamcode.analytics.LoopProfiler("turret+vision", "drive", "shooter", "helpers");
     private final org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor throughput = new org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor();
+    /** Worlds W01/W02: match clock cues and the rough tip count (advice only; neither blocks or fires a shot). */
+    private final org.firstinspires.ftc.teamcode.match.MatchClock clock = new org.firstinspires.ftc.teamcode.match.MatchClock(new org.firstinspires.ftc.teamcode.match.MatchClock.Config());
+    private final org.firstinspires.ftc.teamcode.scoring.TipCounter tips = new org.firstinspires.ftc.teamcode.scoring.TipCounter(new org.firstinspires.ftc.teamcode.scoring.TipCounter.Config());
     private final org.firstinspires.ftc.teamcode.analytics.MatchLog matchLog = new org.firstinspires.ftc.teamcode.analytics.MatchLog(String.valueOf(System.currentTimeMillis() / 1000), 1800, 9000, 4000);
     private JointShotOptimizer.Plan plan = new JointShotOptimizer.Plan();
     private double lastRpm = Double.NaN;
@@ -220,6 +223,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         turret.start();
         if (settings.servosDone) for (Servo s : new Servo[]{hood, compression}) if (s instanceof PwmControl) ((PwmControl) s).setPwmEnable();
         lastSec = getRuntime();
+        clock.start(lastSec);
+        tips.reset("START");
     }
 
     @Override public void loop() {
@@ -236,6 +241,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         profiler.begin(2); shooterLoop(now, dt); profiler.end(2);
         profiler.begin(3); helperLoop(now); faultLoop(); rumbleLoop(now); profiler.end(3);
         recordLoop(now, dt);
+        clockLoop(now);
         telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: the turret targets nothing (pick it in the auto INIT)" : MatchSetup.alliance());
         telemetry.addData("Loop", profiler.describe());
         telemetry.addData("Throughput", throughput.describe());
@@ -443,7 +449,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         in.jamFault = transferJam.state() == JamMonitor.State.FAULT || feederJam.state() == JamMonitor.State.FAULT;
         in.estop = mechStop;
         out = seq.update(in);
-        if (out.shotReleased) inventory.released();
+        if (out.shotReleased) { inventory.released(); tips.released(out.ball); }
+        tips.hive(aim.target.state, aim.target.stateFresh);
 
         if (flywheel != null) { if (out.flywheelOn && !mechStop) flywheel.setVelocity(targetRpm * tpr / 60); else flywheel.setPower(0); }
         boolean feeding = out.state == ScoringSequencer.State.FEED_ONE_BALL;
@@ -549,6 +556,20 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         fired[DriverFeedback.Cue.FAULT.ordinal()] = faultEdge.rise(out.state == ScoringSequencer.State.FAULT || turret.faulted());
         DriverFeedback.Cue c = rumble.pick(fired, now);
         if (c != null) gamepad1.rumbleBlips(c.blips);
+    }
+
+    /**
+     * W01: match clock. Driver 2 always feels the cues; driver 1 when rumble is on in the driver prefs. Runs after the
+     * other rumble cues so a clock cue is not overwritten in the same loop.
+     */
+    private void clockLoop(double now) {
+        org.firstinspires.ftc.teamcode.match.MatchClock.Cue cue = clock.update(now);
+        if (cue != null) {
+            gamepad2.rumbleBlips(cue.blips);
+            if (controls.prefs().rumble) gamepad1.rumbleBlips(cue.blips);
+        }
+        telemetry.addData("Clock", clock.describe(now));
+        telemetry.addData("Tip (estimate)", tips.describe());
     }
 
     private void setLead(double change) {

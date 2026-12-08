@@ -118,3 +118,5 @@ surface) -> Dynamite AutoTune: competition lock ON -> Pre-Match Check before eve
   absolute auto legs. 33 suites pass (Phase3Config, Phase3SystemId, Phase3Calibration, Phase3Auto added).
 - Stage 5 (R13-R19): joint optimizer in Match + auto, Setup 8, moving-shot gates, throughput, zone tips, match log +
   replay, loop profiler. 35 suites pass (Phase3Optimizer, Phase3Analytics added).
+- Worlds additions (Dec 8): match clock, tip estimate, fixed-spot preload (OFF), burst cadence (OFF), bash test
+  runner. 36 suites pass. See doc/WORLDS_CODE_IDEAS.md.

@@ -177,6 +177,16 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private final DashboardTunables.Flag revFeeder = flag("REVERSE_FEEDER", false, true);
     private final DashboardTunables.Flag revTransfer = flag("REVERSE_TRANSFER", false, true);
     private final DashboardTunables.Flag revIntake = flag("REVERSE_INTAKE", false, true);
+    // Fixed-spot preload (Worlds W03). OFF by default; see auto/FixedSpotShot and doc/WORLDS_CODE_IDEAS.md.
+    private final DashboardTunables.Flag fixedSpot = flag("FIXED_SPOT_SHOT", false, true);
+    /** The CELL the shot spot was measured for: 0 not measured, 1 FAR, 2 AUDIENCE. */
+    private final DashboardTunables.Num fixedSpotCell = num("FIXED_SPOT_CELL", 0, true);
+    private final DashboardTunables.Num fixedSpotPosTol = num("FIXED_SPOT_POSITION_TOL_IN", 2.0, true);
+    private final DashboardTunables.Num fixedSpotHeadingTol = num("FIXED_SPOT_HEADING_TOL_DEG", 2.0, true);
+    /** Which CELL the drive team says is up (INIT, L2). Never saved: every INIT starts NOT_SET. */
+    private org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell upInInit = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.NOT_SET;
+    private org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Verdict fixedVerdict = new org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Verdict();
+    private int firstShootIndex = -1;
     // Deadlines
     private final DashboardTunables.Num parkBy = num("PARK_BY_SEC", 25.5, true);
     private final DashboardTunables.Num noNewShotAfter = num("NO_NEW_SHOT_AFTER_SEC", 24.0, true);
@@ -356,6 +366,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             if (press(5, gamepad1.y)) parkStrafe.local(0);                                         // Triangle: no sideways move
             if (press(7, gamepad1.right_bumper)) preloadCount.local((Math.round(preloadCount.v()) + 1) % 4);   // R1: preload count 0..3
             if (press(8, gamepad1.right_trigger > 0.5)) preloadType.local(Math.round(preloadType.v()) == 0 ? 1 : 0);   // R2: pollen / nectar
+            if (press(9, gamepad1.left_trigger > 0.5)) upInInit = upInInit.next();   // L2: which CELL is up (fixed-spot shot)
         }
         if (fixedRoute() >= 0) route.local(fixedRoute());
         turret.initLoop(getRuntime());
@@ -395,6 +406,13 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         for (String h : hardwareProblems) multi.addData("HARDWARE", h);
         if (turret.needsCentreConfirm()) multi.addLine(">>> TURRET ON ITS CENTRE MARK, then press CREATE <<<");
         if (!turretNote.isEmpty()) multi.addData("Turret centre", turretNote);
+        if (fixedSpot.v() && shoot) {
+            org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell measured = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.fromNumber(fixedSpotCell.v());
+            multi.addData("Fixed-spot preload", "%s   (L2: which CELL is UP now = %s)", measured == org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.NOT_SET
+                    ? "ON but FIXED_SPOT_CELL not set: vision shot only"
+                    : org.firstinspires.ftc.teamcode.auto.FixedSpotShot.armed(fixedConfig(), upInInit) ? "ARMED: turret held centred, shoots from the measured spot"
+                    : "spot measured for " + measured + ": vision shot unless that CELL is up", upInInit);
+        }
         int pc = (int) Math.round(preloadCount.v());
         multi.addData("Preload (KNOWN)", "%d %s   (R1 count, R2 type)", pc, Math.round(preloadType.v()) == 0 ? "POLLEN" : "NECTAR");
         multi.addData("Ball path", mech.describeArchitecture(feeder != null));
@@ -439,6 +457,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             odometry.autoStarted();
         }
         holdOnPinpoint = follower == null && Double.isFinite(odometry.headingDeg());
+        firstShootIndex = -1;
+        for (int i = 0; i < runPlan.size() && firstShootIndex < 0; i++) if (runPlan.get(i).kind == SimpleAutoPlan.Kind.SHOOT) firstShootIndex = i;
         startAlong = odometry.alongIn();
         startRight = odometry.rightIn();
         targetForward = 0; targetRight = 0;
@@ -505,6 +525,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         tr.yawRateDegPerSec = odometry.yawRateDeg(); tr.vForwardInPerSec = odometry.speedForward(); tr.vLeftInPerSec = odometry.speedLeft();
         tr.assistAllowed = follower == null && runner.shooting();   // only while stopped at the shot spot
         tr.aimToleranceIn = match.aimToleranceIn;
+        // W03: armed fixed-spot preload holds the turret on its centre (no chassis assist) until the preload step is over.
+        org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Config fixedCfg = fixedConfig();
+        boolean preloadPhase = firstShootIndex >= 0 && runner.stepIndex() <= firstShootIndex;
+        boolean fixedArmed = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.armed(fixedCfg, upInInit) && preloadPhase;
+        if (fixedArmed) { tr.mode = TurretSystem.Mode.HOLD_CENTER; tr.assistAllowed = false; }
         aim = turret.update(tr);
         if (Double.isFinite(aim.target.tagRangeIn)) tagRange = aim.target.tagRangeIn;
         boolean external = true;   // R12: the shared ScoringSequencer fires in EVERY flywheel mode (no timed bypass)
@@ -534,6 +559,24 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         boolean compOk = comp.calibrated() && comp.ready(nowSec);
         // With a shot map, only in-envelope distances may shoot (no extrapolation); without one the tuned values stay.
         boolean aimed = aim.aimOk && (shotTable.size(shotType) == 0 || autoPlan.allowed);
+        String aimWhy = !aim.aimOk ? aim.aimWhy : autoPlan.why;
+        {
+            org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Input fi = new org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Input();
+            fi.upInInit = upInInit;
+            fi.preloadStep = runner.shooting() && runner.stepIndex() == firstShootIndex;
+            fi.odometryUsable = odometry.usable();
+            fi.alongIn = odometry.alongIn() - startAlong; fi.rightIn = odometry.rightIn() - startRight;
+            fi.spotAlongIn = shotMoveFwd.v(); fi.spotRightIn = shotMoveStrafe.v() * (blue.v() ? -1 : 1);
+            fi.headingDeg = odometry.headingDeg();
+            fi.turretDeg = aim.turretDeg;
+            fi.turretHeldStraight = !turret.setup().continuous() && aim.measurement != null && !aim.measurement.usable() && Double.isFinite(aim.turretDeg) && aim.turretDeg == 0;
+            fi.cameraFresh = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA && aim.target.ageSec <= 0.3;
+            fi.cameraState = aim.target.state;
+            fi.cameraErrorDeg = aim.errorDeg;
+            fi.cameraToleranceDeg = aim.toleranceDeg;
+            fixedVerdict = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.decide(fixedCfg, fi);
+            if (fixedVerdict.useFixed) { aimed = fixedVerdict.allowed; aimWhy = fixedVerdict.why; }
+        }
         {
             boolean taught = color != null && color.taught(), atStage = false;
             BallType seen = null;
@@ -557,7 +600,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(nowSec); in.compSetFor = comp.setFor();
             in.hoodCalibrated = servosEnabled && hood != null;
             in.hoodReady = servosEnabled && hood != null && hoodSettle.ready(nowSec);
-            in.aimOk = aimed; in.aimWhy = !aim.aimOk ? aim.aimWhy : autoPlan.why;
+            in.aimOk = aimed; in.aimWhy = aimWhy;
             in.architecture = mech.architecture; in.feederPresent = feeder != null;
             in.jamFault = transferJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT
                     || feederJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT;
@@ -609,6 +652,15 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     }
 
     // ================================================================ configuration
+    private org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Config fixedConfig() {
+        org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Config c = new org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Config();
+        c.enabled = fixedSpot.v();
+        c.measuredFor = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.fromNumber(fixedSpotCell.v());
+        c.positionToleranceIn = Math.max(0.5, Math.min(6, fixedSpotPosTol.v()));
+        c.headingToleranceDeg = Math.max(0.5, Math.min(5, fixedSpotHeadingTol.v()));
+        return c;
+    }
+
     private SimpleAutoPlan.Config planConfig() {
         SimpleAutoPlan.Config c = new SimpleAutoPlan.Config();
         c.route = (int) Math.round(route.v());
@@ -1043,6 +1095,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private void showRunTelemetry() {
         if (!settleStatus.isEmpty()) multi.addData("Final spot", settleStatus);
         if (!shotGate.isEmpty()) multi.addData("Shot gate", shotGate);
+        if (fixedVerdict.useFixed) multi.addData("Fixed-spot preload", fixedVerdict.allowed ? "aim OK (turret centred at the measured spot)" : fixedVerdict.why);
         multi.addData("Target", aim.target.describe());
         multi.addData("Turret", aim.status);
         multi.addLine("=== BIOBUZZ SIMPLE AUTO ===");

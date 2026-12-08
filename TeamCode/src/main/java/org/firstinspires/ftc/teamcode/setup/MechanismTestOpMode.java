@@ -110,6 +110,7 @@ public final class MechanismTestOpMode extends LinearOpMode {
                 else { p.stallAmps = 0.8 * peak; msg = String.format(Locale.US, "%s jam threshold %.1f A (80%% of %.1f A peak)", p.name, p.stallAmps, peak); }
             }
             if (press(12, gamepad1.x && create)) { p.stallAmps = Double.NaN; msg = p.name + " jam threshold cleared (current check off)"; }
+            if (press(16, gamepad1.left_bumper && create)) { mech.cycleBurst(); msg = "Burst cadence " + mech.describeBurst() + " (Options to save)"; }
             if (press(13, gamepad1.options)) {
                 for (MechanismProfiles.Profile q : profiles) q.tuned = true;
                 msg = mech.save() ? "SAVED (all three marked tuned)" : "SAVE FAILED: " + BringUpStorage.lastError();
@@ -121,6 +122,7 @@ public final class MechanismTestOpMode extends LinearOpMode {
             telemetry.addData("Current", "%s | peak %.1f A", Double.isFinite(amps) ? String.format(Locale.US, "%.1f A", amps) : "no reading", peak);
             telemetry.addData("Ball at sensor", ball);
             telemetry.addData("Architecture (Create+Triangle)", mech.describeArchitecture(motors[2] != null));
+            telemetry.addData("Burst (Create+L1)", mech.describeBurst());
             telemetry.addLine("D-pad L/R pick | up/down power | R1 run | L2 back | Triangle flip | Square stall | Cross path | Circle release | Options save");
             if (!msg.isEmpty()) telemetry.addLine(">> " + msg);
             telemetry.update();

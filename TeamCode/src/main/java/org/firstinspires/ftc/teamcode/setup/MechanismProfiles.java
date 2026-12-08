@@ -64,6 +64,11 @@ public final class MechanismProfiles {
     /** Balls the robot can hold (for the inventory); -1 = not set. */
     public int capacity = -1;
     public final Profile intake = new Profile("intake", "intake"), transfer = new Profile("transfer", "transfer"), feeder = new Profile("feeder", "feeder");
+    /**
+     * Burst cadence (Worlds W04): rpm band for a same-type follow-up ball right after a release (for example 0.08 =
+     * within 8 %). NaN = OFF (default). Set in Setup 7 with Create + L1, only after Setup 8 trials at that band score.
+     */
+    public double burstRpmTolerance = Double.NaN;
     /** Spin the flywheel automatically once a ball is staged (one-driver mode). */
     public boolean autoSpinWhenStaged = true;
 
@@ -83,6 +88,20 @@ public final class MechanismProfiles {
         if (feedAfterClearSec > 0 && feedAfterClearSec < 1) c.feedAfterClearSec = feedAfterClearSec;
         if (stageToReleaseSec > 0 && stageToReleaseSec < 2) c.feedTimeoutSec = Math.max(0.4, Math.min(2, 3 * stageToReleaseSec));
         c.legacyBackoffSec = isolationBackoffSec;
+        c.burstRpmTolerance = burstValid(burstRpmTolerance) ? burstRpmTolerance : Double.NaN;
+    }
+
+    /** A burst band is only used between 5 % and 15 %; anything else is OFF. */
+    public static boolean burstValid(double v) { return Double.isFinite(v) && v >= 0.05 && v <= 0.15; }
+
+    /** Setup 7 Create + L1: OFF -> 6 % -> 8 % -> 10 % -> OFF. */
+    public void cycleBurst() {
+        burstRpmTolerance = !burstValid(burstRpmTolerance) ? 0.06 : burstRpmTolerance < 0.07 ? 0.08 : burstRpmTolerance < 0.09 ? 0.10 : Double.NaN;
+    }
+
+    public String describeBurst() {
+        return burstValid(burstRpmTolerance) ? String.format(java.util.Locale.US, "ON: next same-type ball feeds within %.0f %% of the speed", 100 * burstRpmTolerance)
+                : "OFF (one ball, wheel fully back to speed)";
     }
 
     public String describeArchitecture(boolean feederMapped) {
@@ -96,7 +115,8 @@ public final class MechanismProfiles {
     public String toText() {
         StringBuilder b = new StringBuilder("# Intake / transfer / feeder (Setup 7)\nrevision=" + revision + "\nautoSpinWhenStaged=" + autoSpinWhenStaged + "\n");
         b.append("architecture=").append(architecture.name()).append("\nfeedAfterClearSec=").append(feedAfterClearSec).append("\nstageToReleaseSec=").append(stageToReleaseSec)
-                .append("\nisolationBackoffSec=").append(isolationBackoffSec).append("\nisolationValidated=").append(isolationValidated).append("\ncapacity=").append(capacity).append('\n');
+                .append("\nisolationBackoffSec=").append(isolationBackoffSec).append("\nisolationValidated=").append(isolationValidated).append("\ncapacity=").append(capacity)
+                .append("\nburstRpmTolerance=").append(burstRpmTolerance).append('\n');
         for (Profile p : new Profile[]{intake, transfer, feeder}) {
             b.append(p.name).append(".device=").append(p.deviceName).append('\n').append(p.name).append(".power=").append(p.power).append('\n')
                     .append(p.name).append(".reversed=").append(p.reversed).append('\n').append(p.name).append(".slew=").append(p.slewPerSec).append('\n')
@@ -120,6 +140,8 @@ public final class MechanismProfiles {
         m.isolationBackoffSec = Math.max(0, Math.min(0.5, num(p, "isolationBackoffSec", 0.15)));
         m.isolationValidated = Boolean.parseBoolean(p.getProperty("isolationValidated", "false").trim());
         m.capacity = (int) num(p, "capacity", -1);
+        m.burstRpmTolerance = num(p, "burstRpmTolerance", Double.NaN);
+        if (!burstValid(m.burstRpmTolerance)) m.burstRpmTolerance = Double.NaN;
         for (Profile f : new Profile[]{m.intake, m.transfer, m.feeder}) {
             f.deviceName = p.getProperty(f.name + ".device", f.deviceName).trim();
             f.power = Math.max(0, Math.min(1, num(p, f.name + ".power", 1)));

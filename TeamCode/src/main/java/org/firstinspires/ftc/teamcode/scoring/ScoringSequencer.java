@@ -33,6 +33,10 @@ import java.util.Locale;
  *       never a score.</li>
  *   <li><b>One ball at a time.</b> During a feed the transfer does not push the next ball (dedicated feeder), and the
  *       release mechanism stops {@link Config#feedAfterClearSec} after the stage clears.</li>
+ *   <li><b>Burst cadence (Worlds W04, OFF by default)</b>: with {@link Config#burstRpmTolerance} set, the NEXT ball of
+ *       the SAME type within {@link Config#burstWindowSec} of a release may feed once the wheel is back within that
+ *       wider band, with no settle wait. Still one ball per feed, and every other interlock (possession, identity,
+ *       compression set for this ball, hood, aim, jam, e-stop) is checked as always. Manual shots never burst.</li>
  *   <li><b>E-stop overrides everything</b> (feed, back-off, eject, jam recovery). Cancel stops NEW feeds until shoot is
  *       released. Every wait has a timeout. FAULT stops ball movement until the shoot buttons are released.</li>
  * </ul>
@@ -66,6 +70,14 @@ public final class ScoringSequencer {
         public double frozenEncoderSec = 0.6;
         /** Legacy loop-count setting, kept for old callers; converted at 50 Hz if frozenEncoderSec is NaN. */
         public int frozenEncoderLoops = 25;
+        /**
+         * Burst cadence (W04): rpm band (fraction of the target) for the next same-type ball right after a release.
+         * NaN = OFF (default): every ball waits for {@link #rpmTolerance} plus {@link #rpmSettleSec}. Only turn it on
+         * after Setup 8 trials show that shots at the lower speed still go in.
+         */
+        public double burstRpmTolerance = Double.NaN;
+        /** A burst only continues this long after the previous release. */
+        public double burstWindowSec = 1.0;
     }
 
     public static final class Input {
@@ -144,6 +156,9 @@ public final class ScoringSequencer {
     private boolean sensorCleared, dipSeen, exitSeen, manualShot, wasEnabled, cancelled, stableBefore;
     private String fault = "", lastEvidence = "", warning = "";
     private Evidence lastEvidenceLevel = Evidence.NONE;
+    private double lastReleaseAt = Double.NEGATIVE_INFINITY;
+    private BallType lastReleaseType;
+    private boolean bursting;
 
     public ScoringSequencer(Config c) { this.c = c; }
 
@@ -185,6 +200,10 @@ public final class ScoringSequencer {
         boolean inTol = inTolRaw && !encoderFrozen;
         if (inTol) { if (Double.isNaN(inTolSince)) inTolSince = now; } else inTolSince = Double.NaN;
         boolean stable = inTol && now - inTolSince >= (extSpeed ? 0 : c.rpmSettleSec);
+        // W04 burst: same-type follow-up ball, shortly after a release, automatic shot, closed-loop speed only.
+        boolean burstBand = !extSpeed && rpmOk && !encoderFrozen && Double.isFinite(c.burstRpmTolerance) && c.burstRpmTolerance > c.rpmTolerance
+                && Math.abs(Math.abs(in.rpm) - in.targetRpm) <= Math.min(0.2, c.burstRpmTolerance) * in.targetRpm;
+        boolean burstWindow = Double.isFinite(c.burstRpmTolerance) && in.autoShoot && now - lastReleaseAt <= c.burstWindowSec;
         boolean setpointMoved = Double.isFinite(lastTarget) && Math.abs(in.targetRpm - lastTarget) > c.setpointChangeFraction * Math.max(1, lastTarget);
         lastTarget = in.targetRpm;
 
@@ -237,12 +256,14 @@ public final class ScoringSequencer {
             case VERIFY_READINESS: {
                 if (!shootReq) { go(State.PREPARE_SHOT, now); break; }
                 if (in.stageSensor && !in.ballAtStage) { go(State.IDLE, now); break; }
-                String why = blockers(in, stable, encoderFrozen, ballStaged, o.ballPathFault);
+                boolean burstOk = burstWindow && burstBand && latched != null && latched == lastReleaseType;
+                String why = blockers(in, stable || burstOk, encoderFrozen, ballStaged, o.ballPathFault);
                 o.waitingFor = why;
                 if (why.isEmpty()) {
                     manualShot = manualReq;
                     feedRpm = Double.isFinite(in.rpm) ? Math.abs(in.rpm) : Double.NaN; feedTarget = in.targetRpm; feedBattery = in.batteryVolts; minRpm = feedRpm;
                     sensorCleared = false; dipSeen = false; exitSeen = false; clearedAt = Double.NaN;
+                    bursting = burstOk && !stable;
                     go(State.FEED_ONE_BALL, now);
                 } else if (in.flywheelEnabled && !rpmOk && now - enteredAt > c.spinupTimeoutSec) fail("flywheel has no speed reading", now);
                 else if (in.flywheelEnabled && rpmOk && !inTol && now - enteredAt > c.spinupTimeoutSec)
@@ -268,7 +289,7 @@ public final class ScoringSequencer {
                 break;
             }
             case RECOVER_RPM:
-                if (stable) go(State.PREPARE_NEXT_BALL, now);
+                if (stable || burstWindow && burstBand) go(State.PREPARE_NEXT_BALL, now);
                 else if (now - enteredAt > c.recoverTimeoutSec) fail("flywheel did not recover after the shot", now);
                 break;
             case PREPARE_NEXT_BALL:
@@ -348,6 +369,8 @@ public final class ScoringSequencer {
         } else {
             shots++;
             o.shotReleased = true;
+            lastReleaseAt = now;
+            lastReleaseType = latched;
             lastEvidence = (exitSeen ? "exit sensor" : sensorCleared ? "ball left stage" : "")
                     + (dipSeen ? ((exitSeen || sensorCleared) ? " + " : "") + String.format(Locale.US, "rpm dip %.0f%%", 100 * (feedRpm - minRpm) / Math.max(1, feedRpm)) : "");
         }
@@ -418,6 +441,7 @@ public final class ScoringSequencer {
         String s = state + (o.ball != null ? " " + o.ball : latched == null && state.ordinal() >= State.PREPARE_SHOT.ordinal() && state != State.FAULT ? " TYPE?" : "");
         if (state == State.FAULT) return s + " (" + fault + "): let go of shoot to reset";
         if (o.manual) s += " MANUAL";
+        if (bursting && (state == State.FEED_ONE_BALL || state == State.CONFIRM_EXIT)) s += " BURST";
         if (!o.waitingFor.isEmpty()) s += " | waiting: " + o.waitingFor;
         if (o.ballPathFault) s += " | BALL PATH FAULT: feeder missing";
         else if (arch == Architecture.INTEGRATED_TRANSFER) s += " | transfer feeds";
