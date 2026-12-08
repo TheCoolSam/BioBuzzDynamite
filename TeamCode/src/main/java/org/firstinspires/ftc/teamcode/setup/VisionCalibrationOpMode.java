@@ -71,12 +71,12 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             if (press(0, gamepad1.left_bumper)) page = (page + PAGES.length - 1) % PAGES.length;
             if (press(1, gamepad1.right_bumper)) page = (page + 1) % PAGES.length;
             if (press(2, gamepad1.options)) {
-                msg = BringUpStorage.write(HiveCalibration.FILE, cal.toText()) ? "SAVED and applied" : "SAVE FAILED";
+                msg = BringUpStorage.write(HiveCalibration.FILE, cal.toText()) ? "SAVED and applied" : "SAVE FAILED: " + BringUpStorage.lastError();
                 turret.targeting().setCalibration(cal);
             }
             TurretSystem.Request r = new TurretSystem.Request();
             r.nowSec = now; r.dt = dt; r.alliance = alliance; r.mode = TurretSystem.Mode.HOLD_CENTER;
-            r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.headingDeg(); r.localized = odometry.usable();
+            r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
             TurretSystem.Aim aim = turret.update(r);
             HiveTargeting.Result t = aim.target;
 

@@ -136,7 +136,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
                 // Keep everything else the auto has saved in this file.
                 Map<String, String> all = SimpleAutoStorage.load();
                 for (int i = 0; i < 6; i++) all.put(KEYS[i], Boolean.toString(reversed[i]));
-                msg = SimpleAutoStorage.save(all) ? MOTORS[pick] + " flipped and saved" : "SAVE FAILED";
+                msg = SimpleAutoStorage.save(all) ? MOTORS[pick] + " flipped and saved" : "SAVE FAILED: " + BringUpStorage.lastError();
             } else {
                 settings.flywheelReversed = !settings.flywheelReversed;
                 save("flywheel flipped and saved");
@@ -245,7 +245,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
         }
         if (press(4)) {
             settings.servosDone = true;
-            msg = ShooterCalibrationStorage.save(bench) && settings.save() ? "SAVED all three" : "SAVE FAILED";
+            msg = ShooterCalibrationStorage.save(bench) && settings.save() ? "SAVED all three" : "SAVE FAILED: " + BringUpStorage.lastError();
         }
         telemetry.addLine("D-pad up/down: which. Left/right: move (hold R2 = big steps). Cross: power it / go there. Circle: limp. Square: SAVE.");
         for (int i = 0; i < 3; i++)
@@ -381,7 +381,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
             if (!Double.isFinite(turret.rangeIn)) msg = "No tag in view, so no distance. Not saved.";
             else {
                 shots.put(ball, turret.rangeIn, shotRpm, shotHood);
-                msg = MatchSettings.saveShots(shots) ? String.format(Locale.US, "SAVED %s at %.0f in. Move to the next distance.", ball, turret.rangeIn) : "SAVE FAILED";
+                msg = MatchSettings.saveShots(shots) ? String.format(Locale.US, "SAVED %s at %.0f in. Move to the next distance.", ball, turret.rangeIn) : "SAVE FAILED: " + BringUpStorage.lastError();
             }
         }
         if (press(10)) { shots.clear(ball); MatchSettings.saveShots(shots); msg = "Deleted all " + ball + " shots"; }
@@ -422,7 +422,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
     /** Squared: small pushes move the turret slowly. */
     private double stick() { double x = gamepad1.left_stick_x; return Math.abs(x) < 0.08 ? 0 : x * Math.abs(x); }
 
-    private void save(String ok) { msg = settings.save() ? ok : "SAVE FAILED"; }
+    private void save(String ok) { msg = settings.save() ? ok : "SAVE FAILED: " + BringUpStorage.lastError(); }
 
     private void powerTurret() { turret.start(); turretOn = true; }
 

@@ -86,7 +86,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
             if (press(0, gamepad1.left_bumper)) { step = (step + STEPS.length - 1) % STEPS.length; leaveStep(); }
             if (press(1, gamepad1.right_bumper)) { step = (step + 1) % STEPS.length; leaveStep(); }
             if (press(2, gamepad1.back)) { estop = !estop; msg = estop ? "EMERGENCY STOP: Create again to release" : "released"; }
-            if (press(3, gamepad1.options)) msg = BringUpStorage.write(TurretSetup.FILE, setup.toText()) ? "SAVED" : "SAVE FAILED";
+            if (press(3, gamepad1.options)) msg = BringUpStorage.write(TurretSetup.FILE, setup.toText()) ? "SAVED" : "SAVE FAILED: " + BringUpStorage.lastError();
 
             double turns = readTurns();
             readRaw();

@@ -112,7 +112,7 @@ public final class MechanismTestOpMode extends LinearOpMode {
             if (press(12, gamepad1.x && create)) { p.stallAmps = Double.NaN; msg = p.name + " jam threshold cleared (current check off)"; }
             if (press(13, gamepad1.options)) {
                 for (MechanismProfiles.Profile q : profiles) q.tuned = true;
-                msg = mech.save() ? "SAVED (all three marked tuned)" : "SAVE FAILED";
+                msg = mech.save() ? "SAVED (all three marked tuned)" : "SAVE FAILED: " + BringUpStorage.lastError();
             }
 
             for (int i = 0; i < 3; i++)
