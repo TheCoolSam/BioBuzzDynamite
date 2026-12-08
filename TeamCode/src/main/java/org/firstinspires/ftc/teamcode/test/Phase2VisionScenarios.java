@@ -170,12 +170,12 @@ public final class Phase2VisionScenarios {
         tt = cap + 0.08;
         lh.add(tt, 0, 0, 0, 20);
         HiveTargeting.Result lr = lt.update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, cap), cap, tt, lh, robot(0, 0, 0, 20), true, AllianceColor.RED);
-        HiveTargeting.Result truth = new HiveTargeting(new HiveTargeting.Config(), cal(true)).update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, tt), tt, tt, null, robot(0, 0, 0, 0), true, AllianceColor.RED);
+        HiveTargeting.Result truth = new HiveTargeting(new HiveTargeting.Config(), cal(true)).update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, tt), tt, tt, still(tt, 0), robot(0, 0, 0, 0), true, AllianceColor.RED);
         near(lr.turretAngleDeg, truth.turretAngleDeg, 0.3, "Targeting: latency-corrected with the turret angle at capture");
-        // Wrong: without history the turret motion corrupts it.
+        // Without history the frame cannot be compensated: Phase 3 (R06) drops it instead of aiming 20 deg off.
         HiveTargeting naive = new HiveTargeting(new HiveTargeting.Config(), cal(true));
         HiveTargeting.Result nr = naive.update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, cap), cap, tt, null, robot(0, 0, 0, 20), true, AllianceColor.RED);
-        check(Math.abs(nr.turretAngleDeg - truth.turretAngleDeg) > 10, "Targeting: (control) without capture-time turret angle it is 20 deg off");
+        check(nr.uncompensatedFrames == 1 && !Double.isFinite(nr.turretAngleDeg) && !nr.shootable, "Targeting: no pose history -> frame flagged uncompensated, never used");
 
         // Memory: tag out of view, robot drives and turns; aim still right; then expires; search angle remains.
         double[] pos = {20, 5, 30};
@@ -199,14 +199,25 @@ public final class Phase2VisionScenarios {
         // Unknown orientation: nothing taught -> no automatic shot.
         HiveTargeting u = new HiveTargeting(new HiveTargeting.Config(), cal(false));
         double tu = 100;
-        for (int i = 0; i < 8; i++) { tu += 0.05; r = u.update(frame(g, 0, 0, 0, 0, UP_TILT, Double.NaN, null, tu - 0.02), tu - 0.02, tu, null, robot(0, 0, 0, 0), true, AllianceColor.RED); }
+        for (int i = 0; i < 8; i++) { tu += 0.05; r = u.update(frame(g, 0, 0, 0, 0, UP_TILT, Double.NaN, null, tu - 0.02), tu - 0.02, tu, still(tu - 0.02, 0), robot(0, 0, 0, 0), true, AllianceColor.RED); }
         check(r.state == HiveState.UNKNOWN && !r.shootable && Double.isFinite(r.turretAngleDeg), "Targeting: unknown orientation still aims, but never auto-shoots");
         // Wrong alliance: BLUE alliance sees only the one blue tag here.
         HiveTargeting b = new HiveTargeting(new HiveTargeting.Config(), cal(true));
-        r = b.update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, 200), 200, 200.01, null, robot(0, 0, 0, 0), true, AllianceColor.BLUE);
+        r = b.update(frame(g, 0, 0, 0, 0, UP_TILT, DOWN_TILT, null, 200), 200, 200.01, still(200, 0), robot(0, 0, 0, 0), true, AllianceColor.BLUE);
         check(r.observedCell == HiveTagMap.Cell.BLUE_FAR, "Targeting: other alliance's tags never chosen");
         HiveCalibration rt = HiveCalibration.fromText(cal(true).toText());
         check(rt.tiltTaught(HiveTagMap.Cell.RED_FAR) && rt.aimOffset(HiveTagMap.Cell.RED_FAR, HiveState.FAR_UP) != null && rt.camera.upsideDown, "Vision calibration: save/load round trip");
-        check(rt.tiltTaught(HiveTagMap.Cell.BLUE_FAR), "Vision calibration: BLUE borrows the mirrored RED teaching");
+        check(!rt.tiltTaught(HiveTagMap.Cell.BLUE_FAR), "Vision calibration: BLUE does NOT borrow RED teaching until the mirror is validated (R11)");
+        rt.mirrorValidated = true;
+        check(rt.tiltTaught(HiveTagMap.Cell.BLUE_FAR), "Vision calibration: BLUE borrows the mirrored RED teaching once validated");
     }
+
+    /** A pose history holding the robot still (pose 0,0,0, given turret angle) around time t. */
+    static PoseHistory still(double t, double turretDeg) {
+        PoseHistory h = new PoseHistory(10);
+        h.add(t - 0.5, 0, 0, 0, turretDeg);
+        h.add(t + 0.5, 0, 0, 0, turretDeg);
+        return h;
+    }
+
 }

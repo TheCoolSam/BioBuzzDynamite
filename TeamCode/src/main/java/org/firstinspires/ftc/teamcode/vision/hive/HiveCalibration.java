@@ -33,6 +33,19 @@ public final class HiveCalibration {
     public final double[][] lateralIn = {nan(2), nan(2), nan(2), nan(2)}, depthIn = {nan(2), nan(2), nan(2), nan(2)};
     /** Competition safety switches (Setup 6 can turn them off only after testing). */
     public boolean requireKnownOrientation = true, requireAimPoint = true;
+    /**
+     * R06/R11: mirrored values (a CELL borrowing the other alliance's teaching) are only used once Setup 6 has checked
+     * the mirror against a real view of that side. Until then a CELL without its own teaching is "not taught".
+     */
+    public boolean mirrorValidated;
+    /**
+     * R06: single-tag orientation from the Limelight's per-tag 3D pose. Which tag axis is the face normal in camera
+     * space (one of +X,-X,+Y,-Y,+Z,-Z) and whether Setup 6 VALIDATED it against multi-tag plane fits. Off until then.
+     */
+    public String tagNormalAxis = "";
+    public boolean singleTagNormalValidated;
+    /** Latency (Setup 6 synchronized-motion check), seconds added to the Limelight's own staleness; NaN = not measured. */
+    public double extraLatencySec = Double.NaN;
 
     private static double[] nan(int n) { double[] a = new double[n]; java.util.Arrays.fill(a, Double.NaN); return a; }
 
@@ -49,9 +62,9 @@ public final class HiveCalibration {
 
     public double tiltDown(HiveTagMap.Cell c) { return pick(tiltDownDeg, c); }
 
-    private static double pick(double[] a, HiveTagMap.Cell c) {
+    private double pick(double[] a, HiveTagMap.Cell c) {
         double v = a[c.ordinal()];
-        return Double.isFinite(v) ? v : a[mirror(c).ordinal()];
+        return Double.isFinite(v) ? v : mirrorValidated ? a[mirror(c).ordinal()] : Double.NaN;
     }
 
     public boolean tiltTaught(HiveTagMap.Cell c) { return Double.isFinite(tiltUp(c)) && Double.isFinite(tiltDown(c)) && Math.abs(tiltUp(c) - tiltDown(c)) > 2 * tiltToleranceDeg; }
@@ -60,7 +73,7 @@ public final class HiveCalibration {
         if (!s.known()) return null;
         int k = s == HiveState.FAR_UP ? 0 : 1;
         double lat = lateralIn[observed.ordinal()][k], dep = depthIn[observed.ordinal()][k];
-        if (!Double.isFinite(lat) || !Double.isFinite(dep)) { lat = lateralIn[mirror(observed).ordinal()][k]; dep = depthIn[mirror(observed).ordinal()][k]; lat = -lat; }
+        if ((!Double.isFinite(lat) || !Double.isFinite(dep)) && mirrorValidated) { lat = lateralIn[mirror(observed).ordinal()][k]; dep = depthIn[mirror(observed).ordinal()][k]; lat = -lat; }
         return Double.isFinite(lat) && Double.isFinite(dep) ? new double[]{lat, dep} : null;
     }
 
@@ -84,7 +97,9 @@ public final class HiveCalibration {
                 .append("\ncamForwardIn=").append(g.camForwardIn).append("\ncamLeftIn=").append(g.camLeftIn).append("\ncamUpIn=").append(g.camUpIn)
                 .append("\npivotForwardIn=").append(g.pivotForwardIn).append("\npivotLeftIn=").append(g.pivotLeftIn)
                 .append("\norientationVerified=").append(g.orientationVerified).append("\ntiltToleranceDeg=").append(tiltToleranceDeg)
-                .append("\nrequireKnownOrientation=").append(requireKnownOrientation).append("\nrequireAimPoint=").append(requireAimPoint).append('\n');
+                .append("\nrequireKnownOrientation=").append(requireKnownOrientation).append("\nrequireAimPoint=").append(requireAimPoint)
+                .append("\nmirrorValidated=").append(mirrorValidated).append("\ntagNormalAxis=").append(tagNormalAxis)
+                .append("\nsingleTagNormalValidated=").append(singleTagNormalValidated).append("\nextraLatencySec=").append(extraLatencySec).append('\n');
         for (HiveTagMap.Cell c : HiveTagMap.Cell.values()) {
             int i = c.ordinal();
             b.append("tiltUp.").append(c).append('=').append(tiltUpDeg[i]).append('\n').append("tiltDown.").append(c).append('=').append(tiltDownDeg[i]).append('\n');
@@ -109,6 +124,10 @@ public final class HiveCalibration {
         h.tiltToleranceDeg = num(p, "tiltToleranceDeg", 10);
         h.requireKnownOrientation = !"false".equalsIgnoreCase(p.getProperty("requireKnownOrientation", "true").trim());
         h.requireAimPoint = !"false".equalsIgnoreCase(p.getProperty("requireAimPoint", "true").trim());
+        h.mirrorValidated = Boolean.parseBoolean(p.getProperty("mirrorValidated", "false").trim());
+        h.tagNormalAxis = p.getProperty("tagNormalAxis", "").trim();
+        h.singleTagNormalValidated = Boolean.parseBoolean(p.getProperty("singleTagNormalValidated", "false").trim());
+        h.extraLatencySec = num(p, "extraLatencySec", Double.NaN);
         for (HiveTagMap.Cell c : HiveTagMap.Cell.values()) {
             int i = c.ordinal();
             h.tiltUpDeg[i] = num(p, "tiltUp." + c, Double.NaN);

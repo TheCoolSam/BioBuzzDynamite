@@ -43,6 +43,13 @@ public final class HiveTargeting {
         public double stateFreshSec = 4;
         /** Frames older than this are ignored. */
         public double maxFrameAgeSec = 0.2;
+        /** Competition: an UNKNOWN alliance targets nothing (tuning OpModes may turn this off). */
+        public boolean competition = true;
+        /** Tag ranges outside this window are implausible (bad pose solve) and ignored, inches. */
+        public double minRangeIn = 6, maxRangeIn = 200;
+        /** Contradicting frames that inhibit shooting at once (a credible tip / conflict), and agreeing frames to clear it. */
+        public int conflictFrames = 2, clearConflictFrames = 2;
+        public final HiveWorldModel.Config world = new HiveWorldModel.Config();
     }
 
     public static final class Result {
@@ -62,6 +69,12 @@ public final class HiveTargeting {
         /** All shot conditions this class owns are met. {@link #notShootableWhy} says which one is not. */
         public boolean shootable;
         public String notShootableWhy = "no target";
+        /** Predicted turret angle toward the HIVE structure from the world model (always, when known); NaN if not. */
+        public double predictedTurretDeg = Double.NaN, bearingSigmaDeg = Double.NaN;
+        public boolean hiveKnown, conflict;
+        /** Diagnostics: frames dropped for missing pose history, tags dropped as implausible / not ours. */
+        public int uncompensatedFrames, rejectedTags;
+        public String world = "";
 
         public String describe() {
             return String.format(Locale.US, "HIVE %s%s | %s %s (%d tags) | %s | %s",
@@ -86,11 +99,23 @@ public final class HiveTargeting {
     private double aimTime = Double.NEGATIVE_INFINITY, aimHeadingAtCapture, legacyRange = Double.NaN;
     private HiveTagMap.Cell lastObserved;
     private int lastTags;
-    private double[] hiveField;
-    private int hiveSightings;
+    private final HiveWorldModel world;
     private AllianceColor memoryAlliance;
+    private int conflictCount, agreeAfterConflict, uncompensated, rejectedTags;
+    private boolean conflict, partialUnlearned;
 
-    public HiveTargeting(Config cfg, HiveCalibration cal) { this.cfg = cfg; this.cal = cal; }
+    public HiveTargeting(Config cfg, HiveCalibration cal) { this.cfg = cfg; this.cal = cal; this.world = new HiveWorldModel(cfg.world); }
+
+    public HiveWorldModel world() { return world; }
+
+    /** Localization was reset: transform (or forget) everything stored in the field frame (R05). */
+    public void localizationReset(double[] oldPose, double[] newPose) {
+        world.localizationReset(oldPose, newPose);
+        if (aimField != null) {
+            if (oldPose != null && newPose != null) aimField = CameraGeometry.robotToField(CameraGeometry.fieldToRobot(aimField, oldPose[0], oldPose[1], oldPose[2]), newPose[0], newPose[1], newPose[2]);
+            else aimField = null;
+        }
+    }
 
     /** Setup 6 saved new values: use them at once (no restart needed). */
     public void setCalibration(HiveCalibration c) { cal = c; forgetGeometry(); }
@@ -102,8 +127,7 @@ public final class HiveTargeting {
     public void forgetGeometry() {
         for (int i = 0; i < 4; i++) { normalField[i] = null; for (int k = 0; k < 4; k++) tagOffset[i][k] = null; }
         aimField = aimRobotAtCapture = null;
-        hiveField = null;
-        hiveSightings = 0;
+        world.forget();
     }
 
     /**
@@ -115,10 +139,21 @@ public final class HiveTargeting {
      */
     public Result update(List<TagObservation> frame, double captureSec, double nowSec, PoseHistory history, double[] robot,
                          boolean localized, AllianceColor alliance) {
-        if (alliance != memoryAlliance) { aimField = aimRobotAtCapture = null; hiveField = null; hiveSightings = 0; memoryAlliance = alliance; }
+        return update(frame, captureSec, Double.NaN, nowSec, history, robot, localized, alliance);
+    }
+
+    /** @param frameId the camera's own frame identity (Limelight result timestamp), NaN if unknown */
+    public Result update(List<TagObservation> frame, double captureSec, double frameId, double nowSec, PoseHistory history, double[] robot,
+                         boolean localized, AllianceColor alliance) {
+        if (alliance != memoryAlliance) { aimField = aimRobotAtCapture = null; world.forget(); memoryAlliance = alliance; state = HiveState.UNKNOWN; conflict = false; }
         Result r = new Result();
+        boolean allianceOk = !cfg.competition || alliance == AllianceColor.RED || alliance == AllianceColor.BLUE;
         boolean fresh = frame != null && !frame.isEmpty() && nowSec - captureSec <= cfg.maxFrameAgeSec;
-        if (fresh && dedupe.isNew(frame, captureSec)) processFrame(frame, captureSec, nowSec, history, robot, localized, alliance);
+        if (allianceOk && fresh && dedupe.isNew(frame, captureSec, frameId)) processFrame(frame, captureSec, nowSec, history, robot, localized, alliance);
+        r.uncompensatedFrames = uncompensated;
+        r.rejectedTags = rejectedTags;
+        r.conflict = conflict;
+        if (!allianceOk) { r.notShootableWhy = "alliance not picked: no target in competition"; return r; }
 
         r.state = state;
         r.stateFresh = state.known() && nowSec - lastConfirmAt <= cfg.stateFreshSec;
@@ -143,15 +178,23 @@ public final class HiveTargeting {
             r.ageSec = age;
             r.source = age <= 0.25 ? Source.CAMERA : Source.MEMORY;
             r.aimPointCalibrated = aimCalibrated;
-        } else if (hiveField != null && localized && finite(robot[0], robot[1], robot[2])) {
-            r.searchTurretDeg = cal.camera.turretAngleTo(CameraGeometry.fieldToRobot(hiveField, robot[0], robot[1], robot[2]));
         }
+        // World model: predicted bearing to the structure (pre-aim, reacquisition, unwind planning). Never a shot permit.
+        if (world.known() && localized && finite(robot[0], robot[1], robot[2])) {
+            r.hiveKnown = true;
+            r.predictedTurretDeg = world.bearingDeg(robot[0], robot[1], robot[2], cal.camera.pivotForwardIn, cal.camera.pivotLeftIn);
+            r.bearingSigmaDeg = world.bearingSigmaDeg(world.rangeIn(robot[0], robot[1], robot[2], cal.camera.pivotForwardIn, cal.camera.pivotLeftIn), nowSec);
+            if (pointNow == null) r.searchTurretDeg = r.predictedTurretDeg;
+        }
+        r.world = world.describe(nowSec);
 
         // Shot conditions owned here.
         String why = "";
         if (pointNow == null) why = "no target";
         else if (r.ageSec > cfg.shotMaxAgeSec) why = String.format(Locale.US, "target last seen %.1f s ago", r.ageSec);
         else if (cal.requireKnownOrientation && state == HiveState.TIPPING) why = "HIVE tipping";
+        else if (cal.requireKnownOrientation && conflict) why = "HIVE orientation conflict: waiting for fresh frames";
+        else if (partialUnlearned && cal.requireAimPoint) why = "partial tag cluster, centre not learned yet: need one full view";
         else if (cal.requireKnownOrientation && !r.stateFresh) why = "HIVE orientation unknown";
         else if (cal.requireAimPoint && !r.aimPointCalibrated) why = "aim point not calibrated (Setup 6)";
         r.shootable = why.isEmpty();
@@ -164,7 +207,8 @@ public final class HiveTargeting {
     private void processFrame(List<TagObservation> frame, double captureSec, double nowSec, PoseHistory history, double[] robot,
                               boolean localized, AllianceColor alliance) {
         double[] then = history == null ? null : history.at(captureSec);
-        if (then == null) then = robot;   // no history: assume no motion since the capture
+        // R06: missing pose history must not masquerade as compensated tracking: the frame is dropped.
+        if (then == null) { uncompensated++; return; }
         double turretThen = then[3], headingThen = Double.isFinite(then[2]) ? then[2] : 0;
         // Group our tags by cluster, in the robot frame at capture.
         List<List<double[]>> pts = new ArrayList<List<double[]>>();
@@ -172,14 +216,24 @@ public final class HiveTargeting {
         double[] rangeSum = new double[4];
         for (int i = 0; i < 4; i++) { pts.add(new ArrayList<double[]>()); ids.add(new ArrayList<Integer>()); }
         if (!Double.isFinite(turretThen)) return;   // no turret angle at all: no target (caller passes 0 for a turret held straight)
+        List<List<double[]>> normals = new ArrayList<List<double[]>>();
+        for (int i = 0; i < 4; i++) normals.add(new ArrayList<double[]>());
         for (TagObservation t : frame) {
-            if (!HiveTagMap.ours(t.id, alliance) || !t.has3d()) continue;
+            if (!HiveTagMap.ours(t.id, alliance) || !t.has3d()) { if (HiveTagMap.cellOf(t.id) == null || !t.has3d()) rejectedTags++; continue; }
+            double range = t.rangeIn();
+            if (!(range >= cfg.minRangeIn && range <= cfg.maxRangeIn)) { rejectedTags++; continue; }   // implausible pose
+            if (cal.singleTagNormalValidated && t.normalCam != null) {
+                double[] d = cal.camera.cameraDirToTurret(t.normalCam[0], t.normalCam[1], t.normalCam[2]);
+                double a = Math.toRadians(turretThen), ca = Math.cos(a), sa = Math.sin(a);
+                normals.get(HiveTagMap.cellOf(t.id).ordinal()).add(new double[]{d[0] * ca - d[1] * sa, d[0] * sa + d[1] * ca, d[2]});
+            }
             int c = HiveTagMap.cellOf(t.id).ordinal();
             pts.get(c).add(cal.camera.turretToRobot(cal.camera.cameraToTurret(t.xIn, t.yIn, t.zIn), turretThen));
             ids.get(c).add(t.id - HiveTagMap.cellOf(t.id).firstId);
             rangeSum[c] += t.rangeIn();
         }
         double[] centroid = new double[4 * 3];
+        boolean[] unlearned = new boolean[4];
         boolean[] seen = new boolean[4];
         int votesFar = 0, votesAud = 0, tipping = 0;
         HiveTagMap.Cell best = null;
@@ -188,11 +242,12 @@ public final class HiveTargeting {
             int c = cell.ordinal();
             List<double[]> p = pts.get(c);
             if (p.isEmpty()) continue;
-            double[] n = p.size() >= 3 ? fitNormal(p) : null;
+            double[] n = p.size() >= 3 ? fitNormal(p) : meanNormal(normals.get(c), p);
             if (n != null) normalField[c] = rotate(n, headingThen);            // remember (heading-only frame)
             double[] nRobot = n != null ? n : normalField[c] != null ? rotate(normalField[c], -headingThen) : null;
-            double[] centre = centre(p, ids.get(c), nRobot, c, n != null);
+            double[] centre = centre(p, ids.get(c), nRobot, c, n != null && p.size() >= 3);
             if (centre == null) continue;
+            unlearned[c] = lastCentreUnlearned;
             seen[c] = true;
             System.arraycopy(centre, 0, centroid, 3 * c, 3);
             if (p.size() > bestN || (p.size() == bestN && cell == lastObserved)) { best = cell; bestN = p.size(); }
@@ -219,12 +274,13 @@ public final class HiveTargeting {
         if (best == null) return;
         lastObserved = best;
         lastTags = bestN;
+        partialUnlearned = unlearned[best.ordinal()];
         legacyRange = rangeSum[best.ordinal()] / bestN;
 
         // Rough HIVE position (all match): any of our clusters.
         if (localized && finite(then[0], then[1])) {
             double[] f = CameraGeometry.robotToField(new double[]{centroid[3 * best.ordinal()], centroid[3 * best.ordinal() + 1], centroid[3 * best.ordinal() + 2]}, then[0], then[1], headingThen);
-            if (hiveField == null) hiveField = f; else for (int k = 0; k < 3; k++) hiveField[k] += (f[k] - hiveField[k]) / Math.min(20, ++hiveSightings);
+            world.observe(f[0], f[1], f[2], legacyRange, captureSec);
         }
         // Aim point for the UP cell's opening.
         int b = best.ordinal();
@@ -249,12 +305,20 @@ public final class HiveTargeting {
     private void voteState(int far, int aud, int tipping, double now) {
         if (tipping > 0 && far == 0 && aud == 0) {
             if (++tippingFrames >= TIPPING_FRAMES && state != HiveState.TIPPING) { state = HiveState.TIPPING; aimField = aimRobotAtCapture = null; }
+            if (state.known()) markConflict();   // one tipping frame already inhibits shooting
             return;
         }
         tippingFrames = 0;
         HiveState says = far > aud ? HiveState.FAR_UP : aud > far ? HiveState.AUDIENCE_UP : null;
+        if (far > 0 && aud > 0) markConflict();   // the same frame says both: credible conflict
         if (says == null) return;
-        if (says == state) { lastConfirmAt = now; voteFor = null; votes = 0; return; }
+        if (says == state) {
+            // Agreeing frames clear a conflict only after enough of them; old votes never mask new contradictions.
+            if (conflict && ++agreeAfterConflict < cfg.clearConflictFrames) return;
+            conflict = false; conflictCount = 0; agreeAfterConflict = 0;
+            lastConfirmAt = now; voteFor = null; votes = 0; return;
+        }
+        if (state.known()) markConflict();
         if (says != voteFor) { voteFor = says; votes = 0; firstVoteAt = now; }
         if (++votes >= VOTES_TO_CHANGE && now - firstVoteAt >= MIN_CHANGE_SEC) {
             state = says;
@@ -262,11 +326,21 @@ public final class HiveTargeting {
             votes = 0;
             voteFor = null;
             aimField = aimRobotAtCapture = null;   // the opening moved: never keep aiming at the old one
+            conflict = false; conflictCount = 0; agreeAfterConflict = 0;
         }
     }
 
+    private void markConflict() {
+        agreeAfterConflict = 0;
+        if (++conflictCount >= 1) conflict = true;   // shooting inhibited at once; a new state still needs VOTES_TO_CHANGE
+        lastConfirmAt = Double.NEGATIVE_INFINITY;   // the old state is no longer "fresh"
+    }
+
     /** Cluster centre from the visible tags; learns each tag's in-plane offset when the plane is known. */
+    private boolean lastCentreUnlearned;
+
     private double[] centre(List<double[]> p, List<Integer> id, double[] n, int cell, boolean fitted) {
+        lastCentreUnlearned = p.size() < 4 && (n == null || horizontalAlong(n) == null);
         double[] mean = new double[3];
         for (double[] q : p) for (int k = 0; k < 3; k++) mean[k] += q[k] / p.size();
         double[] h = n == null ? null : horizontalAlong(n), v = (n == null || h == null) ? null : cross(n, h);
@@ -290,9 +364,20 @@ public final class HiveTargeting {
             for (int k = 0; k < 3; k++) c[k] += p.get(i)[k] - o[0] * h[k] - o[1] * v[k];
             used++;
         }
-        if (used == 0) return mean;
+        if (used == 0) { lastCentreUnlearned = p.size() < 4; return mean; }
         for (int k = 0; k < 3; k++) c[k] /= used;
         return c;
+    }
+
+    /** Mean of validated single-tag normals (robot frame), oriented toward the robot; null if none. */
+    static double[] meanNormal(List<double[]> ns, List<double[]> pts) {
+        if (ns == null || ns.isEmpty()) return null;
+        double[] m = new double[3], c = new double[3];
+        for (double[] n : ns) for (int k = 0; k < 3; k++) m[k] += n[k];
+        for (double[] q : pts) for (int k = 0; k < 3; k++) c[k] += q[k];
+        if (dot(m, c) > 0) for (int k = 0; k < 3; k++) m[k] = -m[k];
+        double len = Math.sqrt(dot(m, m));
+        return len < 1e-6 ? null : new double[]{m[0] / len, m[1] / len, m[2] / len};
     }
 
     /** Plane normal of 3+ points, oriented toward the robot (the camera is near the origin). */

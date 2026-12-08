@@ -10,7 +10,19 @@ import java.util.List;
 public final class FrameDeduper {
     public static final double SAME_CAPTURE_SEC = 0.004;
     private double lastCapture = Double.NaN;
-    private double lastSignature = Double.NaN;
+    private double lastSignature = Double.NaN, lastFrameId = Double.NaN;
+
+    /**
+     * With the camera's own frame identity (Limelight result timestamp): authoritative. Same id = same image,
+     * whatever the loop reads; NaN id falls back to {@link #isNew(List, double)}.
+     */
+    public boolean isNew(List<TagObservation> frame, double captureSec, double frameId) {
+        if (!Double.isFinite(frameId)) return isNew(frame, captureSec);
+        boolean same = frameId == lastFrameId;
+        lastFrameId = frameId;
+        if (!same) { lastCapture = captureSec; lastSignature = signature(frame); }
+        return !same;
+    }
 
     /** @return true if this frame was not seen before */
     public boolean isNew(List<TagObservation> frame, double captureSec) {
