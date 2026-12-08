@@ -13,7 +13,7 @@ Spec: [RAGNAR_PHASE3.md](RAGNAR_PHASE3.md). Branch: `claude/project-thread-9xt3c
 | Sim | Checked against a simple simulated mechanism. Not physics-accurate, not field proof. |
 | Bench / Field | Run on the robot. **Nothing is at this level.** |
 
-Status: IN PROGRESS (session 1 started Dec 8 2026). Updated at every commit.
+Status: CODE COMPLETE FOR THIS SESSION, NOT ROBOT-VALIDATED (session 1, Dec 8 2026). Partial items and robot measurements are listed per requirement.
 
 ## Requirements
 
@@ -47,14 +47,23 @@ started. "Measure" lists what only the robot can provide (nothing below was meas
 | R11 Calibration + pre-match | DONE | Unit, Compiled | Setup 6 page **5 VALIDATE**: MIRROR (BLUE tilts vs mirrored RED teaching, sets `mirrorValidated`), SINGLE-TAG NORMAL (finds which per-tag axis is the face normal against multi-tag plane fits, 60 frames, under 4 deg -> `tagNormalAxis` + validated), LATENCY (turret sweeps, extra latency that makes a still tag's compensated bearing steadiest -> `extraLatencySec`). Setup 6 now uses the Pinpoint-frame heading. **Pre-Match Check (read-only)** OpMode: hardware, ball path vs feeder, turret usable/centre/fault/travel, camera + pipeline, vision calibration, alliance, Pinpoint, battery, every config file status, lock, shot envelope, hood/compression, autos -> READY/DEGRADED/UNSAFE with fixes. Not added: Setup 7 current logging and Setup 5 measured gaps (existing pages kept). | Run each validation on a real HIVE; latency on the real Limelight. Note: the pre-match check builds MatchOdometry, which re-zeroes the Pinpoint IMU (robot must be still). |
 | R12 Auto accuracy | PARTIAL | Unit, Compiled | Simple auto legs now drive to ABSOLUTE accumulated targets from the start (drift in one leg is corrected by the next on that axis; overshoot comes back); Pedro legs use the same planned absolute ends, so a time-out jump to park goes to the planned park spot from wherever the robot is. R04 pieces (wall clock, settle on position+heading+velocity, shared sequencer, known preload, jam monitors) stay. Not done (needs the robot): Pedro/Pinpoint constant tuning and certification, legal-route check for this season. | Pod directions/offsets/scale, Pedro gains, 20-run repeatability per alliance, degraded runs. |
 
-### P3-P4
+### P3 Joint optimization and shooter calibration
 
-| ID | Status | Notes |
-|---|---|---|
-| R13 Joint optimizer | OPEN | |
-| R14 Shooter AutoTune | OPEN | |
-| R15-R19 | OPEN | |
-| R20 Tests + gates | ONGOING | Every stage adds scenario suites. |
+| ID | Status | Level | What landed | Measure on the robot |
+|---|---|---|---|---|
+| R13 Joint optimizer | DONE (competition paths) | Unit, Compiled | `JointShotOptimizer` is the one source of rpm + hood + moving lead + ready time for BIOBUZZ Match and the simple auto. It consolidates `ShotTable` (validated stationary shots), `MovingShot` kinematics (muzzle velocity from translation and chassis/turret rotation) and the Setup 8 `ShotSurface`. Effective distance iterated with the candidate's flight time (bounded, converges or stationary only); candidates 5x5 around the table value / Setup 8 fit line; ranked by forgiveness (worst made fraction over a tolerance box), then ready time (rpm slew, hood travel), then rpm continuity; no extrapolation past the measured table (+6 in) or the tested surface hull; bench values only stationary and labelled. Engineering confidence only. `MotionShotSolver` (old overhaul path, not used by the competition OpModes) is left as is. | rpm slew and hood travel time (defaults 2000 rpm/s, 0.6 s are guesses), flight times, muzzle arm. |
+| R14 Shooter AutoTune | DONE | Unit, Compiled | **Setup 8: Shooter AutoTune**: turret tracks (distance from the camera), suggests the next SAFE setting (validated value first, then the least-tested setting next to the best region, within +-10% rpm / +-0.08 hood), records labelled trials (made / long / short / left / right / other / invalid, optional MEASURED miss distance) to `biobuzz_shot_trials.csv` (versioned), shows the robust fit (Huber then Tukey; only made + measured trials, never bare long/short labels), proposes table changes only when clearly more forgiving and well tested (two presses; old table kept as last known good). Flight time is not measured here (needs video/sensors). | All trials. |
+
+### P4 Advanced scoring, throughput and operations
+
+| ID | Status | Level | What landed | Measure on the robot |
+|---|---|---|---|---|
+| R15 Moving shots | PARTIAL (gated) | Unit, Compiled | Per-axis validated envelope (strafe / longitudinal, NaN = overall limit), combined motion blocked until `combinedValidated`, conservative miss radius (speed x (release jitter + flight uncertainty) + distance x bearing sigma + dispersion) must stay under `maxMissIn`; stale HIVE, unwind/reacquire, conflicts and localization faults already block shots upstream. Predictive (early) release is OFF (`predictiveRelease=false`) and not implemented beyond the flag: it needs validated release timing first. | Release jitter, flight times, dispersion; the progression stationary -> slow strafe -> ... with held-out shots. |
+| R16 Pre-spin + throughput | PARTIAL | Unit, Compiled | `ThroughputMonitor` measures time per sequencer state / wait reason between releases and names the measured bottleneck (Match telemetry "Throughput"); rpm deadband (1.5 %) stops setpoint chatter from a noisy distance. Pre-spin stays the Phase 2 logic (Triangle continuous, auto spin when staged, cancel). Not done: intent/opportunity-based pre-spin. | Real per-stage times. |
+| R17 Zone tips | DONE (telemetry) | Unit, Compiled | `ZoneAdvisor`: "move closer / back up / turn the robot" from the measured envelope and turret margin; telemetry only, no driving, no opponent assumptions. | - |
+| R18 Logs + replay | PARTIAL | Unit, Compiled | `MatchLog`: bounded ring buffers (samples ~10 Hz, pose every loop, every new camera frame with its processing time), one CSV written in `stop()` as `biobuzz_log_<id>.csv` (no I/O in the loop); releases logged as releases with evidence. `VisionReplay`: deterministic software replay of recorded frames + poses through HIVE targeting (checked identical to live in a test). Shot log CSV from Phase 2 kept. Not done: auto logging, learning of corrections, full-system simulator. | - |
+| R19 Loop performance | PARTIAL | Unit, Compiled | `LoopProfiler` in Match: loop mean / max / jitter and per-section times (turret+vision, drive, shooter, helpers) in telemetry; bulk caching AUTO was already on. Not done: hub measurements (needs the robot), auto profiling. | Loop rate and jitter on the Control Hub with the camera running. |
+| R20 Tests + gates | ONGOING | | 35 suites pass in the cloud build. Physical acceptance checklist below is entirely open. | Everything in the checklist. |
 
 ## Controls (BIOBUZZ Match, Phase 3)
 
@@ -68,6 +77,33 @@ EMERGENCY STOP** (same), Options + D-pad up/down = ball count, shot calls as bef
 Auto INIT (gamepad 1): Square/Circle alliance, R1 preload count, R2 preload type, D-pad park offsets, Create = turret
 centre confirm.
 
+New OpModes: **Dynamite AutoTune (config hub)** (Setup group, read-only hub), **Setup 4c: Turret AutoTune (system ID)**,
+**Setup 8: Shooter AutoTune**, **Pre-Match Check (read-only)** (Competition group). Setup 6 has a new page 5 VALIDATE.
+
+## Calibration order (Quick Tune)
+
+Setup 1 self-check -> BIOBUZZ Tuning (pods) -> Setup 7 (ball path, timings) -> Setup 4b (turret) -> Setup 4c (turret
+system ID) -> Setup 6 (camera, HIVE, then VALIDATE) -> Setup 5 (compression) -> Setup 3 (shot map) -> Setup 8 (shooting
+surface) -> Dynamite AutoTune: competition lock ON -> Pre-Match Check before every match. Full Tune adds Setup 2.
+
+## Physical acceptance checklist (all OPEN)
+
+- Ball path, both architectures as built: pollen, nectar, alternating, one ball per feed, retention while driving,
+  full speed, jam, low battery. Setup 7 timings measured.
+- Turret loaded: clearance and cables over +-128, feedback, stopping, step repeats (Setup 4c), occlusion, unwind
+  through zero both ways, never across the rear.
+- Vision on a real field: both alliances, both HIVE states, mirror / single-tag / latency validation.
+- Shots: stationary per ball and distance (Setup 3 + 8), then moving only after validation, one axis at a time.
+- Autos: 20 Leave+Park, 20 Preload+Park per alliance, plus vision / localization / shooter failure runs.
+
+## Blockers / not done
+
+- Nothing ran on Ragnar; every number marked "measure" is a placeholder or unknown.
+- Gradle / Android build not run (brott/dairy Maven repos blocked in the cloud); javac against the real SDK 12.0.0 and
+  Pedro 3.0.2 jars with FTC Dashboard stubbed.
+- R12 Pedro/Pinpoint tuning, R15 predictive release, R16 opportunity pre-spin, R18 learning / auto logs / simulator,
+  R19 hub measurements: listed above as PARTIAL.
+
 ## Stage log
 
 - Stage 0: spec saved, tracker created, branch created from e5f88a1. Baseline: 25 suites, all pass.
@@ -80,3 +116,5 @@ centre confirm.
   without pose history is now dropped (was: assumed still); BLUE borrows RED teaching only once the mirror is validated.
 - Stage 4 (R09-R12): config store + Dynamite AutoTune hub, Setup 4c system ID, Setup 6 validation, Pre-Match Check,
   absolute auto legs. 33 suites pass (Phase3Config, Phase3SystemId, Phase3Calibration, Phase3Auto added).
+- Stage 5 (R13-R19): joint optimizer in Match + auto, Setup 8, moving-shot gates, throughput, zone tips, match log +
+  replay, loop profiler. 35 suites pass (Phase3Optimizer, Phase3Analytics added).
