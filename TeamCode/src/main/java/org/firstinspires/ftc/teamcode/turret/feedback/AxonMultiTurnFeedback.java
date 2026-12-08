@@ -40,6 +40,8 @@ public final class AxonMultiTurnFeedback {
         /** Off until Setup 4 has shown it picks the right candidate every time. */
         public boolean allowEstimateReference = false;
         public double estimateToleranceDeg = 20;
+        /** Angle uncertainty reported with each reading, deg (ADC step + backlash). Setup 4c measures repeatability. */
+        public double uncertaintyDeg = 1.0;
 
         public List<String> problems() {
             List<String> p = new ArrayList<String>();
@@ -54,7 +56,7 @@ public final class AxonMultiTurnFeedback {
 
     private final Config c;
     private final AngleFilter filter = new AngleFilter(0.04);
-    private double previousShaft = Double.NaN, shaftTurns, lastSec = Double.NaN;
+    private double previousShaft = Double.NaN, shaftTurns, lastSec = Double.NaN, rawRateTurnsPerSec;
     private double referenceShaftTurns = Double.NaN, referenceAngleDeg;
     private String fault = "";
 
@@ -82,6 +84,7 @@ public final class AxonMultiTurnFeedback {
             double step = shaft - previousShaft;
             step -= Math.floor(step + 0.5);
             shaftTurns += step;
+            trackRate(step, nowSec - lastSec);
         } else if (Double.isFinite(previousShaft) && Double.isFinite(lastSec)) {
             double dt = nowSec - lastSec;
             // The longest gap after which the wrap direction is still certain.
@@ -91,6 +94,7 @@ public final class AxonMultiTurnFeedback {
             if (Math.abs(step) > c.maxShaftTurnsPerSec * Math.max(dt, 0.005) + 0.03)
                 return lose(nowSec, String.format(Locale.US, "IMPOSSIBLE FEEDBACK STEP (%.2f turn in %.0f ms). RE-CENTRE + CONFIRM", step, dt * 1000));
             shaftTurns += step;
+            trackRate(step, dt);
         } else if (Double.isNaN(previousShaft)) shaftTurns = 0;
         previousShaft = shaft;
         lastSec = nowSec;
@@ -99,7 +103,22 @@ public final class AxonMultiTurnFeedback {
             return TurretMeasurement.invalid(TurretMeasurement.Source.AXON_CR_ANALOG, nowSec, false, "NOT REFERENCED: turret on centre mark, then confirm");
         }
         double angle = angleFromTurns(shaftTurns);
-        return new TurretMeasurement(TurretMeasurement.Source.AXON_CR_ANALOG, angle, filter.update(angle, nowSec), nowSec, true, true, "");
+        return new TurretMeasurement(TurretMeasurement.Source.AXON_CR_ANALOG, angle, filter.update(angle, nowSec), nowSec, true, true, "", c.uncertaintyDeg);
+    }
+
+    private void trackRate(double step, double dt) {
+        if (!(dt > 1e-4)) return;
+        double a = Math.min(1, dt / 0.08);
+        rawRateTurnsPerSec += a * (step / dt - rawRateTurnsPerSec);
+    }
+
+    /**
+     * Turret speed from the raw shaft reading, deg/s, available BEFORE a reference (used to refuse a centre confirm
+     * while the turret is moving). NaN without readings.
+     */
+    public double rawTurretRateDegPerSec() {
+        if (Double.isNaN(previousShaft) || !(c.servoTurnsPerTurretTurn > 0)) return Double.NaN;
+        return c.sign * rawRateTurnsPerSec / c.servoTurnsPerTurretTurn * 360;
     }
 
     private double angleFromTurns(double turns) {
@@ -110,6 +129,7 @@ public final class AxonMultiTurnFeedback {
         fault = why;
         referenceShaftTurns = Double.NaN;   // the count can no longer be trusted
         previousShaft = Double.NaN;
+        rawRateTurnsPerSec = 0;
         lastSec = nowSec;
         filter.reset();
         return TurretMeasurement.invalid(TurretMeasurement.Source.AXON_CR_ANALOG, nowSec, false, why);

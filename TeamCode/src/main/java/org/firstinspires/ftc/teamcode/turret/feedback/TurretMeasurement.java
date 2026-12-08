@@ -25,8 +25,18 @@ public final class TurretMeasurement {
     public final boolean referenced;
     /** Why it is not valid ("" when valid). Latched faults stay here until the backend is re-referenced. */
     public final String fault;
+    /**
+     * One-sigma-ish uncertainty of {@link #angleDeg}, deg (sensor resolution + noise + backlash as configured for the
+     * backend). Used to widen stopping and aiming margins; never to "improve" an angle. NaN unless valid.
+     */
+    public final double uncertaintyDeg;
 
     public TurretMeasurement(Source source, double angleDeg, double velocityDegPerSec, double timeSec, boolean valid, boolean referenced, String fault) {
+        this(source, angleDeg, velocityDegPerSec, timeSec, valid, referenced, fault, defaultUncertainty(source));
+    }
+
+    public TurretMeasurement(Source source, double angleDeg, double velocityDegPerSec, double timeSec, boolean valid, boolean referenced, String fault,
+                             double uncertaintyDeg) {
         this.source = source;
         this.valid = valid && Double.isFinite(angleDeg) && Double.isFinite(velocityDegPerSec);
         this.angleDeg = this.valid ? angleDeg : Double.NaN;
@@ -34,6 +44,16 @@ public final class TurretMeasurement {
         this.timeSec = timeSec;
         this.referenced = referenced;
         this.fault = fault == null ? "" : fault;
+        this.uncertaintyDeg = this.valid ? (Double.isFinite(uncertaintyDeg) && uncertaintyDeg >= 0 ? uncertaintyDeg : defaultUncertainty(source)) : Double.NaN;
+    }
+
+    /** Conservative defaults until Setup 4c measures repeatability: positional servo pot is the worst. */
+    public static double defaultUncertainty(Source s) {
+        switch (s) {
+            case ANDYMARK_QUADRATURE: case ANDYMARK_ABSOLUTE_PLUS_QUADRATURE: return 0.5;
+            case ANDYMARK_ABSOLUTE: case AXON_CR_ANALOG: return 1.0;
+            default: return 2.0;
+        }
     }
 
     public static TurretMeasurement invalid(Source source, double timeSec, boolean referenced, String fault) {

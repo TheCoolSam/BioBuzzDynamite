@@ -83,7 +83,7 @@ public final class TurretSystem {
         public String aimWhy = "no target";
         /** Chassis turn wanted, deg/s, + left (0 = none). Only non-zero while assist is allowed. */
         public double chassisDegPerSec;
-        public String status = "";
+        public String status = "", travel = "";
     }
 
     private final TurretSetup setup;
@@ -104,7 +104,10 @@ public final class TurretSystem {
     private final HiveTargeting targeting;
     private final PoseHistory history = new PoseHistory(80);
     private TurretMeasurement measurement = TurretMeasurement.invalid(TurretMeasurement.Source.NONE, 0, false, "not read");
-    private boolean stopped, pwmOn;
+    private boolean stopped, pwmOn, controllerFault;
+    private String controllerWhy = "";
+    private double lastPower, rawQuadRate, lastRawQuad = Double.NaN, lastRawSec = Double.NaN;
+    private final FeedbackFreeze freeze = new FeedbackFreeze();
     private String setupProblem = "";
     private double lastQuadCounts = Double.NaN;
 
@@ -128,7 +131,13 @@ public final class TurretSystem {
             }
             if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
                 if (setup.encoder.usesAnalog()) try { encIn = map.get(AnalogInput.class, setup.encoderAnalogName); } catch (RuntimeException e) { encIn = null; missing.add(setup.encoderAnalogName + " (Analog Input)"); }
-                if (setup.encoder.usesQuadrature()) try { quad = map.get(DcMotorEx.class, setup.encoderQuadMotorName); } catch (RuntimeException e) { quad = null; missing.add(setup.encoderQuadMotorName + " (motor port for the encoder)"); }
+                if (setup.encoder.usesQuadrature()) try {
+                    quad = map.get(DcMotorEx.class, setup.encoderQuadMotorName);
+                    // Encoder-only port: never powered, never reset (a reset would silently move the reference).
+                    quad.setPower(0);
+                    quad.setZeroPowerBehavior(com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT);
+                    quad.setMode(com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                } catch (RuntimeException e) { quad = null; missing.add(setup.encoderQuadMotorName + " (motor port for the encoder)"); }
                 encoder = new AbsoluteEncoderFeedback(setup.encoder);
                 if (setup.crossCheckAxon) crossCheck = new FeedbackCrossCheck(3, 8, 0.4);
             }
@@ -173,16 +182,32 @@ public final class TurretSystem {
         return false;
     }
 
-    /** "The turret is on its centre mark now." Returns what happened. */
+    /** Moving faster than this (raw sensor rate) = a centre confirm is refused. */
+    public static final double CONFIRM_MAX_DEG_PER_SEC = 3;
+
+    /**
+     * "The turret is on its centre mark now." Only for backends that NEED a hand reference (Axon CR, AndyMark
+     * quadrature-only). Refused (with the reason) when the backend is absolute (its reference must never be
+     * overwritten), when the turret is powered or moving, or when there is no reading. Returns what happened.
+     */
     public String confirmCentre(double nowSec) {
         readFeedback(nowSec);
+        if (!setup.continuous()) return "this turret needs no centre confirm";
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK && setup.encoder.mode != AbsoluteEncoderFeedback.Mode.QUADRATURE)
+            return "REFUSED: the AndyMark analog is absolute; a hand confirm would overwrite its reference";
+        if (pwmOn && Math.abs(lastPower - setup.control.neutral) > 0.02) return "REFUSED: turret is powered. Stop it (auto aim off / e-stop) first";
+        double rate = setup.backend == TurretSetup.Backend.AXON_CR_ANALOG ? (axon == null ? Double.NaN : axon.rawTurretRateDegPerSec()) : rawQuadRate;
+        if (!Double.isFinite(rate)) return "REFUSED: no feedback reading yet";
+        if (Math.abs(rate) > CONFIRM_MAX_DEG_PER_SEC) return String.format(Locale.US, "REFUSED: turret moving (%.0f deg/s). Hold it still on the mark", rate);
         boolean ok = false;
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG && axon != null) ok = axon.referenceAt(0);
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK && encoder != null) ok = encoder.referenceAt(0, lastQuadCounts);
-        if (axon != null && setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) axon.referenceAt(measurement.usable() ? measurement.angleDeg : 0);
+        if (ok && axon != null && setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) axon.referenceAt(0);
+        if (!ok) return "could not confirm: " + measurement.fault;
         if (crossCheck != null) crossCheck.clear();
-        if (crControl != null) crControl.clearStop();
-        return ok ? "centre confirmed" : setup.continuous() ? "could not confirm: " + measurement.fault : "this turret needs no centre confirm";
+        freeze.reset();
+        // A confirm re-references the angle; it does NOT clear a stall or an emergency stop (those need Share).
+        return "centre confirmed";
     }
 
     /** INIT loop: keep the feedback counting (it must see every turn before START). */
@@ -203,8 +228,12 @@ public final class TurretSystem {
         if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable();
     }
 
+    /** Explicit operator release (driver 2 Share). Also the only way to clear a stall or a frozen-feedback latch. */
     public void clearEmergencyStop() {
         stopped = false;
+        controllerFault = false;
+        controllerWhy = "";
+        freeze.reset();
         if (crControl != null) crControl.clearStop();
         if (posControl != null) posControl.clearStop();
         if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
@@ -220,6 +249,35 @@ public final class TurretSystem {
     private void powerOff() {
         if (cr != null) { cr.setPower(0); if (cr instanceof PwmControl) ((PwmControl) cr).setPwmDisable(); }
         pwmOn = false;
+        lastPower = 0;
+    }
+
+    /** True while the turret can neither be trusted nor driven (for the fault-domain report). */
+    public boolean faulted() { return stopped || controllerFault || setup.continuous() && (cr == null || crControl == null); }
+
+    public String faultWhy() {
+        if (stopped) return "emergency stop";
+        if (setup.continuous() && cr == null) return "CR servo missing";
+        if (setup.continuous() && crControl == null) return "setup not usable: " + setupProblem;
+        return controllerFault ? controllerWhy : "";
+    }
+
+    /** Frozen-feedback detector: identical readings for {@link #FROZEN_SEC} while pushed above {@link #FROZEN_POWER}. Pure logic. */
+    public static final class FeedbackFreeze {
+        public static final double FROZEN_SEC = 0.5, FROZEN_POWER = 0.25;
+        private double last = Double.NaN, since = Double.NaN;
+        private boolean latched;
+
+        /** @return true while frozen; LATCHED until {@link #reset()} (re-reference or e-stop release). */
+        public boolean update(double reading, double pushPower, double now) {
+            if (latched) return true;
+            if (!Double.isFinite(reading) || pushPower < FROZEN_POWER || reading != last) { last = reading; since = Double.NaN; return false; }
+            if (Double.isNaN(since)) since = now;
+            latched = now - since >= FROZEN_SEC;
+            return latched;
+        }
+
+        public void reset() { last = Double.NaN; since = Double.NaN; latched = false; }
     }
 
     // ---------------------------------------------------------------- feedback
@@ -232,6 +290,11 @@ public final class TurretSystem {
             double v = encIn == null ? Double.NaN : volts(encIn);
             double q = Double.NaN;
             if (quad != null) try { q = quad.getCurrentPosition(); } catch (RuntimeException e) { q = Double.NaN; }
+            if (Double.isFinite(q) && Double.isFinite(lastRawQuad) && now - lastRawSec > 1e-3 && setup.encoder.countsPerRev > 0 && setup.encoder.encoderTurnsPerTurretTurn > 0) {
+                double r = (q - lastRawQuad) / (now - lastRawSec) / setup.encoder.countsPerRev * 360 / setup.encoder.encoderTurnsPerTurretTurn;
+                rawQuadRate += Math.min(1, (now - lastRawSec) / 0.08) * (r - rawQuadRate);
+            }
+            lastRawQuad = q; lastRawSec = now;
             lastQuadCounts = q;
             measurement = encoder.update(v, q, now);
             if (axon != null) secondary = axon.update(axonIn == null ? Double.NaN : volts(axonIn), now);
@@ -244,6 +307,10 @@ public final class TurretSystem {
         } else {
             measurement = TurretMeasurement.invalid(TurretMeasurement.Source.NONE, now, false, "no turret feedback: held straight");
         }
+        // A reading that does not change at all while the turret is being pushed is a dead sensor, not a still turret.
+        if (setup.continuous() && measurement.usable()
+                && freeze.update(measurement.angleDeg, pwmOn ? Math.abs(lastPower - setup.control.neutral) : 0, now))
+            measurement = TurretMeasurement.invalid(measurement.source, now, false, "FEEDBACK FROZEN while powered: sensor/wire? Re-reference");
         return measurement;
     }
 
@@ -307,6 +374,8 @@ public final class TurretSystem {
         a.errorDeg = hasTarget && Double.isFinite(a.turretDeg) ? a.wantDeg - a.turretDeg : Double.NaN;
         String why;
         if (stopped) why = "turret e-stop";
+        else if (setup.continuous() && (cr == null || crControl == null)) why = cr == null ? "turret servo missing" : "turret setup not usable: " + setupProblem;
+        else if (controllerFault) why = "turret fault: " + controllerWhy;
         else if (!Double.isFinite(a.turretDeg)) why = "turret angle unknown: " + m.fault;
         else if (!a.target.shootable) why = a.target.notShootableWhy;
         else if (!(Math.abs(a.errorDeg) <= a.toleranceDeg)) why = String.format(Locale.US, "aiming (%.1f deg off, need %.1f)", a.errorDeg, a.toleranceDeg);
@@ -315,6 +384,7 @@ public final class TurretSystem {
         a.aimOk = why.isEmpty();
         a.aimWhy = why;
         a.status = String.format(Locale.US, "%s | %s | %s", setup.backend, drive, m.describe());
+        a.travel = setup.travelDescribe();
         return a;
     }
 
@@ -327,9 +397,13 @@ public final class TurretSystem {
         else if (Double.isFinite(so.commandDeg)) { mode = CrTurretController.Mode.POSITION; value = so.commandDeg; }
         else { mode = CrTurretController.Mode.HOLD; value = 0; }
         CrTurretController.Output o = crControl.update(mode, value, a.measurement, r.dt);
-        if (o.fault || o.power == 0 && !a.measurement.usable()) { powerOff(); return o.status; }
-        if (!pwmOn && cr instanceof PwmControl) { ((PwmControl) cr).setPwmEnable(); pwmOn = true; }
-        cr.setPower(Math.max(-1, Math.min(1, o.power)));
+        controllerFault = o.fault;
+        controllerWhy = o.fault ? o.status : "";
+        if (o.fault || !a.measurement.usable()) { powerOff(); return o.status; }
+        if (!pwmOn && cr instanceof PwmControl) { ((PwmControl) cr).setPwmEnable(); }
+        pwmOn = true;
+        lastPower = o.power;   // already bounded by the controller AFTER neutral/friction
+        cr.setPower(o.power);
         return o.status + (hasTarget ? "" : Double.isFinite(searchDeg) ? " (looking toward the HIVE)" : " (no HIVE seen yet: holding)");
     }
 

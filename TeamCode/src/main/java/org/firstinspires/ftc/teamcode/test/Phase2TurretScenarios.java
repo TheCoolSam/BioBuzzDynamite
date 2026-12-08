@@ -105,7 +105,7 @@ public final class Phase2TurretScenarios {
     // ---------------------------------------------------------------- AndyMark am-5200
     static AbsoluteEncoderFeedback.Config encCfg(AbsoluteEncoderFeedback.Mode mode) {
         AbsoluteEncoderFeedback.Config c = new AbsoluteEncoderFeedback.Config();
-        c.mode = mode; c.encoderTurnsPerTurretTurn = 1.0; c.sign = 1; c.voltsMin = 0.0; c.voltsMax = 1.0;
+        c.mode = mode; c.encoderTurnsPerTurretTurn = 1.0; c.sign = 1; c.quadSign = 1; c.voltsMin = 0.0; c.voltsMax = 1.0;
         c.zeroTurns = 0.5;   // wrap point (0 V / 1 V) is straight BEHIND the turret
         c.travelMinDeg = -125; c.travelMaxDeg = 125; c.outsideMarginDeg = 15;
         return c;
@@ -248,13 +248,13 @@ public final class Phase2TurretScenarios {
         check(s.usable(), "Setup: CR usable once calibrated: " + s.problems());
         CrTurretController.Config eff = s.effectiveControl();
         check(eff.softMinDeg == -45 && eff.softMaxDeg == 45, "Setup: +-45 deg until the limits are measured");
-        s.limitsVerified = true; s.physicalMinDeg = -132; s.physicalMaxDeg = 131;
+        s.limitsVerified = true; s.physicalMinDeg = -126; s.physicalMaxDeg = 125;   // Phase 3: inside the +-120 operational cap
         eff = s.effectiveControl();
-        near(eff.softMinDeg, -124, 1e-9, "Setup: soft min inside physical by the margin");
-        near(eff.softMaxDeg, 123, 1e-9, "Setup: soft max inside physical by the margin");
+        near(eff.softMinDeg, -118, 1e-9, "Setup: soft min inside physical by the margin");
+        near(eff.softMaxDeg, 117, 1e-9, "Setup: soft max inside physical by the margin");
         TurretSetup r = TurretSetup.fromText(s.toText());
         check(r.backend == s.backend && r.usable() && r.limitsVerified, "Setup: save/load round trip");
-        near(r.effectiveControl().softMaxDeg, 123, 1e-9, "Setup: round trip limits");
+        near(r.effectiveControl().softMaxDeg, 117, 1e-9, "Setup: round trip limits");
         check(!TurretSetup.fromText("revision=0\nbackend=AXON_CR_ANALOG\n").usable(), "Setup: old revision refused");
         check(!TurretSetup.fromText("revision=1\nbackend=WARP_DRIVE\n").usable(), "Setup: unknown backend refused");
     }

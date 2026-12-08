@@ -31,8 +31,17 @@ public final class AbsoluteEncoderFeedback {
         public Mode mode = Mode.ANALOG_PLUS_QUADRATURE;
         /** Encoder turns per turret turn (1.0 if it sits on the turret ring axis). Measured in Setup 4. */
         public double encoderTurnsPerTurretTurn = 1.0;
-        /** +1 if the reading rises when the turret turns LEFT. Verified in Setup 4. */
+        /** +1 if the ANALOG reading rises when the turret turns LEFT. Verified in Setup 4b. */
         public int sign = 1;
+        /**
+         * +1 if the QUADRATURE count rises when the turret turns LEFT. Calibrated separately from the analog sign
+         * (they are different signals and can be wired either way). 0 = not verified.
+         */
+        public int quadSign = 0;
+        /** Readings outside [voltsMin - this, voltsMax + this] are not an encoder signal (unplugged, shorted). */
+        public double electricalMarginVolts = 0.05;
+        /** Uncertainty reported with the angle, deg (analog alone is coarser than quadrature). */
+        public double analogUncertaintyDeg = 1.0, quadUncertaintyDeg = 0.5;
         /** Analog volts at the bottom and top of one encoder turn (spec: 0 to about 1 V; measure it). */
         public double voltsMin = 0.0, voltsMax = Double.NaN;
         /** Encoder single-turn reading (0..1) with the turret on its centre mark. Setup 4. */
@@ -65,6 +74,7 @@ public final class AbsoluteEncoderFeedback {
                 if (mode == Mode.ANALOG && !absoluteIsUnique()) p.add("one encoder turn does not cover the travel: analog alone is not absolute here");
             }
             if (usesQuadrature() && !(countsPerRev > 0)) p.add("counts per rev not set");
+            if (usesQuadrature() && quadSign != 1 && quadSign != -1) p.add("quadrature direction not verified (Setup 4b, separately from the analog)");
             return p;
         }
     }
@@ -87,12 +97,20 @@ public final class AbsoluteEncoderFeedback {
     /** Absolute turret angle from the analog voltage, NaN if outside the allowed travel or not absolute here. */
     public double analogAngle(double volts) {
         if (!Double.isFinite(volts) || !c.absoluteIsUnique()) return Double.NaN;
+        // Electrical plausibility BEFORE the wrap: an unplugged (0 V) or shorted wire must not wrap into a legal angle.
+        if (!electricallyValid(volts)) return Double.NaN;
         double turns = (volts - c.voltsMin) / (c.voltsMax - c.voltsMin);
         double rel = turns - c.zeroTurns;
         rel -= Math.floor(rel + 0.5);
         double a = c.sign * rel * 360 / c.encoderTurnsPerTurretTurn;
         if (a < c.travelMinDeg - c.outsideMarginDeg || a > c.travelMaxDeg + c.outsideMarginDeg) return Double.NaN;
         return a;
+    }
+
+    /** The voltage is inside the measured output band (plus a small margin). */
+    public boolean electricallyValid(double volts) {
+        return Double.isFinite(volts) && Double.isFinite(c.voltsMin) && Double.isFinite(c.voltsMax)
+                && volts >= c.voltsMin - c.electricalMarginVolts && volts <= c.voltsMax + c.electricalMarginVolts;
     }
 
     /**
@@ -105,7 +123,9 @@ public final class AbsoluteEncoderFeedback {
         if (!c.problems().isEmpty()) return TurretMeasurement.invalid(source, nowSec, false, fault);
         double abs = c.usesAnalog() ? analogAngle(volts) : Double.NaN;
         if (c.usesAnalog() && c.absoluteIsUnique() && Double.isNaN(abs))
-            return bad(nowSec, String.format(Locale.US, "ANALOG ANGLE OUTSIDE TRAVEL (%.2f V): wire or mounting?", volts), false);
+            return bad(nowSec, electricallyValid(volts)
+                    ? String.format(Locale.US, "ANALOG ANGLE OUTSIDE TRAVEL (%.2f V): mounting or rear sector?", volts)
+                    : String.format(Locale.US, "ANALOG VOLTAGE INVALID (%.2f V): wire unplugged or shorted?", volts), false);
         if (c.usesQuadrature() && !Double.isFinite(counts)) return bad(nowSec, "NO QUADRATURE READING", true);
 
         // Quadrature reference: from the absolute analog when available, else the centre mark.
@@ -115,7 +135,7 @@ public final class AbsoluteEncoderFeedback {
             quadRefAngle = abs;
         }
         double quad = c.usesQuadrature() && Double.isFinite(quadRefCounts)
-                ? quadRefAngle + c.sign * (counts - quadRefCounts) / c.countsPerRev * 360 / c.encoderTurnsPerTurretTurn : Double.NaN;
+                ? quadRefAngle + c.quadSign * (counts - quadRefCounts) / c.countsPerRev * 360 / c.encoderTurnsPerTurretTurn : Double.NaN;
         double angle = c.usesQuadrature() ? quad : abs;
 
         // Plausibility and staleness, on measured time.
@@ -150,7 +170,8 @@ public final class AbsoluteEncoderFeedback {
             fault = "";
         }
         good++;
-        return new TurretMeasurement(source, angle, filter.update(angle, nowSec), nowSec, true, true, "");
+        return new TurretMeasurement(source, angle, filter.update(angle, nowSec), nowSec, true, true, "",
+                c.usesQuadrature() ? c.quadUncertaintyDeg : c.analogUncertaintyDeg);
     }
 
     private TurretMeasurement bad(double nowSec, String why, boolean needsReference) {
@@ -165,9 +186,12 @@ public final class AbsoluteEncoderFeedback {
         return TurretMeasurement.invalid(source, nowSec, !needsReference, why);
     }
 
-    /** Quadrature only: the driver confirms the turret is at this angle (centre mark = 0). */
+    /**
+     * QUADRATURE-ONLY mode: the driver confirms the turret is at this angle (centre mark = 0). Refused in the analog
+     * modes: there the absolute reading is the reference, and a hand confirm must never overwrite (zero) it.
+     */
     public boolean referenceAt(double angleDeg, double counts) {
-        if (!c.usesQuadrature() || !Double.isFinite(counts)) return false;
+        if (c.mode != Mode.QUADRATURE || !Double.isFinite(counts)) return false;
         quadRefCounts = counts;
         quadRefAngle = angleDeg;
         latched = false;

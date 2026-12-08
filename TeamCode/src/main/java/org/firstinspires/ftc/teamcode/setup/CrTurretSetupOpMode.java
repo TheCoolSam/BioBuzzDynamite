@@ -56,6 +56,12 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
     private CrTurretCalibrator.Band band = new CrTurretCalibrator.Band();
     private CrTurretCalibrator.Breakaway breakaway;
     private double zeroTurns = Double.NaN, dirStartTurns = Double.NaN, dirMoved = Double.NaN, markDeg = 90;
+    /** Each sensor's own reading, unwrapped separately, so every sign is measured on its own signal. */
+    private final CrTurretCalibrator.Unwrap unwrapAxonRaw = new CrTurretCalibrator.Unwrap(), unwrapEncRaw = new CrTurretCalibrator.Unwrap();
+    private double axonRawTurns = Double.NaN, encRawTurns = Double.NaN, quadRaw = Double.NaN;
+    private double[] dirStartRaw, dirMovedRaw;
+    /** Setup never drives past this, even before the limits are measured (rear sector protection), deg. */
+    public static final double SETUP_HARD_CAP_DEG = 135;
     private double lastAngle = Double.NaN, lastSec = Double.NaN, vel;
     private boolean awaitingDirAnswer;
     private final List<String> verifyLog = new ArrayList<String>();
@@ -83,6 +89,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
             if (press(3, gamepad1.options)) msg = BringUpStorage.write(TurretSetup.FILE, setup.toText()) ? "SAVED" : "SAVE FAILED";
 
             double turns = readTurns();
+            readRaw();
             double angle = angle(turns);
             if (Double.isFinite(angle) && Double.isFinite(lastAngle) && now > lastSec) vel += Math.min(1, (now - lastSec) / 0.04) * ((angle - lastAngle) / (now - lastSec) - vel);
             lastAngle = angle; lastSec = now;
@@ -102,6 +109,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
                     default: power = verifyStep(angle, now, dt); break;
                 }
             } else if (cr == null) telemetry.addLine("No CR servo \"" + setup.servoName + "\": configure it as a Continuous Rotation Servo.");
+            power = limitGuard(power, angle);
             if (cr != null) cr.setPower(estop ? 0 : Math.max(-1, Math.min(1, power)));
             if (estop) telemetry.addLine("*** EMERGENCY STOP: turret power off ***");
             telemetry.addData("Still needed", setup.problems().isEmpty() ? "nothing: Options to save" : setup.problems().toString());
@@ -151,7 +159,34 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         return unwrap.update(CrTurretCalibrator.fraction(volts(), lo, hi));
     }
 
-    private int sensorSign() { return usesAxon() ? setup.axon.sign : setup.encoder.sign; }
+    private void readRaw() {
+        try { axonRawTurns = axonIn == null || !(setup.axon.voltsAtTurnEnd != setup.axon.voltsAtTurnStart) ? Double.NaN
+                : unwrapAxonRaw.update(CrTurretCalibrator.fraction(axonIn.getVoltage(), Math.min(setup.axon.voltsAtTurnStart, setup.axon.voltsAtTurnEnd), Math.max(setup.axon.voltsAtTurnStart, setup.axon.voltsAtTurnEnd))); }
+        catch (RuntimeException e) { axonRawTurns = Double.NaN; }
+        try { encRawTurns = encIn == null || !(setup.encoder.voltsMax > setup.encoder.voltsMin) ? Double.NaN
+                : unwrapEncRaw.update(CrTurretCalibrator.fraction(encIn.getVoltage(), setup.encoder.voltsMin, setup.encoder.voltsMax)); }
+        catch (RuntimeException e) { encRawTurns = Double.NaN; }
+        try { quadRaw = quad == null ? Double.NaN : quad.getCurrentPosition() / setup.encoder.countsPerRev; } catch (RuntimeException e) { quadRaw = Double.NaN; }
+    }
+
+    /**
+     * Limits apply in setup too: with a known angle, power that pushes further out than the measured limits (or,
+     * before they are measured, than +-{@value #SETUP_HARD_CAP_DEG} deg) is removed. Power back toward the centre is
+     * always allowed.
+     */
+    private double limitGuard(double power, double angle) {
+        if (!Double.isFinite(angle) || power == 0) return power;
+        double push = power - setup.control.neutral;
+        double max = SETUP_HARD_CAP_DEG, min = -SETUP_HARD_CAP_DEG;
+        if (setup.limitsVerified && step != 6) { max = Math.min(max, setup.physicalMaxDeg); min = Math.max(min, setup.physicalMinDeg); }
+        if (angle >= max && push > 0 || angle <= min && push < 0) {
+            telemetry.addLine(String.format(Locale.US, "LIMIT: %.0f deg reached, only power back toward the centre", angle));
+            return setup.control.neutral;
+        }
+        return power;
+    }
+
+    private int sensorSign() { return usesAxon() ? setup.axon.sign : usesQuad() ? setup.encoder.quadSign : setup.encoder.sign; }
     private double ratio() { return usesAxon() ? setup.axon.servoTurnsPerTurretTurn : setup.encoder.encoderTurnsPerTurretTurn; }
 
     private double angle(double turns) {
@@ -220,8 +255,11 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
     private double directionStep(double turns) {
         telemetry.addLine("Hold R2: small + power. Release, then: Cross = it turned LEFT, Circle = it turned RIGHT.");
         boolean r2 = gamepad1.right_trigger > 0.3;
-        if (r2 && Double.isNaN(dirStartTurns)) dirStartTurns = turns;
-        if (!r2 && Double.isFinite(dirStartTurns)) { dirMoved = turns - dirStartTurns; dirStartTurns = Double.NaN; awaitingDirAnswer = Math.abs(dirMoved) > 0.003; }
+        if (r2 && Double.isNaN(dirStartTurns)) { dirStartTurns = turns; dirStartRaw = new double[]{axonRawTurns, encRawTurns, quadRaw}; }
+        if (!r2 && Double.isFinite(dirStartTurns)) {
+            dirMoved = turns - dirStartTurns; dirStartTurns = Double.NaN; awaitingDirAnswer = Math.abs(dirMoved) > 0.003;
+            dirMovedRaw = new double[]{axonRawTurns - dirStartRaw[0], encRawTurns - dirStartRaw[1], quadRaw - dirStartRaw[2]};
+        }
         if (awaitingDirAnswer) {
             telemetry.addData("Sensor moved", "%+.4f turns", dirMoved);
             boolean left = press(10, gamepad1.a), right = press(11, gamepad1.b);
@@ -229,11 +267,22 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
                 if (right) { setup.servoReversed = !setup.servoReversed; mapHardware(); }
                 // After the flip, + power turns LEFT; the sensor sign is how it moved under LEFT.
                 int sign = (left ? 1 : -1) * (dirMoved > 0 ? 1 : -1);
-                if (usesAxon() || setup.crossCheckAxon) setup.axon.sign = sign;
-                if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) setup.encoder.sign = sign;
+                int lr = left ? 1 : -1;
+                String warn = "";
+                // Each signal's sign from ITS OWN movement (an analog and a quadrature can be wired opposite ways).
+                if ((usesAxon() || setup.crossCheckAxon) && dirMovedRaw != null && Math.abs(dirMovedRaw[0]) > 0.003) setup.axon.sign = lr * (dirMovedRaw[0] > 0 ? 1 : -1);
+                else if (usesAxon()) setup.axon.sign = sign;
+                if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
+                    if (setup.encoder.usesAnalog() && dirMovedRaw != null && Math.abs(dirMovedRaw[1]) > 0.003) setup.encoder.sign = lr * (dirMovedRaw[1] > 0 ? 1 : -1);
+                    else if (setup.encoder.usesAnalog()) warn = "analog did not move: check its wiring, then repeat DIRECTION";
+                    if (setup.encoder.usesQuadrature() && dirMovedRaw != null && Math.abs(dirMovedRaw[2]) > 0.003) setup.encoder.quadSign = lr * (dirMovedRaw[2] > 0 ? 1 : -1);
+                    else if (setup.encoder.usesQuadrature()) warn = "quadrature did not move: check its wiring, then repeat DIRECTION";
+                }
                 setup.directionVerified = true;
                 awaitingDirAnswer = false;
-                msg = "direction set: servo " + (setup.servoReversed ? "reversed" : "forward") + ", sensor sign " + sign + ". Hold R2 again: it must turn LEFT now.";
+                msg = !warn.isEmpty() ? "NOT DONE: " + warn : String.format(Locale.US, "direction set: servo %s, signs axon %d / analog %d / quadrature %d. Hold R2 again: it must turn LEFT now.",
+                        setup.servoReversed ? "reversed" : "forward", setup.axon.sign, setup.encoder.sign, setup.encoder.quadSign);
+                if (!warn.isEmpty()) setup.directionVerified = false;
             }
         }
         return r2 ? setup.control.neutral + setup.control.kS + 0.06 : 0;

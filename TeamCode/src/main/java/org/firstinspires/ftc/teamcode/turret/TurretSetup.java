@@ -18,7 +18,7 @@ import java.util.Properties;
  * <p>The backend is chosen explicitly. The code never switches between incompatible sources during a match.
  */
 public final class TurretSetup {
-    public static final int REVISION = 1;
+    public static final int REVISION = 2;   // 2: Phase 3 (operational limits, quadrature sign, controller terms)
     public static final String FILE = "biobuzz_turret_setup.txt";
 
     public enum Backend {
@@ -40,6 +40,16 @@ public final class TurretSetup {
     public double axonZeroShaftFraction = Double.NaN;
     /** Measured hard stops / cable limits, deg. Soft limits are kept inside these by {@link #LIMIT_MARGIN_DEG}. */
     public double physicalMinDeg = Double.NaN, physicalMaxDeg = Double.NaN;
+    /**
+     * OPERATIONAL limits: the most the match code will ever use, deg. The goal is +-120 (240 deg usable), which needs
+     * a measured SAFE physical range of +-128 with the 8 deg margin. Kept separate from the physical limits: the
+     * effective range is the smaller of the two, never widened by software.
+     */
+    public double operationalMinDeg = -120, operationalMaxDeg = 120;
+    /** Free text the team writes in Setup 4b for the turret hardware (gears, servo, encoder). See HardwareRevisions. */
+    public String hardwareRevision = "";
+    /** Keys that held a value that is not a number (the file is then not used). */
+    public final List<String> malformed = new ArrayList<String>();
     /** Measured in Setup 4. Until all are true the competition code uses the conservative limits. */
     public boolean directionVerified, ratioVerified, limitsVerified, neutralCalibrated;
     /** CR servo direction: true if a positive power turned the turret RIGHT (Setup 4b flips it so + = LEFT). */
@@ -53,7 +63,9 @@ public final class TurretSetup {
 
     public List<String> problems() {
         List<String> p = new ArrayList<String>();
-        if (revision != REVISION) { p.add("turret setup revision " + revision + " is not " + REVISION + ": run Setup 4"); return p; }
+        if (revision != REVISION) { p.add("turret setup revision " + revision + " is not " + REVISION + ": run Setup 4b"); return p; }
+        if (!malformed.isEmpty()) { p.add("turret setup file has bad values for " + malformed + ": run Setup 4b"); return p; }
+        if (!(operationalMinDeg < 0 && operationalMaxDeg > 0 && operationalMaxDeg - operationalMinDeg < 300)) p.add("operational limits must straddle 0 and stay under 300 deg apart");
         if (backend == Backend.AXON_CR_ANALOG) for (String s : axon.problems()) p.add("Axon feedback: " + s);
         if (backend == Backend.AXON_CR_ANDYMARK) for (String s : encoder.problems()) p.add("AndyMark encoder: " + s);
         if (continuous()) {
@@ -79,6 +91,8 @@ public final class TurretSetup {
             k.softMinDeg = Math.max(control.softMinDeg, -UNVERIFIED_LIMIT_DEG);
             k.softMaxDeg = Math.min(control.softMaxDeg, UNVERIFIED_LIMIT_DEG);
         }
+        k.softMinDeg = Math.max(k.softMinDeg, operationalMinDeg);
+        k.softMaxDeg = Math.min(k.softMaxDeg, operationalMaxDeg);
         if (!(k.softMinDeg < 0)) k.softMinDeg = -1;
         if (!(k.softMaxDeg > 0)) k.softMaxDeg = 1;
         return k;
@@ -90,7 +104,16 @@ public final class TurretSetup {
         k.maxPower = s.maxPower; k.maxVelDegPerSec = s.maxVelDegPerSec; k.maxAccelDegPerSec2 = s.maxAccelDegPerSec2;
         k.brakeDegPerSec2 = s.brakeDegPerSec2; k.holdBandDeg = s.holdBandDeg; k.stallPower = s.stallPower;
         k.stallMinDegPerSec = s.stallMinDegPerSec; k.stallSec = s.stallSec;
+        k.kA = s.kA; k.kI = s.kI; k.iLimit = s.iLimit; k.kSLeft = s.kSLeft; k.kSRight = s.kSRight; k.holdGainScale = s.holdGainScale;
+        k.stopMarginDeg = s.stopMarginDeg; k.maxBrakePower = s.maxBrakePower;
         return k;
+    }
+
+    /** "-45..+45 deg (limits NOT measured)" - what the match code really uses. */
+    public String travelDescribe() {
+        if (!continuous()) return "positional servo travel (Setup 4, about +-70 deg)";
+        CrTurretController.Config k = effectiveControl();
+        return String.format(Locale.US, "%.0f..%+.0f deg%s", k.softMinDeg, k.softMaxDeg, limitsVerified ? "" : " (limits NOT measured: conservative)");
     }
 
     public String describe() {
@@ -117,6 +140,11 @@ public final class TurretSetup {
         put(b, "physicalMin", physicalMinDeg); put(b, "physicalMax", physicalMaxDeg);
         put(b, "directionVerified", directionVerified); put(b, "ratioVerified", ratioVerified); put(b, "limitsVerified", limitsVerified);
         put(b, "neutralCalibrated", neutralCalibrated); put(b, "crossCheckAxon", crossCheckAxon); put(b, "servoReversed", servoReversed);
+        put(b, "opMin", operationalMinDeg); put(b, "opMax", operationalMaxDeg); put(b, "hardwareRevision", hardwareRevision);
+        put(b, "enc.quadSign", encoder.quadSign); put(b, "axon.uncertainty", axon.uncertaintyDeg);
+        put(b, "ctl.kA", control.kA); put(b, "ctl.kI", control.kI); put(b, "ctl.iLimit", control.iLimit); put(b, "ctl.kSLeft", control.kSLeft); put(b, "ctl.kSRight", control.kSRight);
+        put(b, "ctl.holdGainScale", control.holdGainScale); put(b, "ctl.holdBand", control.holdBandDeg); put(b, "ctl.stallPower", control.stallPower);
+        put(b, "ctl.stopMargin", control.stopMarginDeg); put(b, "ctl.maxBrakePower", control.maxBrakePower);
         return b.toString();
     }
 
@@ -144,8 +172,27 @@ public final class TurretSetup {
         s.physicalMinDeg = num(p, "physicalMin", Double.NaN); s.physicalMaxDeg = num(p, "physicalMax", Double.NaN);
         s.directionVerified = bool(p, "directionVerified"); s.ratioVerified = bool(p, "ratioVerified"); s.limitsVerified = bool(p, "limitsVerified");
         s.neutralCalibrated = bool(p, "neutralCalibrated"); s.crossCheckAxon = bool(p, "crossCheckAxon"); s.servoReversed = bool(p, "servoReversed");
+        s.operationalMinDeg = num(p, "opMin", -120); s.operationalMaxDeg = num(p, "opMax", 120);
+        s.hardwareRevision = p.getProperty("hardwareRevision", "").trim();
+        s.encoder.quadSign = (int) num(p, "enc.quadSign", 0); s.axon.uncertaintyDeg = num(p, "axon.uncertainty", 1.0);
+        k.kA = num(p, "ctl.kA", 0); k.kI = num(p, "ctl.kI", 0); k.iLimit = num(p, "ctl.iLimit", k.iLimit);
+        k.kSLeft = num(p, "ctl.kSLeft", Double.NaN); k.kSRight = num(p, "ctl.kSRight", Double.NaN);
+        k.holdGainScale = num(p, "ctl.holdGainScale", k.holdGainScale); k.holdBandDeg = num(p, "ctl.holdBand", k.holdBandDeg);
+        k.stallPower = num(p, "ctl.stallPower", k.stallPower); k.stopMarginDeg = num(p, "ctl.stopMargin", k.stopMarginDeg);
+        k.maxBrakePower = num(p, "ctl.maxBrakePower", k.maxBrakePower);
+        for (String key : p.stringPropertyNames()) {
+            String v = p.getProperty(key).trim();
+            if (NUMERIC.contains("," + key + ",") && !v.isEmpty() && !v.equals("NaN")) {
+                try { if (Double.isInfinite(Double.parseDouble(v))) s.malformed.add(key); } catch (NumberFormatException e) { s.malformed.add(key); }
+            }
+        }
         return s;
     }
+
+    private static final String NUMERIC = ",revision,axon.ratio,axon.voltsStart,axon.voltsEnd,axon.sign,axon.maxShaftTurnsPerSec,axon.zeroShaftFraction,"
+            + "enc.ratio,enc.sign,enc.quadSign,enc.voltsMin,enc.voltsMax,enc.zeroTurns,enc.countsPerRev,ctl.softMin,ctl.softMax,ctl.kP,ctl.kV,ctl.kD,ctl.kS,"
+            + "ctl.neutral,ctl.maxPower,ctl.maxVel,ctl.maxAccel,ctl.brake,physicalMin,physicalMax,opMin,opMax,ctl.kA,ctl.kI,ctl.iLimit,ctl.kSLeft,ctl.kSRight,"
+            + "ctl.holdGainScale,ctl.holdBand,ctl.stallPower,ctl.stopMargin,ctl.maxBrakePower,axon.uncertainty,";
 
     private static void put(StringBuilder b, String k, Object v) { b.append(k).append('=').append(v).append('\n'); }
 
