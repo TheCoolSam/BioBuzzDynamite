@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
@@ -20,6 +21,7 @@ import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
 import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
 import org.firstinspires.ftc.teamcode.turret.TurretFeedbackCalibration;
 import org.firstinspires.ftc.teamcode.turret.TurretSetup;
+import org.firstinspires.ftc.teamcode.turret.TurretUnwindPlanner;
 import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.AxonMultiTurnFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.FeedbackCrossCheck;
@@ -69,6 +71,11 @@ public final class TurretSystem {
         public boolean assistAllowed;
         /** Allowed lateral aim error at the opening, inches. */
         public double aimToleranceIn = 3.0;
+        /**
+         * R08: measured chassis motion (Pinpoint) for the turret feedforward and the unwind prediction. Yaw deg/s + left;
+         * velocity in/s along the robot's front / left. Leave 0 if unknown (the turret then relies on feedback alone).
+         */
+        public double yawRateDegPerSec, vForwardInPerSec, vLeftInPerSec;
     }
 
     public static final class Aim {
@@ -86,6 +93,9 @@ public final class TurretSystem {
         public String status = "", travel = "";
         /** The turret is within {@link #NEAR_LIMIT_DEG} of a limit, or the target is out of reach. */
         public boolean nearLimit;
+        /** R07 planner state and the bearing rate fed forward (deg/s). */
+        public TurretUnwindPlanner.State plan = TurretUnwindPlanner.State.IDLE;
+        public double targetRateDegPerSec;
     }
 
     public static final double NEAR_LIMIT_DEG = 10;
@@ -105,6 +115,8 @@ public final class TurretSystem {
     private PositionalTurretController posControl;
     private TurretFeedbackCalibration posCal;
     private TurretAimSolver solver;
+    /** R07: owns the physical turret command for measured turrets; the solver only supplies the chassis assist. */
+    private TurretUnwindPlanner planner;
     private final HiveTargeting targeting;
     private final PoseHistory history = new PoseHistory(80);
     private TurretMeasurement measurement = TurretMeasurement.invalid(TurretMeasurement.Source.NONE, 0, false, "not read");
@@ -151,6 +163,7 @@ public final class TurretSystem {
                 TurretAimSolver.Config sc = new TurretAimSolver.Config();
                 sc.minDeg = k.softMinDeg; sc.maxDeg = k.softMaxDeg;
                 solver = new TurretAimSolver(sc);
+                planner = planner(k.softMinDeg, k.softMaxDeg);
             }
         } else {
             try {
@@ -165,6 +178,7 @@ public final class TurretSystem {
                 TurretAimSolver.Config sc = new TurretAimSolver.Config();
                 sc.minDeg = posCal.minDeg; sc.maxDeg = posCal.maxDeg;
                 solver = new TurretAimSolver(sc);
+                planner = planner(posCal.minDeg, posCal.maxDeg);
             } else {
                 // No measured angle: the chassis aims (turret straight). A wide "turret range" of 0 makes every target
                 // need the chassis, which is exactly right here.
@@ -173,6 +187,26 @@ public final class TurretSystem {
                 solver = new TurretAimSolver(sc);
             }
         }
+    }
+
+    private static TurretUnwindPlanner planner(double min, double max) {
+        TurretUnwindPlanner.Config pc = new TurretUnwindPlanner.Config();
+        pc.minDeg = min; pc.maxDeg = max;
+        if (!(min < 0 && max > 0 && max - min < 360)) return null;
+        // Smaller turrets: keep the margins in proportion.
+        double span = max - min;
+        pc.approachMarginDeg = Math.min(pc.approachMarginDeg, span * 0.05);
+        pc.switchHysteresisDeg = Math.min(pc.switchHysteresisDeg, span * 0.05);
+        return new TurretUnwindPlanner(pc);
+    }
+
+    /**
+     * Localization was reset (pose re-zeroed): transform HIVE memory into the new frame and drop pose history that is
+     * in the old frame (R05). Pass null for an unknown old pose: memory is then forgotten.
+     */
+    public void localizationReset(double[] oldPose, double[] newPose) {
+        history.clear();
+        targeting.localizationReset(oldPose, newPose);
     }
 
     public TurretSetup setup() { return setup; }
@@ -334,21 +368,29 @@ public final class TurretSystem {
 
         // Camera -> targeting.
         List<TagObservation> frame = new ArrayList<TagObservation>();
-        double capture = r.nowSec;
+        double capture = r.nowSec, frameId = Double.NaN;
         LLResult res = null;
         if (camera != null) try { res = camera.getLatestResult(); } catch (RuntimeException e) { res = null; }
         if (res != null && res.isValid() && res.getFiducialResults() != null) {
-            capture = r.nowSec - res.getStaleness() / 1000.0;
+            double extra = Double.isFinite(targeting.calibration().extraLatencySec) ? targeting.calibration().extraLatencySec : 0;
+            capture = r.nowSec - res.getStaleness() / 1000.0 - extra;
+            try { frameId = res.getTimestamp(); } catch (RuntimeException e) { frameId = Double.NaN; }
+            String axis = targeting.calibration().tagNormalAxis;
             for (LLResultTypes.FiducialResult t : res.getFiducialResults()) {
                 double x = Double.NaN, y = Double.NaN, z = Double.NaN;
+                double[] normal = null;
                 if (t.getTargetPoseCameraSpace() != null) {
                     Position p = t.getTargetPoseCameraSpace().getPosition().toUnit(DistanceUnit.INCH);
                     x = p.x; y = p.y; z = p.z;
+                    if (axis != null && !axis.isEmpty() && t.getTargetPoseCameraSpace().getOrientation() != null) {
+                        org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles o = t.getTargetPoseCameraSpace().getOrientation();
+                        normal = TagObservation.normalFromYpr(o.getYaw(AngleUnit.DEGREES), o.getPitch(AngleUnit.DEGREES), o.getRoll(AngleUnit.DEGREES), axis);
+                    }
                 }
-                frame.add(new TagObservation(t.getFiducialId(), t.getTargetXDegrees(), t.getTargetYDegrees(), x, y, z, capture));
+                frame.add(new TagObservation(t.getFiducialId(), t.getTargetXDegrees(), t.getTargetYDegrees(), x, y, z, capture).withNormal(normal));
             }
         }
-        a.target = targeting.update(frame, capture, r.nowSec, history, new double[]{r.robotX, r.robotY, r.headingDeg, a.turretDeg}, r.localized, r.alliance);
+        a.target = targeting.update(frame, capture, frameId, r.nowSec, history, new double[]{r.robotX, r.robotY, r.headingDeg, a.turretDeg}, r.localized, r.alliance);
 
         // Where to point.
         boolean hasTarget = Double.isFinite(a.target.turretAngleDeg);
@@ -361,9 +403,27 @@ public final class TurretSystem {
             so = solver.solve(want, a.turretDeg, headingOk, r.driverTurning || !r.assistAllowed, r.dt);
         }
         a.chassisDegPerSec = r.assistAllowed && !r.driverTurning && !stopped && Double.isFinite(a.turretDeg) ? so.chassisDegPerSec : 0;
+
+        // R08: how fast the target bearing moves: counter-rotate the chassis yaw at once, plus translation parallax.
+        double bearing = hasTarget ? a.wantDeg : searchDeg;
+        a.targetRateDegPerSec = targetRate(r, bearing, a.target.horizontalIn);
+        // R07: the planner owns the physical command (through zero, never across the rear sector).
+        TurretUnwindPlanner.Output plan = null;
+        if (planner != null && r.mode == Mode.AUTO && !stopped) {
+            boolean fresh = a.target.source == HiveTargeting.Source.CAMERA && a.target.ageSec <= 0.15;
+            plan = planner.update(bearing, hasTarget ? 1.0 : a.target.bearingSigmaDeg, a.targetRateDegPerSec, a.turretDeg, a.turretVelDegPerSec,
+                    r.yawRateDegPerSec, fresh, false, controllerFault, r.nowSec, r.dt);
+            so.commandDeg = plan.commandDeg;
+            a.plan = plan.state;
+        } else if (planner != null) {
+            planner.reset();
+            a.plan = r.mode == Mode.MANUAL ? TurretUnwindPlanner.State.MANUAL : TurretUnwindPlanner.State.IDLE;
+        }
+        planFf = plan != null ? plan.feedforwardDegPerSec : 0;
+        planWhy = plan != null && TurretUnwindPlanner.blocksShot(plan.state) && hasTarget ? "turret " + plan.state.name().toLowerCase(Locale.US).replace('_', ' ') + (plan.why.isEmpty() ? "" : ": " + plan.why) : "";
         if (crControl != null && Double.isFinite(a.turretDeg)) {
             CrTurretController.Config k = crControl.config();
-            a.nearLimit = so.outOfReach || a.turretDeg > k.softMaxDeg - NEAR_LIMIT_DEG || a.turretDeg < k.softMinDeg + NEAR_LIMIT_DEG;
+            a.nearLimit = so.outOfReach || (plan != null && plan.nearLimit) || a.turretDeg > k.softMaxDeg - NEAR_LIMIT_DEG || a.turretDeg < k.softMinDeg + NEAR_LIMIT_DEG;
         } else a.nearLimit = so.outOfReach;
         if (heldStraight && hasTarget && r.assistAllowed && !r.driverTurning && headingOk) {
             // Turret straight: chassis turns to null the error, smoothly (P with a cap; no jumps).
@@ -386,6 +446,7 @@ public final class TurretSystem {
         else if (controllerFault) why = "turret fault: " + controllerWhy;
         else if (!Double.isFinite(a.turretDeg)) why = "turret angle unknown: " + m.fault;
         else if (!a.target.shootable) why = a.target.notShootableWhy;
+        else if (!planWhy.isEmpty()) why = planWhy;
         else if (!(Math.abs(a.errorDeg) <= a.toleranceDeg)) why = String.format(Locale.US, "aiming (%.1f deg off, need %.1f)", a.errorDeg, a.toleranceDeg);
         else if (Math.abs(a.turretVelDegPerSec) > 40) why = "turret still moving";
         else why = "";
@@ -396,6 +457,24 @@ public final class TurretSystem {
         return a;
     }
 
+    private double planFf;
+    private String planWhy = "";
+
+    /**
+     * Bearing rate, deg/s: -yaw + (py*vx - px*vy)/r^2 with the target at (px, py) from the pivot (robot frame).
+     * Without a range (or localization), only the yaw term: conservative.
+     */
+    public static double targetRate(Request r, double bearingDeg, double rangeIn) {
+        double yaw = Double.isFinite(r.yawRateDegPerSec) ? r.yawRateDegPerSec : 0;
+        double rate = -yaw;
+        if (Double.isFinite(bearingDeg) && Double.isFinite(rangeIn) && rangeIn > 12 && r.localized
+                && Double.isFinite(r.vForwardInPerSec) && Double.isFinite(r.vLeftInPerSec)) {
+            double b = Math.toRadians(bearingDeg), px = rangeIn * Math.cos(b), py = rangeIn * Math.sin(b);
+            rate += Math.toDegrees((py * r.vForwardInPerSec - px * r.vLeftInPerSec) / (rangeIn * rangeIn));
+        }
+        return Math.max(-720, Math.min(720, rate));
+    }
+
     private String driveCr(Request r, Aim a, TurretAimSolver.Output so, boolean hasTarget, double searchDeg) {
         if (cr == null || crControl == null) { powerOff(); return cr == null ? "no CR servo" : "SETUP NOT USABLE: " + setupProblem; }
         CrTurretController.Mode mode;
@@ -404,7 +483,7 @@ public final class TurretSystem {
         else if (r.mode == Mode.HOLD_CENTER) { mode = CrTurretController.Mode.POSITION; value = 0; }
         else if (Double.isFinite(so.commandDeg)) { mode = CrTurretController.Mode.POSITION; value = so.commandDeg; }
         else { mode = CrTurretController.Mode.HOLD; value = 0; }
-        CrTurretController.Output o = crControl.update(mode, value, a.measurement, r.dt);
+        CrTurretController.Output o = crControl.update(mode, value, mode == CrTurretController.Mode.POSITION && r.mode == Mode.AUTO ? planFf : 0, a.measurement, r.dt);
         controllerFault = o.fault;
         controllerWhy = o.fault ? o.status : "";
         if (o.fault || !a.measurement.usable()) { powerOff(); return o.status; }

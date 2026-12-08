@@ -29,6 +29,28 @@ started. "Measure" lists what only the robot can provide (nothing below was meas
 | R03 Ball path + sequencer | DONE | Unit, Sim, Compiled | Explicit INTEGRATED_TRANSFER / DEDICATED_FEEDER (Setup 7 picks; missing feeder = BALL PATH FAULT, never a silent switch); 13-state ball model; possession needs evidence (stage sensor or KNOWN count; `BallInventory`); unclear colour never silently pollen for automatic shots; graded evidence (feed commanded / stage cleared / rpm dip / release probable / exit confirmed), timeout alone not counted; one-ball feeding (transfer still during a dedicated feed, release stops `feedAfterClearSec` after the stage clears); e-stop overrides back-off/eject/jam; cancel; time+setpoint-aware frozen encoder; stall dip classified; compression must match the latched ball; hood must be calibrated for automatic shots; separate compression LOAD position. | Stage-to-release time and feed-after-clear (Setup 7); pre-spin isolation back-off validity; jam currents; whether the goBILDA wheels removed the dead spot under motor power. |
 | R04 Auto + fault domains | DONE | Unit, Compiled | `FaultDomains` (DRIVE / LOCALIZATION / TURRET / VISION / FLYWHEEL / BALL_PATH / HOOD_COMP, latched faults, explicit recovery) reported in Match; autos: KNOWN preload count + type set in INIT (R1/R2), Setup 7 names/powers/directions + jam monitors + colour sensor, shared sequencer in EVERY flywheel mode (timed readiness only if `TIMED_FALLBACK_CHARACTERIZED`), wall-clock deadlines, settle needs position + heading + velocity, INIT text fixed (no "4 pollen touching it"). | 20 Leave+Park runs, 20 Preload+Park per alliance. |
 
+### P1 Intelligent targeting
+
+| ID | Status | Level | What landed | Measure on the robot |
+|---|---|---|---|---|
+| R05 HIVE world model | DONE | Unit, Compiled | `HiveWorldModel`: 2D Kalman HIVE position with covariance, Mahalanobis outlier gate, restart after 8 consistent rejects, drift growth while unseen, optional field prior (only from a validated start pose), bearing + bearing sigma from the turret pivot, localization reset transforms (or forgets on unknown old pose). Replaces the old running average in `HiveTargeting`; gives `predictedTurretDeg` for pre-aim/search/unwind, never a shot permit. Turret requests now use the Pinpoint-frame heading (`MatchOdometry.poseHeadingDeg`) so x/y/heading are one frame (the driver "forward" offset used to mix frames); Pinpoint re-zero is reported to `TurretSystem.localizationReset`. | Bearing sigma vs range; drift rate; whether the field prior is worth enabling. |
+| R06 Tag / tip logic | DONE | Unit, Compiled | Competition: UNKNOWN alliance targets nothing. Limelight frame id (`getTimestamp`) is the authoritative dedupe key. Frames with no pose history are dropped and counted (`uncompensatedFrames`), never "assume still". Tag ranges outside 6-200 in dropped. One contradicting frame (both clusters up, or tipping) inhibits shots at once and needs 2 agreeing frames to clear; contradictions also stop refreshing the old state. Partial cluster with no learned centre is never shootable. Mirror (BLUE from RED teaching) only after `mirrorValidated`; single-tag normals only after `singleTagNormalValidated` with a chosen `tagNormalAxis`; optional `extraLatencySec`. | Real tilts per state and alliance; single-tag normal axis; latency; conflict rate on a field. |
+| R07 Blind sector + unwind | DONE | Unit, Sim, Compiled | `TurretUnwindPlanner` (TRACKING / PREDICTIVE_TRACKING / APPROACHING_LIMIT / LIMIT_HOLD / UNWIND_PREPARE / UNWINDING / REACQUIRING / MANUAL / FAULT): continuous bearing, physical command always inside the operational limits so moves go through zero (e.g. +120 to -110 = -230 deg), rear sector = hold latched endpoint + block shots + tell the driver, hysteresis + dwell + side latch (crossing +-180 alone never unwinds), predictive early unwind from yaw rate/accel over a bounded horizon with confidence gate, cancel on driver reversal, reacquire needs settle + fresh camera frame. Integrated in `TurretSystem` for CR and measured positional turrets; `TurretAimSolver` now only supplies the R3 chassis assist. | Real unwind speed (`unwindDegPerSec`, default 300 is a guess); cable behaviour through a full sweep. |
+| R08 Turret feedforward | PARTIAL | Unit, Compiled | Bearing rate = -yaw + (py*vx - px*vy)/r^2 (yaw-only without localization) fed to the CR controller's moving-target profile from Match and auto (Pinpoint yaw rate + velocities); controller from R01 has kV/kA, asymmetric kS, anti-windup, braking, stall. Shown in Match telemetry `[plan, ff]`. Missing: adaptive gains and backlash model need Setup 4c system ID (R10). | Loaded step response both ways, tracking lag at 90-180 deg/s chassis yaw. |
+
+### P2-P4
+
+| ID | Status | Notes |
+|---|---|---|
+| R09 AutoTune + config store | OPEN | |
+| R10 Turret AutoTune (4b/4c) | OPEN | |
+| R11 Vision/mechanism calibration + pre-match | OPEN | Setup 6 must gain mirror / single-tag-normal / latency validation (R06 fields exist, all default OFF). |
+| R12 Pedro/Pinpoint auto accuracy | OPEN | Some pieces landed in R04 (wall clock, settle, shared sequencer). |
+| R13 Joint optimizer | OPEN | |
+| R14 Shooter AutoTune | OPEN | |
+| R15-R19 | OPEN | |
+| R20 Tests + gates | ONGOING | Every stage adds scenario suites. |
+
 ## Controls (BIOBUZZ Match, Phase 3)
 
 Driver 1: left stick drive / right stick turn (robot-centric), L1 precision, R2 intake (Cross latches), L2 reverse,
@@ -48,3 +70,6 @@ centre confirm.
 - Stage 2 (R02-R04): controls, ball path, sequencer, fault domains, autos. 27 suites / 3,826 checks pass.
   Phase 2 tests changed on purpose: frozen-encoder test (steady quantized rpm at the setpoint is no longer a fault),
   setup soft-limit test (operational +-120 cap), "NO FEEDER" wording.
+- Stage 3 (R05-R08): HIVE world model, tag/tip rules, unwind planner, feedforward, frame-consistent heading.
+  29 suites pass (Phase3VisionScenarios, Phase3UnwindScenarios added). Phase 2 vision test changed on purpose: a frame
+  without pose history is now dropped (was: assumed still); BLUE borrows RED teaching only once the mirror is validated.

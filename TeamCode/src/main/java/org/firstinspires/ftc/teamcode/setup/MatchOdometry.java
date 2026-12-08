@@ -20,6 +20,8 @@ public final class MatchOdometry {
     private final GoBildaPinpointDriver device;
     private final MatchSettings settings;
     private double heading = Double.NaN, yawRate, x, y, vx, vy, lastSec = Double.NaN;
+    private int resets;
+    private double[] beforeReset;
 
     /** The robot must be standing still: the gyro calibrates (except in TeleOp right after an auto). */
     public MatchOdometry(HardwareMap map, MatchSettings settings, List<String> missing, boolean teleOp) {
@@ -64,6 +66,19 @@ public final class MatchOdometry {
         x = nx; y = ny; lastSec = nowSec; heading = h; yawRate = r;
     }
 
+    /**
+     * Heading in the SAME frame as {@link #x()}/{@link #y()} (the Pinpoint's own frame), deg + left. Use this with x/y
+     * for anything stored in the field frame (HIVE memory, pose history): {@link #headingDeg()} is offset by the
+     * driver's "forward" and would mix two frames once forward is not 0.
+     */
+    public double poseHeadingDeg() { return heading; }
+
+    /** Number of pose resets so far (consumers holding field-frame data compare and call their reset). */
+    public int resets() { return resets; }
+
+    /** Pose {x, y, poseHeading} just before the last reset (null if none / unknown). */
+    public double[] poseBeforeReset() { return beforeReset; }
+
     /** Degrees, + = left, 0 = the direction set by {@link #setForward()}. NaN if unavailable. */
     public double headingDeg() { return heading - forwardDeg; }
 
@@ -102,5 +117,11 @@ public final class MatchOdometry {
     }
 
     /** Zero position and gyro. Robot still for half a second. */
-    public void recalibrate() { if (device != null) { device.resetPosAndIMU(); forwardDeg = 0; lastSec = Double.NaN; } }
+    public void recalibrate() {
+        if (device != null) {
+            beforeReset = Double.isFinite(heading) ? new double[]{x, y, heading} : null;
+            resets++;
+            device.resetPosAndIMU(); forwardDeg = 0; lastSec = Double.NaN;
+        }
+    }
 }

@@ -86,6 +86,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private BallColorSensor color;
     private TurretSystem turret;
     private MatchOdometry odometry;
+    private int seenResets;
     private final List<String> missing = new ArrayList<String>();
 
     private MatchSettings settings;
@@ -305,14 +306,16 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         r.mode = manual ? (gamepad2.a ? TurretSystem.Mode.HOLD_CENTER : TurretSystem.Mode.MANUAL) : tracking ? TurretSystem.Mode.AUTO : TurretSystem.Mode.HOLD_CENTER;
         r.manualDegPerSec = manualLeft;
         r.leadLeftDeg = Math.toDegrees(trim.aimRad()) + movingLead().aimLeftDeg;
-        r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.headingDeg(); r.localized = odometry.usable();
+        r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
+        r.yawRateDegPerSec = odometry.yawRateDeg(); r.vForwardInPerSec = odometry.speedForward(); r.vLeftInPerSec = odometry.speedLeft();
+        if (odometry.resets() != seenResets) { seenResets = odometry.resets(); turret.localizationReset(odometry.poseBeforeReset(), new double[]{0, 0, 0}); }
         // The driver is turning = the right stick is past the assist override band (R3 clicks deflect it a little).
         r.driverTurning = Math.abs(gamepad1.right_stick_x) > (assistHeld() ? controls.prefs().overrideStick : controls.prefs().deadband);
         r.assistAllowed = assistHeld() && !manual && !mechStop;   // explicit held modifier only; R1 never authorizes it
         r.aimToleranceIn = settings.aimToleranceIn;
         aim = turret.update(r);
         if (Double.isFinite(aim.target.tagRangeIn)) range = aim.target.tagRangeIn;
-        telemetry.addData("Turret", "%s%s", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status);
+        telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
         telemetry.addData("Target", aim.target.describe());
         if (!centreNote.isEmpty() && turret.needsCentreConfirm()) telemetry.addData("Turret centre", "NOT CONFIRMED: Create + D-pad left with the turret on its mark");
     }

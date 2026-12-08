@@ -495,7 +495,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         tr.nowSec = nowSec; tr.dt = Math.max(0.001, dt);
         tr.alliance = blue.v() ? AllianceColor.BLUE : AllianceColor.RED;
         tr.mode = TurretSystem.Mode.AUTO;
-        tr.robotX = odometry.x(); tr.robotY = odometry.y(); tr.headingDeg = odometry.headingDeg(); tr.localized = odometry.usable();
+        tr.robotX = odometry.x(); tr.robotY = odometry.y(); tr.headingDeg = odometry.poseHeadingDeg(); tr.localized = odometry.usable();
+        tr.yawRateDegPerSec = odometry.yawRateDeg(); tr.vForwardInPerSec = odometry.speedForward(); tr.vLeftInPerSec = odometry.speedLeft();
         tr.assistAllowed = follower == null && runner.shooting();   // only while stopped at the shot spot
         tr.aimToleranceIn = match.aimToleranceIn;
         aim = turret.update(tr);
