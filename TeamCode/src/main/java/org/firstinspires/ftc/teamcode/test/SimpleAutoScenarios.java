@@ -377,12 +377,6 @@ public final class SimpleAutoScenarios {
         r = simulate(c, rp, openLoop(), new SimFlywheel(4800, 1.4));
         check(r.pulses == 0 && r.finishTime < 30, "very slow flywheel: shot skipped, auto still completes (pulses " + r.pulses + ")");
         check(r.lastEvent.contains("TIMEOUT") && r.lastEvent.contains("skipped"), "very slow flywheel: skip is reported (" + r.lastEvent + ")");
-        // Old behaviour, only when asked for.
-        SimpleAutoRunner.Params anyway = new SimpleAutoRunner.Params();
-        anyway.fireWhenNotReady = true;
-        r = simulate(c, anyway, openLoop(), new SimFlywheel(4800, 1.4));
-        check(r.pulses == 3 && r.finishTime < 30, "fireWhenNotReady: very slow flywheel still shoots and completes");
-        check(r.lastEvent.contains("TIMEOUT"), "fireWhenNotReady: timeout is reported (" + r.lastEvent + ")");
     }
 
     // ------------------------------------------------------------------------------------------ failure modes

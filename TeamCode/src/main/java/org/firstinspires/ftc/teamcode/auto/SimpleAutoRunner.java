@@ -24,10 +24,11 @@ public final class SimpleAutoRunner {
         public double slewPerSec = 3.0;
         public double spinupMaxSec = 4.6;
         /**
-         * When the shooter never becomes ready (speed, target, compression): false = SKIP the shot(s) and move on
-         * (competition default: never shoot when not ready); true = old behaviour, shoot anyway.
+         * true = the OpMode's {@code ScoringSequencer} feeds the balls: a SHOOT step only asks for shots
+         * ({@link Command#shootRequest}) and counts the releases it reports through {@link #released}. It never feeds
+         * by itself, and when the shots do not happen in time they are SKIPPED (never fired when not ready).
          */
-        public boolean fireWhenNotReady = false;
+        public boolean externalShooter = false;
         public double readyHoldSec = 0.20;
         public double feedPulseSec = 0.35;
         public double minRecoverSec = 0.15;
@@ -39,6 +40,8 @@ public final class SimpleAutoRunner {
     public static final class Command {
         public double x, y, yaw;
         public boolean flywheelOn, feed, intake, done;
+        /** External shooter: a SHOOT step wants the sequencer to fire (robot is stopped at the shot spot). */
+        public boolean shootRequest;
         public String label = "";
         /** The drive leg being driven right now, else null. */
         public SimpleAutoPlan.Step leg;
@@ -105,6 +108,11 @@ public final class SimpleAutoRunner {
     public void followed(boolean done) { follower = true; followerDone = done; }
 
     private boolean follower, followerDone;
+    private int releasedThisLoop;
+    private boolean shooterFault;
+
+    /** External shooter: call before each {@link #update} with the balls released this loop and whether it faulted. */
+    public void released(int balls, boolean fault) { releasedThisLoop = Math.max(0, balls); shooterFault = fault; }
 
     /**
      * Distance decides when it is measured. If the robot has barely moved by the time the leg should have
@@ -270,15 +278,35 @@ public final class SimpleAutoRunner {
     /** @return true when this shoot step is finished. */
     private boolean runShoot(SimpleAutoPlan.Step s, double dt, boolean atSpeed, Command out) {
         phaseElapsed += dt;
+        if (p.externalShooter) {
+            int got = releasedThisLoop;
+            releasedThisLoop = 0;
+            shotsFired += got;
+            if (shotsFired >= s.shots) {
+                out.status = "letting last ball clear";
+                if (got > 0) phaseElapsed = 0;
+                phase = Phase.SETTLE;
+                return phaseElapsed >= p.finalSettleSec;
+            }
+            if (shooterFault) { lastStatus = "SHOOTER FAULT: remaining shots skipped"; return true; }
+            if (got > 0) phaseElapsed = 0;   // each release earns the next ball its own recovery time
+            double budget = shotsFired == 0 ? p.spinupMaxSec : p.recoverMaxSec;
+            if (phaseElapsed >= budget) {
+                lastStatus = (shotsFired == 0 ? "NOT READY IN TIME" : "NEXT BALL NOT READY IN TIME") + ": " + (s.shots - shotsFired) + " shot(s) skipped";
+                return true;
+            }
+            out.shootRequest = true;
+            out.status = "shooting " + (shotsFired + 1) + "/" + s.shots + " (waits for every check)";
+            return false;
+        }
         switch (phase) {
             case SPINUP:
                 readyFor = atSpeed ? readyFor + dt : 0;
                 if (readyFor >= p.readyHoldSec) {
                     startFeed();
                 } else if (phaseElapsed >= p.spinupMaxSec) {
-                    if (!p.fireWhenNotReady) { lastStatus = "SPIN-UP TIMEOUT: not ready, shot skipped"; return true; }
-                    lastStatus = "SPIN-UP TIMEOUT: shooting anyway";
-                    startFeed();
+                    lastStatus = "SPIN-UP TIMEOUT: not ready, shot skipped";
+                    return true;
                 } else {
                     out.status = "spinning up";
                 }
@@ -299,9 +327,8 @@ public final class SimpleAutoRunner {
                 if (phaseElapsed >= p.minRecoverSec && atSpeed) {
                     startFeed();
                 } else if (phaseElapsed >= p.recoverMaxSec) {
-                    if (!p.fireWhenNotReady) { lastStatus = "RECOVERY TIMEOUT: not ready, remaining shots skipped"; return true; }
-                    lastStatus = "RECOVERY TIMEOUT: feeding next ball anyway";
-                    startFeed();
+                    lastStatus = "RECOVERY TIMEOUT: not ready, remaining shots skipped";
+                    return true;
                 }
                 break;
             case SETTLE:
