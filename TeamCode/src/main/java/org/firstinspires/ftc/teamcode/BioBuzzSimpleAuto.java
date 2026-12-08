@@ -997,8 +997,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     /** Starts a Pedro line for each new leg; between legs Pedro holds the robot where the last one ended. */
     private void followLeg(SimpleAutoPlan.Step leg) {
         if (leg != null && leg != following) {
-            targetX += leg.y * leg.inches;   // Pedro: x forward, y left
-            targetY -= leg.x * leg.inches;
+            // R12: the leg's ABSOLUTE planned end (accumulated from the start, skipped legs included), so errors do not
+            // carry over and a time-out jump to park goes to the planned park spot from wherever the robot is.
+            double[] end = runner.plannedEnd();
+            targetX = end[0];   // Pedro: x forward, y left
+            targetY = -end[1];
             Pose from = follower.pose();
             follower.follow(Paths.line(new Pose(from.x(), from.y(), 0), new Pose(targetX, targetY, 0)).constant(0));
             followStart = getRuntime();

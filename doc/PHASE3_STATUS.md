@@ -38,14 +38,19 @@ started. "Measure" lists what only the robot can provide (nothing below was meas
 | R07 Blind sector + unwind | DONE | Unit, Sim, Compiled | `TurretUnwindPlanner` (TRACKING / PREDICTIVE_TRACKING / APPROACHING_LIMIT / LIMIT_HOLD / UNWIND_PREPARE / UNWINDING / REACQUIRING / MANUAL / FAULT): continuous bearing, physical command always inside the operational limits so moves go through zero (e.g. +120 to -110 = -230 deg), rear sector = hold latched endpoint + block shots + tell the driver, hysteresis + dwell + side latch (crossing +-180 alone never unwinds), predictive early unwind from yaw rate/accel over a bounded horizon with confidence gate, cancel on driver reversal, reacquire needs settle + fresh camera frame. Integrated in `TurretSystem` for CR and measured positional turrets; `TurretAimSolver` now only supplies the R3 chassis assist. | Real unwind speed (`unwindDegPerSec`, default 300 is a guess); cable behaviour through a full sweep. |
 | R08 Turret feedforward | PARTIAL | Unit, Compiled | Bearing rate = -yaw + (py*vx - px*vy)/r^2 (yaw-only without localization) fed to the CR controller's moving-target profile from Match and auto (Pinpoint yaw rate + velocities); controller from R01 has kV/kA, asymmetric kS, anti-windup, braking, stall. Shown in Match telemetry `[plan, ff]`. Missing: adaptive gains and backlash model need Setup 4c system ID (R10). | Loaded step response both ways, tracking lag at 90-180 deg/s chassis yaw. |
 
-### P2-P4
+### P2 Accuracy and calibration
+
+| ID | Status | Level | What landed | Measure on the robot |
+|---|---|---|---|---|
+| R09 AutoTune + config | DONE | Unit, Compiled | `config/ConfigStore`: every `BringUpStorage.write` is atomic (temp file, read-back check, `.lkg` last known good, rename; verified direct write if rename is refused), versioned in `biobuzz_config_manifest.txt` with CRC (CORRUPT if edited outside the tools) and the hardware revisions it was made against; hardware dependency graph (TRANSFER, TURRET, CAMERA, SHOOTER, ODOMETRY, COLOR_SENSOR) makes only the dependent files STALE; competition lock refuses config writes (logs exempt); rollback; one-file backup/restore with per-section CRC. `ProfileComparison` (n, accuracy, repeatability, overshoot, settle, faults; ACCEPT only if not worse on any). New OpMode **Dynamite AutoTune (config hub)**: read-only tune order with NEXT step, file status + fixes, hardware "we changed this part", lock, rollback, backup/restore (two-press confirms). Setup OpModes now show why a save failed. | Nothing to measure; check that rename-over works on the Control Hub filesystem (falls back if not). |
+| R10 Turret AutoTune | DONE | Unit, Sim, Compiled | `TurretSystemId` + **Setup 4c: Turret AutoTune (system ID)**: needs finished Setup 4b with measured limits; hold-to-run; bounded window (limits minus 10 deg); own low-power reposition; breakaway ramp per side (asymmetric kS); power steps (kV fit, time constant -> kA, first-motion lag); coast after each step (stopping distance, decel); aborts on feedback loss / leaving the window / no motion; candidate config (80% of measured speed, measured braking); 10 validation steps with CURRENT then CANDIDATE gains; saves only on ACCEPT (old file stays as last known good). Simulated plant recovers its made-up kS/kV/decel. | Everything: real kS each way, kV, decel, lag, repeatability. Goals 1 deg / 0.5 deg are not claimed. |
+| R11 Calibration + pre-match | DONE | Unit, Compiled | Setup 6 page **5 VALIDATE**: MIRROR (BLUE tilts vs mirrored RED teaching, sets `mirrorValidated`), SINGLE-TAG NORMAL (finds which per-tag axis is the face normal against multi-tag plane fits, 60 frames, under 4 deg -> `tagNormalAxis` + validated), LATENCY (turret sweeps, extra latency that makes a still tag's compensated bearing steadiest -> `extraLatencySec`). Setup 6 now uses the Pinpoint-frame heading. **Pre-Match Check (read-only)** OpMode: hardware, ball path vs feeder, turret usable/centre/fault/travel, camera + pipeline, vision calibration, alliance, Pinpoint, battery, every config file status, lock, shot envelope, hood/compression, autos -> READY/DEGRADED/UNSAFE with fixes. Not added: Setup 7 current logging and Setup 5 measured gaps (existing pages kept). | Run each validation on a real HIVE; latency on the real Limelight. Note: the pre-match check builds MatchOdometry, which re-zeroes the Pinpoint IMU (robot must be still). |
+| R12 Auto accuracy | PARTIAL | Unit, Compiled | Simple auto legs now drive to ABSOLUTE accumulated targets from the start (drift in one leg is corrected by the next on that axis; overshoot comes back); Pedro legs use the same planned absolute ends, so a time-out jump to park goes to the planned park spot from wherever the robot is. R04 pieces (wall clock, settle on position+heading+velocity, shared sequencer, known preload, jam monitors) stay. Not done (needs the robot): Pedro/Pinpoint constant tuning and certification, legal-route check for this season. | Pod directions/offsets/scale, Pedro gains, 20-run repeatability per alliance, degraded runs. |
+
+### P3-P4
 
 | ID | Status | Notes |
 |---|---|---|
-| R09 AutoTune + config store | OPEN | |
-| R10 Turret AutoTune (4b/4c) | OPEN | |
-| R11 Vision/mechanism calibration + pre-match | OPEN | Setup 6 must gain mirror / single-tag-normal / latency validation (R06 fields exist, all default OFF). |
-| R12 Pedro/Pinpoint auto accuracy | OPEN | Some pieces landed in R04 (wall clock, settle, shared sequencer). |
 | R13 Joint optimizer | OPEN | |
 | R14 Shooter AutoTune | OPEN | |
 | R15-R19 | OPEN | |
@@ -73,3 +78,5 @@ centre confirm.
 - Stage 3 (R05-R08): HIVE world model, tag/tip rules, unwind planner, feedforward, frame-consistent heading.
   29 suites pass (Phase3VisionScenarios, Phase3UnwindScenarios added). Phase 2 vision test changed on purpose: a frame
   without pose history is now dropped (was: assumed still); BLUE borrows RED teaching only once the mirror is validated.
+- Stage 4 (R09-R12): config store + Dynamite AutoTune hub, Setup 4c system ID, Setup 6 validation, Pre-Match Check,
+  absolute auto legs. 33 suites pass (Phase3Config, Phase3SystemId, Phase3Calibration, Phase3Auto added).

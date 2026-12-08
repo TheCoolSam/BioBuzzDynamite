@@ -89,6 +89,37 @@ public final class SimpleAutoRunner {
         int park = steps.size();
         for (int i = 0; i < steps.size(); i++) if (steps.get(i).park) { park = i; break; }
         this.parkIndex = park;
+        // R12: absolute (accumulated) leg targets from the start: errors of one leg are not carried into the next,
+        // and a jump to park drives to the PLANNED park spot from wherever the robot actually is.
+        endF = new double[steps.size()]; endR = new double[steps.size()];
+        double f = 0, r = 0;
+        for (int i = 0; i < steps.size(); i++) {
+            SimpleAutoPlan.Step st = steps.get(i);
+            if (st.kind == SimpleAutoPlan.Kind.DRIVE && st.inches > 0) { f += st.y * st.inches; r += st.x * st.inches; }
+            endF[i] = f; endR[i] = r;
+        }
+    }
+
+    private final double[] endF, endR;
+
+    /**
+     * Planned ABSOLUTE end of the current step from the start, {forward, right} inches (for Pedro: x = forward,
+     * y = -right). Includes skipped legs, so after a jump to park it is the planned park spot.
+     */
+    public double[] plannedEnd() {
+        int i = Math.max(0, Math.min(steps.size() - 1, index));
+        return steps.isEmpty() ? new double[]{0, 0} : new double[]{endF[i], endR[i]};
+    }
+    private double originF = Double.NaN, originR = Double.NaN;
+
+    /**
+     * Signed distance still to go along the leg's own axis to its ABSOLUTE target (+ = in the leg's direction);
+     * NaN without a measured start.
+     */
+    private double signedRemaining(SimpleAutoPlan.Step s) {
+        if (follower || s.inches <= 0 || !Double.isFinite(originF) || !Double.isFinite(measuredForward) || !Double.isFinite(measuredRight)) return Double.NaN;
+        if (s.y != 0) return (originF + endF[index] - measuredForward) * Math.signum(s.y);
+        return (originR + endR[index] - measuredRight) * Math.signum(s.x);
     }
 
     public double elapsed() { return elapsed; }
@@ -102,7 +133,10 @@ public final class SimpleAutoRunner {
     public double strafeEquivalentSeconds() { return strafeEquivSec; }
 
     /** Call before each {@link #update} with odometry, or NaN without: legs then end by distance, not time. */
-    public void measured(double forwardIn, double rightIn) { measuredForward = forwardIn; measuredRight = rightIn; }
+    public void measured(double forwardIn, double rightIn) {
+        measuredForward = forwardIn; measuredRight = rightIn;
+        if (Double.isNaN(originF) && Double.isFinite(forwardIn) && Double.isFinite(rightIn) && index == 0 && elapsed <= 0.5) { originF = forwardIn; originR = rightIn; }
+    }
 
     /** A path follower does the driving: call before each {@link #update}; done = it has finished the current leg. */
     public void followed(boolean done) { follower = true; followerDone = done; }
@@ -123,6 +157,8 @@ public final class SimpleAutoRunner {
 
     /** Inches left in this leg, NaN when not measured. */
     private double remainingIn(SimpleAutoPlan.Step s) {
+        double abs = signedRemaining(s);
+        if (Double.isFinite(abs)) return abs;
         if (follower || s.inches <= 0) return Double.NaN;
         double moved = (measuredForward - legStartForward) * s.y + (measuredRight - legStartRight) * s.x;
         return Double.isFinite(moved) ? s.inches - moved : Double.NaN;
@@ -130,6 +166,13 @@ public final class SimpleAutoRunner {
 
     private boolean legDone(SimpleAutoPlan.Step s) {
         if (follower) return followerDone;
+        double abs = signedRemaining(s);
+        if (Double.isFinite(abs)) {
+            double movedHere = Math.abs((measuredForward - legStartForward) * s.y + (measuredRight - legStartRight) * s.x);
+            boolean timeUp = driveProgress >= s.seconds;
+            // Not moving at all after the leg's time (pod unplugged / stuck): the timer ends it, as before.
+            return Math.abs(abs) <= STOP_EARLY_IN || timeUp && (movedHere < 0.25 * s.inches || driveProgress >= 2 * s.seconds);
+        }
         double moved = (measuredForward - legStartForward) * s.y + (measuredRight - legStartRight) * s.x;
         boolean timeUp = driveProgress >= s.seconds;
         if (s.inches <= 0 || Double.isNaN(moved) || Double.isInfinite(moved)) return timeUp;
@@ -217,7 +260,7 @@ public final class SimpleAutoRunner {
                 // Slow down over the last SLOW_IN inches so the robot stops on the mark instead of sliding past.
                 double f = 1;
                 double left = remainingIn(s);
-                if (Double.isFinite(left)) f = Math.max(MIN_SLOW, Math.min(1, left / SLOW_IN));
+                if (Double.isFinite(left)) f = Math.max(MIN_SLOW, Math.min(1, Math.abs(left) / SLOW_IN)) * (left < 0 ? -1 : 1);   // past it: come back
                 applySlew(s.x * f, s.y * f, s.yaw * f, dt, out);
                 double mag = Math.max(Math.abs(out.x), Math.max(Math.abs(out.y), Math.abs(out.yaw)));
                 driveProgress += mag * dt;
