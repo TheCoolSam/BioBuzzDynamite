@@ -386,6 +386,7 @@ public final class TurretSystem {
         // Camera -> targeting.
         List<TagObservation> frame = new ArrayList<TagObservation>();
         double capture = r.nowSec, frameId = Double.NaN;
+        List<double[]> yprs = new ArrayList<double[]>();
         LLResult res = null;
         if (camera != null) try { res = camera.getLatestResult(); } catch (RuntimeException e) { res = null; }
         if (res != null && res.isValid() && res.getFiducialResults() != null) {
@@ -405,8 +406,17 @@ public final class TurretSystem {
                     }
                 }
                 frame.add(new TagObservation(t.getFiducialId(), t.getTargetXDegrees(), t.getTargetYDegrees(), x, y, z, capture).withNormal(normal));
+                double[] ypr = {Double.NaN, Double.NaN, Double.NaN};
+                if (t.getTargetPoseCameraSpace() != null && t.getTargetPoseCameraSpace().getOrientation() != null) {
+                    org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles o = t.getTargetPoseCameraSpace().getOrientation();
+                    ypr = new double[]{o.getYaw(AngleUnit.DEGREES), o.getPitch(AngleUnit.DEGREES), o.getRoll(AngleUnit.DEGREES)};
+                }
+                yprs.add(ypr);
             }
         }
+        boolean newFrame = !(frameId == lastFrameId) && !frame.isEmpty();
+        lastFrameId = frameId;
+        lastFrame = frame; lastYpr = yprs; lastCapture = capture; lastFrameNew = newFrame;
         a.target = targeting.update(frame, capture, frameId, r.nowSec, history, new double[]{r.robotX, r.robotY, r.headingDeg, a.turretDeg}, r.localized, r.alliance);
 
         // Where to point.
@@ -475,6 +485,20 @@ public final class TurretSystem {
     }
 
     private double planFf;
+    private List<TagObservation> lastFrame = new ArrayList<TagObservation>();
+    private List<double[]> lastYpr = new ArrayList<double[]>();
+    private double lastCapture = Double.NaN, lastFrameId = Double.NaN;
+    private boolean lastFrameNew;
+
+    /** Setup 6 validation: the last camera frame (camera-space tags), their raw yaw/pitch/roll, capture estimate. */
+    public List<TagObservation> lastFrame() { return lastFrame; }
+
+    public List<double[]> lastYpr() { return lastYpr; }
+
+    public double lastCaptureSec() { return lastCapture; }
+
+    /** The last update() saw a frame it had not seen before. */
+    public boolean lastFrameNew() { return lastFrameNew; }
     private String planWhy = "";
 
     /**

@@ -49,7 +49,7 @@ public final class HiveCalibration {
 
     private static double[] nan(int n) { double[] a = new double[n]; java.util.Arrays.fill(a, Double.NaN); return a; }
 
-    static HiveTagMap.Cell mirror(HiveTagMap.Cell c) {
+    public static HiveTagMap.Cell mirror(HiveTagMap.Cell c) {
         switch (c) {
             case RED_FAR: return HiveTagMap.Cell.BLUE_FAR;
             case BLUE_FAR: return HiveTagMap.Cell.RED_FAR;

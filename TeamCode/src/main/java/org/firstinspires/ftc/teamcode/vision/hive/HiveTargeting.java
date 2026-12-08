@@ -381,7 +381,7 @@ public final class HiveTargeting {
     }
 
     /** Plane normal of 3+ points, oriented toward the robot (the camera is near the origin). */
-    static double[] fitNormal(List<double[]> p) {
+    public static double[] fitNormal(List<double[]> p) {
         double[] mean = new double[3];
         for (double[] q : p) for (int k = 0; k < 3; k++) mean[k] += q[k] / p.size();
         double[] n = new double[3];
