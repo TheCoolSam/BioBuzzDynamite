@@ -42,6 +42,8 @@ public final class TurretSetup {
     public double physicalMinDeg = Double.NaN, physicalMaxDeg = Double.NaN;
     /** Measured in Setup 4. Until all are true the competition code uses the conservative limits. */
     public boolean directionVerified, ratioVerified, limitsVerified, neutralCalibrated;
+    /** CR servo direction: true if a positive power turned the turret RIGHT (Setup 4b flips it so + = LEFT). */
+    public boolean servoReversed;
     /** Also read the Axon 4th wire when the AndyMark is primary, and compare (diagnostics only). */
     public boolean crossCheckAxon;
 
@@ -114,7 +116,7 @@ public final class TurretSetup {
         put(b, "ctl.maxAccel", control.maxAccelDegPerSec2); put(b, "ctl.brake", control.brakeDegPerSec2);
         put(b, "physicalMin", physicalMinDeg); put(b, "physicalMax", physicalMaxDeg);
         put(b, "directionVerified", directionVerified); put(b, "ratioVerified", ratioVerified); put(b, "limitsVerified", limitsVerified);
-        put(b, "neutralCalibrated", neutralCalibrated); put(b, "crossCheckAxon", crossCheckAxon);
+        put(b, "neutralCalibrated", neutralCalibrated); put(b, "crossCheckAxon", crossCheckAxon); put(b, "servoReversed", servoReversed);
         return b.toString();
     }
 
@@ -141,7 +143,7 @@ public final class TurretSetup {
         s.encoder.travelMinDeg = k.softMinDeg; s.encoder.travelMaxDeg = k.softMaxDeg;
         s.physicalMinDeg = num(p, "physicalMin", Double.NaN); s.physicalMaxDeg = num(p, "physicalMax", Double.NaN);
         s.directionVerified = bool(p, "directionVerified"); s.ratioVerified = bool(p, "ratioVerified"); s.limitsVerified = bool(p, "limitsVerified");
-        s.neutralCalibrated = bool(p, "neutralCalibrated"); s.crossCheckAxon = bool(p, "crossCheckAxon");
+        s.neutralCalibrated = bool(p, "neutralCalibrated"); s.crossCheckAxon = bool(p, "crossCheckAxon"); s.servoReversed = bool(p, "servoReversed");
         return s;
     }
 

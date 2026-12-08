@@ -6,6 +6,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -118,6 +119,7 @@ public final class TurretSystem {
         if (setup.continuous()) {
             try {
                 cr = map.get(CRServo.class, setup.servoName);
+                cr.setDirection(setup.servoReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);   // + power = LEFT
                 if (cr instanceof PwmControl) { ((PwmControl) cr).setPwmRange(AXON); ((PwmControl) cr).setPwmDisable(); }
             } catch (RuntimeException e) { cr = null; missing.add(setup.servoName + " (Continuous Rotation Servo)"); }
             if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG || setup.crossCheckAxon) {
