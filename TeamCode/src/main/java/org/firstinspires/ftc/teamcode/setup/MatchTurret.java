@@ -12,6 +12,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
+import org.firstinspires.ftc.teamcode.turret.CrTurretDrive;
+import org.firstinspires.ftc.teamcode.turret.EncoderTurretCalibration;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretController;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
 import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
@@ -36,7 +38,12 @@ import java.util.Locale;
  * {@link #aimMeasured} (camera for fine aim, the learned field model when the tag is out of view, chassis assist near
  * the limits), and bad feedback stops the turret.
  *
- * <p><b>Without it</b>: the angle is only what was commanded. The competition TeleOp then holds the turret straight
+ * <p><b>CR pinion + AndyMark absolute encoder</b> (servo configured as a Continuous Rotation Servo, AnalogInput
+ * {@value #ENCODER_NAME}, calibrated and verified in "Setup 8: CR Turret Calibration"): same aiming, the angle comes
+ * from the encoder and {@link CrTurretDrive} turns the wanted angle into CR power every loop. Without a trusted angle
+ * the CR power is 0 (it is never driven blind).
+ *
+ * <p><b>Without either</b>: the angle is only what was commanded. The competition TeleOp then holds the turret straight
  * ({@link #feedbackReady()} is false). The older {@link #move} path is kept for the tuning OpMode's sign checks.
  *
  * <p>Tag choice for both: {@link HiveTargetSelector} (our alliance's CELLs only, lock with hysteresis, stale frames
@@ -46,6 +53,7 @@ public final class MatchTurret {
     public static final PwmControl.PwmRange AXON = new PwmControl.PwmRange(500, 2500, 20000);
     private static final double FULL = 210, LOST_SEC = 1.5;
     public static final String FEEDBACK_NAME = "turretFeedback", FEEDBACK_FILE = "biobuzz_turret_feedback.txt";
+    public static final String ENCODER_NAME = TurretHardwareConfig.ENCODER_NAME, ENCODER_FILE = "biobuzz_turret_encoder.txt";
 
     public enum AimMode { HOLD_CENTER, MANUAL, AUTO }
 
@@ -60,6 +68,12 @@ public final class MatchTurret {
     private HiveTagMap.Cell lastCell;
     private TurretAimSolver.Output assist = new TurretAimSolver.Output();
     private PositionalTurretController.Output lastControl = new PositionalTurretController.Output();
+    // CR pinion + encoder
+    private AnalogInput encoderInput;
+    private final EncoderTurretCalibration encoderCal;
+    private CrTurretDrive crDrive;
+    private double crTarget = Double.NaN;
+    private String crStatus = "";
 
     private final MatchSettings settings;
     private final VisionAimController aim = new VisionAimController();
@@ -111,12 +125,32 @@ public final class MatchTurret {
             sc.maxDeg = feedbackCal.maxDeg;
             solver = new TurretAimSolver(sc);
         }
+        // CR pinion: measured angle from the AndyMark encoder on the turret.
+        encoderCal = EncoderTurretCalibration.fromText(BringUpStorage.read(ENCODER_FILE));
+        try { encoderInput = map.get(AnalogInput.class, ENCODER_NAME); } catch (RuntimeException e) { encoderInput = null; }
+        if (cr != null && encoderInput != null && encoderCal.usable()) {
+            feedback = new PositionalTurretFeedback(encoderCal, encoderInput.getMaxVoltage());
+            control = new PositionalTurretController(encoderCal.minDeg, encoderCal.maxDeg);
+            TurretAimSolver.Config sc = new TurretAimSolver.Config();
+            sc.minDeg = encoderCal.minDeg;
+            sc.maxDeg = encoderCal.maxDeg;
+            solver = new TurretAimSolver(sc);
+            crDrive = new CrTurretDrive();
+        }
     }
+
+    private boolean verified() { return crDrive != null ? encoderCal.verified : feedbackCal.verified; }
 
     // ---------------------------------------------------------------- measured-angle turret
     /** Why the turret is (or is not) under measured control, for the screen. */
     public String feedbackStatus() {
-        if (servo == null) return cr != null ? "continuous servo: no measured control" : "no turret servo";
+        if (cr != null) {
+            if (encoderInput == null) return "CR TURRET STOPPED: add AnalogInput \"" + ENCODER_NAME + "\" (AndyMark encoder) to the config";
+            if (!encoderCal.usable()) return "CR TURRET STOPPED: encoder not calibrated (Setup 8): " + encoderCal.problems().get(0);
+            if (!encoderCal.verified) return "CR TURRET STOPPED: calibrated but not verified (Setup 8, last page)";
+            return feedback.describe() + (crStatus.isEmpty() ? "" : " | " + crStatus);
+        }
+        if (servo == null) return "no turret servo";
         if (feedbackInput == null) return "NO FEEDBACK: add AnalogInput \"" + FEEDBACK_NAME + "\" (Axon 4th wire) to the config";
         if (!feedbackCal.usable()) return "FEEDBACK NOT CALIBRATED: " + feedbackCal.problems().get(0);
         if (!feedbackCal.verified) return "FEEDBACK CALIBRATED BUT NOT VERIFIED (Turret Feedback Calibration, last page)";
@@ -124,13 +158,13 @@ public final class MatchTurret {
     }
 
     /** Measured closed-loop control is allowed: calibrated, verified, and the feedback is healthy now. */
-    public boolean feedbackReady() { return feedback != null && feedbackCal.verified && feedback.ok(); }
+    public boolean feedbackReady() { return feedback != null && verified() && feedback.ok() && (crDrive == null || !crDrive.faulted()); }
 
     /** Reads the feedback wire. Call once per loop before {@link #aimMeasured}. */
     public void readFeedback(double nowSec) {
         if (feedback == null) return;
         double v;
-        try { v = feedbackInput.getVoltage(); } catch (RuntimeException e) { feedback.noReading(nowSec); return; }
+        try { v = (crDrive != null ? encoderInput : feedbackInput).getVoltage(); } catch (RuntimeException e) { feedback.noReading(nowSec); return; }
         feedback.update(v, nowSec);
     }
 
@@ -143,7 +177,18 @@ public final class MatchTurret {
 
     public void emergencyStop() {
         if (control != null) control.emergencyStop();
+        if (cr != null) cr.setPower(0);
+        crTarget = Double.NaN;
         if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable();
+    }
+
+    /** Releases {@link #emergencyStop()}; also clears a latched "not following" or wrong-direction fault. */
+    public void clearStop() {
+        if (control != null) control.clearStop();
+        if (crDrive != null) crDrive.reset();
+        if (feedback != null) feedback.commanded(Double.NaN);
+        crTarget = Double.NaN;
+        if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
     }
 
     /**
@@ -156,7 +201,7 @@ public final class MatchTurret {
     public String aimMeasured(AimMode mode, double manualLeftDegPerSec, double leadLeftDeg, double robotX, double robotY,
                               double headingDeg, boolean localizationOk, boolean driverTurning, double dt) {
         assist = new TurretAimSolver.Output();
-        if (feedback == null || !feedbackCal.verified) return feedbackStatus();
+        if (feedback == null || !verified()) { if (cr != null) cr.setPower(0); return feedbackStatus(); }
         double measured = feedback.angleDeg(), vel = feedback.velocityDegPerSec();
         boolean ok = feedback.ok();
         PositionalTurretController.Output out;
@@ -177,12 +222,23 @@ public final class MatchTurret {
             } else out = control.update(PositionalTurretController.Mode.AUTO_ANGLE, Double.NaN, ok, measured, vel, dt);
         }
         lastControl = out;
-        if (out.disable) { if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable(); }
+        if (crDrive != null) {
+            // CR: the loop runs every call; no trusted angle or a stop = no power.
+            if (out.disable || !ok) { cr.setPower(0); if (out.disable) crTarget = Double.NaN; crStatus = out.status; }
+            else {
+                if (Double.isFinite(out.commandDeg)) crTarget = out.commandDeg;
+                if (Double.isNaN(crTarget)) crTarget = measured;
+                feedback.commanded(crTarget);
+                CrTurretDrive.Output d = crDrive.update(encoderCal, crTarget, measured, vel, true, System.nanoTime() / 1e9);
+                cr.setPower(d.power);
+                crStatus = d.status;
+            }
+        } else if (out.disable) { if (servo instanceof PwmControl) ((PwmControl) servo).setPwmDisable(); }
         else if (Double.isFinite(out.commandDeg)) {
             servo.setPosition(Math.max(0, Math.min(1, feedbackCal.commandAtAngle(out.commandDeg))));
             feedback.commanded(out.commandDeg);
         }
-        return String.format(Locale.US, "%s | %s%s%s", out.status, feedback.describe(), out.atLimit ? " | AT LIMIT" : "",
+        return String.format(Locale.US, "%s | %s%s%s%s", out.status, feedback.describe(), crDrive != null ? " | " + crStatus : "", out.atLimit ? " | AT LIMIT" : "",
                 assist.assisting ? String.format(Locale.US, " | chassis assist %.0f deg/s", assist.chassisDegPerSec) : "");
     }
 
@@ -296,12 +352,21 @@ public final class MatchTurret {
     public void hold() { if (cr != null) cr.setPower(0); }
 
     /** Back to the centre mark (end of the auto, so TeleOp starts from it). */
-    public void center(double dt) { locked = false; drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt)); }
+    public void center(double dt) {
+        locked = false;
+        if (cr != null) {
+            // CR: only with a trusted angle (closed loop to 0); otherwise no power. Never dead-reckoned.
+            if (feedbackReady()) aimMeasured(AimMode.HOLD_CENTER, 0, 0, Double.NaN, Double.NaN, Double.NaN, false, false, dt);
+            else cr.setPower(0);
+            return;
+        }
+        drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt)); }
 
     private void drive(double degPerSec) {
         // Friction: add the power that only just moves the turret, fading out near zero so it does not buzz when aimed.
-        double push = settings.turretMinPower * Math.max(-1, Math.min(1, degPerSec / 6));
-        if (cr != null) cr.setPower(clip(settings.turretSign * (degPerSec / settings.turretDegPerSec + push)));
+                // CR pinion: never driven from a dead-reckoned angle any more (it can run into the stops). Measured control
+        // is aimMeasured/center; the tuning page keeps raw() for short, held jogs.
+        if (cr != null) cr.setPower(0);
         if (servo != null) servo.setPosition(position(travel.angleDeg()));
     }
 

@@ -131,7 +131,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("ALLIANCE: press Square = BLUE, Circle = RED", MatchSetup.alliance());
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
         telemetry.addData("Not tuned yet", notTuned());
-        telemetry.addData("Turret", turret.feedbackReady() || turret.feedbackStatus().startsWith("OK") ? "measured" : "held STRAIGHT: " + turret.feedbackStatus());
+        telemetry.addData("Turret", turret.feedbackReady() || turret.feedbackStatus().startsWith("OK") ? "measured" : (turret.continuous() ? "STOPPED (CR, no trusted angle): " : "held STRAIGHT: ") + turret.feedbackStatus());
         telemetry.addData("Compression", comp.calibrated() ? "ok" : "NOT CALIBRATED");
     }
 
@@ -212,7 +212,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (edge(23, gamepad2.back)) {
             turretStop = !turretStop;
             gamepad2.rumbleBlips(turretStop ? 3 : 1);
-            if (turretStop) turret.emergencyStop();
+            if (turretStop) turret.emergencyStop(); else turret.clearStop();
         }
         if (measured && !turretStop) {
             if (edge(5, gamepad1.dpad_up && !gamepad1.back)) tracking = !tracking;
@@ -237,8 +237,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
             telemetry.addData("Turret", "%s %s", manual ? "MANUAL (driver 2)" : tracking ? "AUTO" : "HOLD CENTRE", st);
         } else {
             // No trusted angle: hold straight (Dec 5 decision, and never move a turret we cannot measure).
-            if (!turretStop) turret.center(dt);
-            telemetry.addData("Turret", turretStop ? "EMERGENCY STOP (driver 2 Share releases)" : "HELD STRAIGHT | " + turret.feedbackStatus());
+            if (!turretStop) turret.center(dt); else turret.hold();
+            telemetry.addData("Turret", turretStop ? "EMERGENCY STOP (driver 2 Share releases)" : (turret.continuous() ? "STOPPED | " : "HELD STRAIGHT | ") + turret.feedbackStatus());
         }
         telemetry.addData("Target", turret.target().describe());
     }

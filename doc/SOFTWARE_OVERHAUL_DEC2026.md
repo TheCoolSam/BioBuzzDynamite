@@ -139,6 +139,42 @@ Without the calibration, telemetry shows `Turret HELD STRAIGHT` and these do not
 - No sensor on the compression plate: readiness is a time estimate.
 - Drive motors have no encoders; distance in auto comes from the Pinpoint only.
 
+## Update Dec 8: CR pinion + AndyMark encoder (the +-125 deg turret)
+
++-125 deg is a requirement, so the turret moves to the CR route (option 2 above):
+
+- **Pinion servo reflashed to CR mode** (goBILDA `Axon_MAX_MK2_CR_Mode.sfm`, Axon Software MK2 v2.0.0, "Success
+  Update!", joystick test spins continuously). To go back: flash `Axon_MAX_MK2_Servo_Mode.sfm`.
+- **Angle from an AndyMark HexBore absolute encoder (am-5200) on the turret**, ABSOLUTE ANALOG output (about 0..1 V
+  per encoder turn). The whole turret travel must fit inside one encoder turn, away from its 0/1 V jump:
+  encoder at most ~1.4 turns per turret turn (1:1 is ideal), and **turret straight = about 0.5 V** (re-clock the
+  encoder on its shaft before meshing if not). The code refuses a travel that crosses the jump; it never counts turns.
+- New code: `turret/EncoderTurretCalibration` (saved in `biobuzz_turret_encoder.txt`), `turret/CrTurretDrive`
+  (closed loop: P + damping + friction power, slow zone near the soft limits, never pushes past them, latched stop if
+  it turns the wrong way), `turret/TurretAngleMap` (both sensors share the same health checks), and
+  **"Setup 8: CR Turret Calibration"**.
+- `MatchTurret`: with a CR servo the turret is only powered from a trusted, verified encoder angle. Otherwise the
+  power is 0 (the old dead-reckoned CR path no longer powers it). TeleOp telemetry says "STOPPED" instead of "HELD
+  STRAIGHT".
+- **Fixed:** releasing the turret e-stop (driver 2 Share) now re-enables the turret, and the e-stop zeroes CR power
+  (before, the controller stayed stopped all match, and a CR servo would have kept its last power).
+
+### Config changes for the CR turret
+1. `pinion`: change its type to **Continuous Rotation Servo** (same port).
+2. Add an **Analog Input named `turretEncoder`** on the port the AndyMark FTC cable is plugged into. Each REV
+   analog connector carries two channels; if Setup 8's LIVE page stays near 0 V while the turret turns, change the
+   channel number.
+3. `turretFeedback` (Axon 4th wire) is not used in CR mode.
+
+### Setup 8 in short (robot on blocks, pinion meshed)
+LIVE (smooth volts) -> ZERO (turret straight, Triangle; aim for ~0.5 V) -> DIRECTION (hold Cross) -> SCALE (known
+angle LEFT with a protractor, Cross) -> RANGE (jog slowly into each end, Square / Circle; it says whether +-125 is
+met) -> TUNE (hold Cross for 0/+30 steps) -> VERIFY (hold Cross; Triangle saves verified). Nothing moves unless a
+button is held.
+
+Status: compiled and unit-tested (simulated). **Not run on the robot.** CR turret tuning values (kP, friction,
+max power) are starting guesses until Setup 8 page 6.
+
 ## Files
 
 New: `turret/TurretFeedbackCalibration.java`, `turret/PositionalTurretFeedback.java`,
@@ -149,7 +185,10 @@ New: `turret/TurretFeedbackCalibration.java`, `turret/PositionalTurretFeedback.j
 `setup/VisionCalibrationOpMode.java`, `setup/MechanismTestOpMode.java`, `test/OverhaulScenarios.java`,
 this document.
 
-Modified: `BioBuzzMatchTeleOp.java`, `BioBuzzSimpleAuto.java`, `auto/SimpleAutoRunner.java`,
+New (Dec 8): `turret/EncoderTurretCalibration.java`, `turret/CrTurretDrive.java`, `turret/TurretAngleMap.java`,
+`setup/CrTurretCalibrationOpMode.java`.
+
+Modified: `turret/PositionalTurretFeedback.java`, `turret/TurretFeedbackCalibration.java`, `BioBuzzMatchTeleOp.java`, `BioBuzzSimpleAuto.java`, `auto/SimpleAutoRunner.java`,
 `setup/MatchTurret.java`, `setup/MatchSettings.java`, `setup/MatchOdometry.java`,
 `setup/MatchTuningOpMode.java`, `test/SimpleAutoScenarios.java`, `tools/run-desktop-tests.ps1`.
 
