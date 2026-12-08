@@ -47,6 +47,22 @@ public final class MechanismProfiles {
     }
 
     public int revision = REVISION;
+    /**
+     * Which ball path is built (R03): INTEGRATED_TRANSFER (the transfer stages and releases, as at the Dec 5 event and
+     * with the new big goBILDA wheels) or DEDICATED_FEEDER (optional DC feeder). Chosen in Setup 7 and NEVER switched
+     * by the code: a configured feeder that is missing is a ball-path fault.
+     */
+    public org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture architecture =
+            org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.INTEGRATED_TRANSFER;
+    /** Measured in Setup 7: release mechanism keeps running this long after the stage clears; NaN = not measured. */
+    public double feedAfterClearSec = Double.NaN;
+    /** Measured in Setup 7: stage-to-release delay (feed start to ball leaving the stage), s; NaN = not measured. */
+    public double stageToReleaseSec = Double.NaN;
+    /** Pre-spin isolation back-off of the transfer, s (0 = none). Validated on the robot in Setup 7? */
+    public double isolationBackoffSec = 0.15;
+    public boolean isolationValidated;
+    /** Balls the robot can hold (for the inventory); -1 = not set. */
+    public int capacity = -1;
     public final Profile intake = new Profile("intake", "intake"), transfer = new Profile("transfer", "transfer"), feeder = new Profile("feeder", "feeder");
     /** Spin the flywheel automatically once a ball is staged (one-driver mode). */
     public boolean autoSpinWhenStaged = true;
@@ -62,8 +78,25 @@ public final class MechanismProfiles {
 
     public boolean save() { return BringUpStorage.write(FILE, toText()); }
 
+    /** Sequencer settings that come from Setup 7 (measured values only; defaults otherwise). */
+    public void applyTo(org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Config c) {
+        if (feedAfterClearSec > 0 && feedAfterClearSec < 1) c.feedAfterClearSec = feedAfterClearSec;
+        if (stageToReleaseSec > 0 && stageToReleaseSec < 2) c.feedTimeoutSec = Math.max(0.4, Math.min(2, 3 * stageToReleaseSec));
+        c.legacyBackoffSec = isolationBackoffSec;
+    }
+
+    public String describeArchitecture(boolean feederMapped) {
+        boolean dedicated = architecture == org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
+        if (dedicated && !feederMapped) return "DEDICATED FEEDER configured but '" + feeder.deviceName + "' MISSING: BALL PATH FAULT (no silent switch)";
+        return (dedicated ? "DEDICATED FEEDER" : "INTEGRATED TRANSFER (transfer stages and releases)")
+                + (Double.isFinite(feedAfterClearSec) ? "" : " | release timing NOT measured (Setup 7)")
+                + (isolationValidated ? "" : String.format(java.util.Locale.US, " | preload back-off %.2f s NOT validated", isolationBackoffSec));
+    }
+
     public String toText() {
         StringBuilder b = new StringBuilder("# Intake / transfer / feeder (Setup 7)\nrevision=" + revision + "\nautoSpinWhenStaged=" + autoSpinWhenStaged + "\n");
+        b.append("architecture=").append(architecture.name()).append("\nfeedAfterClearSec=").append(feedAfterClearSec).append("\nstageToReleaseSec=").append(stageToReleaseSec)
+                .append("\nisolationBackoffSec=").append(isolationBackoffSec).append("\nisolationValidated=").append(isolationValidated).append("\ncapacity=").append(capacity).append('\n');
         for (Profile p : new Profile[]{intake, transfer, feeder}) {
             b.append(p.name).append(".device=").append(p.deviceName).append('\n').append(p.name).append(".power=").append(p.power).append('\n')
                     .append(p.name).append(".reversed=").append(p.reversed).append('\n').append(p.name).append(".slew=").append(p.slewPerSec).append('\n')
@@ -80,6 +113,13 @@ public final class MechanismProfiles {
         try { p.load(new StringReader(text)); } catch (IOException | IllegalArgumentException e) { m.revision = 0; return m; }
         m.revision = (int) num(p, "revision", 0);
         m.autoSpinWhenStaged = !"false".equalsIgnoreCase(p.getProperty("autoSpinWhenStaged", "true").trim());
+        try { m.architecture = org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.valueOf(p.getProperty("architecture", "INTEGRATED_TRANSFER").trim()); }
+        catch (IllegalArgumentException e) { m.revision = 0; }
+        m.feedAfterClearSec = num(p, "feedAfterClearSec", Double.NaN);
+        m.stageToReleaseSec = num(p, "stageToReleaseSec", Double.NaN);
+        m.isolationBackoffSec = Math.max(0, Math.min(0.5, num(p, "isolationBackoffSec", 0.15)));
+        m.isolationValidated = Boolean.parseBoolean(p.getProperty("isolationValidated", "false").trim());
+        m.capacity = (int) num(p, "capacity", -1);
         for (Profile f : new Profile[]{m.intake, m.transfer, m.feeder}) {
             f.deviceName = p.getProperty(f.name + ".device", f.deviceName).trim();
             f.power = Math.max(0, Math.min(1, num(p, f.name + ".power", 1)));

@@ -144,7 +144,7 @@ public final class Phase2ScoringScenarios {
         Input first = in(false, false);
         Output o = s.step(first);
         check(o.transfer < 0, "No feeder: transfer backs the preload off when the wheel starts");
-        check(o.status.contains("NO FEEDER"), "No feeder: reported");
+        check(o.status.contains("transfer feeds"), "No feeder: reported");
         boolean early = false;
         for (int i = 0; i < 30; i++) { o = s.step(in(false, true)); if (o.transfer > 0 && s.rpm < 0.9 * s.target) early = true; }
         check(!early, "No feeder: never pushes the preload into a wheel below speed");
@@ -182,13 +182,19 @@ public final class Phase2ScoringScenarios {
     }
 
     static void evidence() {
-        // Frozen encoder is not "at speed".
+        // Phase 3 (R03): a steady, quantized reading AT the setpoint is normal, not "frozen". A reading stuck away
+        // from the setpoint while the wheel is commanded is a frozen encoder and blocks the shot.
         Sim f = new Sim();
         f.inTransfer = 1;
         for (int i = 0; i < 40; i++) f.step(in(true, false));
-        for (int i = 0; i < 30; i++) { f.rpm = 3000; f.step(in(false, false)); }   // encoder stuck on one value
-        for (int i = 0; i < 20; i++) { f.rpm = 3000; f.step(in(false, true)); }
+        for (int i = 0; i < 40; i++) { f.rpm = 2000; f.step(in(false, false)); }   // encoder stuck on one value, off target
+        for (int i = 0; i < 20; i++) { f.rpm = 2000; f.step(in(false, true)); }
         check(f.released == 0 && f.out.waitingFor.contains("frozen"), "Frozen encoder blocks the shot (" + f.out.waitingFor + ")");
+        Sim q = new Sim();
+        q.inTransfer = 1;
+        for (int i = 0; i < 40; i++) q.step(in(true, false));
+        for (int i = 0; i < 60; i++) { q.rpm = 3000; q.step(in(false, false)); }   // quantized steady reading at speed
+        check(!q.out.status.contains("frozen"), "Steady quantized rpm at the setpoint is NOT flagged frozen");
         // Unexpected contact warning: rpm drops while waiting, not feeding.
         Sim u = new Sim();
         u.inTransfer = 1;

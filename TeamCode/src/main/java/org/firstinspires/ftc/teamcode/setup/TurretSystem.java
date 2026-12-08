@@ -84,7 +84,11 @@ public final class TurretSystem {
         /** Chassis turn wanted, deg/s, + left (0 = none). Only non-zero while assist is allowed. */
         public double chassisDegPerSec;
         public String status = "", travel = "";
+        /** The turret is within {@link #NEAR_LIMIT_DEG} of a limit, or the target is out of reach. */
+        public boolean nearLimit;
     }
+
+    public static final double NEAR_LIMIT_DEG = 10;
 
     private final TurretSetup setup;
     private final List<String> missing;
@@ -357,6 +361,10 @@ public final class TurretSystem {
             so = solver.solve(want, a.turretDeg, headingOk, r.driverTurning || !r.assistAllowed, r.dt);
         }
         a.chassisDegPerSec = r.assistAllowed && !r.driverTurning && !stopped && Double.isFinite(a.turretDeg) ? so.chassisDegPerSec : 0;
+        if (crControl != null && Double.isFinite(a.turretDeg)) {
+            CrTurretController.Config k = crControl.config();
+            a.nearLimit = so.outOfReach || a.turretDeg > k.softMaxDeg - NEAR_LIMIT_DEG || a.turretDeg < k.softMinDeg + NEAR_LIMIT_DEG;
+        } else a.nearLimit = so.outOfReach;
         if (heldStraight && hasTarget && r.assistAllowed && !r.driverTurning && headingOk) {
             // Turret straight: chassis turns to null the error, smoothly (P with a cap; no jumps).
             a.chassisDegPerSec = Math.max(-120, Math.min(120, 4 * a.wantDeg));

@@ -24,13 +24,18 @@ import java.util.Locale;
  *       becomes its jam threshold. Create + Square clears it (current check off).</li>
  *   <li>Cross: ball-path run (intake + transfer until the ball sensor sees a ball, max 4 s).</li>
  *   <li>Circle with a ball staged: feeder release run (feeder until the sensor clears, max 2 s).</li>
+ *   <li>Create + Triangle: ball path ARCHITECTURE (integrated transfer / dedicated feeder). Never switched by the
+ *       match code. Circle's release run uses the transfer for INTEGRATED and the feeder for DEDICATED, and its
+ *       measured stage-to-release time is kept (average of the runs).</li>
+ *   <li>Create + Circle: one pre-spin isolation back-off pulse (watch: the preload must move AWAY from the wheel and
+ *       stay in the robot); Create + Cross marks that back-off validated.</li>
  *   <li>Options saves all three (marks them tuned).</li>
  * </ul>
  */
 @TeleOp(name = "Setup 7: Intake + Transfer + Feeder", group = "Setup")
 public final class MechanismTestOpMode extends LinearOpMode {
     private static final double[] RPMS = {Double.NaN, 117, 223, 312, 435, 1150, 1620, 6000};
-    private final boolean[] was = new boolean[16];
+    private final boolean[] was = new boolean[20];
 
     @Override
     public void runOpMode() {
@@ -45,7 +50,8 @@ public final class MechanismTestOpMode extends LinearOpMode {
             telemetry.addData("Ball sensor", color == null ? "MISSING" : color.taught() ? "taught" : "NOT TAUGHT (Setup 2)");
             telemetry.update();
         }
-        int sel = 0;
+        int sel = 0, releaseTimes = 0;
+        double releaseSum = 0, backoffUntil = Double.NEGATIVE_INFINITY;
         double peak = 0, pathStart = Double.NaN, releaseStart = Double.NaN, prev = getRuntime();
         String msg = "";
         while (opModeIsActive()) {
@@ -65,15 +71,27 @@ public final class MechanismTestOpMode extends LinearOpMode {
 
             boolean ball = false;
             if (color != null && color.taught()) { try { color.read(); ball = color.present(); } catch (RuntimeException ignored) { } }
-            if (press(9, gamepad1.a)) { pathStart = now; msg = "Ball-path run..."; }
-            if (press(10, gamepad1.b)) { if (ball) { releaseStart = now; msg = "Feeder release run..."; } else msg = "No ball at the sensor to release"; }
+            if (press(9, gamepad1.a && !create)) { pathStart = now; msg = "Ball-path run..."; }
+            boolean dedicated = mech.architecture == org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
+            if (press(14, gamepad1.y && create)) {
+                mech.architecture = dedicated ? org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.INTEGRATED_TRANSFER
+                        : org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
+                dedicated = !dedicated;
+                releaseTimes = 0; releaseSum = 0;
+                msg = "Architecture: " + mech.architecture + " (Options to save)";
+            }
+            if (press(15, gamepad1.b && create)) { backoffUntil = now + mech.isolationBackoffSec; msg = String.format(Locale.US, "Back-off pulse %.2f s: did the preload move AWAY and stay in?", mech.isolationBackoffSec); }
+            if (press(9, gamepad1.a && create)) { mech.isolationValidated = true; msg = "Pre-spin back-off marked VALIDATED (Options to save)"; }
+            if (press(10, gamepad1.b && !create)) { if (ball) { releaseStart = now; msg = (dedicated ? "Feeder" : "Transfer") + " release run..."; } else msg = "No ball at the sensor to release"; }
             boolean path = Double.isFinite(pathStart), release = Double.isFinite(releaseStart);
             if (path && (ball || now - pathStart > 4)) {
                 msg = ball ? String.format(Locale.US, "Ball reached the sensor in %.2f s", now - pathStart) : "NO BALL at the sensor after 4 s: stuck or not fed";
                 pathStart = Double.NaN; path = false;
             }
             if (release && (!ball || now - releaseStart > 2)) {
-                msg = !ball ? String.format(Locale.US, "Feeder cleared the ball in %.2f s", now - releaseStart) : "BALL STILL AT THE SENSOR after 2 s: feeder too weak or jammed";
+                if (!ball) { releaseTimes++; releaseSum += now - releaseStart; mech.stageToReleaseSec = releaseSum / releaseTimes; }
+                msg = !ball ? String.format(Locale.US, "Cleared the stage in %.2f s (average %.2f s over %d runs)", now - releaseStart, mech.stageToReleaseSec, releaseTimes)
+                        : "BALL STILL AT THE SENSOR after 2 s: release mechanism too weak or jammed";
                 releaseStart = Double.NaN; release = false;
             }
 
@@ -81,7 +99,8 @@ public final class MechanismTestOpMode extends LinearOpMode {
             if (gamepad1.right_bumper) want[sel] = 1;
             if (gamepad1.left_trigger > 0.3) want[sel] = -1;
             if (path) { want[0] = 1; want[1] = 1; }
-            if (release) want[2] = 1;
+            if (release) want[dedicated ? 2 : 1] = 1;
+            if (now < backoffUntil) { want[1] = -1; if (!dedicated) want[0] = 0; }
             for (int i = 0; i < 3; i++) if (motors[i] != null) motors[i].setPower(profiles[i].output(want[i], dt));
 
             double amps = amps(motors[sel]);
@@ -101,6 +120,7 @@ public final class MechanismTestOpMode extends LinearOpMode {
                         + (profiles[i].slewPerSec > 0 ? String.format(Locale.US, ", accel limit %.0f/s", profiles[i].slewPerSec) : ""));
             telemetry.addData("Current", "%s | peak %.1f A", Double.isFinite(amps) ? String.format(Locale.US, "%.1f A", amps) : "no reading", peak);
             telemetry.addData("Ball at sensor", ball);
+            telemetry.addData("Architecture (Create+Triangle)", mech.describeArchitecture(motors[2] != null));
             telemetry.addLine("D-pad L/R pick | up/down power | R1 run | L2 back | Triangle flip | Square stall | Cross path | Circle release | Options save");
             if (!msg.isEmpty()) telemetry.addLine(">> " + msg);
             telemetry.update();

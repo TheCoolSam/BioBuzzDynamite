@@ -136,11 +136,25 @@ public final class SimpleAutoRunner {
         return moved >= s.inches - STOP_EARLY_IN || timeUp && (moved < 0.25 * s.inches || driveProgress >= 2 * s.seconds);
     }
 
+    /**
+     * Wall-clock deadlines (R04/R12): give the real seconds since START before each {@link #update}. Deadlines then
+     * use the real time even when a loop stalls; only the drive integration uses the clipped dt.
+     */
+    public void wallClock(double secondsSinceStart) { wall = secondsSinceStart; }
+
+    private double wall = Double.NaN;
+
     public Command update(double dt, boolean flywheelAtSpeed) {
         if (!(dt >= 0) || Double.isInfinite(dt)) dt = 0;
         if (dt > p.maxDt) dt = p.maxDt;
-        elapsed += dt;
-        stepElapsed += dt;
+        if (Double.isFinite(wall) && wall >= elapsed) {
+            double real = wall - elapsed;   // may be longer than the clipped dt after a stall
+            elapsed = wall;
+            stepElapsed += real;
+        } else {
+            elapsed += dt;
+            stepElapsed += dt;
+        }
 
         Command out = new Command();
         if (finished || elapsed >= p.totalSec - p.endReserveSec) {

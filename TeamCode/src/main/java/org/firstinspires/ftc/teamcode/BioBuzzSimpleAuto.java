@@ -115,6 +115,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private final DashboardTunables.Flag pitWheelTest = flag("PIT_WHEEL_TEST", false, false);
     private final DashboardTunables.Num startDelay = num("START_DELAY_SEC", 0.0, true);
     private final DashboardTunables.Num shots = num("SHOTS", 1, true);
+    /** KNOWN preload (R04): how many balls the team loaded and their type (0 pollen, 1 nectar). Set in INIT (R1 / R2). */
+    private final DashboardTunables.Num preloadCount = num("PRELOAD_COUNT", 1, true);
+    private final DashboardTunables.Num preloadType = num("PRELOAD_TYPE", 0, true);
+    /** TIMED flywheel readiness (no encoder) is only used when it was characterized on this robot (R12). */
+    private final DashboardTunables.Flag timedCharacterized = flag("TIMED_FALLBACK_CHARACTERIZED", false, true);
     // Drive
     private final DashboardTunables.Num drivePower = num("DRIVE_POWER", 0.40, true);
     private final DashboardTunables.Num ipsForward = num("IN_PER_SEC_FORWARD", 30.0, true);
@@ -203,7 +208,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private TurretSystem turret;
     private TurretSystem.Aim aim = new TurretSystem.Aim();
     /** Velocity mode: the shared ScoringSequencer fires (same interlocks as TeleOp). Open loop: the runner's own timer. */
-    private final ScoringSequencer seq = new ScoringSequencer(new ScoringSequencer.Config());
+    private ScoringSequencer seq = new ScoringSequencer(new ScoringSequencer.Config());
+    private final org.firstinspires.ftc.teamcode.scoring.BallInventory inventory = new org.firstinspires.ftc.teamcode.scoring.BallInventory();
+    private org.firstinspires.ftc.teamcode.setup.BallColorSensor color;
+    private org.firstinspires.ftc.teamcode.robot.JamMonitor transferJam, feederJam;
+    private double startSec = Double.NaN;
     private ScoringSequencer.Output seqOut = new ScoringSequencer.Output();
     private ServoSettleEstimate hoodSettle;
     private MechanismProfiles mech;
@@ -288,10 +297,19 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         } catch (Exception e) {
             hardwareProblems.add("flywheel not found");
         }
-        intake = motor("intake");
-        transfer = motor("transfer");
         match = MatchSettings.load();
         mech = MechanismProfiles.load(match);
+        // Setup 7 names, powers, directions and architecture: the SAME ball path as BIOBUZZ Match.
+        intake = motor(mech.intake.deviceName);
+        transfer = motor(mech.transfer.deviceName);
+        ScoringSequencer.Config sc = new ScoringSequencer.Config();
+        mech.applyTo(sc);
+        seq = new ScoringSequencer(sc);
+        inventory.capacity = mech.capacity;
+        transferJam = new org.firstinspires.ftc.teamcode.robot.JamMonitor(jam(mech.transfer.stallAmps));
+        feederJam = new org.firstinspires.ftc.teamcode.robot.JamMonitor(jam(mech.feeder.stallAmps));
+        try { color = new org.firstinspires.ftc.teamcode.setup.BallColorSensor(org.firstinspires.ftc.teamcode.setup.BringUpStorage.colors()); color.initialize(hardwareMap); }
+        catch (RuntimeException e) { color = null; }
         feeder = optionalMotor(mech.feeder.deviceName);
         shotTable = MatchSettings.shots();
         turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), MatchSettings.hive(), hardwareProblems);
@@ -330,6 +348,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             if (press(3, gamepad1.dpad_right)) parkStrafe.local(parkStrafe.v() + side);
             if (press(4, gamepad1.dpad_left)) parkStrafe.local(parkStrafe.v() - side);
             if (press(5, gamepad1.y)) parkStrafe.local(0);                                         // Triangle: no sideways move
+            if (press(7, gamepad1.right_bumper)) preloadCount.local((Math.round(preloadCount.v()) + 1) % 4);   // R1: preload count 0..3
+            if (press(8, gamepad1.right_trigger > 0.5)) preloadType.local(Math.round(preloadType.v()) == 0 ? 1 : 0);   // R2: pollen / nectar
         }
         if (fixedRoute() >= 0) route.local(fixedRoute());
         turret.initLoop(getRuntime());
@@ -369,13 +389,16 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         for (String h : hardwareProblems) multi.addData("HARDWARE", h);
         if (turret.needsCentreConfirm()) multi.addLine(">>> TURRET ON ITS CENTRE MARK, then press CREATE <<<");
         if (!turretNote.isEmpty()) multi.addData("Turret centre", turretNote);
-        multi.addLine("Robot square against the wall, turret straight, 4 pollen touching it.");
+        int pc = (int) Math.round(preloadCount.v());
+        multi.addData("Preload (KNOWN)", "%d %s   (R1 count, R2 type)", pc, Math.round(preloadType.v()) == 0 ? "POLLEN" : "NECTAR");
+        multi.addData("Ball path", mech.describeArchitecture(feeder != null));
+        multi.addLine("Robot square against the wall, turret on its centre mark. Load exactly the preload above, NOT touching the flywheel.");
         if (pitWheelTest.v()) multi.addLine(">> PIT WHEEL TEST ON (robot on blocks!): hold L1 + Square/Triangle/Cross/Circle. Turn it off before a match.");
         dash.pushIfDirty();
         multi.update();
     }
 
-    private final boolean[] held = new boolean[8];
+    private final boolean[] held = new boolean[12];
     private boolean press(int i, boolean now) { boolean p = now && !held[i]; held[i] = now; return p; }
 
     @Override
@@ -397,6 +420,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             return;
         }
         detector = new FlywheelReadyDetector(detectorConfig());
+        inventory.setKnown((int) Math.round(preloadCount.v()), "auto preload");
+        startSec = getRuntime();
         hold = null;
         turret.start();
         if (follower != null) {
@@ -475,9 +500,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         tr.aimToleranceIn = match.aimToleranceIn;
         aim = turret.update(tr);
         if (Double.isFinite(aim.target.tagRangeIn)) tagRange = aim.target.tagRangeIn;
-        boolean external = runParams.externalShooter;
-        comp.select(BallType.POLLEN, !external || seqOut.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, nowSec);
-        double[] shot = shotTable.at(BallType.POLLEN, tagRange);
+        boolean external = true;   // R12: the shared ScoringSequencer fires in EVERY flywheel mode (no timed bypass)
+        BallType preType = Math.round(preloadType.v()) == 0 ? BallType.POLLEN : BallType.NECTAR;
+        BallType shotType = seqOut.ball != null ? seqOut.ball : preType;
+        comp.select(shotType, seqOut.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, nowSec);
+        double[] shot = shotTable.at(shotType, tagRange);
         if (!seqOut.freezeShotSettings) {
             if (shot != null && Math.abs(shot[0] - shotRpm.v()) > 5) shotRpm.local(shot[0]);
             if (shot != null && Math.abs(shot[1] - hoodPos.v()) > 0.002) hoodPos.local(shot[1]);
@@ -495,25 +522,40 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         // Interlocks: never shoot at an invalid target, uncalibrated compression, or with anything still moving.
         boolean compOk = comp.calibrated() && comp.ready(nowSec);
         boolean aimed = aim.aimOk;
-        if (external) {
+        {
+            boolean taught = color != null && color.taught(), atStage = false;
+            BallType seen = null;
+            if (taught) { try { color.read(); atStage = color.present(); seen = color.classify(); } catch (RuntimeException e) { taught = false; } }
+            if (atStage) inventory.stageSeesBall();
             ScoringSequencer.Input in = new ScoringSequencer.Input();
             in.nowSec = nowSec;
             in.flywheelEnabled = lastCommand.flywheelOn;
             in.autoShoot = lastCommand.shootRequest;
             in.collect = lastCommand.intake;
-            in.rpm = rpm; in.targetRpm = shotRpm.v();
             in.batteryVolts = battery == null ? Double.NaN : battery.getVoltage();
-            in.fallbackType = BallType.POLLEN;
-            in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(nowSec);
-            in.hoodReady = !servosEnabled || hoodSettle.ready(nowSec);
+            if (openLoop.v()) {
+                // Power mode: readiness from the characterized detector; TIMED (no encoder) only if characterized.
+                boolean timed = !useEncoder.v();
+                in.externalSpeedReady = timed && !timedCharacterized.v() ? Boolean.FALSE : detector.ready();
+                in.rpm = useEncoder.v() ? rpm : Double.NaN; in.targetRpm = 1;
+            } else { in.rpm = rpm; in.targetRpm = shotRpm.v(); }
+            in.stageSensor = taught; in.ballAtStage = atStage; in.sensedType = seen;
+            in.fallbackType = preType; in.fallbackExplicit = true;   // the team chose the preload type in INIT
+            in.knownBalls = inventory.knownCount();
+            in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(nowSec); in.compSetFor = comp.setFor();
+            in.hoodCalibrated = servosEnabled && hood != null;
+            in.hoodReady = servosEnabled && hood != null && hoodSettle.ready(nowSec);
             in.aimOk = aimed; in.aimWhy = aim.aimWhy;
-            in.feederFitted = feeder != null;
+            in.architecture = mech.architecture; in.feederPresent = feeder != null;
+            in.jamFault = transferJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT
+                    || feederJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT;
             seqOut = seq.update(in);
+            if (seqOut.shotReleased) inventory.released();
             runner.released(seqOut.shotReleased ? 1 : 0, seqOut.state == ScoringSequencer.State.FAULT);
-            shotGate = seqOut.status;
-        } else {
-            shotGate = !atSpeed ? "flywheel not at speed" : !compOk ? (comp.calibrated() ? "compression moving" : "compression NOT CALIBRATED") : !aimed ? "aim: " + aim.aimWhy : "READY";
+            shotGate = seqOut.status + (openLoop.v() && !useEncoder.v() && !timedCharacterized.v() ? " | TIMED readiness not characterized: shots skipped" : "");
+            stagedNow = atStage;
         }
+        runner.wallClock(getRuntime() - startSec);
         SimpleAutoRunner.Command cmd = runner.update(dt, atSpeed && compOk && aimed);
         lastCommand = cmd;
 
@@ -537,7 +579,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         else if (cmd.x == 0 && cmd.y == 0 && cmd.yaw == 0 && holdOnPinpoint && hold != null && !hold.faulted()) straighten();
         else applyDrive(cmd, lastHoldYaw);
         applyFlywheel(external ? cmd.flywheelOn && seqOut.flywheelOn : cmd.flywheelOn);
-        if (external) applySequencer(cmd); else applyMechanisms(cmd);
+        applySequencer(cmd, dt);
 
         boolean fed = external ? seqOut.shotReleased : cmd.feed && !lastFeed;
         if (fed) {
@@ -582,7 +624,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         p.recoverMaxSec = recoverMax.v();
         p.parkByElapsedSec = parkBy.v();
         p.noNewShotAfterSec = noNewShotAfter.v();
-        p.externalShooter = !openLoop.v();   // velocity mode: the shared ScoringSequencer fires
+        p.externalShooter = true;   // R12: the shared ScoringSequencer fires in every flywheel mode
         return p;
     }
 
@@ -705,10 +747,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         }
     }
 
+    /** Directions come from the Setup 7 profiles (MechanismProfiles.Profile#reversed); the motors stay FORWARD. */
     private void applyMechanismDirections() {
-        if (intake != null) intake.setDirection(revIntake.v() ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
-        if (transfer != null) transfer.setDirection(revTransfer.v() ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
-        if (feeder != null) feeder.setDirection(revFeeder.v() ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+        if (intake != null) intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        if (transfer != null) transfer.setDirection(DcMotorSimple.Direction.FORWARD);
+        if (feeder != null) feeder.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
     /** Pit-only: spin wheels forward one at a time so wrong directions are obvious before a floor run. */
@@ -787,14 +830,15 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
      * sliding or drift does not matter. Returns true while it is still correcting.
      */
     private boolean settleToTarget(double dt) {
-        if (settleDone || follower != null || !odometry.usable() || runner.elapsed() > 29.0) { settleDone = true; return false; }
+        if (settleDone || follower != null || !odometry.usable() || getRuntime() - startSec > 29.0) { settleDone = true; stopDrive(); return false; }
         double eF = targetForward - (odometry.alongIn() - startAlong);
         double eR = targetRight - (odometry.rightIn() - startRight);
         double eH = -odometry.headingDeg();
         eH -= 360 * Math.round(eH / 360);
         if (!Double.isFinite(eF + eR + eH)) { settleDone = true; return false; }
         settleSec += dt;
-        boolean close = Math.abs(eF) < 0.4 && Math.abs(eR) < 0.4 && Math.abs(eH) < 2;
+        boolean still = Math.abs(odometry.speedForward()) < 2 && Math.abs(odometry.speedLeft()) < 2 && Math.abs(odometry.yawRateDeg()) < 5;
+        boolean close = Math.abs(eF) < 0.4 && Math.abs(eR) < 0.4 && Math.abs(eH) < 2 && still;   // position, heading AND velocity
         settleGood = close ? settleGood + dt : 0;
         settleStatus = String.format(Locale.US, "off by %.1f in forward, %.1f in right, %.1f deg", eF, eR, -eH);
         if (settleGood > 0.25 || settleSec > 3.0) { settleDone = true; stopDrive(); return false; }
@@ -904,10 +948,32 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     }
 
     /** Velocity mode: the sequencer decides intake, transfer and feeder (it never feeds when a check fails). */
-    private void applySequencer(SimpleAutoRunner.Command cmd) {
-        if (intake != null) intake.setPower(seqOut.intake * clamp(intakePower.v()));
-        if (transfer != null) transfer.setPower(seqOut.transfer * clamp(transferPower.v()));
-        if (feeder != null) feeder.setPower(seqOut.feeder * clamp(feederPower.v()));
+    private boolean stagedNow;
+
+    /** Setup 7 profiles (power, direction, slew) + jam monitors, exactly as BIOBUZZ Match. */
+    private void applySequencer(SimpleAutoRunner.Command cmd, double dt) {
+        boolean dedicated = mech.architecture == ScoringSequencer.Architecture.DEDICATED_FEEDER;
+        boolean feeding = seqOut.state == ScoringSequencer.State.FEED_ONE_BALL;
+        double tw = seqOut.transfer, fw = seqOut.feeder;
+        if (tw > 0 || fw > 0) {
+            tw = transferJam.update(tw, amps(transfer, mech.transfer.stallAmps), stagedNow, !dedicated && feeding, getRuntime());
+            fw = feederJam.update(fw, amps(feeder, mech.feeder.stallAmps), stagedNow, dedicated && feeding, getRuntime());
+        } else { transferJam.update(0, Double.NaN, false, false, getRuntime()); feederJam.update(0, Double.NaN, false, false, getRuntime()); }
+        if (intake != null) intake.setPower(mech.intake.output(seqOut.intake, dt));
+        if (transfer != null) transfer.setPower(mech.transfer.output(tw, dt));
+        if (feeder != null) feeder.setPower(mech.feeder.output(fw, dt));
+    }
+
+    private static double amps(DcMotor m, double stallAmps) {
+        if (!Double.isFinite(stallAmps) || !(m instanceof com.qualcomm.robotcore.hardware.DcMotorEx)) return Double.NaN;
+        try { return ((com.qualcomm.robotcore.hardware.DcMotorEx) m).getCurrent(org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit.AMPS); }
+        catch (RuntimeException e) { return Double.NaN; }
+    }
+
+    private static org.firstinspires.ftc.teamcode.robot.JamMonitor.Config jam(double amps) {
+        org.firstinspires.ftc.teamcode.robot.JamMonitor.Config c = new org.firstinspires.ftc.teamcode.robot.JamMonitor.Config();
+        c.stallAmps = amps;
+        return c;
     }
 
     private void centreTurret(double dt) {
@@ -926,12 +992,6 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         } catch (RuntimeException none) { return null; }
     }
 
-    private void applyMechanisms(SimpleAutoRunner.Command cmd) {
-        if (intake != null) intake.setPower(cmd.intake || cmd.feed ? clamp(intakePower.v()) : 0);
-        double feed = cmd.feed ? 1.0 : 0.0;
-        if (transfer != null) transfer.setPower(feed * clamp(transferPower.v()));
-        if (feeder != null) feeder.setPower(feed * clamp(feederPower.v()));
-    }
 
     /** Starts a Pedro line for each new leg; between legs Pedro holds the robot where the last one ended. */
     private void followLeg(SimpleAutoPlan.Step leg) {
