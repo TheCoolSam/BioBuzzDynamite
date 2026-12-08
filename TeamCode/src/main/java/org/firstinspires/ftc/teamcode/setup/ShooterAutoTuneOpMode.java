@@ -1,0 +1,213 @@
+package org.firstinspires.ftc.teamcode.setup;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.PwmControl;
+import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.teamcode.match.AllianceColor;
+import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
+import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
+import org.firstinspires.ftc.teamcode.scoring.CompressionController;
+import org.firstinspires.ftc.teamcode.scoring.ScoringSequencer;
+import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
+import org.firstinspires.ftc.teamcode.scoring.ShooterExperiment;
+import org.firstinspires.ftc.teamcode.scoring.ShotDetector;
+import org.firstinspires.ftc.teamcode.scoring.ShotSurface;
+import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Setup 8: Shooter AutoTune (Phase 3 R14). Builds the shooting SURFACE (distance x rpm x hood x ball, with outcomes)
+ * from labelled shots, suggests the next informative SAFE setting, and can propose better table values.
+ *
+ * <p>Needs Setup 3 (a shot table or bench values), Setup 5 (compression), Setup 6 (camera, for the distance) and
+ * Setup 7 (ball path). Robot STILL for stationary trials (moving trials are recorded with their speed for later
+ * validation; moving shots stay off until validated). Gamepad 1:
+ * <ul>
+ *   <li>Create+Square / Create+Circle: alliance BLUE / RED (the turret tracks; distance from the camera).</li>
+ *   <li>Y: ball type. LB: load one ball. RT: fire (waits for rpm, hood, compression).</li>
+ *   <li>After the shot: A = MADE, D-pad up = LONG, down = SHORT, left = LEFT, right = RIGHT, X = other miss,
+ *       B = INVALID (bad feed, hit something). Right stick up/down sets a MEASURED miss along the line (+ long)
+ *       and R3 includes it - only measured values feed the model fit.</li>
+ *   <li>Options: propose new table values from the surface (only if clearly more forgiving and well tested);
+ *       Options again within 3 s saves them (the old table stays as last known good: Dynamite AutoTune).</li>
+ * </ul>
+ */
+@TeleOp(name = "Setup 8: Shooter AutoTune", group = "Setup")
+public final class ShooterAutoTuneOpMode extends LinearOpMode {
+    private static final double FEED_SEC = 0.5, LOAD_TIMEOUT_SEC = 3.0, RPM_TOL = 0.03;
+    private final boolean[] was = new boolean[20];
+
+    @Override
+    public void runOpMode() {
+        MatchSettings settings = MatchSettings.load();
+        MechanismProfiles mech = MechanismProfiles.load(settings);
+        ShooterCalibrationStorage.Data bench = ShooterCalibrationStorage.load();
+        List<String> missing = new ArrayList<String>();
+        TurretSystem turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), MatchSettings.hive(), missing);
+        MatchOdometry odometry = new MatchOdometry(hardwareMap, settings, missing, false);
+        Servo hood = null, compression = null;
+        FlywheelPair flywheel = null;
+        DcMotor intake = null, transfer = null, feeder = null;
+        try {
+            hood = hardwareMap.get(Servo.class, "hood");
+            compression = hardwareMap.get(Servo.class, "compression");
+            for (Servo s : new Servo[]{hood, compression}) if (s instanceof PwmControl) ((PwmControl) s).setPwmRange(new PwmControl.PwmRange(500, 2500, 20000));
+            flywheel = FlywheelPair.map(hardwareMap, "flywheel", FlywheelPair.SECOND_NAME);
+            flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
+            flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+            flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(bench.p, bench.i, bench.d, bench.f));
+        } catch (RuntimeException e) { missing.add("shooter: " + e.getMessage()); }
+        intake = hardwareMap.tryGet(DcMotor.class, mech.intake.deviceName);
+        transfer = hardwareMap.tryGet(DcMotor.class, mech.transfer.deviceName);
+        feeder = hardwareMap.tryGet(DcMotor.class, mech.feeder.deviceName);
+        boolean dedicated = mech.architecture == ScoringSequencer.Architecture.DEDICATED_FEEDER;
+        if (intake == null) missing.add(mech.intake.deviceName);
+        if (transfer == null) missing.add(mech.transfer.deviceName);
+        if (dedicated && feeder == null) missing.add(mech.feeder.deviceName + " (DEDICATED_FEEDER selected in Setup 7)");
+        BallColorSensor color = null;
+        try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); } catch (RuntimeException e) { color = null; }
+        CompressionController comp = new CompressionController(settings.compression(bench));
+        ShotTable table = MatchSettings.shots();
+        ShotSurface surface = ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE));
+        ShooterExperiment design = new ShooterExperiment(new ShooterExperiment.Config());
+        ShotDetector detector = ShotDetector.defaults();
+        double tpr = bench.ticksPerRev > 0 ? bench.ticksPerRev : 28;
+
+        AllianceColor alliance = AllianceColor.RED;
+        while (!isStarted() && !isStopRequested()) {
+            turret.initLoop(getRuntime());
+            if (press(0, gamepad1.y)) telemetry.addData("Turret", turret.confirmCentre(getRuntime()));
+            telemetry.addLine("Setup 8: Shooter AutoTune. Robot still, facing the HIVE. START.");
+            telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing);
+            telemetry.addData("Trials so far", "pollen %d, nectar %d", surface.count(BallType.POLLEN), surface.count(BallType.NECTAR));
+            telemetry.update();
+        }
+        turret.start();
+        if (!missing.isEmpty() && (flywheel == null || hood == null)) { telemetry.addLine("Cannot run: " + missing); telemetry.update(); while (opModeIsActive()) idle(); return; }
+
+        BallType ball = BallType.POLLEN;
+        ShooterExperiment.Next next = null;
+        double loadUntil = -1, feedUntil = -1, ballSeenAt = -1, missAlong = 0, armedAt = -10;
+        boolean waitingCall = false, missMeasured = false;
+        double firedRange = Double.NaN, firedRpm = Double.NaN, firedHood = Double.NaN, firedSpeed = Double.NaN, firedComp = Double.NaN;
+        double[] proposal = null;
+        String msg = "LB load, RT fire. The next setting is chosen for you.";
+        double prev = getRuntime();
+        while (opModeIsActive()) {
+            double now = getRuntime(), dt = Math.max(0.001, now - prev);
+            prev = now;
+            odometry.update(now);
+            if (gamepad1.back && gamepad1.x) alliance = AllianceColor.BLUE;
+            if (gamepad1.back && gamepad1.b) alliance = AllianceColor.RED;
+            TurretSystem.Request r = new TurretSystem.Request();
+            r.nowSec = now; r.dt = dt; r.alliance = alliance; r.mode = TurretSystem.Mode.AUTO;
+            r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
+            r.yawRateDegPerSec = odometry.yawRateDeg(); r.vForwardInPerSec = odometry.speedForward(); r.vLeftInPerSec = odometry.speedLeft();
+            TurretSystem.Aim aim = turret.update(r);
+            double range = aim.target.tagRangeIn;
+
+            if (press(1, gamepad1.y && !gamepad1.back) && !waitingCall) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; next = null; }
+            if (next == null || !waitingCall && Double.isFinite(range) && press(2, gamepad1.left_bumper)) {
+                next = design.next(surface, table, ball, Double.isFinite(range) ? range : 72, ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm, bench.hoodPosition);
+            }
+            double wantRpm = next.rpm, wantHood = next.hood;
+            comp.select(ball, CompressionController.Step.SHOOT, now);
+            if (compression != null && Double.isFinite(comp.commanded())) compression.setPosition(comp.commanded());
+            if (Double.isFinite(wantHood)) hood.setPosition(Math.max(0, Math.min(1, wantHood)));
+            double actual = Math.abs(flywheel.getVelocity()) * 60 / tpr;
+            boolean atSpeed = Double.isFinite(wantRpm) && Math.abs(actual - wantRpm) <= RPM_TOL * wantRpm;
+            if (Double.isFinite(wantRpm)) flywheel.setVelocity(wantRpm * tpr / 60); else flywheel.setPower(0);
+
+            // Load one ball (LB).
+            if (gamepad1.left_bumper && !waitingCall && loadUntil < now) { loadUntil = now + LOAD_TIMEOUT_SEC; ballSeenAt = -1; msg = "Loading..."; }
+            boolean loading = now < loadUntil;
+            if (loading && color != null && color.taught()) {
+                try { color.read(); } catch (RuntimeException ignored) { }
+                if (color.present()) { if (ballSeenAt < 0) ballSeenAt = now; if (!dedicated || now - ballSeenAt > 0.25) { loadUntil = -1; loading = false; msg = "Loaded. RT to fire."; } }
+            }
+            // Fire (RT) only when everything is ready and the distance is known.
+            if (press(3, gamepad1.right_trigger > 0.5) && !waitingCall) {
+                if (!Double.isFinite(range)) msg = "No distance: the camera must see the HIVE tags";
+                else if (!atSpeed) msg = String.format(Locale.US, "Flywheel %.0f / %.0f rpm: wait", actual, wantRpm);
+                else if (!comp.ready(now)) msg = "Compression still moving";
+                else {
+                    feedUntil = now + FEED_SEC; waitingCall = true;
+                    firedRange = range; firedRpm = wantRpm; firedHood = wantHood; firedComp = comp.commanded();
+                    firedSpeed = Math.hypot(odometry.speedForward(), odometry.speedLeft());
+                    missAlong = 0; missMeasured = false;
+                    msg = "Fired. Call it: A made, Up long, Down short, Left/Right, X other, B invalid.";
+                }
+            }
+            boolean feeding = now < feedUntil;
+            detector.update(now, feeding, actual, wantRpm);
+            if (detector.exit() && !dedicated) feedUntil = -1;   // ball out: stop the transfer before the next one goes
+            double push = loading || (!dedicated && feeding) ? 0.6 : 0;
+            if (intake != null) intake.setPower(mech.intake.output(loading ? 0.6 : 0, dt));
+            if (transfer != null) transfer.setPower(mech.transfer.output(push, dt));
+            if (feeder != null) feeder.setPower(mech.feeder.output(dedicated && feeding ? 1 : 0, dt));
+
+            // The call.
+            if (waitingCall && !feeding) {
+                missAlong = Math.max(-48, Math.min(48, missAlong - gamepad1.right_stick_y * 12 * dt));
+                if (press(4, gamepad1.right_stick_button)) missMeasured = !missMeasured;
+                ShotSurface.Outcome o = press(5, gamepad1.a) ? ShotSurface.Outcome.MADE : press(6, gamepad1.dpad_up) ? ShotSurface.Outcome.LONG
+                        : press(7, gamepad1.dpad_down) ? ShotSurface.Outcome.SHORT : press(8, gamepad1.dpad_left) ? ShotSurface.Outcome.LEFT
+                        : press(9, gamepad1.dpad_right) ? ShotSurface.Outcome.RIGHT : press(10, gamepad1.x && !gamepad1.back) ? ShotSurface.Outcome.MISS
+                        : press(11, gamepad1.b && !gamepad1.back) ? ShotSurface.Outcome.INVALID : null;
+                if (o != null) {
+                    double miss = o == ShotSurface.Outcome.MADE ? 0 : missMeasured ? missAlong : Double.NaN;
+                    surface.add(new ShotSurface.Trial(ball, firedRange, firedRpm, firedHood, firedComp, firedSpeed, o, miss, Double.NaN));
+                    boolean ok = BringUpStorage.write(ShotSurface.FILE, surface.toCsv());
+                    waitingCall = false;
+                    next = design.next(surface, table, ball, firedRange, ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm, bench.hoodPosition);
+                    msg = o + " recorded" + (ok ? "" : " (SAVE FAILED: " + BringUpStorage.lastError() + ")") + ". " + next.describe();
+                }
+            }
+
+            // Proposal (Options twice).
+            if (press(12, gamepad1.options) && Double.isFinite(range)) {
+                if (proposal != null && now - armedAt <= 3) {
+                    table.put(ball, range, proposal[0], proposal[1]);
+                    msg = MatchSettings.saveShots(table) ? String.format(Locale.US, "TABLE UPDATED at %.0f in: %.0f rpm, hood %.3f (old kept as last known good)", range, proposal[0], proposal[1])
+                            : "SAVE FAILED: " + BringUpStorage.lastError();
+                    proposal = null;
+                } else {
+                    proposal = ShooterExperiment.promote(surface, table, ball, range, 0.1, 4);
+                    armedAt = now;
+                    msg = proposal == null ? "No proposal: the surface is not clearly more forgiving here yet (or too few trials)"
+                            : String.format(Locale.US, "PROPOSE %.0f rpm, hood %.3f (forgiving %.2f vs %.2f now). Options again to save.", proposal[0], proposal[1], proposal[2], proposal[3]);
+                }
+            }
+
+            ShotSurface.Fit fit = surface.fit(ball);
+            telemetry.addLine(msg);
+            telemetry.addData("Ball / distance", "%s  %s", ball, Double.isFinite(range) ? String.format(Locale.US, "%.0f in", range) : "NO TARGET");
+            telemetry.addData("Setting", "%s", next.describe());
+            telemetry.addData("Flywheel", "%.0f / %.0f rpm%s", actual, wantRpm, atSpeed ? " READY" : "");
+            telemetry.addData("Here", "forgiving %s, support %.1f", fmt(surface.reliability(ball, Double.isFinite(range) ? range : 72, wantRpm, wantHood)),
+                    surface.support(ball, Double.isFinite(range) ? range : 72, wantRpm, wantHood));
+            telemetry.addData("Model", fit.describe());
+            telemetry.addData("Trials", "pollen %d, nectar %d", surface.count(BallType.POLLEN), surface.count(BallType.NECTAR));
+            if (waitingCall) telemetry.addData("Measured miss", "%s%.0f in (right stick, R3 toggles)", missMeasured ? "" : "(not used) ", missAlong);
+            telemetry.addData("Turret", aim.status);
+            telemetry.update();
+        }
+        flywheel.setPower(0);
+        if (intake != null) intake.setPower(0);
+        if (transfer != null) transfer.setPower(0);
+        if (feeder != null) feeder.setPower(0);
+        turret.stop();
+    }
+
+    private static String fmt(double v) { return Double.isFinite(v) ? String.format(Locale.US, "%.2f", v) : "-"; }
+
+    private boolean press(int i, boolean b) { boolean p = b && !was[i]; was[i] = b; return p; }
+}

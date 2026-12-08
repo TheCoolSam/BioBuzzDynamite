@@ -16,6 +16,7 @@ public final class Phase3OptimizerScenarios {
         moving();
         surface();
         fit();
+        experiment();
         System.out.println("PHASE 3 OPTIMIZER CHECKS PASSED (" + passed + ")");
     }
 
@@ -101,6 +102,22 @@ public final class Phase3OptimizerScenarios {
         check(!s.inHull(BallType.POLLEN, 72, 4000, 0.475), "Surface: no extrapolation outside the tested rpm");
         ShotSurface rt = ShotSurface.fromCsv(s.toCsv());
         check(rt.count(BallType.POLLEN) == s.count(BallType.POLLEN), "Surface: CSV round trip");
+    }
+
+    static void experiment() {
+        org.firstinspires.ftc.teamcode.scoring.ShooterExperiment e = new org.firstinspires.ftc.teamcode.scoring.ShooterExperiment(new org.firstinspires.ftc.teamcode.scoring.ShooterExperiment.Config());
+        ShotSurface empty = new ShotSurface();
+        org.firstinspires.ftc.teamcode.scoring.ShooterExperiment.Next n = e.next(empty, table(), BallType.POLLEN, 72, 3000, 0.4);
+        check(Math.abs(n.rpm - 3300) < 1 && n.why.contains("validated"), "Setup 8: first trial = the validated table setting");
+        ShotSurface s = synthetic(3500);
+        for (int i = 0; i < 30; i++) {
+            n = e.next(s, table(), BallType.POLLEN, 72, 3000, 0.4);
+            check(Math.abs(n.rpm - 3300) <= 330 + 1e-6 && Math.abs(n.hood - 0.475) <= 0.08 + 1e-9, "Setup 8: suggestions stay inside the safety bounds");
+            s.add(new ShotSurface.Trial(BallType.POLLEN, 72, n.rpm, n.hood, 0.5, 0, ShotSurface.Outcome.MADE, 0, Double.NaN));
+        }
+        check(org.firstinspires.ftc.teamcode.scoring.ShooterExperiment.promote(empty, table(), BallType.POLLEN, 72, 0.1, 4) == null, "Setup 8: no data -> no proposal");
+        double[] prop = org.firstinspires.ftc.teamcode.scoring.ShooterExperiment.promote(synthetic(3500), table(), BallType.POLLEN, 72, 0.1, 4);
+        check(prop != null && prop[0] > 3300 && prop[2] > prop[3], "Setup 8: proposes a more forgiving setting from the surface");
     }
 
     static void fit() {
