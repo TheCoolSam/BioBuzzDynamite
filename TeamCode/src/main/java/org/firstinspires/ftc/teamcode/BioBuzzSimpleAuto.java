@@ -217,6 +217,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     private ServoSettleEstimate hoodSettle;
     private MechanismProfiles mech;
     private ShotTable shotTable;
+    private org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer optimizer;
+    private org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Plan autoPlan = new org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Plan();
     /** Last distance to the tag, inches; NaN until one is seen. */
     private double tagRange = Double.NaN;
     private final List<String> hardwareProblems = new ArrayList<String>();
@@ -312,6 +314,10 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         catch (RuntimeException e) { color = null; }
         feeder = optionalMotor(mech.feeder.deviceName);
         shotTable = MatchSettings.shots();
+        // R13: the same joint optimizer as Match; the auto shoots stopped, so it is the stationary, in-envelope table
+        // value (or the Setup 8 surface when that has data) - never an extrapolated distance.
+        optimizer = new org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer(new org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Config(), shotTable,
+                org.firstinspires.ftc.teamcode.scoring.ShotSurface.fromCsv(org.firstinspires.ftc.teamcode.setup.BringUpStorage.read(org.firstinspires.ftc.teamcode.scoring.ShotSurface.FILE)));
         turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), MatchSettings.hive(), hardwareProblems);
         hoodSettle = new ServoSettleEstimate(match.hoodFullMoveSec, 0.05);
         comp = new CompressionController(match.compression(ShooterCalibrationStorage.load()));
@@ -505,7 +511,11 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         BallType preType = Math.round(preloadType.v()) == 0 ? BallType.POLLEN : BallType.NECTAR;
         BallType shotType = seqOut.ball != null ? seqOut.ball : preType;
         comp.select(shotType, seqOut.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, nowSec);
-        double[] shot = shotTable.at(shotType, tagRange);
+        org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Request oq = new org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Request();
+        oq.type = shotType; oq.rangeIn = tagRange; oq.currentRpm = lastRpm; oq.currentHood = hoodPos.v();
+        autoPlan = optimizer.plan(oq);
+        double[] shot = Double.isFinite(autoPlan.rpm) && Double.isFinite(autoPlan.hood) && autoPlan.source != org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Source.BENCH_FALLBACK
+                ? new double[]{autoPlan.rpm, autoPlan.hood} : null;
         if (!seqOut.freezeShotSettings) {
             if (shot != null && Math.abs(shot[0] - shotRpm.v()) > 5) shotRpm.local(shot[0]);
             if (shot != null && Math.abs(shot[1] - hoodPos.v()) > 0.002) hoodPos.local(shot[1]);
@@ -522,7 +532,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         runner.measured(odometry.usable() ? odometry.alongIn() : Double.NaN, odometry.usable() ? odometry.rightIn() : Double.NaN);
         // Interlocks: never shoot at an invalid target, uncalibrated compression, or with anything still moving.
         boolean compOk = comp.calibrated() && comp.ready(nowSec);
-        boolean aimed = aim.aimOk;
+        // With a shot map, only in-envelope distances may shoot (no extrapolation); without one the tuned values stay.
+        boolean aimed = aim.aimOk && (shotTable.size(shotType) == 0 || autoPlan.allowed);
         {
             boolean taught = color != null && color.taught(), atStage = false;
             BallType seen = null;
@@ -546,7 +557,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(nowSec); in.compSetFor = comp.setFor();
             in.hoodCalibrated = servosEnabled && hood != null;
             in.hoodReady = servosEnabled && hood != null && hoodSettle.ready(nowSec);
-            in.aimOk = aimed; in.aimWhy = aim.aimWhy;
+            in.aimOk = aimed; in.aimWhy = !aim.aimOk ? aim.aimWhy : autoPlan.why;
             in.architecture = mech.architecture; in.feederPresent = feeder != null;
             in.jamFault = transferJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT
                     || feederJam.state() == org.firstinspires.ftc.teamcode.robot.JamMonitor.State.FAULT;

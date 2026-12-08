@@ -55,6 +55,7 @@ public final class ConfigStore {
         KNOWN.add(new Entry("biobuzz_launcher_setup.txt", "hood + compression endpoints", "Setup 3 step 1", false, Hardware.SHOOTER));
         KNOWN.add(new Entry("biobuzz_shots_pollen.csv", "pollen shot map", "Setup 3", false, Hardware.SHOOTER, Hardware.TRANSFER));
         KNOWN.add(new Entry("biobuzz_shots_nectar.csv", "nectar shot map", "Setup 3", false, Hardware.SHOOTER, Hardware.TRANSFER));
+        KNOWN.add(new Entry("biobuzz_shot_trials.csv", "Setup 8 labelled shot trials (shooting surface)", "Setup 8", false, Hardware.SHOOTER, Hardware.TRANSFER));
         KNOWN.add(new Entry("biobuzz_match_shots.txt", "match shot table", "BIOBUZZ Tuning", false, Hardware.SHOOTER, Hardware.TRANSFER));
         KNOWN.add(new Entry("biobuzz_ball_colors.txt", "taught ball colours", "Setup 2", false, Hardware.COLOR_SENSOR));
         KNOWN.add(new Entry("biobuzz_driver_prefs.txt", "driver preferences", "BIOBUZZ Match", false));

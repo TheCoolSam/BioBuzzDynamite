@@ -38,6 +38,12 @@ public final class ShotTable {
         t.put(rangeIn, new double[]{rpm, hood});
     }
 
+    /** {nearest, farthest} saved distance for this ball; null if none (the measured envelope: never extrapolate). */
+    public double[] rangeEnds(BallType type) {
+        TreeMap<Double, double[]> t = of(type);
+        return t.isEmpty() ? null : new double[]{t.firstKey(), t.lastKey()};
+    }
+
     public void clear(BallType type) { of(type).clear(); }
 
     public int size(BallType type) { return of(type).size(); }

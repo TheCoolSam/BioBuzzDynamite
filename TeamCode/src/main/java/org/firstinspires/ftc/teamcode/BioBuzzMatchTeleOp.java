@@ -31,6 +31,8 @@ import org.firstinspires.ftc.teamcode.scoring.ServoSettleEstimate;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 import org.firstinspires.ftc.teamcode.scoring.ShotLog;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+import org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer;
+import org.firstinspires.ftc.teamcode.scoring.ShotSurface;
 import org.firstinspires.ftc.teamcode.scoring.ShotTrim;
 import org.firstinspires.ftc.teamcode.scoring.ShotTrimStorage;
 import org.firstinspires.ftc.teamcode.setup.BallColorSensor;
@@ -108,6 +110,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private JamMonitor transferJam, feederJam;
     private final ShotLog log = new ShotLog();
     private final MovingShot.Config moving = new MovingShot.Config();
+    private JointShotOptimizer optimizer;
+    private JointShotOptimizer.Plan plan = new JointShotOptimizer.Plan();
+    private double lastRpm = Double.NaN;
 
     private BallType ball = BallType.POLLEN;
     private boolean keepSpinning, spinSuppressed, latch, holdOn = true, tracking = true, manual, turretStop;
@@ -166,6 +171,15 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         moving.muzzleForwardIn = settings.muzzleForwardIn;
         moving.scale = settings.leadScale;
         moving.maxValidatedSpeedInPerSec = settings.maxMovingShotInPerSec;
+        optimizer = new JointShotOptimizer(new JointShotOptimizer.Config(), shots, ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE)));
+        copyMoving();
+        optimizer.benchFallback(bench.pollenRpm, bench.nectarRpm, bench.hoodPosition);
+    }
+
+    private void copyMoving() {
+        MovingShot.Config m = optimizer.config().moving;
+        m.ballSpeedInPerSec = moving.ballSpeedInPerSec; m.releaseDelaySec = moving.releaseDelaySec; m.muzzleForwardIn = moving.muzzleForwardIn;
+        m.scale = moving.scale; m.maxValidatedSpeedInPerSec = moving.maxValidatedSpeedInPerSec; m.maxValidatedYawDegPerSec = moving.maxValidatedYawDegPerSec;
     }
 
     private static JamMonitor.Config jamConfig(double amps) { JamMonitor.Config c = new JamMonitor.Config(); c.stallAmps = amps; return c; }
@@ -305,7 +319,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         r.nowSec = now; r.dt = dt; r.alliance = MatchSetup.alliance();
         r.mode = manual ? (gamepad2.a ? TurretSystem.Mode.HOLD_CENTER : TurretSystem.Mode.MANUAL) : tracking ? TurretSystem.Mode.AUTO : TurretSystem.Mode.HOLD_CENTER;
         r.manualDegPerSec = manualLeft;
-        r.leadLeftDeg = Math.toDegrees(trim.aimRad()) + movingLead().aimLeftDeg;
+        r.leadLeftDeg = Math.toDegrees(trim.aimRad()) + (plan.allowed && plan.moving ? plan.aimLeftDeg : 0);
         r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
         r.yawRateDegPerSec = odometry.yawRateDeg(); r.vForwardInPerSec = odometry.speedForward(); r.vLeftInPerSec = odometry.speedLeft();
         if (odometry.resets() != seenResets) { seenResets = odometry.resets(); turret.localizationReset(odometry.poseBeforeReset(), new double[]{0, 0, 0}); }
@@ -320,10 +334,23 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (!centreNote.isEmpty() && turret.needsCentreConfirm()) telemetry.addData("Turret centre", "NOT CONFIRMED: Create + D-pad left with the turret on its mark");
     }
 
-    private MovingShot.Result movingLead() {
-        if (!settings.odometryDone) return new MovingShot.Result();
-        return MovingShot.solve(moving, odometry.speedForward(), odometry.speedLeft(), odometry.yawRateDeg(), aim.turretDeg, aim.turretVelDegPerSec,
-                aim.target.horizontalIn, turret.targeting().calibration().camera.pivotForwardIn, turret.targeting().calibration().camera.pivotLeftIn);
+    /**
+     * R13: the joint optimizer picks rpm + hood + moving lead for this ball and distance (Setup 3 table, Setup 8
+     * surface, MovingShot kinematics). Called once per loop in the shooter step; the turret uses last loop's lead.
+     */
+    private JointShotOptimizer.Plan shotPlan(BallType type) {
+        JointShotOptimizer.Request q = new JointShotOptimizer.Request();
+        q.type = type;
+        boolean hasPivot = Double.isFinite(aim.target.horizontalIn) && aim.target.horizontalIn > 1;
+        q.rangeIn = hasPivot ? aim.target.horizontalIn : range;
+        q.tableScale = hasPivot && Double.isFinite(range) ? range / aim.target.horizontalIn : 1;
+        q.turretDeg = aim.turretDeg; q.turretVelDegPerSec = aim.turretVelDegPerSec;
+        if (settings.odometryDone) { q.vForward = odometry.speedForward(); q.vLeft = odometry.speedLeft(); q.yawRateDegPerSec = odometry.yawRateDeg(); }
+        q.pivotForwardIn = turret.targeting().calibration().camera.pivotForwardIn;
+        q.pivotLeftIn = turret.targeting().calibration().camera.pivotLeftIn;
+        q.currentRpm = lastRpm; q.currentHood = holdHood;
+        q.rpmScale = trim.rpmScale(range);
+        return optimizer.plan(q);
     }
 
     // ---------------------------------------------------------------- shooter, intake, transfer, feeder
@@ -342,7 +369,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         boolean autoShoot = gamepad1.right_bumper && !manual;
         boolean manualShot = (gamepad1.x && !gamepad1.back) || (manual && gamepad2.right_bumper);
         if (autoShoot || manualShot) spinSuppressed = false;
-        MovingShot.Result mv = movingLead();
+
         boolean staged = taught && atStage || seq.latchedBall() != null;
         if (atStage) inventory.stageSeesBall();
         boolean collecting = gamepad1.right_trigger > 0.3 || latch;
@@ -353,10 +380,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         // Shot settings for the latched ball and distance; frozen while a ball goes in.
         BallType b = out.ball;
         BallType forSettings = b != null ? b : ball;   // hood/rpm need a value; automatic shots are blocked while unknown
-        double shotRange = Double.isFinite(mv.distanceIn) && Double.isFinite(aim.target.horizontalIn) && aim.target.horizontalIn > 1 ? range * mv.distanceIn / aim.target.horizontalIn : range;
-        double[] entry = shots.at(forSettings, shotRange);
-        double targetRpm = (entry != null ? entry[0] : forSettings == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm) * trim.rpmScale(range);
-        double hoodPos = Math.max(0, Math.min(1, (entry == null ? bench.hoodPosition : entry[1]) + (manual ? hoodTrim : 0)));
+        plan = shotPlan(forSettings);
+        double targetRpm = Double.isFinite(plan.rpm) ? plan.rpm : (forSettings == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm) * trim.rpmScale(range);
+        double hoodPos = Math.max(0, Math.min(1, (Double.isFinite(plan.hood) ? plan.hood : bench.hoodPosition) + (manual ? hoodTrim : 0)));
         if (out.freezeShotSettings && Double.isFinite(holdRpm)) { targetRpm = holdRpm; hoodPos = holdHood; } else { holdRpm = targetRpm; holdHood = hoodPos; }
         if (settings.servosDone && hood != null) hood.setPosition(hoodSettle.command(hoodPos, now));
         comp.select(forSettings, out.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, now);
@@ -383,8 +409,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(now);
         in.hoodReady = settings.servosDone && hood != null && hoodSettle.ready(now);
         String domainBlock = faults.autoShotBlocker();
-        in.aimOk = aim.aimOk && mv.allowed && domainBlock.isEmpty();
-        in.aimWhy = !aim.aimOk ? aim.aimWhy : !mv.allowed ? mv.why : domainBlock;
+        in.aimOk = aim.aimOk && plan.allowed && domainBlock.isEmpty();
+        in.aimWhy = !aim.aimOk ? aim.aimWhy : !plan.allowed ? plan.why : domainBlock;
         in.jamFault = transferJam.state() == JamMonitor.State.FAULT || feederJam.state() == JamMonitor.State.FAULT;
         in.estop = mechStop;
         out = seq.update(in);
@@ -404,7 +430,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         set(intake, mech.intake.output(mechStop ? 0 : out.intake, 0.02));
         set(transfer, mech.transfer.output(tw, 0.02));
         set(feeder, mech.feeder.output(fw, 0.02));
-        if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, mv);
+        lastRpm = rpm;
+        if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, plan);
         shotReadyNow = out.ready;
         releasedNow = out.shotReleased;
 
@@ -416,7 +443,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Compression", comp.describe(now));
         telemetry.addData("Hood", "%.3f %s", hoodPos, hoodSettle.ready(now) ? "(settled, ESTIMATED)" : "(moving, ESTIMATED)");
         telemetry.addData("Jams", "transfer %s | feeder %s", transferJam.describe(), feeder == null ? "not fitted" : feederJam.describe());
-        telemetry.addData("Moving shot", mv.describe());
+        telemetry.addData("Shot plan", plan.describe());
     }
 
     private double current(DcMotor m, double stallAmps) {
@@ -424,7 +451,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         try { return ((DcMotorEx) m).getCurrent(CurrentUnit.AMPS); } catch (RuntimeException e) { return Double.NaN; }
     }
 
-    private void logShot(double now, double rpm, double targetRpm, double hoodPos, MovingShot.Result mv) {
+    private void logShot(double now, double rpm, double targetRpm, double hoodPos, JointShotOptimizer.Plan mv) {
         ShotLog.Shot s = new ShotLog.Shot();
         s.timeSec = now; s.ball = String.valueOf(seq.latchedBall() != null ? seq.latchedBall() : out.ball); s.manual = out.manual || out.status.contains("MANUAL");
         s.targetCell = String.valueOf(aim.target.upCell); s.hiveState = String.valueOf(aim.target.state);
@@ -498,6 +525,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private void setLead(double change) {
         settings.leadScale = Math.max(0, Math.min(3, settings.leadScale + change));
         moving.scale = settings.leadScale;
+        if (optimizer != null) copyMoving();
         settings.save();
         note = String.format(Locale.US, "Moving-shot lead %.1f (saved)", settings.leadScale);
     }
