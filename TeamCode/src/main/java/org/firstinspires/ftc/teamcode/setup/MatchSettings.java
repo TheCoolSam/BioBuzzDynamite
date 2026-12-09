@@ -73,6 +73,11 @@ public final class MatchSettings {
      * twice (AUTO). ON unless saved off. BIOBUZZ Tuning page 7, Square.
      */
     public boolean manualBulkReads = true;
+    /**
+     * Camera position resets: nudge Pinpoint's x / y back when clear HIVE sightings show it slipped (a hit). OFF by
+     * default; it still measures and shows the gap while off. BIOBUZZ Tuning page 7, Triangle.
+     */
+    public boolean cameraPoseResets;
 
     public static MatchSettings load() { return fromText(BringUpStorage.read(FILE)); }
 
@@ -118,6 +123,7 @@ public final class MatchSettings {
         s.odometryDone = flag(p, "odometryDone");
         s.flywheelBatteryComp = p.getProperty("flywheelBatteryComp") == null || flag(p, "flywheelBatteryComp");
         s.manualBulkReads = p.getProperty("manualBulkReads") == null || flag(p, "manualBulkReads");
+        s.cameraPoseResets = flag(p, "cameraPoseResets");
         return s;
     }
 
@@ -136,7 +142,8 @@ public final class MatchSettings {
                 + "\nmaxMovingShotInPerSec=" + maxMovingShotInPerSec + "\naimToleranceIn=" + aimToleranceIn + "\nhoodFullMoveSec=" + hoodFullMoveSec
                 + "\nmovingShots=" + movingShots + "\nmovingCombinedOk=" + movingCombinedOk + "\nmaxShotAccelInPerSec2=" + maxShotAccelInPerSec2
                 + "\nmanualWrongWayDeg=" + manualWrongWayDeg
-                + "\nflywheelBatteryComp=" + flywheelBatteryComp + "\nmanualBulkReads=" + manualBulkReads + "\n");
+                + "\nflywheelBatteryComp=" + flywheelBatteryComp + "\nmanualBulkReads=" + manualBulkReads
+                + "\ncameraPoseResets=" + cameraPoseResets + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";

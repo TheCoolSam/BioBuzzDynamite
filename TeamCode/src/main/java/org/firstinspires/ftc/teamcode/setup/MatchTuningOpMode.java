@@ -420,6 +420,11 @@ public final class MatchTuningOpMode extends HostedOpMode {
             save("BIOBUZZ Match hub reads: " + (settings.manualBulkReads ? "once per loop (MANUAL)" : "AUTO") + ", saved");
         }
         telemetry.addData("Square: BIOBUZZ Match hub reads", settings.manualBulkReads ? "once per loop (MANUAL, faster)" : "AUTO (the old way)");
+        if (press(5)) {
+            settings.cameraPoseResets = !settings.cameraPoseResets;
+            save("Camera position resets " + (settings.cameraPoseResets ? "ON" : "OFF") + ", saved");
+        }
+        telemetry.addData("Triangle: camera position resets", settings.cameraPoseResets ? "ON (Pinpoint nudged back after a slip)" : "OFF (gap shown in Match, nothing moves)");
         telemetry.addLine("Ball colours: run \"Setup 2: Color Sensor Teach\" (3 minutes).");
         telemetry.addLine("Pedro (drives the auto): " + (pedro.isEmpty() ? "DONE" : pedro));
         telemetry.addLine("Laptop or phone on the robot Wi-Fi: http://192.168.43.1:10158");
