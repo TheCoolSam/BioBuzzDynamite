@@ -20,6 +20,8 @@ public final class MatchOdometry {
     private final GoBildaPinpointDriver device;
     private final MatchSettings settings;
     private double heading = Double.NaN, yawRate, x, y, vx, vy, lastSec = Double.NaN;
+    /** Camera position resets: added to the Pinpoint's x / y (see {@link #nudge}). Cleared by a re-zero. */
+    private double offX, offY;
     private int resets;
     private double[] beforeReset;
 
@@ -83,8 +85,14 @@ public final class MatchOdometry {
     public double headingDeg() { return heading - forwardDeg; }
 
     /** Position since power-up (or the auto start), inches, Pinpoint frame; NaN-free only while usable(). */
-    public double x() { return usable() ? x : Double.NaN; }
-    public double y() { return usable() ? y : Double.NaN; }
+    public double x() { return usable() ? x + offX : Double.NaN; }
+    public double y() { return usable() ? y + offY : Double.NaN; }
+
+    /** Shift x / y by a camera position reset, inches. Speeds are unaffected (they come from the raw Pinpoint). */
+    public void nudge(double dx, double dy) { if (Double.isFinite(dx) && Double.isFinite(dy)) { offX += dx; offY += dy; } }
+
+    /** Total camera correction so far, inches {x, y}. */
+    public double[] nudgeTotal() { return new double[]{offX, offY}; }
 
     /** Turning speed, deg/s, + = left. */
     public double yawRateDeg() { return yawRate; }
@@ -99,8 +107,8 @@ public final class MatchOdometry {
     public void autoStartedAtZero() { forwardDeg = 0; autoNanos = System.nanoTime(); }
 
     /** Inches moved along / to the right of "forward" since power-up. Use differences. */
-    public double alongIn() { double a = Math.toRadians(forwardDeg); return x * Math.cos(a) + y * Math.sin(a); }
-    public double rightIn() { double a = Math.toRadians(forwardDeg); return x * Math.sin(a) - y * Math.cos(a); }
+    public double alongIn() { double a = Math.toRadians(forwardDeg); return (x + offX) * Math.cos(a) + (y + offY) * Math.sin(a); }
+    public double rightIn() { double a = Math.toRadians(forwardDeg); return (x + offX) * Math.sin(a) - (y + offY) * Math.cos(a); }
 
     /** Robot speed along its own front / to its own left, in/s. Zero until the pods have been checked. */
     public double speedForward() { double a = Math.toRadians(heading); return usable() ? vx * Math.cos(a) + vy * Math.sin(a) : 0; }
@@ -119,7 +127,8 @@ public final class MatchOdometry {
     /** Zero position and gyro. Robot still for half a second. */
     public void recalibrate() {
         if (device != null) {
-            beforeReset = Double.isFinite(heading) ? new double[]{x, y, heading} : null;
+            beforeReset = Double.isFinite(heading) ? new double[]{x + offX, y + offY, heading} : null;
+            offX = offY = 0;
             resets++;
             device.resetPosAndIMU(); forwardDeg = 0; lastSec = Double.NaN;
         }

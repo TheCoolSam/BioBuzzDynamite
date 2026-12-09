@@ -108,6 +108,12 @@ public final class HiveTargeting {
 
     public HiveWorldModel world() { return world; }
 
+    private int sightingSeq;
+    private CameraPoseCorrector.Sighting lastSighting;
+
+    /** The latest compensated HIVE sighting (odometry frame), for the camera position check; null if none yet. */
+    public CameraPoseCorrector.Sighting lastSighting() { return lastSighting; }
+
     /** Localization was reset: transform (or forget) everything stored in the field frame (R05). */
     public void localizationReset(double[] oldPose, double[] newPose) {
         world.localizationReset(oldPose, newPose);
@@ -281,6 +287,10 @@ public final class HiveTargeting {
         if (localized && finite(then[0], then[1])) {
             double[] f = CameraGeometry.robotToField(new double[]{centroid[3 * best.ordinal()], centroid[3 * best.ordinal() + 1], centroid[3 * best.ordinal() + 2]}, then[0], then[1], headingThen);
             world.observe(f[0], f[1], f[2], legacyRange, captureSec);
+            CameraPoseCorrector.Sighting s = new CameraPoseCorrector.Sighting();
+            s.seq = ++sightingSeq; s.cell = best.ordinal(); s.tags = bestN; s.state = state; s.conflict = conflict;
+            s.fx = f[0]; s.fy = f[1]; s.rangeIn = legacyRange; s.captureSec = captureSec;
+            lastSighting = s;
         }
         // Aim point for the UP cell's opening.
         int b = best.ordinal();

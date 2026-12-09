@@ -97,6 +97,10 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private TurretSystem turret;
     private MatchOdometry odometry;
     private int seenResets;
+    /** Camera position resets (idea 3): nudges Pinpoint back after a slip; watches only unless turned on. */
+    private org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector poseCheck;
+    private int seenSighting;
+    private String poseCheckNote = "";
     private final List<String> missing = new ArrayList<String>();
 
     private MatchSettings settings;
@@ -202,6 +206,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         catch (RuntimeException e) { color = null; missing.add(BallColorSensor.NAME); }
         turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), MatchSettings.hive(), missing);
         odometry = new MatchOdometry(hardwareMap, settings, missing, true);
+        org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector.Config pc = new org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector.Config();
+        pc.enabled = settings.cameraPoseResets;
+        poseCheck = new org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector(pc);
         comp = new CompressionController(settings.compression(bench));
         hoodSettle = new ServoSettleEstimate(settings.hoodFullMoveSec, 0.05);
         transferJam = new JamMonitor(jamConfig(mech.transfer.stallAmps));
@@ -315,6 +322,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Loop", "%s | %.0f ms avg, worst %.0f | hub reads %s", profiler.describe(), loopAvg * 1000, loopMax * 1000, bulk != null ? "once per loop" : "AUTO");
         if (flywheel != null) telemetry.addData("Battery", "%.1f V | flywheel compensation %s", flywheel.getBatteryVolts(),
                 org.firstinspires.ftc.teamcode.robot.FlywheelPair.BATTERY_COMP ? String.format(Locale.US, "ON x%.2f", flywheel.getBatteryScale()) : "OFF");
+        if (!poseCheckNote.isEmpty()) telemetry.addData("Camera vs Pinpoint", poseCheckNote);
         telemetry.addData("Throughput", throughput.describe());
         String advice = org.firstinspires.ftc.teamcode.analytics.ZoneAdvisor.advise(range, optimizer.envelope(out.ball != null ? out.ball : ball), aim.turretDeg,
                 turret.setup().continuous() ? turret.setup().effectiveControl().softMaxDeg : 60);
@@ -415,6 +423,18 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     }
 
     // ---------------------------------------------------------------- turret
+    /** Feed each new clear HIVE sighting to the camera position check; apply its nudge (only when turned on). */
+    private void cameraPoseCheck(double now) {
+        org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector.Sighting s = turret.targeting().lastSighting();
+        if (s == null || s.seq == seenSighting) { if (poseCheckNote.isEmpty()) poseCheckNote = poseCheck.describe(now); return; }
+        seenSighting = s.seq;
+        double speed = Math.hypot(odometry.speedForward(), odometry.speedLeft());
+        org.firstinspires.ftc.teamcode.vision.hive.CameraPoseCorrector.Output o =
+                poseCheck.update(s, speed, odometry.yawRateDeg(), turret.lastMeasurement().usable(), odometry.usable(), now);
+        if (o.nudgeX != 0 || o.nudgeY != 0) odometry.nudge(o.nudgeX, o.nudgeY);
+        poseCheckNote = o.status;
+    }
+
     private void turretLoop(double now, double dt) {
         if (edge(31, gamepad1.back && gamepad1.dpad_left)) centreNote = turret.confirmCentre(now);
         if (edge(5, gamepad1.dpad_up && !gamepad1.back && !gamepad1.options)) tracking = !tracking;
@@ -437,12 +457,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         r.leadLeftDeg = Math.toDegrees(trim.aimRad()) + (plan.allowed && plan.moving ? plan.aimLeftDeg : 0);
         r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
         r.yawRateDegPerSec = odometry.yawRateDeg(); r.vForwardInPerSec = odometry.speedForward(); r.vLeftInPerSec = odometry.speedLeft();
-        if (odometry.resets() != seenResets) { seenResets = odometry.resets(); turret.localizationReset(odometry.poseBeforeReset(), new double[]{0, 0, 0}); }
+        if (odometry.resets() != seenResets) { seenResets = odometry.resets(); turret.localizationReset(odometry.poseBeforeReset(), new double[]{0, 0, 0}); poseCheck.forget(); }
         // The driver is turning = the right stick is past the assist override band (R3 clicks deflect it a little).
         r.driverTurning = Math.abs(gamepad1.right_stick_x) > (assistHeld() ? controls.prefs().overrideStick : controls.prefs().deadband);
         r.assistAllowed = assistHeld() && !manual && !mechStop;   // explicit held modifier only; R1 never authorizes it
         r.aimToleranceIn = settings.aimToleranceIn;
         aim = turret.update(r);
+        cameraPoseCheck(now);
         if (Double.isFinite(aim.target.tagRangeIn)) range = aim.target.tagRangeIn;
         telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
         telemetry.addData("Target", aim.target.describe());
