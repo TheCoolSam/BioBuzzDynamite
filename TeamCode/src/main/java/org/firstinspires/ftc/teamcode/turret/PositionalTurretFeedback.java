@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.turret;
 import java.util.Locale;
 
 /**
- * Measured turret angle from the Axon MAX MK2 4th-wire analog feedback. Pure logic: feed it the volts the hub
- * read and the time they were read.
+ * Measured turret angle from an analog sensor: the Axon MAX MK2 4th wire (positional pinion) or the AndyMark HexBore
+ * absolute encoder on the turret (CR pinion). Pure logic: feed it the volts the hub read and the time they were read.
  *
  * <p>In Servo Mode the servo turns less than one turn over its whole command range, so a reading inside the
  * calibrated table is ABSOLUTE: no counting turns, no "first reading is zero", and power cycles are safe. (The
@@ -32,14 +32,14 @@ public final class PositionalTurretFeedback {
 
     public enum Health { OK, NO_READING, DISCONNECTED, OUT_OF_RANGE, JUMP, STALE, NOT_FOLLOWING, UNCALIBRATED }
 
-    private final TurretFeedbackCalibration cal;
+    private final TurretAngleMap cal;
     private final double adcMaxVolts;
     private double angle = Double.NaN, velocity, lastSec = Double.NaN, volts = Double.NaN;
     private double commandDeg = Double.NaN, awaySince = Double.NaN;
     private Health health = Health.NO_READING, latched = Health.NO_READING;
     private int good;
 
-    public PositionalTurretFeedback(TurretFeedbackCalibration cal, double adcMaxVolts) {
+    public PositionalTurretFeedback(TurretAngleMap cal, double adcMaxVolts) {
         this.cal = cal;
         this.adcMaxVolts = adcMaxVolts;
         if (cal == null || !cal.usable()) latched = health = Health.UNCALIBRATED;
@@ -66,9 +66,8 @@ public final class PositionalTurretFeedback {
         if (!Double.isFinite(v) || !Double.isFinite(now)) return Health.DISCONNECTED;
         if (v <= RAIL_VOLTS || v >= adcMaxVolts - RAIL_VOLTS) return Health.DISCONNECTED;
         double lo = cal.minVolts(), hi = cal.maxVolts();
-        double c = cal.commandAtVolts(Math.max(lo, Math.min(hi, v)));
-        if (v < lo - TABLE_MARGIN_VOLTS || v > hi + TABLE_MARGIN_VOLTS || !Double.isFinite(c)) return Health.OUT_OF_RANGE;
-        double a = cal.angleAtCommand(c);
+        double a = cal.angleAtVolts(Math.max(lo, Math.min(hi, v)));
+        if (v < lo - TABLE_MARGIN_VOLTS || v > hi + TABLE_MARGIN_VOLTS || !Double.isFinite(a)) return Health.OUT_OF_RANGE;
         double dt = now - lastSec;
         Health h = Health.OK;
         if (Double.isFinite(angle) && Double.isFinite(lastSec)) {

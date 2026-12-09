@@ -5,6 +5,8 @@ import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.JamMonitor;
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
 import org.firstinspires.ftc.teamcode.scoring.ShooterStateMachine;
+import org.firstinspires.ftc.teamcode.turret.CrTurretDrive;
+import org.firstinspires.ftc.teamcode.turret.EncoderTurretCalibration;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretController;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
 import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
@@ -40,6 +42,8 @@ public final class OverhaulScenarios {
         feedbackCalibration();
         feedback();
         controller();
+        crEncoder();
+        crDrive();
         solver();
         selector();
         fieldModel();
@@ -158,6 +162,94 @@ public final class OverhaulScenarios {
         c.clearStop();
         o = c.update(PositionalTurretController.Mode.HOLD_CENTER, 0, true, 0, 0, 0.02);
         check(!o.disable && o.commandDeg == 0, "released: works again");
+    }
+
+
+    /** AndyMark encoder 1:1 on the turret (~1 V per turn = 360 deg/V), straight = 0.5 V, volts rise to the LEFT. */
+    private static EncoderTurretCalibration enc() {
+        EncoderTurretCalibration c = new EncoderTurretCalibration();
+        c.zeroVolts = 0.5;
+        c.degPerVolt = 360;
+        c.endVoltsA = 0.5 - 135 / 360.0;
+        c.endVoltsB = 0.5 + 135 / 360.0;
+        c.minDeg = -130;
+        c.maxDeg = 130;
+        c.powerSign = -1;   // this servo turns RIGHT on + power
+        c.verified = true;
+        return c;
+    }
+
+    private static void crEncoder() {
+        EncoderTurretCalibration c = enc();
+        check(c.usable(), "1:1 encoder with straight at half scale is usable: " + c.problems());
+        near(c.angleAtVolts(0.75), 90, 1e-9, "encoder: volts -> angle, left");
+        near(c.angleAtVolts(0.25), -90, 1e-9, "encoder: volts -> angle, right");
+        near(c.voltsAtAngle(c.angleAtVolts(0.61)), 0.61, 1e-12, "encoder: round trip");
+        near(c.impliedEncoderRatio(), 1.0, 1e-9, "encoder ratio from the measured scale");
+        check(c.minDeg <= -125 && c.maxDeg >= 125, "this travel meets +/-125");
+        EncoderTurretCalibration back = EncoderTurretCalibration.fromText(c.toText());
+        check(back.usable() && back.verified && back.powerSign == -1 && back.zeroVolts == 0.5, "encoder calibration save / load round trip");
+        EncoderTurretCalibration fast = enc();
+        fast.degPerVolt = 200;   // encoder turns 1.8x per turret turn
+        fast.endVoltsA = 0.5 - 135 / 200.0;
+        fast.endVoltsB = 0.5 + 135 / 200.0;
+        check(!fast.usable(), "encoder geared too fast (travel crosses its jump) is refused: " + fast.problems());
+        EncoderTurretCalibration edge = enc();
+        edge.zeroVolts = 0.2;
+        edge.endVoltsA = 0.2 - 135 / 360.0;
+        edge.endVoltsB = 0.2 + 135 / 360.0;
+        check(!edge.usable(), "an end at the encoder's 0 V jump is refused (re-clock it)");
+        EncoderTurretCalibration noSign = enc();
+        noSign.powerSign = 0;
+        check(!noSign.usable(), "unmeasured power direction is refused");
+        EncoderTurretCalibration wide = enc();
+        wide.maxDeg = 140;
+        check(!wide.usable(), "soft limit past the measured end is refused");
+        check(!EncoderTurretCalibration.fromText(null).usable() && !EncoderTurretCalibration.fromText("revision=1\nzeroVolts=abc\npowerSign=x").usable(), "missing or broken encoder file: unusable, no exception");
+        // Same health checks as the positional feedback.
+        PositionalTurretFeedback f = new PositionalTurretFeedback(c, 3.3);
+        double t = 0;
+        for (int i = 0; i < 6; i++) f.update(0.5, t += 0.02);
+        check(f.ok(), "encoder feedback healthy");
+        near(f.angleDeg(), 0, 1e-9, "encoder feedback reads straight");
+        f.update(0.0, t += 0.02);
+        check(f.health() == PositionalTurretFeedback.Health.DISCONNECTED, "encoder unplugged (0 V) = disconnected");
+        for (int i = 0; i < 6; i++) f.update(0.5, t += 0.02);
+        f.update(0.98, t += 0.02);
+        check(!f.ok(), "reading past the measured end (a jump) is rejected");
+    }
+
+    private static void crDrive() {
+        EncoderTurretCalibration c = enc();
+        CrTurretDrive d = new CrTurretDrive();
+        CrTurretDrive.Output o = d.update(c, 30, 0, 0, true, 0);
+        check(o.power < 0 && Math.abs(o.power) <= c.maxPower, "target to the LEFT: power with the calibrated sign (+ power turns right here)");
+        o = d.update(c, -30, 0, 0, true, 0.02);
+        check(o.power > 0, "target to the right: the other way");
+        o = d.update(c, 0.5, 0, 0, true, 0.04);
+        check(o.power == 0 && o.onTarget, "inside tolerance and still: no power (no buzzing)");
+        o = d.update(c, 30, 0, 0, false, 0.06);
+        check(o.power == 0, "no trusted angle: no power");
+        o = d.update(c, Double.NaN, 0, 0, true, 0.08);
+        check(o.power == 0, "no target: no power");
+        o = d.update(c, 200, 129, 0, true, 0.1);
+        check(Math.abs(o.power) < c.maxPower * 0.2, "1 deg from the soft limit: only a crawl toward it");
+        o = d.update(c, 200, 131, 0, true, 0.12);
+        check(o.power == 0, "past the soft limit: nothing further out");
+        o = d.update(c, 0, 131, 0, true, 0.14);
+        check(o.power != 0 && o.power * c.powerSign < 0, "past the limit: may still come back toward the middle");
+        double small = Math.abs(d.update(c, 3, 0, 0, true, 0.16).power);
+        check(small >= c.minPower, "small error still beats friction");
+        o = d.update(c, 10, 0, 0, true, 0.18);
+        double damped = Math.abs(d.update(c, 10, 0, 100, true, 0.2).power);
+        check(damped < Math.abs(o.power), "moving fast toward the target: damping cuts power");
+        CrTurretDrive w = new CrTurretDrive();
+        double t = 0;
+        for (int i = 0; i < 25; i++) o = w.update(c, 60, 0, -50, true, t += 0.02);   // pushing left, moving right fast
+        check(o.fault && o.power == 0 && w.faulted(), "pushing one way but turning the other: latched stop");
+        check(w.update(c, 60, 0, 0, true, t += 0.02).power == 0, "stays stopped until reset");
+        w.reset();
+        check(w.update(c, 60, 0, 0, true, t += 0.02).power != 0, "reset: drives again");
     }
 
     private static void solver() {

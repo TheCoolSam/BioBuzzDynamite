@@ -27,7 +27,7 @@ import java.util.Properties;
  * <p><b>Wrap.</b> If the feedback voltage wraps (jumps from high to low) inside the commanded range, the reading
  * is ambiguous at power-up. The calibration is then rejected with instructions; it is never silently unwrapped.
  */
-public final class TurretFeedbackCalibration {
+public final class TurretFeedbackCalibration implements TurretAngleMap {
     public static final int REVISION = 1;
     /** Nominal Axon MAX MK2 servo-mode range, only for the gear-ratio cross-check (goBILDA lists 350 deg). */
     public static final double NOMINAL_SERVO_DEG_PER_COMMAND = 350.0;
@@ -87,7 +87,12 @@ public final class TurretFeedbackCalibration {
         return p;
     }
 
-    public boolean usable() { return problems().isEmpty(); }
+    @Override public boolean usable() { return problems().isEmpty(); }
+
+    @Override public double angleAtVolts(double volts) {
+        double c = commandAtVolts(volts);
+        return Double.isFinite(c) ? angleAtCommand(c) : Double.NaN;
+    }
 
     /** Turret degrees for a servo command. */
     public double angleAtCommand(double command) { return (command - zeroCommand) * turretDegPerCommand; }
@@ -107,8 +112,8 @@ public final class TurretFeedbackCalibration {
     }
 
     /** Lowest and highest volts in the table. */
-    public double minVolts() { double m = Double.POSITIVE_INFINITY; for (double[] p : points) m = Math.min(m, p[1]); return m; }
-    public double maxVolts() { double m = Double.NEGATIVE_INFINITY; for (double[] p : points) m = Math.max(m, p[1]); return m; }
+    @Override public double minVolts() { double m = Double.POSITIVE_INFINITY; for (double[] p : points) m = Math.min(m, p[1]); return m; }
+    @Override public double maxVolts() { double m = Double.NEGATIVE_INFINITY; for (double[] p : points) m = Math.max(m, p[1]); return m; }
 
     /** Servo turns per turret turn implied by the measurement and the NOMINAL servo range (cross-check only). */
     public double impliedGearRatio() { return NOMINAL_SERVO_DEG_PER_COMMAND / Math.abs(turretDegPerCommand); }
