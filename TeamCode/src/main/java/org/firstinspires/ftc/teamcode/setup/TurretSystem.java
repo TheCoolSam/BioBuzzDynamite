@@ -290,6 +290,9 @@ public final class TurretSystem {
         lastPower = 0;
     }
 
+    /** The reading from the last {@link #initLoop} / {@link #update} / {@link #measure} (no new read). */
+    public TurretMeasurement lastMeasurement() { return measurement; }
+
     /** Setup 4c only: read the feedback once this loop (no power change). */
     public TurretMeasurement measure(double nowSec) { return readFeedback(nowSec); }
 

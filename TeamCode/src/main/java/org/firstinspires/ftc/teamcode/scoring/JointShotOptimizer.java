@@ -57,6 +57,13 @@ public final class JointShotOptimizer {
         public double releaseJitterSec = 0.03, flightUncertaintyFraction = 0.10, dispersionIn = 0, maxMissIn = 3.0;
         /** Early (predictive) feed before conventional readiness: OFF until validated (R15). */
         public boolean predictiveRelease;
+        /**
+         * Moving shots M1/M2: when ON, a moving shot aims at the virtual target using the MEASURED flight-time table
+         * ({@link VirtualTargetSolver}). OFF (default) = the Phase 3 behaviour, unchanged.
+         */
+        public boolean virtualTarget;
+        public FlightTimeTable flights = new FlightTimeTable();
+        public final VirtualTargetSolver.Config vt = new VirtualTargetSolver.Config();
     }
 
     public static final class Request {
@@ -76,6 +83,8 @@ public final class JointShotOptimizer {
         public double bearingSigmaDeg = Double.NaN;
         /** Multiplicative rpm trim (driver / per-distance trim), 1 = none. */
         public double rpmScale = 1;
+        /** Turret angle (deg, + left) that points at the real aim point; NaN = use turretDeg. Virtual-target shots only. */
+        public double targetBearingDeg = Double.NaN;
     }
 
     public static final class Plan {
@@ -126,6 +135,8 @@ public final class JointShotOptimizer {
             String gate = motionGate(q);
             if (!gate.isEmpty()) { fallback(p, q, q.rangeIn * scale(q)); p.allowed = false; p.why = gate; return p; }
         }
+        // Under 3 in/s and 10 deg/s the Phase 3 path decides (as before), so a slow drift never changes a stationary shot.
+        if (p.moving && c.virtualTarget && (speed >= 3 || Math.abs(q.yawRateDegPerSec) >= 10)) return planVirtual(q, p);
         // Stationary envelope of the table for this ball.
         double[] env = envelope(q.type);
         double eff = q.rangeIn, lead = 0;
@@ -179,6 +190,50 @@ public final class JointShotOptimizer {
             }
         }
         if (!p.allowed) p.aimLeftDeg = p.moving ? lead : 0;
+        return p;
+    }
+
+    /**
+     * M1: the moving shot aimed at the virtual target with the measured flight times. Same envelope, settings choice and
+     * conservative miss check as the Phase 3 path; only the lead / effective distance come from {@link VirtualTargetSolver}.
+     */
+    private Plan planVirtual(final Request q, Plan p) {
+        final BallType type = q.type;
+        VirtualTargetSolver.Config vc = c.vt;
+        vc.releaseDelaySec = c.moving.releaseDelaySec; vc.muzzleForwardIn = c.moving.muzzleForwardIn; vc.scale = c.moving.scale;
+        VirtualTargetSolver.Result v = VirtualTargetSolver.solve(vc, new VirtualTargetSolver.FlightTime() {
+            @Override public double sec(double d) {
+                double f = c.flights == null ? Double.NaN : c.flights.flightSec(type, d);
+                return Double.isFinite(f) ? f : surface.flightSec(type, d);
+            }
+        }, q.targetBearingDeg, q.turretDeg, q.rangeIn, scale(q), q.vForward, q.vLeft, q.yawRateDegPerSec, q.turretVelDegPerSec, q.pivotForwardIn, q.pivotLeftIn);
+        if (!v.ok) { fallback(p, q, q.rangeIn * scale(q)); p.aimLeftDeg = 0; p.allowed = false; p.why = v.why; return p; }
+        double[] env = envelope(q.type);
+        p.effectiveRangeIn = v.effectiveIn * scale(q);
+        p.aimLeftDeg = v.aimLeftDeg;
+        p.flightSec = v.flightSec;
+        double[] best = choose(q, p.effectiveRangeIn, p);
+        p.inEnvelope = env != null && p.effectiveRangeIn >= env[0] - c.envelopeMarginIn && p.effectiveRangeIn <= env[1] + c.envelopeMarginIn;
+        if (best == null || env == null) {
+            fallback(p, q, q.rangeIn * scale(q));
+            p.aimLeftDeg = 0; p.allowed = false;
+            p.why = best == null ? "no shot settings for " + q.type : "no shot map for " + q.type + ": moving shots need Setup 3";
+            return p;
+        }
+        p.rpm = best[0] * q.rpmScale; p.hood = best[1]; p.reliability = best[2];
+        p.source = best[3] > 0 ? Source.SURFACE : Source.TABLE;
+        p.readySec = readySec(q, p.rpm, p.hood);
+        if (!p.inEnvelope) {
+            p.allowed = false;
+            p.why = String.format(Locale.US, "%.0f in is outside the measured shots (%.0f-%.0f in)", p.effectiveRangeIn, env[0], env[1]);
+            return p;
+        }
+        double speed = Math.hypot(q.vForward, q.vLeft);
+        double timing = speed * (c.releaseJitterSec + c.flightUncertaintyFraction * v.flightSec);
+        double bearing = Double.isFinite(q.bearingSigmaDeg) ? q.rangeIn * Math.tan(Math.toRadians(q.bearingSigmaDeg)) : 0;
+        p.missRadiusIn = Math.sqrt(timing * timing + bearing * bearing) + c.dispersionIn;
+        p.allowed = p.missRadiusIn <= c.maxMissIn;
+        if (!p.allowed) p.why = String.format(Locale.US, "moving shot too uncertain (%.1f in > %.1f): slow down", p.missRadiusIn, c.maxMissIn);
         return p;
     }
 

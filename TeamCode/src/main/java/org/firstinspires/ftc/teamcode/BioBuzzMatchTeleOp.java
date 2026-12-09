@@ -25,6 +25,8 @@ import org.firstinspires.ftc.teamcode.scoring.BallInventory;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.robot.JamMonitor;
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
+import org.firstinspires.ftc.teamcode.scoring.FireGate;
+import org.firstinspires.ftc.teamcode.scoring.ShotAttemptLog;
 import org.firstinspires.ftc.teamcode.scoring.MovingShot;
 import org.firstinspires.ftc.teamcode.scoring.ScoringSequencer;
 import org.firstinspires.ftc.teamcode.scoring.ServoSettleEstimate;
@@ -119,6 +121,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private final org.firstinspires.ftc.teamcode.analytics.MatchLog matchLog = new org.firstinspires.ftc.teamcode.analytics.MatchLog(String.valueOf(System.currentTimeMillis() / 1000), 1800, 9000, 4000);
     private JointShotOptimizer.Plan plan = new JointShotOptimizer.Plan();
     private double lastRpm = Double.NaN;
+    /** Moving shots M4/M5: the last check before a feed, robot acceleration, and the attempt log (see doc/MOVING_SHOTS.md). */
+    private final FireGate gate = new FireGate(new FireGate.Config());
+    private final FireGate.Motion motion = new FireGate.Motion();
+    private FireGate.Output gateOut = new FireGate.Output();
+    private final ShotAttemptLog attempts = new ShotAttemptLog(6000, 0.1);
+    private final String attemptsFile = "biobuzz_shotlog_attempts_" + System.currentTimeMillis() / 1000 + ".csv";
+    private volatile boolean writing;
 
     private BallType ball = BallType.POLLEN;
     private boolean keepSpinning, spinSuppressed, latch, holdOn = true, tracking = true, manual, turretStop;
@@ -180,6 +189,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         optimizer = new JointShotOptimizer(new JointShotOptimizer.Config(), shots, ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE)));
         copyMoving();
         optimizer.benchFallback(bench.pollenRpm, bench.nectarRpm, bench.hoodPosition);
+        // Moving shots: all OFF unless Setup 9 turned them on (then the virtual target, flight times and the gate).
+        optimizer.config().virtualTarget = settings.movingShots;
+        optimizer.config().flights = MatchSettings.flightTimes();
+        optimizer.config().combinedValidated = settings.movingCombinedOk;
+        gate.config().movingShots = settings.movingShots;
+        gate.config().maxAccelInPerSec2 = settings.maxShotAccelInPerSec2;
+        gate.config().manualWrongWayDeg = settings.manualWrongWayDeg;
     }
 
     private void copyMoving() {
@@ -195,8 +211,18 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         MatchSetup.pickFromGamepad(gamepad1.x, gamepad1.b);
         turret.initLoop(now);
         if (edge(30, gamepad1.y)) centreNote = turret.confirmCentre(now);
+        odometry.update(now);
         telemetry.addLine("Nothing moves until START.");
         telemetry.addData("ALLIANCE: Square = BLUE, Circle = RED", MatchSetup.alliance());
+        double pickedMin = MatchSetup.minutesSincePick();
+        if (Double.isFinite(pickedMin) && pickedMin > 10)
+            telemetry.addData(">>> ALLIANCE CHECK", "picked %.0f min ago: press Square/Circle again for THIS match", pickedMin);
+        // Direction check (wrong-way shots): turn the robot / turret LEFT by hand and both numbers must go UP.
+        double turretNow = turret.lastMeasurement().usable() ? turret.lastMeasurement().angleDeg : Double.NaN;
+        telemetry.addData("Direction check", "heading %.0f, turret %.0f: turn each LEFT by hand, both must go UP",
+                odometry.poseHeadingDeg(), turretNow);
+        telemetry.addData("Moving shots", settings.movingShots ? String.format(Locale.US, "ON (up to %.0f in/s, accel %.0f)", settings.maxMovingShotInPerSec, settings.maxShotAccelInPerSec2)
+                : "OFF (stationary shooting as before)");
         if (turret.needsCentreConfirm()) telemetry.addLine(">>> TURRET ON ITS CENTRE MARK, then press TRIANGLE <<<");
         if (!centreNote.isEmpty()) telemetry.addData("Turret centre", centreNote);
         telemetry.addData("Turret", turret.setup().describe());
@@ -233,6 +259,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         loopAvg += 0.05 * (dt - loopAvg);
         loopMax = Math.max(loopMax * 0.995, dt);
         odometry.update(now);
+        motion.update(now, odometry.speedForward(), odometry.speedLeft(), odometry.poseHeadingDeg(), odometry.yawRateDeg());
         boolean stop1 = edge(32, gamepad1.back && gamepad1.b), stop2 = edge(23, gamepad2.back);
         if (stop1 || stop2) setStop(!mechStop);
         profiler.loopStart(now);
@@ -258,6 +285,11 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (flywheel != null) flywheel.setPower(0);
         if (turret != null) turret.stop();
         if (log.size() > 0) BringUpStorage.write("biobuzz_shotlog_" + System.currentTimeMillis() / 1000 + ".csv", log.toCsv());
+        if (attempts.size() > 0) {
+            long until = System.currentTimeMillis() + 500;   // let a background save finish first, so it cannot overwrite this one
+            while (writing && System.currentTimeMillis() < until) Thread.yield();
+            BringUpStorage.write(attemptsFile, attempts.toCsv());
+        }
         if (matchLog.samples() > 0) BringUpStorage.write("biobuzz_log_" + matchLog.matchId() + ".csv", matchLog.toCsv());
     }
 
@@ -383,6 +415,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         q.currentRpm = lastRpm; q.currentHood = holdHood;
         q.rpmScale = trim.rpmScale(range);
         q.bearingSigmaDeg = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA ? Double.NaN : aim.target.bearingSigmaDeg;
+        q.targetBearingDeg = aim.target.turretAngleDeg;
         return optimizer.plan(q);
     }
 
@@ -444,8 +477,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(now);
         in.hoodReady = settings.servosDone && hood != null && hoodSettle.ready(now);
         String domainBlock = faults.autoShotBlocker();
-        in.aimOk = aim.aimOk && plan.allowed && domainBlock.isEmpty();
-        in.aimWhy = !aim.aimOk ? aim.aimWhy : !plan.allowed ? plan.why : domainBlock;
+        FireGate.Output autoGate = gate.check(gateInput(false));
+        FireGate.Output manualGate = gate.check(gateInput(true));
+        gateOut = manualShot && !autoShoot ? manualGate : autoGate;
+        in.aimOk = aim.aimOk && plan.allowed && domainBlock.isEmpty() && autoGate.ok;
+        in.aimWhy = !aim.aimOk ? aim.aimWhy : !plan.allowed ? plan.why : !domainBlock.isEmpty() ? domainBlock : autoGate.why;
+        // M4: a manual shot the wrong-way guard refuses is not fed (the flywheel keeps spinning).
+        if (in.manualShoot && !manualGate.ok) in.manualShoot = false;
         in.jamFault = transferJam.state() == JamMonitor.State.FAULT || feederJam.state() == JamMonitor.State.FAULT;
         in.estop = mechStop;
         out = seq.update(in);
@@ -468,6 +506,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         set(feeder, mech.feeder.output(fw, 0.02));
         lastRpm = rpm;
         if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, plan);
+        attemptLoop(now, rpm, targetRpm, autoShoot, manualShot);
+        if ((autoShoot || manualShot) && !gateOut.ok) telemetry.addData(gateOut.wrongWay ? ">>> MANUAL SHOT BLOCKED" : "Moving-shot gate", gateOut.why);
         shotReadyNow = out.ready;
         releasedNow = out.shotReleased;
 
@@ -506,12 +546,12 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         boolean free = now - lastCall > 0.4, called = false;
         if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { inventory.setKnown(Math.max(0, inventory.min()) + (inventory.knownCount() >= 0 ? 1 : 0), "driver 2"); gamepad2.rumbleBlips(1); }
         if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { inventory.setKnown(Math.max(0, (inventory.knownCount() >= 0 ? inventory.knownCount() : inventory.min()) - 1), "driver 2"); gamepad2.rumbleBlips(1); }
-        if (edge(12, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); log.outcome("made"); called = true; }
-        if (edge(13, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); log.outcome("missed"); called = true; }
-        if (edge(14, gamepad2.dpad_up && !gamepad2.options && !manual) && free) { trim.shotLong(lastShotRange); log.outcome("long"); called = true; }
-        if (edge(15, gamepad2.dpad_down && !gamepad2.options && !manual) && free) { trim.shotShort(lastShotRange); log.outcome("short"); called = true; }
-        if (edge(16, gamepad2.dpad_left && !manual) && free) { trim.shotLeft(); log.outcome("left"); called = true; }
-        if (edge(17, gamepad2.dpad_right && !manual) && free) { trim.shotRight(); log.outcome("right"); called = true; }
+        if (edge(12, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); log.outcome("made"); attempts.outcome(now, "made"); called = true; }
+        if (edge(13, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); log.outcome("missed"); attempts.outcome(now, "missed"); called = true; }
+        if (edge(14, gamepad2.dpad_up && !gamepad2.options && !manual) && free) { trim.shotLong(lastShotRange); log.outcome("long"); attempts.outcome(now, "long"); called = true; }
+        if (edge(15, gamepad2.dpad_down && !gamepad2.options && !manual) && free) { trim.shotShort(lastShotRange); log.outcome("short"); attempts.outcome(now, "short"); called = true; }
+        if (edge(16, gamepad2.dpad_left && !manual) && free) { trim.shotLeft(); log.outcome("left"); attempts.outcome(now, "left"); called = true; }
+        if (edge(17, gamepad2.dpad_right && !manual) && free) { trim.shotRight(); log.outcome("right"); attempts.outcome(now, "right"); called = true; }
         if (called) lastCall = now;
         boolean pit = gamepad1.back;
         if (edge(18, pit && gamepad1.x)) trim.reset();
@@ -523,6 +563,51 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     }
 
     private boolean shotReadyNow, releasedNow;
+
+    private FireGate.Input gateInput(boolean manualShotNow) {
+        FireGate.Input g = new FireGate.Input();
+        g.manual = manualShotNow;
+        g.moving = plan.moving;
+        g.localized = odometry.usable() && settings.odometryDone;
+        g.cameraTarget = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA;
+        g.targetAgeSec = aim.target.ageSec;
+        g.targetBearingDeg = aim.target.turretAngleDeg;
+        g.predictedBearingDeg = aim.target.predictedTurretDeg;
+        g.turretDeg = aim.turretDeg;
+        g.accelInPerSec2 = motion.accel();
+        g.yawAccelDegPerSec2 = motion.yawAccel();
+        return g;
+    }
+
+    /** M5: about 10 rows a second while a shot button is held, plus every released ball; written off the loop thread. */
+    private void attemptLoop(double now, double rpm, double targetRpm, boolean autoShoot, boolean manualShot) {
+        boolean trying = autoShoot || manualShot;
+        if (attempts.due(now, trying, out.shotReleased)) {
+            ShotAttemptLog.Row a = new ShotAttemptLog.Row();
+            a.timeSec = now; a.mode = manualShot && !autoShoot ? "MANUAL" : "AUTO";
+            a.moving = plan.moving; a.movingOn = settings.movingShots;
+            a.speedFwd = odometry.speedForward(); a.speedLeft = odometry.speedLeft(); a.speed = motion.speed(); a.accel = motion.accel();
+            a.yawRate = odometry.yawRateDeg(); a.yawAccel = motion.yawAccel(); a.headingDeg = odometry.poseHeadingDeg();
+            a.distanceIn = aim.target.horizontalIn; a.effDistanceIn = plan.effectiveRangeIn; a.flightSec = plan.flightSec; a.leadDeg = plan.aimLeftDeg;
+            a.turretDeg = aim.turretDeg; a.targetBearingDeg = aim.target.turretAngleDeg; a.predictedBearingDeg = aim.target.predictedTurretDeg;
+            a.aimErrDeg = aim.errorDeg; a.targetSrc = String.valueOf(aim.target.source); a.targetAgeMs = aim.target.ageSec * 1000;
+            a.rpm = rpm; a.rpmTarget = targetRpm; a.planOk = plan.allowed; a.planWhy = plan.why;
+            a.gateOk = gateOut.ok && (manualShot && !autoShoot || aim.aimOk); a.gateWhy = !gateOut.ok ? gateOut.why : manualShot && !autoShoot ? "" : aim.aimWhy;
+            a.fired = out.shotReleased;
+            attempts.add(a);
+        }
+        // Save every 5 s while nothing is being fed, on a helper thread so the loop never waits for the file.
+        if (!writing && !trying && attempts.flushDue(now, 5)) {
+            final String text = attempts.toCsv();
+            attempts.flushed(now);
+            writing = true;
+            Thread t = new Thread(new Runnable() {
+                @Override public void run() { try { BringUpStorage.write(attemptsFile, text); } finally { writing = false; } }
+            }, "attempt-log");
+            t.setDaemon(true);
+            t.start();
+        }
+    }
 
     /** Fault domains (R04): each one is reported here; telemetry shows the summary. */
     private void faultLoop() {
