@@ -41,20 +41,22 @@ Charged battery for every step. Laptop on the robot Wi-Fi for steps 3, 4 and 5 (
 | `pinpoint` | goBILDA Pinpoint Odometry Computer (I2C) | odometry |
 | `flywheel`, `flywheel2` | motor (encoder on `flywheel`) | shooter |
 | `intake`, `transfer` | motor | ball path |
-| `feeder` | Continuous Rotation Servo | feeder wheel |
+| `feeder` | Continuous Rotation Servo (optional: only the autos use it, once it is built) | feeder wheel |
 | `hood`, `compression` | Servo | Axon hood and compression |
 | `pinion` | Servo, or Continuous Rotation Servo if it was programmed to CR mode | turret pinion |
-| `turretEncoder` | **Analog Input**: the turret Axon's 4th (feedback) wire | turret angle |
+| `turretFeedback` | **Analog Input**: the turret Axon's 4th (feedback) wire | turret angle (the match code looks for exactly this name) |
 | `limelight` | Limelight 3A | turret camera |
 | `colorSensor` | **REV Color Sensor V3** (I2C) | behind the ramp wall |
 
-No pitch/gap feedback wires, no beam breaks, no HuskyLens, no feeder, no separate turret encoder: the code
+No pitch/gap feedback wires, no beam breaks, no HuskyLens, no separate turret encoder: the code
 no longer needs them. The turret angle comes from the turret Axon's own feedback wire, counted through the
 2.5:1 pinion (80T on 200T; `TurretHardwareConfig.BACKEND = ANALOG_SERVO_FEEDBACK`).
 
-**Centre the turret before every INIT** (mark the turntable and the frame so it lines up by eye). That
-position becomes turret zero. If the turret is turned while the robot is off, re-centre it before INIT. If the
-feedback reading ever jumps (wire pulled), the turret stops with "SERVO FEEDBACK JUMPED": re-centre and re-INIT.
+**Centre the turret before every INIT** anyway (mark the turntable and the frame so it lines up by eye): without
+a verified feedback calibration the turret is held straight from where it starts. Once Setup 4 (Turret Feedback
+Calibration) has saved a verified calibration, zero comes from that calibration, not from where the turret sits at
+INIT. If the feedback goes bad mid-match (wire pulled, jump, not following), the turret returns to its calibrated
+centre and tracking pauses until the reading is healthy again.
 
 ## 1. `Setup 1: Robot Self-Check` (5 min)
 

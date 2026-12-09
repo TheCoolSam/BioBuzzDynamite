@@ -86,7 +86,7 @@ public final class CompressionCalibrationOpMode extends LinearOpMode {
                 String p = c.problems();
                 if (!p.isEmpty()) msg = "NOT SAVED: " + p;
                 else if (!Double.isFinite(c.pollenGapMm) || !Double.isFinite(c.nectarGapMm)) msg = "NOT SAVED: enter both measured gaps";
-                else { c.verified = true; msg = BringUpStorage.write(MatchSettings.COMPRESSION_FILE, c.toText()) ? "SAVED. Restart the TeleOp / auto to use it." : "SAVE FAILED"; }
+                else { c.verified = true; msg = BringUpStorage.write(MatchSettings.COMPRESSION_FILE, c.toText()) ? "SAVED. Restart the TeleOp / auto to use it." : "SAVE FAILED: " + BringUpStorage.lastError(); }
             }
             telemetry.addData("Servo", "%.3f%s", cmd, cycling ? "  (R1 cycling)" : "");
             telemetry.addData("Safe range (Square / Circle)", "%s .. %s", f(c.safeMin), f(c.safeMax));

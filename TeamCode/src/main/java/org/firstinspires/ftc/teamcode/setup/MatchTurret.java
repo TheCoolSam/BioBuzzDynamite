@@ -39,7 +39,7 @@ import java.util.Locale;
  * the limits), and bad feedback stops the turret.
  *
  * <p><b>CR pinion + AndyMark absolute encoder</b> (servo configured as a Continuous Rotation Servo, AnalogInput
- * {@value #ENCODER_NAME}, calibrated and verified in "Setup 8: CR Turret Calibration"): same aiming, the angle comes
+ * {@value #ENCODER_NAME}, calibrated and verified in "Dec 8 CR Turret Cal (not used by Match)"): same aiming, the angle comes
  * from the encoder and {@link CrTurretDrive} turns the wanted angle into CR power every loop. Without a trusted angle
  * the CR power is 0 (it is never driven blind).
  *
@@ -183,13 +183,16 @@ public final class MatchTurret {
     }
 
     /** Releases {@link #emergencyStop()}; also clears a latched "not following" or wrong-direction fault. */
-    public void clearStop() {
+    public void clearEmergencyStop() {
         if (control != null) control.clearStop();
         if (crDrive != null) crDrive.reset();
         if (feedback != null) feedback.commanded(Double.NaN);
         crTarget = Double.NaN;
         if (servo instanceof PwmControl) ((PwmControl) servo).setPwmEnable();
     }
+
+    /** Same as {@link #clearEmergencyStop()} (the name the Dec 8 CR turret code used). */
+    public void clearStop() { clearEmergencyStop(); }
 
     /**
      * Measured-angle turret. Does nothing unless {@link #feedbackReady()} (the servo keeps its last command).
@@ -360,11 +363,19 @@ public final class MatchTurret {
             else cr.setPower(0);
             return;
         }
-        drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt)); }
+        if (servo != null && feedback != null && feedbackCal.usable()) {
+            // Calibrated: go to the measured zero, and tell the feedback check so it can see the turret follow
+            // (otherwise it keeps comparing with the last aimed angle and never recovers from NOT FOLLOWING).
+            travel.zero();
+            servo.setPosition(Math.max(0, Math.min(1, feedbackCal.commandAtAngle(0))));
+            feedback.commanded(0);
+            return;
+        }
+        drive(travel.step(Math.max(-90, Math.min(90, -4 * travel.angleDeg())), dt));
+    }
 
     private void drive(double degPerSec) {
-        // Friction: add the power that only just moves the turret, fading out near zero so it does not buzz when aimed.
-                // CR pinion: never driven from a dead-reckoned angle any more (it can run into the stops). Measured control
+        // CR pinion: never driven from a dead-reckoned angle any more (it can run into the stops). Measured control
         // is aimMeasured/center; the tuning page keeps raw() for short, held jogs.
         if (cr != null) cr.setPower(0);
         if (servo != null) servo.setPosition(position(travel.angleDeg()));

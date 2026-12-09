@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -11,85 +10,137 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import java.util.Locale;
 
 /**
- * Mechanism Test: intake and transfer tuned separately, motor current, and ball-path timing. Gamepad 1.
- * Flywheel stays off (this tests the path up to the ball sensor).
+ * Setup 7: intake, transfer and the DC feeder, each tuned on its own and saved to {@link MechanismProfiles} (so a
+ * motor swap is a re-tune here, not a code change). Flywheel stays off. Gamepad 1.
  *
  * <ul>
- *   <li>Hold R2: intake at its power. Hold R1: transfer at its power. Hold L2: both reverse.</li>
- *   <li>D-pad up/down: intake power. D-pad right/left: transfer power (0.05 steps).</li>
- *   <li>Cross: ball-path run: both forward until the ball sensor sees a ball (max 4 s); shows the time. Do it with
- *       pollen and with nectar, several times each.</li>
- *   <li>STALL: hold R1 with the transfer deliberately blocked by a ball for a second, then press Triangle: 80% of the
- *       peak current becomes the jam threshold. Square clears it (current jam check off).</li>
- *   <li>Options saves powers and threshold for the TeleOp.</li>
+ *   <li>D-pad left/right: pick intake / transfer / feeder. D-pad up/down: its power (0.05 steps).</li>
+ *   <li>Hold R1: run the picked one. Hold L2: run it backwards. Triangle: flip its direction (it must move balls
+ *       TOWARDS the flywheel when R1 is held).</li>
+ *   <li>Create + D-pad up/down: the motor installed (for the record: 312, 435, 1150...). Create + D-pad left/right:
+ *       acceleration limit (0 = none).</li>
+ *   <li>STALL: hold R1 with that mechanism deliberately blocked for a second, then Square: 80% of the peak current
+ *       becomes its jam threshold. Create + Square clears it (current check off).</li>
+ *   <li>Cross: ball-path run (intake + transfer until the ball sensor sees a ball, max 4 s).</li>
+ *   <li>Circle with a ball staged: feeder release run (feeder until the sensor clears, max 2 s).</li>
+ *   <li>Create + Triangle: ball path ARCHITECTURE (integrated transfer / dedicated feeder). Never switched by the
+ *       match code. Circle's release run uses the transfer for INTEGRATED and the feeder for DEDICATED, and its
+ *       measured stage-to-release time is kept (average of the runs).</li>
+ *   <li>Create + Circle: one pre-spin isolation back-off pulse (watch: the preload must move AWAY from the wheel and
+ *       stay in the robot); Create + Cross marks that back-off validated.</li>
+ *   <li>Options saves all three (marks them tuned).</li>
  * </ul>
- * Motor and gear changes (e.g. 1150 rpm intake, 435 rpm transfer) are mechanical: after one, run this again
- * and re-tune the powers here; the code needs no change because it drives by power, not by rpm.
  */
-@TeleOp(name = "Setup 7: Intake + Transfer Test", group = "Setup")
-public final class MechanismTestOpMode extends LinearOpMode {
-    private final boolean[] was = new boolean[10];
+@TeleOp(name = "Setup 7: Intake + Transfer + Feeder", group = "Setup")
+public final class MechanismTestOpMode extends HostedOpMode {
+    private static final double[] RPMS = {Double.NaN, 117, 223, 312, 435, 1150, 1620, 6000};
+    private final boolean[] was = new boolean[20];
 
     @Override
     public void runOpMode() {
-        MatchSettings settings = MatchSettings.load();
-        DcMotor intake = motor("intake", DriveDirections.intakeReversed()), transfer = motor("transfer", DriveDirections.transferReversed());
+        MechanismProfiles mech = MechanismProfiles.load(MatchSettings.load());
+        MechanismProfiles.Profile[] profiles = {mech.intake, mech.transfer, mech.feeder};
+        DcMotor[] motors = new DcMotor[3];
+        for (int i = 0; i < 3; i++) motors[i] = motor(profiles[i].deviceName);
         BallColorSensor color;
         try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); } catch (RuntimeException e) { color = null; }
-        telemetry.addData("intake / transfer / ball sensor", "%s / %s / %s", intake == null ? "MISSING" : "ok", transfer == null ? "MISSING" : "ok",
-                color == null ? "MISSING" : color.taught() ? "taught" : "NOT TAUGHT (Setup 2)");
-        telemetry.update();
-        waitForStart();
-        double peak = 0, runStart = Double.NaN, lastTime = Double.NaN;
+        while (!started() && !stopped()) {
+            for (int i = 0; i < 3; i++) telemetry.addData(profiles[i].name + " \"" + profiles[i].deviceName + "\"", motors[i] == null ? "MISSING" : profiles[i].describe());
+            telemetry.addData("Ball sensor", color == null ? "MISSING" : color.taught() ? "taught" : "NOT TAUGHT (Setup 2)");
+            telemetry.update();
+        }
+        int sel = 0, releaseTimes = 0;
+        double releaseSum = 0, backoffUntil = Double.NEGATIVE_INFINITY;
+        double peak = 0, pathStart = Double.NaN, releaseStart = Double.NaN, prev = getRuntime();
         String msg = "";
-        while (opModeIsActive()) {
-            double now = getRuntime();
-            if (press(0, gamepad1.dpad_up)) settings.intakePower = Math.min(1, settings.intakePower + 0.05);
-            if (press(1, gamepad1.dpad_down)) settings.intakePower = Math.max(0.1, settings.intakePower - 0.05);
-            if (press(2, gamepad1.dpad_right)) settings.transferPower = Math.min(1, settings.transferPower + 0.05);
-            if (press(3, gamepad1.dpad_left)) settings.transferPower = Math.max(0.1, settings.transferPower - 0.05);
+        while (active()) {
+            double now = getRuntime(), dt = Math.max(0.001, now - prev);
+            prev = now;
+            boolean create = g1().back;
+            if (press(0, g1().dpad_right && !create)) { sel = (sel + 1) % 3; peak = 0; }
+            if (press(1, g1().dpad_left && !create)) { sel = (sel + 2) % 3; peak = 0; }
+            MechanismProfiles.Profile p = profiles[sel];
+            if (press(2, g1().dpad_up && !create)) p.power = Math.min(1, p.power + 0.05);
+            if (press(3, g1().dpad_down && !create)) p.power = Math.max(0.1, p.power - 0.05);
+            if (press(4, g1().y)) p.reversed = !p.reversed;
+            if (press(5, g1().dpad_up && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + 1) % RPMS.length];
+            if (press(6, g1().dpad_down && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + RPMS.length - 1) % RPMS.length];
+            if (press(7, g1().dpad_right && create)) p.slewPerSec = Math.min(20, p.slewPerSec + 1);
+            if (press(8, g1().dpad_left && create)) p.slewPerSec = Math.max(0, p.slewPerSec - 1);
+
             boolean ball = false;
             if (color != null && color.taught()) { try { color.read(); ball = color.present(); } catch (RuntimeException ignored) { } }
-            if (press(4, gamepad1.a)) { runStart = now; msg = "Ball-path run..."; }
-            boolean run = Double.isFinite(runStart);
-            if (run && (ball || now - runStart > 4)) {
-                lastTime = now - runStart;
-                msg = ball ? String.format(Locale.US, "Ball reached the sensor in %.2f s", lastTime) : "NO BALL at the sensor after 4 s: stuck or not fed";
-                runStart = Double.NaN;
-                run = false;
+            if (press(9, g1().a && !create)) { pathStart = now; msg = "Ball-path run..."; }
+            boolean dedicated = mech.architecture == org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
+            if (press(14, g1().y && create)) {
+                mech.architecture = dedicated ? org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.INTEGRATED_TRANSFER
+                        : org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
+                dedicated = !dedicated;
+                releaseTimes = 0; releaseSum = 0;
+                msg = "Architecture: " + mech.architecture + " (Options to save)";
             }
-            boolean rev = gamepad1.left_trigger > 0.3;
-            double ip = rev ? -1 : gamepad1.right_trigger > 0.3 || run ? settings.intakePower : 0;
-            double tp = rev ? -1 : gamepad1.right_bumper || run ? settings.transferPower : 0;
-            if (intake != null) intake.setPower(ip);
-            if (transfer != null) transfer.setPower(tp);
-            double ia = amps(intake), ta = amps(transfer);
-            if (tp > 0 && Double.isFinite(ta)) peak = Math.max(peak, ta); else if (tp == 0) peak = 0;
-            if (press(5, gamepad1.y)) {
-                if (peak < 0.5) msg = "No load seen: hold R1 with the transfer blocked first";
-                else { settings.transferStallAmps = 0.8 * peak; msg = String.format(Locale.US, "Jam threshold %.1f A (80%% of %.1f A peak)", settings.transferStallAmps, peak); }
+            if (press(15, g1().b && create)) { backoffUntil = now + mech.isolationBackoffSec; msg = String.format(Locale.US, "Back-off pulse %.2f s: did the preload move AWAY and stay in?", mech.isolationBackoffSec); }
+            if (press(9, g1().a && create)) { mech.isolationValidated = true; msg = "Pre-spin back-off marked VALIDATED (Options to save)"; }
+            if (press(10, g1().b && !create)) { if (ball) { releaseStart = now; msg = (dedicated ? "Feeder" : "Transfer") + " release run..."; } else msg = "No ball at the sensor to release"; }
+            boolean path = Double.isFinite(pathStart), release = Double.isFinite(releaseStart);
+            if (path && (ball || now - pathStart > 4)) {
+                msg = ball ? String.format(Locale.US, "Ball reached the sensor in %.2f s", now - pathStart) : "NO BALL at the sensor after 4 s: stuck or not fed";
+                pathStart = Double.NaN; path = false;
             }
-            if (press(6, gamepad1.x)) { settings.transferStallAmps = Double.NaN; msg = "Jam threshold cleared (current check off)"; }
-            if (press(7, gamepad1.options)) msg = settings.save() ? "SAVED" : "SAVE FAILED";
-            telemetry.addData("Intake power (D-pad up/down)", "%.2f | %s", settings.intakePower, a(ia));
-            telemetry.addData("Transfer power (D-pad L/R)", "%.2f | %s | peak %.1f A", settings.transferPower, a(ta), peak);
+            if (release && (!ball || now - releaseStart > 2)) {
+                if (!ball) { releaseTimes++; releaseSum += now - releaseStart; mech.stageToReleaseSec = releaseSum / releaseTimes; }
+                msg = !ball ? String.format(Locale.US, "Cleared the stage in %.2f s (average %.2f s over %d runs)", now - releaseStart, mech.stageToReleaseSec, releaseTimes)
+                        : "BALL STILL AT THE SENSOR after 2 s: release mechanism too weak or jammed";
+                releaseStart = Double.NaN; release = false;
+            }
+
+            double[] want = new double[3];
+            if (g1().right_bumper) want[sel] = 1;
+            if (g1().left_trigger > 0.3) want[sel] = -1;
+            if (path) { want[0] = 1; want[1] = 1; }
+            if (release) want[dedicated ? 2 : 1] = 1;
+            if (now < backoffUntil) { want[1] = -1; if (!dedicated) want[0] = 0; }
+            for (int i = 0; i < 3; i++) if (motors[i] != null) motors[i].setPower(profiles[i].output(want[i], dt));
+
+            double amps = amps(motors[sel]);
+            if (want[sel] > 0 && Double.isFinite(amps)) peak = Math.max(peak, amps); else if (want[sel] == 0) peak = 0;
+            if (press(11, g1().x && !create)) {
+                if (peak < 0.5) msg = "No load seen: hold R1 with it blocked first";
+                else { p.stallAmps = 0.8 * peak; msg = String.format(Locale.US, "%s jam threshold %.1f A (80%% of %.1f A peak)", p.name, p.stallAmps, peak); }
+            }
+            if (press(12, g1().x && create)) { p.stallAmps = Double.NaN; msg = p.name + " jam threshold cleared (current check off)"; }
+            if (press(16, g1().left_bumper && create)) { mech.cycleBurst(); msg = "Burst cadence " + mech.describeBurst() + " (Options to save)"; }
+            if (press(13, g1().options)) {
+                for (MechanismProfiles.Profile q : profiles) q.tuned = true;
+                msg = mech.save() ? "SAVED (all three marked tuned)" : "SAVE FAILED: " + BringUpStorage.lastError();
+            }
+
+            for (int i = 0; i < 3; i++)
+                telemetry.addData((i == sel ? "> " : "  ") + profiles[i].name, motors[i] == null ? "MISSING \"" + profiles[i].deviceName + "\"" : profiles[i].describe()
+                        + (profiles[i].slewPerSec > 0 ? String.format(Locale.US, ", accel limit %.0f/s", profiles[i].slewPerSec) : ""));
+            telemetry.addData("Current", "%s | peak %.1f A", Double.isFinite(amps) ? String.format(Locale.US, "%.1f A", amps) : "no reading", peak);
             telemetry.addData("Ball at sensor", ball);
-            telemetry.addData("Last ball-path time", Double.isFinite(lastTime) ? String.format(Locale.US, "%.2f s", lastTime) : "-");
-            telemetry.addData("Jam threshold", Double.isFinite(settings.transferStallAmps) ? String.format(Locale.US, "%.1f A", settings.transferStallAmps) : "not set");
-            telemetry.addLine("R2 intake | R1 transfer | L2 reverse | Cross ball-path run | Triangle set jam threshold | Options save");
+            telemetry.addData("Architecture (Create+Triangle)", mech.describeArchitecture(motors[2] != null));
+            telemetry.addData("Burst (Create+L1)", mech.describeBurst());
+            telemetry.addLine("D-pad L/R pick | up/down power | R1 run | L2 back | Triangle flip | Square stall | Cross path | Circle release | Options save");
             if (!msg.isEmpty()) telemetry.addLine(">> " + msg);
             telemetry.update();
         }
-        if (intake != null) intake.setPower(0);
-        if (transfer != null) transfer.setPower(0);
+        for (DcMotor m : motors) if (m != null) m.setPower(0);
     }
 
-    private DcMotor motor(String name, boolean reversed) {
+    private static int indexOf(double rpm) {
+        for (int i = 1; i < RPMS.length; i++) if (RPMS[i] == rpm) return i;
+        return 0;
+    }
+
+    private DcMotor motor(String name) {
         try {
             DcMotor m = hardwareMap.get(DcMotor.class, name);
-            m.setDirection(reversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+            m.setDirection(DcMotorSimple.Direction.FORWARD);   // the profile applies the direction
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            m.setPower(0);
             return m;
         } catch (RuntimeException e) { return null; }
     }
@@ -98,8 +149,6 @@ public final class MechanismTestOpMode extends LinearOpMode {
         if (!(m instanceof DcMotorEx)) return Double.NaN;
         try { return ((DcMotorEx) m).getCurrent(CurrentUnit.AMPS); } catch (RuntimeException e) { return Double.NaN; }
     }
-
-    private static String a(double amps) { return Double.isFinite(amps) ? String.format(Locale.US, "%.1f A", amps) : "no current reading"; }
 
     private boolean press(int i, boolean now) { boolean p = now && !was[i]; was[i] = now; return p; }
 }

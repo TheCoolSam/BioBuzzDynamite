@@ -14,7 +14,9 @@ import org.firstinspires.ftc.teamcode.turret.TurretHardwareConfig;
 import java.util.Locale;
 
 /**
- * Setup 8: CR turret + AndyMark absolute encoder. Gamepad 1. Robot ON BLOCKS, pinion meshed, cables free.
+ * "Dec 8 CR Turret Cal (not used by Match)" (was "Setup 8: CR Turret Calibration" on Dec 8; renamed so it does not clash with "Setup 8: Shooter AutoTune").
+ * BIOBUZZ Match and the autos take the turret from TurretSystem and Setup 4 / 4b / 4d, NOT from this file; only the
+ * old MatchTurret tuning page reads it. CR turret + AndyMark absolute encoder. Gamepad 1. Robot ON BLOCKS, pinion meshed, cables free.
  * L1 / R1 change page. Nothing moves unless a button is HELD; let go and the turret stops.
  *
  * <ol>
@@ -33,7 +35,7 @@ import java.util.Locale;
  *       passing run). Options saves unverified.</li>
  * </ol>
  */
-@TeleOp(name = "Setup 8: CR Turret Calibration", group = "Setup")
+@TeleOp(name = "Dec 8 CR Turret Cal (not used by Match)", group = "Setup")
 public final class CrTurretCalibrationOpMode extends LinearOpMode {
     private static final String[] STEPS = {"1 LIVE", "2 ZERO", "3 DIRECTION", "4 SCALE", "5 RANGE", "6 TUNE", "7 VERIFY"};
     private static final double JOG_POWER = 0.2, PULSE_POWER = 0.2, PULSE_SEC = 0.25, JUMP_VOLTS = 0.3;

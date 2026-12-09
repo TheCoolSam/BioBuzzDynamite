@@ -29,6 +29,8 @@ public final class CompressionController {
         public static final int REVISION = 1;
         public int revision = REVISION;
         public double pollenPosition = Double.NaN, nectarPosition = Double.NaN;
+        /** Optional separate LOADING position (plate open while a ball travels); NaN = use the nectar position. */
+        public double loadPosition = Double.NaN;
         /** Gap measured at each setting, mm (with calipers or a gauge), for the record and the screen. */
         public double pollenGapMm = Double.NaN, nectarGapMm = Double.NaN;
         /** Servo positions the plate may use without hitting anything. */
@@ -43,6 +45,7 @@ public final class CompressionController {
             if (!(pollenPosition >= safeMin && pollenPosition <= safeMax)) return "pollen setting not set or outside the safe range";
             if (!(nectarPosition >= safeMin && nectarPosition <= safeMax)) return "nectar setting not set or outside the safe range";
             if (!(fullMoveSec > 0 && fullMoveSec < 3)) return "settling time not measured";
+            if (Double.isFinite(loadPosition) && !(loadPosition >= safeMin && loadPosition <= safeMax)) return "load setting outside the safe range";
             return "";
         }
 
@@ -57,7 +60,7 @@ public final class CompressionController {
         public String toText() {
             return "# Compression calibration\nrevision=" + revision + "\npollenPosition=" + pollenPosition + "\nnectarPosition=" + nectarPosition
                     + "\npollenGapMm=" + pollenGapMm + "\nnectarGapMm=" + nectarGapMm + "\nsafeMin=" + safeMin + "\nsafeMax=" + safeMax
-                    + "\nfullMoveSec=" + fullMoveSec + "\nextraSec=" + extraSec + "\nverified=" + verified + "\n";
+                    + "\nfullMoveSec=" + fullMoveSec + "\nextraSec=" + extraSec + "\nverified=" + verified + "\nloadPosition=" + loadPosition + "\n";
         }
 
         public static Calibration fromText(String text) {
@@ -76,6 +79,7 @@ public final class CompressionController {
             c.fullMoveSec = num(p, "fullMoveSec", Double.NaN);
             c.extraSec = num(p, "extraSec", 0.05);
             c.verified = Boolean.parseBoolean(p.getProperty("verified"));
+            c.loadPosition = num(p, "loadPosition", Double.NaN);
             return c;
         }
     }
@@ -94,7 +98,9 @@ public final class CompressionController {
         ball = type;
         step = s;
         if (!calibrated()) return Double.NaN;
-        double want = type == BallType.POLLEN && s == Step.SHOOT ? cal.pollenPosition : cal.nectarPosition;
+        double want = type == BallType.POLLEN && s == Step.SHOOT ? cal.pollenPosition
+                : type == BallType.NECTAR && s == Step.SHOOT ? cal.nectarPosition
+                : Double.isFinite(cal.loadPosition) ? cal.loadPosition : cal.nectarPosition;
         want = Math.max(cal.safeMin, Math.min(cal.safeMax, want));
         if (Double.isNaN(commanded)) { readyAt = nowSec + cal.settleSec(cal.safeMax - cal.safeMin); commanded = want; }   // unknown start: allow a full move
         else if (want != commanded) {
@@ -109,6 +115,9 @@ public final class CompressionController {
     public boolean ready(double nowSec) { return calibrated() && nowSec >= readyAt; }
 
     public double commanded() { return commanded; }
+
+    /** The ball type the current command was chosen for (null = not driven). Lets the sequencer check plan coherence. */
+    public BallType setFor() { return calibrated() && Double.isFinite(commanded) ? ball : null; }
 
     public String describe(double nowSec) {
         if (!calibrated()) return "NOT CALIBRATED (" + (cal == null ? "no file" : cal.problems()) + "): compression not driven";

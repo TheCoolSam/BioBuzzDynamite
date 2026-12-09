@@ -9,20 +9,37 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.auto.HeadingHold;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
 import org.firstinspires.ftc.teamcode.match.MatchSetup;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.BasicDrive;
+import org.firstinspires.ftc.teamcode.scoring.BallCountCorrection;
+import org.firstinspires.ftc.teamcode.robot.DriverControls;
+import org.firstinspires.ftc.teamcode.robot.DriverFeedback;
+import org.firstinspires.ftc.teamcode.robot.FaultDomains;
+import org.firstinspires.ftc.teamcode.scoring.BallInventory;
+import org.firstinspires.ftc.teamcode.scoring.BallRetention;
+import org.firstinspires.ftc.teamcode.scoring.IntakeCountCheck;
+import org.firstinspires.ftc.teamcode.scoring.IntakeDipCounter;
+import org.firstinspires.ftc.teamcode.match.BallCountHandoff;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.robot.JamMonitor;
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
-import org.firstinspires.ftc.teamcode.scoring.MovingLead;
+import org.firstinspires.ftc.teamcode.scoring.FireGate;
+import org.firstinspires.ftc.teamcode.scoring.ShotAttemptLog;
+import org.firstinspires.ftc.teamcode.scoring.MovingShot;
+import org.firstinspires.ftc.teamcode.scoring.ScoringSequencer;
+import org.firstinspires.ftc.teamcode.scoring.ServoSettleEstimate;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
-import org.firstinspires.ftc.teamcode.scoring.ShooterStateMachine;
+import org.firstinspires.ftc.teamcode.scoring.ShotLog;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
+import org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer;
+import org.firstinspires.ftc.teamcode.scoring.ShotSurface;
 import org.firstinspires.ftc.teamcode.scoring.ShotTrim;
 import org.firstinspires.ftc.teamcode.scoring.ShotTrimStorage;
 import org.firstinspires.ftc.teamcode.setup.BallColorSensor;
@@ -30,81 +47,142 @@ import org.firstinspires.ftc.teamcode.setup.BringUpStorage;
 import org.firstinspires.ftc.teamcode.setup.DriveDirections;
 import org.firstinspires.ftc.teamcode.setup.MatchOdometry;
 import org.firstinspires.ftc.teamcode.setup.MatchSettings;
-import org.firstinspires.ftc.teamcode.setup.MatchTurret;
-
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.setup.MechanismProfiles;
+import org.firstinspires.ftc.teamcode.setup.TurretSystem;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * The match TeleOp (the registered competition OpMode). A missing device is listed and the rest keeps working.
+ * The match TeleOp (the registered competition OpMode). ONE driver can play the whole match; driver 2 is optional.
+ * A missing device is listed and the rest keeps working.
  *
- * <p>Shared logic: {@link ShooterStateMachine} decides when a ball may be fed, {@link CompressionController} sets the
- * pollen/nectar gap and says when it has (estimated) arrived, {@link JamMonitor} un-jams the transfer a bounded number
- * of times, and {@link MatchTurret} picks the target ({@code HiveTargetSelector}) and, with a calibrated feedback
- * wire, aims with the measured angle. Without the feedback wire the turret is held straight.
+ * <p>Owners: {@link ScoringSequencer} owns intake, transfer, feeder and the flywheel on/off; {@link TurretSystem} owns
+ * the turret, the Limelight and HIVE targeting; the DRIVER owns the chassis ({@link DriverControls}). The shoot button
+ * alone NEVER turns the chassis (Phase 3, R02).
  *
- * <p>PS5 controllers. Driver 1: left stick drives (robot-centric), right stick turns, L1 slow, D-pad down straight-line
- * hold. R2 intake + transfer (stops at the ball sensor), Cross keeps the intake on, L2 both backwards. R1 starts the
- * flywheel and, held, SHOOTS (feeds only when the shooter is READY). Circle flywheel off. HOLD SQUARE = OVERRIDE:
- * transfer + intake forward no matter what. D-pad right switches ball type. D-pad up: turret auto aim on/off
- * (measured turret only). Pit only: Create + Square forgets driver 2's corrections, Create + D-pad up/down lead.
- * <br>Driver 2: TRIANGLE switches turret AUTO / MANUAL (measured turret only). MANUAL: left stick turns, D-pad L/R
- * nudges, hold Cross centres, right stick trims the hood, R1 shoots. SHARE: turret emergency stop (press again to
- * release). AUTO: call each shot: Cross made, Circle missed, D-pad up long, down short, left/right.
+ * <p><b>Driver 1 (PS5)</b>: left stick drive (robot-centric), right stick turn, L1 precision. R2 intake (hold), Cross
+ * keeps the intake on, L2 everything backwards. <b>Hold R1 = SHOOT</b>: the flywheel spins, the turret aims, and each
+ * ball is fed only when everything is ready. <b>Hold R3 (press the right stick) = CHASSIS ASSIST</b>: only while held,
+ * the robot may turn to keep the HIVE in the turret's reach; moving the right stick cancels it at once and it fades
+ * out while you drive hard. <b>Hold Square = MANUAL SHOT</b> (vision down): fires when the flywheel is at speed,
+ * without needing a target. Triangle: pre-spin on/off. Circle: CANCEL (no new feed until you let go) + flywheel off.
+ * D-pad up: turret auto aim on/off. D-pad down: straight-line hold. D-pad right: ball type (only without the colour
+ * sensor; automatic shots need a chosen type). Create + Circle: EMERGENCY STOP of turret + ball path + flywheel
+ * (again to release). INIT: Square BLUE, Circle RED, Triangle = "turret is on its centre mark" (CR turret).
+ * Create + D-pad left: confirm the centre again (refused while moving/powered). Pit: Create + Square forgets driver
+ * 2's corrections, Create + D-pad up/down lead. One driver: hold Options, then D-pad up/down = "I count one more /
+ * one fewer ball" (same as driver 2's; Options blocks the D-pad up/down toggles while held).
+ *
+ * <p><b>Driver 2 (optional)</b>: Triangle turret MANUAL on/off (Limelight trouble): left stick turns it, D-pad L/R
+ * nudges, hold Cross centres, right stick trims the hood, R1 = manual shot. Share: EMERGENCY STOP of turret + ball
+ * path + flywheel (again to release; also clears a turret stall). Options + D-pad up/down: "I count N balls in the
+ * robot" (inventory). Otherwise calls each shot for the log and the trims: Cross made, Circle missed, D-pad up long,
+ * down short, left/right.
+ *
+ * <p>Rumble (rate limited): ready, release evidence (NOT a score), approaching a turret limit, target reacquired,
+ * vision lost, jam/fault.
  */
 @TeleOp(name = "BIOBUZZ Match", group = "Competition")
 public final class BioBuzzMatchTeleOp extends OpMode {
-    /** After a pollen shot the plate opens this long so the next pollen can get in (Dec 5 value, not tuned). */
-    private static final double POLLEN_OPEN_SEC = 0.4;
-    /** Chassis assist: deg/s requested -> turn power. Conservative until the robot's turn rate is measured. */
-    private static final double ASSIST_POWER_PER_DEG_PER_SEC = 1.0 / 360, ASSIST_MAX_POWER = 0.3;
-    private final ShooterStateMachine shooter = new ShooterStateMachine(new ShooterStateMachine.Config());
-    private CompressionController comp;
-    private JamMonitor jam;
-    private double openUntil, assistYaw;
-    private boolean turretStop;
-    private ShooterStateMachine.Output shot = new ShooterStateMachine.Output();
+    private static final double MANUAL_MAX_DEG_PER_SEC = 120;
 
     private final DcMotor[] drive = new DcMotor[4];
-    private DcMotor intake, transfer;
+    private DcMotor intake, transfer, feeder;
     private FlywheelPair flywheel;
     private Servo hood, compression;
+    private VoltageSensor battery;
     private BallColorSensor color;
-    private MatchTurret turret;
+    private TurretSystem turret;
     private MatchOdometry odometry;
+    private int seenResets;
     private final List<String> missing = new ArrayList<String>();
 
     private MatchSettings settings;
+    private MechanismProfiles mech;
     private ShooterCalibrationStorage.Data bench;
     private ShotTable shots;
     private ShotTrim trim;
+    private CompressionController comp;
+    private ServoSettleEstimate hoodSettle;
+    private ScoringSequencer seq;
+    private DriverControls controls;
+    private final DriverFeedback.Rumble rumble = new DriverFeedback.Rumble();
+    private final DriverFeedback.Edge readyEdge = new DriverFeedback.Edge(), limitEdge = new DriverFeedback.Edge(), lostEdge = new DriverFeedback.Edge(),
+            seenEdge = new DriverFeedback.Edge(), faultEdge = new DriverFeedback.Edge(), jamEdge = new DriverFeedback.Edge();
+    private final FaultDomains faults = new FaultDomains();
+    private final BallInventory inventory = new BallInventory();
+    /** Setup 7b: automatic count from the intake (or transfer) speed dip, its colour-sensor cross-check, and the slow hold. All OFF by default. */
+    private IntakeDipCounter counter;
+    private final IntakeCountCheck countCheck = new IntakeCountCheck();
+    private BallRetention retention;
+    private DcMotorEx counterMotor;
+    private boolean counting, stageNow;
+    private String countStart = "";
+    private boolean typeChosen, mechStop, everSeen;
+    private double ejectSince = Double.NaN, lastSeenSec = Double.NEGATIVE_INFINITY;
+    private JamMonitor transferJam, feederJam;
+    private final ShotLog log = new ShotLog();
+    private final MovingShot.Config moving = new MovingShot.Config();
+    private JointShotOptimizer optimizer;
+    private final org.firstinspires.ftc.teamcode.analytics.LoopProfiler profiler = new org.firstinspires.ftc.teamcode.analytics.LoopProfiler("turret+vision", "drive", "shooter", "helpers");
+    private final org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor throughput = new org.firstinspires.ftc.teamcode.analytics.ThroughputMonitor();
+    /** Worlds W01/W02: match clock cues and the rough tip count (advice only; neither blocks or fires a shot). */
+    private final org.firstinspires.ftc.teamcode.match.MatchClock clock = new org.firstinspires.ftc.teamcode.match.MatchClock(new org.firstinspires.ftc.teamcode.match.MatchClock.Config());
+    private final org.firstinspires.ftc.teamcode.scoring.TipCounter tips = new org.firstinspires.ftc.teamcode.scoring.TipCounter(new org.firstinspires.ftc.teamcode.scoring.TipCounter.Config());
+    private final org.firstinspires.ftc.teamcode.analytics.MatchLog matchLog = new org.firstinspires.ftc.teamcode.analytics.MatchLog(String.valueOf(System.currentTimeMillis() / 1000), 1800, 9000, 4000);
+    private JointShotOptimizer.Plan plan = new JointShotOptimizer.Plan();
+    private double lastRpm = Double.NaN;
+    /** Moving shots M4/M5: the last check before a feed, robot acceleration, and the attempt log (see doc/MOVING_SHOTS.md). */
+    private final FireGate gate = new FireGate(new FireGate.Config());
+    private final FireGate.Motion motion = new FireGate.Motion();
+    private FireGate.Output gateOut = new FireGate.Output();
+    private final ShotAttemptLog attempts = new ShotAttemptLog(6000, 0.1);
+    private final String attemptsFile = "biobuzz_shotlog_attempts_" + System.currentTimeMillis() / 1000 + ".csv";
+    private volatile boolean writing;
 
     private BallType ball = BallType.POLLEN;
-    private boolean flywheelOn, latch, holdOn = true, tracking = false, manual;   // turret stays straight; driver 2 Triangle = manual, driver 1 D-pad up = auto aim
-    private double hoodTrim, lastHeldAt = -9;
-    private double range = 60, lastShotRange = 60, lastSec, lastTurnSec, lastRumble, lastCall = -1;
-    private int holdFaults, otherBallVotes;
+    private boolean keepSpinning, spinSuppressed, latch, holdOn = true, tracking = true, manual, turretStop;
+    private double hoodTrim, lastSec, lastTurnSec, lastRumble, lastCall = -1, holdHood = Double.NaN, holdRpm = Double.NaN, feedStart = Double.NaN;
+    private double range = 60, lastShotRange = 60, loopAvg, loopMax;
+    private int holdFaults;
     private HeadingHold hold;
-    private MovingLead lead = MovingLead.of(0, 0, 0, 0);
-    private String note = "";
-    private final boolean[] was = new boolean[32];
+    private ScoringSequencer.Output out = new ScoringSequencer.Output();
+    private TurretSystem.Aim aim = new TurretSystem.Aim();
+    private String note = "", centreNote = "";
+    private final boolean[] was = new boolean[40];
+    private static boolean manualFlip;   // stays until the app restarts
 
     @Override public void init() {
         settings = MatchSettings.load();
+        mech = MechanismProfiles.load(settings);
+        ScoringSequencer.Config sc = new ScoringSequencer.Config();
+        mech.applyTo(sc);
+        seq = new ScoringSequencer(sc);
+        inventory.capacity = mech.capacity;
+        controls = new DriverControls(DriverControls.Prefs.fromText(BringUpStorage.read(DriverControls.Prefs.FILE)));
+        holdOn = controls.prefs().headingHoldDefault;
+        rumble.enabled = controls.prefs().rumble;
         bench = ShooterCalibrationStorage.load();
         shots = MatchSettings.shots();
         trim = ShotTrimStorage.load();
         for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
 
-        String[] names = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR,
-                PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR};
+        String[] names = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR, PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR};
         boolean[] reversed = DriveDirections.reversed();
-        for (int i = 0; i < 4; i++) drive[i] = motor(names[i], reversed[i]);
-        intake = motor("intake", DriveDirections.intakeReversed());
-        transfer = motor("transfer", DriveDirections.transferReversed());
+        for (int i = 0; i < 4; i++) drive[i] = motor(names[i], reversed[i], true);
+        intake = motor(mech.intake.deviceName, false, true);
+        transfer = motor(mech.transfer.deviceName, false, true);
+        String bc = BringUpStorage.read(IntakeDipCounter.FILE);
+        counter = new IntakeDipCounter(IntakeDipCounter.Config.fromText(bc));
+        retention = new BallRetention(BallRetention.Config.fromText(bc));
+        retention.config().limit = mech.capacity > 0 ? Math.min(4, mech.capacity) : 4;   // G407: never more than 4
+        IntakeDipCounter.Config cc = counter.config();
+        DcMotor counted = cc.motor == IntakeDipCounter.Motor.TRANSFER ? transfer : intake;
+        counterMotor = counted instanceof DcMotorEx ? (DcMotorEx) counted : null;
+        counting = cc.enabled && cc.tuned && cc.problems().isEmpty() && counterMotor != null;
+        feeder = motor(mech.feeder.deviceName, false, false);   // optional: the DC feeder is still being built
         try {
             flywheel = FlywheelPair.map(hardwareMap, "flywheel", FlywheelPair.SECOND_NAME);
             flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -115,241 +193,566 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         } catch (RuntimeException e) { flywheel = null; missing.add("flywheel"); }
         hood = servo("hood");
         compression = servo("compression");
+        try { battery = hardwareMap.voltageSensor.iterator().next(); } catch (RuntimeException e) { battery = null; }
         try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); }
         catch (RuntimeException e) { color = null; missing.add(BallColorSensor.NAME); }
-        turret = new MatchTurret(hardwareMap, settings, missing);
+        turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), MatchSettings.hive(), missing);
         odometry = new MatchOdometry(hardwareMap, settings, missing, true);
         comp = new CompressionController(settings.compression(bench));
-        JamMonitor.Config jc = new JamMonitor.Config();
-        jc.stallAmps = settings.transferStallAmps;
-        jam = new JamMonitor(jc);
+        hoodSettle = new ServoSettleEstimate(settings.hoodFullMoveSec, 0.05);
+        transferJam = new JamMonitor(jamConfig(mech.transfer.stallAmps));
+        feederJam = new JamMonitor(jamConfig(mech.feeder.stallAmps));
+        moving.ballSpeedInPerSec = settings.ballSpeedInPerSec;
+        moving.releaseDelaySec = settings.releaseDelaySec;
+        moving.muzzleForwardIn = settings.muzzleForwardIn;
+        moving.scale = settings.leadScale;
+        moving.maxValidatedSpeedInPerSec = settings.maxMovingShotInPerSec;
+        // Tune: Everything (moving-shot learning) turns moving shots on for its own run only; never in a match.
+        boolean movingOn = settings.movingShots || org.firstinspires.ftc.teamcode.match.TuneSession.movingShots();
+        if (org.firstinspires.ftc.teamcode.match.TuneSession.movingShots() && Double.isFinite(org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec()))
+            moving.maxValidatedSpeedInPerSec = org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec();
+        optimizer = new JointShotOptimizer(new JointShotOptimizer.Config(), shots, ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE)));
+        copyMoving();
+        optimizer.benchFallback(bench.pollenRpm, bench.nectarRpm, bench.hoodPosition);
+        // Moving shots: all OFF unless Setup 9 turned them on (then the virtual target, flight times and the gate).
+        optimizer.config().virtualTarget = movingOn;
+        optimizer.config().flights = MatchSettings.flightTimes();
+        optimizer.config().combinedValidated = settings.movingCombinedOk;
+        gate.config().movingShots = movingOn;
+        gate.config().maxAccelInPerSec2 = settings.maxShotAccelInPerSec2;
+        gate.config().manualWrongWayDeg = settings.manualWrongWayDeg;
     }
 
+    private void copyMoving() {
+        MovingShot.Config m = optimizer.config().moving;
+        m.ballSpeedInPerSec = moving.ballSpeedInPerSec; m.releaseDelaySec = moving.releaseDelaySec; m.muzzleForwardIn = moving.muzzleForwardIn;
+        m.scale = moving.scale; m.maxValidatedSpeedInPerSec = moving.maxValidatedSpeedInPerSec; m.maxValidatedYawDegPerSec = moving.maxValidatedYawDegPerSec;
+    }
+
+    private static JamMonitor.Config jamConfig(double amps) { JamMonitor.Config c = new JamMonitor.Config(); c.stallAmps = amps; return c; }
+
     @Override public void init_loop() {
+        double now = getRuntime();
         MatchSetup.pickFromGamepad(gamepad1.x, gamepad1.b);
-        telemetry.addLine("TURRET ON ITS CENTRE MARK?  Nothing moves until START.");
-        telemetry.addData("ALLIANCE: press Square = BLUE, Circle = RED", MatchSetup.alliance());
+        turret.initLoop(now);
+        if (edge(30, gamepad1.y)) centreNote = turret.confirmCentre(now);
+        odometry.update(now);
+        telemetry.addLine("Nothing moves until START.");
+        telemetry.addData("ALLIANCE: Square = BLUE, Circle = RED", MatchSetup.alliance());
+        double pickedMin = MatchSetup.minutesSincePick();
+        if (Double.isFinite(pickedMin) && pickedMin > 10)
+            telemetry.addData(">>> ALLIANCE CHECK", "picked %.0f min ago: press Square/Circle again for THIS match", pickedMin);
+        // Direction check (wrong-way shots): turn the robot / turret LEFT by hand and both numbers must go UP.
+        double turretNow = turret.lastMeasurement().usable() ? turret.lastMeasurement().angleDeg : Double.NaN;
+        telemetry.addData("Direction check", "heading %.0f, turret %.0f: turn each LEFT by hand, both must go UP",
+                odometry.poseHeadingDeg(), turretNow);
+        telemetry.addData("Moving shots", settings.movingShots ? String.format(Locale.US, "ON (up to %.0f in/s, accel %.0f)", settings.maxMovingShotInPerSec, settings.maxShotAccelInPerSec2)
+                : "OFF (stationary shooting as before)");
+        if (turret.needsCentreConfirm()) telemetry.addLine(">>> TURRET ON ITS CENTRE MARK, then press TRIANGLE <<<");
+        if (!turret.pairingStatus().isEmpty()) telemetry.addData("Turret angle", turret.pairingStatus());
+        if (!centreNote.isEmpty()) telemetry.addData("Turret centre", centreNote);
+        telemetry.addData("Turret", turret.setup().describe());
+        telemetry.addData("Ball counter", counting ? counter.config().motor.name().toLowerCase(Locale.US) + " dip counting ON (Setup 7b)" : "off (manual count: Options + D-pad up/down)");
+        if (retention.config().enabled) telemetry.addData("Ball hold", String.format(Locale.US, "ON at %.0f %% with 1..%d balls counted", retention.config().holdPower * 100, retention.config().limit - 1));
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
-        telemetry.addData("Not tuned yet", notTuned());
-        telemetry.addData("Turret", turret.feedbackReady() || turret.feedbackStatus().startsWith("OK") ? "measured" : (turret.continuous() ? "STOPPED (CR, no trusted angle): " : "held STRAIGHT: ") + turret.feedbackStatus());
-        telemetry.addData("Compression", comp.calibrated() ? "ok" : "NOT CALIBRATED");
+        telemetry.addData("Not set up yet", notTuned());
+        telemetry.addData("Ball path", mech.describeArchitecture(feeder != null));
+        telemetry.addData("Turret travel", turret.setup().travelDescribe());
+        telemetry.addData("Chassis assist", controls.assistAvailable() ? "hold R3 (" + controls.prefs().assistButton + "); R1 alone never turns the robot" : "OFF in driver prefs");
+        telemetry.addData("Compression", comp.calibrated() ? comp.describe(now) : "NOT CALIBRATED: automatic shots blocked, Square = manual shot");
     }
 
     private String notTuned() {
-        String s = (settings.servosDone ? "" : "hood+compression (they stay limp)  ") + (settings.turretDone ? "" : "turret (no tracking)  ")
-                + (settings.odometryDone ? "" : "Pinpoint pods (no moving shots)  ") + (shots.size(BallType.POLLEN) > 0 ? "" : "pollen shots  ")
-                + (color != null && color.taught() ? "" : "ball colours (Setup 2)");
-        return s.isEmpty() ? "nothing" : s;
+        StringBuilder s = new StringBuilder();
+        if (!settings.servosDone) s.append("hood+compression (limp)  ");
+        if (!turret.setup().usable()) s.append("turret: ").append(turret.setup().problems().get(0)).append("  ");
+        if (!turret.targeting().calibration().problems().isEmpty()) s.append("vision: ").append(turret.targeting().calibration().problems().get(0)).append("  ");
+        if (!settings.odometryDone) s.append("Pinpoint pods (no moving shots, no chassis assist memory)  ");
+        if (shots.size(BallType.POLLEN) == 0) s.append("pollen shot map  ");
+        if (color == null || !color.taught()) s.append("ball colours (Setup 2)");
+        return s.length() == 0 ? "nothing" : s.toString();
     }
 
     @Override public void start() {
         turret.start();
-        shooterServos(range);
-        // Position first, then power, so nothing runs to the end of its travel.
         if (settings.servosDone) for (Servo s : new Servo[]{hood, compression}) if (s instanceof PwmControl) ((PwmControl) s).setPwmEnable();
         lastSec = getRuntime();
+        clock.start(lastSec);
+        tips.reset("START");
+        if (counting) {
+            int fromAuto = BallCountHandoff.take(10);
+            if (fromAuto >= 0) { inventory.setKnown(fromAuto, "from auto"); countStart = fromAuto + " from auto"; }
+            else countStart = "count unknown: Options + D-pad up/down sets it";
+            countCheck.reset(inventory.knownCount(), false);
+        }
+        BallCountHandoff.clear();
     }
 
     @Override public void loop() {
         double now = getRuntime(), dt = Math.max(0.001, now - lastSec);
         lastSec = now;
+        loopAvg += 0.05 * (dt - loopAvg);
+        loopMax = Math.max(loopMax * 0.995, dt);
         odometry.update(now);
-        driveLoop(now);
-        turretLoop(dt);
-        shooterLoop(now);
-        helperLoop(now);
-        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "not picked: aiming at any HIVE" : MatchSetup.alliance());
+        motion.update(now, odometry.speedForward(), odometry.speedLeft(), odometry.poseHeadingDeg(), odometry.yawRateDeg());
+        boolean stop1 = edge(32, gamepad1.back && gamepad1.b), stop2 = edge(23, gamepad2.back);
+        if (stop1 || stop2) setStop(!mechStop);
+        profiler.loopStart(now);
+        profiler.begin(0); turretLoop(now, dt); profiler.end(0);
+        profiler.begin(1); driveLoop(now); profiler.end(1);
+        profiler.begin(2); shooterLoop(now, dt); profiler.end(2);
+        profiler.begin(3); helperLoop(now); faultLoop(); rumbleLoop(now); profiler.end(3);
+        recordLoop(now, dt);
+        clockLoop(now);
+        telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: the turret targets nothing (pick it in the auto INIT)" : MatchSetup.alliance());
+        telemetry.addData("Loop", profiler.describe());
+        telemetry.addData("Throughput", throughput.describe());
+        String advice = org.firstinspires.ftc.teamcode.analytics.ZoneAdvisor.advise(range, optimizer.envelope(out.ball != null ? out.ball : ball), aim.turretDeg,
+                turret.setup().continuous() ? turret.setup().effectiveControl().softMaxDeg : 60);
+        if (!advice.isEmpty()) telemetry.addData("Position tip", advice);
         if (!missing.isEmpty()) telemetry.addData("MISSING", missing);
         if (!note.isEmpty()) telemetry.addLine(note);
     }
 
     @Override public void stop() {
         for (DcMotor m : drive) set(m, 0);
-        set(intake, 0);
-        set(transfer, 0);
+        set(intake, 0); set(transfer, 0); set(feeder, 0);
         if (flywheel != null) flywheel.setPower(0);
         if (turret != null) turret.stop();
+        if (log.size() > 0) BringUpStorage.write("biobuzz_shotlog_" + System.currentTimeMillis() / 1000 + ".csv", log.toCsv());
+        if (attempts.size() > 0) {
+            long until = System.currentTimeMillis() + 500;   // let a background save finish first, so it cannot overwrite this one
+            while (writing && System.currentTimeMillis() < until) Thread.yield();
+            BringUpStorage.write(attemptsFile, attempts.toCsv());
+        }
+        if (matchLog.samples() > 0) BringUpStorage.write("biobuzz_log_" + matchLog.matchId() + ".csv", matchLog.toCsv());
+    }
+
+    /**
+     * R18: bounded in-memory record (written once in stop()); R16: where the time between shots goes. The pose row is
+     * every loop (for replay), the sample row ~10 Hz or on a release.
+     */
+    private void recordLoop(double now, double dt) {
+        if (out.shotReleased) {
+            releases++;
+            lastRelease = new double[]{now, odometry.speedForward(), odometry.speedLeft(),
+                    Double.isFinite(aim.target.turretAngleDeg) ? aim.target.turretAngleDeg : aim.turretDeg, range, plan.moving && plan.allowed ? 1 : 0, plan.aimLeftDeg};
+        }
+        throughput.update(now, out.state.name(), out.waitingFor, gamepad1.right_bumper || gamepad1.x, out.shotReleased);
+        matchLog.pose(now, odometry.x(), odometry.y(), odometry.poseHeadingDeg(), aim.turretDeg);
+        if (turret.lastFrameNew()) matchLog.frame(turret.lastCaptureSec(), turret.lastFrameId(), now, turret.lastFrame());
+        if (matchLog.sampleDue(now, out.shotReleased)) {
+            matchLog.sample(now, new double[]{now, odometry.x(), odometry.y(), odometry.poseHeadingDeg(), odometry.speedForward(), odometry.speedLeft(), odometry.yawRateDeg(),
+                    aim.turretDeg, aim.turretVelDegPerSec, aim.wantDeg, aim.target.ageSec, range, aim.target.bearingSigmaDeg,
+                    plan.rpm, plan.hood, plan.aimLeftDeg, plan.allowed ? 1 : 0, lastRpm, battery == null ? Double.NaN : battery.getVoltage(), dt * 1000,
+                    out.shotReleased ? 1 : 0},
+                    new String[]{aim.plan.name(), String.valueOf(aim.target.source), String.valueOf(aim.target.state), out.state.name(), String.valueOf(out.ballState),
+                            faults.summary(), String.valueOf(out.releaseEvidence)});
+        }
     }
 
     // ---------------------------------------------------------------- driving
     private void driveLoop(double now) {
-        double x = stick(gamepad1.left_stick_x), y = stick(-gamepad1.left_stick_y), yaw = stick(-gamepad1.right_stick_x);
+        double x = gamepad1.left_stick_x, y = -gamepad1.left_stick_y, turnStick = -gamepad1.right_stick_x;
         double heading = odometry.headingDeg();
-        if (edge(4, gamepad1.dpad_down && !gamepad1.back)) { holdOn = !holdOn; hold = null; holdFaults = 0; }
-
-        // Keeps the robot pointing the same way while it drives, so it goes straight.
-        if (yaw != 0) { lastTurnSec = now; hold = null; }
+        if (edge(4, gamepad1.dpad_down && !gamepad1.back && !gamepad1.options)) { holdOn = !holdOn; hold = null; holdFaults = 0; }
+        DriverControls.Input di = new DriverControls.Input();
+        di.forward = y; di.left = -x; di.turn = turnStick;
+        di.precision = gamepad1.left_bumper;
+        di.assistButtonHeld = assistHeld();
+        di.assistDegPerSec = aim.chassisDegPerSec;
+        di.batteryVolts = battery == null ? Double.NaN : battery.getVoltage();
+        di.dt = Math.max(0.001, now - lastDriveSec);
+        lastDriveSec = now;
+        // Straight-line hold: only when the driver is not turning; any turn input clears it.
+        double holdTurn = 0;
+        if (controls.shape(turnStick) != 0) { lastTurnSec = now; hold = null; }
         else if (holdOn && now - lastTurnSec > 0.3 && Double.isFinite(heading)) {
             if (hold == null) { hold = new HeadingHold(new HeadingHold.Config()); hold.setTarget(heading); }
-            if (x != 0 || y != 0) yaw = hold.correction(heading);
+            if (controls.shape(x) != 0 || controls.shape(y) != 0) holdTurn = hold.correction(heading);
             else hold.setTarget(heading);
-            if (hold.faulted()) {   // hit by a robot: carry on from the new heading. Again and again: something is wrong.
+            if (hold.faulted()) {
                 hold = null;
                 if (++holdFaults >= 4) { holdOn = false; note = "Straight-line hold turned itself off (D-pad down: on)"; }
             }
         }
-        double scale = gamepad1.left_bumper ? 0.45 : 1.0;
-        // Turret near its limit: the chassis helps turn (only while the driver is not turning; see TurretAimSolver).
-        if (stick(gamepad1.right_stick_x) == 0) yaw += assistYaw / scale;
-        double[] p = BasicDrive.powers(clip(x), clip(y), clip(yaw), 1);
-        for (int i = 0; i < 4; i++) set(drive[i], p == null ? 0 : p[i] * scale);
-        telemetry.addData("Drive", "robot-centric | straight-line hold %s", holdOn ? "on" : "OFF");
+        di.holdTurn = holdTurn;
+        DriverControls.Output d = controls.update(di);
+        if (d.assisting) hold = null;
+        double[] p = BasicDrive.powers(clip(-d.left), clip(d.forward), clip(d.turn), 1);
+        for (int i = 0; i < 4; i++) set(drive[i], p == null ? 0 : p[i] * d.scale);
+        telemetry.addData("Drive", "robot-centric | straight hold %s%s%s", holdOn ? "on" : "OFF", d.status.isEmpty() ? "" : " | " + d.status,
+                d.assisting ? String.format(Locale.US, " (%.0f deg/s asked)", aim.chassisDegPerSec) : "");
+    }
+
+    private double lastDriveSec;
+
+    /** The explicit, HELD chassis-assist modifier (never the shoot button). */
+    private boolean assistHeld() {
+        String b = controls.prefs().assistButton;
+        return "RIGHT_STICK_BUTTON".equals(b) ? gamepad1.right_stick_button : "TOUCHPAD".equals(b) && gamepad1.touchpad;
+    }
+
+    private void setStop(boolean on) {
+        mechStop = on;
+        turretStop = on;
+        gamepad2.rumbleBlips(on ? 3 : 1);
+        gamepad1.rumbleBlips(on ? 3 : 1);
+        if (on) turret.emergencyStop();
+        else { turret.clearEmergencyStop(); faults.recover(FaultDomains.Domain.TURRET); }
+        note = on ? "EMERGENCY STOP: turret, ball path and flywheel off (driver 2 Share or Create+Circle releases)" : "";
     }
 
     // ---------------------------------------------------------------- turret
-    private static final double MANUAL_MAX_DEG_PER_SEC = 100;
-    private static boolean manualFlip;   // stays until the app restarts
-
-    private void turretLoop(double dt) {
-        AllianceColor a = MatchSetup.alliance();
-        double now = getRuntime();
-        turret.readFeedback(now);
-        turret.look(a);   // UNKNOWN: any HIVE's tags
-        if (Double.isFinite(turret.rangeIn)) range = turret.rangeIn;
-        lead = MovingLead.of(odometry.speedForward(), odometry.speedLeft(), turret.angleDeg(), settings.leadScale);
-        assistYaw = 0;
-        boolean measured = turret.feedbackReady();
-        if (edge(23, gamepad2.back)) {
-            turretStop = !turretStop;
-            gamepad2.rumbleBlips(turretStop ? 3 : 1);
-            if (turretStop) turret.emergencyStop(); else turret.clearStop();
+    private void turretLoop(double now, double dt) {
+        if (edge(31, gamepad1.back && gamepad1.dpad_left)) centreNote = turret.confirmCentre(now);
+        if (edge(5, gamepad1.dpad_up && !gamepad1.back && !gamepad1.options)) tracking = !tracking;
+        if (edge(21, gamepad2.y)) { manual = !manual; gamepad2.rumbleBlips(manual ? 2 : 1); }
+        double manualLeft = 0;
+        if (manual) {
+            if (edge(22, gamepad2.options)) { manualFlip = !manualFlip; gamepad2.rumbleBlips(manualFlip ? 2 : 1); }
+            double sx = gamepad2.left_stick_x, mag = Math.max(0, (Math.abs(sx) - 0.08) / 0.92);
+            double want = Math.signum(sx) * (0.3 * mag + 0.7 * mag * mag * mag) * MANUAL_MAX_DEG_PER_SEC;
+            if (gamepad2.dpad_right) want = 15;
+            if (gamepad2.dpad_left) want = -15;
+            if (manualFlip) want = -want;
+            manualLeft = -want;   // stick right = turret right; + = left in the turret code
+            hoodTrim = Math.max(-0.4, Math.min(0.4, hoodTrim - stick(gamepad2.right_stick_y) * 0.25 * dt));
         }
-        if (measured && !turretStop) {
-            if (edge(5, gamepad1.dpad_up && !gamepad1.back)) tracking = !tracking;
-            if (edge(21, gamepad2.y)) { manual = !manual; gamepad2.rumbleBlips(manual ? 2 : 1); }
-            double manualLeft = 0;
-            if (manual) {
-                if (edge(22, gamepad2.options)) { manualFlip = !manualFlip; gamepad2.rumbleBlips(manualFlip ? 2 : 1); }
-                double x = gamepad2.left_stick_x, mag = Math.max(0, (Math.abs(x) - 0.08) / 0.92);
-                double want = Math.signum(x) * (0.3 * mag + 0.7 * mag * mag * mag) * MANUAL_MAX_DEG_PER_SEC;
-                if (gamepad2.dpad_right) want = 15;
-                if (gamepad2.dpad_left) want = -15;
-                if (manualFlip) want = -want;
-                manualLeft = -want;   // stick right = turret right; the turret code uses + = left
-                hoodTrim = Math.max(-0.4, Math.min(0.4, hoodTrim - stick(gamepad2.right_stick_y) * 0.25 * dt));
-            }
-            MatchTurret.AimMode mode = manual ? (gamepad2.a ? MatchTurret.AimMode.HOLD_CENTER : MatchTurret.AimMode.MANUAL)
-                    : tracking ? MatchTurret.AimMode.AUTO : MatchTurret.AimMode.HOLD_CENTER;
-            boolean driverTurning = stick(gamepad1.right_stick_x) != 0;
-            String st = turret.aimMeasured(mode, manualLeft, lead.leftDeg + Math.toDegrees(trim.aimRad()),
-                    odometry.x(), odometry.y(), odometry.headingDeg(), odometry.usable(), driverTurning, dt);
-            assistYaw = Math.max(-ASSIST_MAX_POWER, Math.min(ASSIST_MAX_POWER, turret.chassisAssistDegPerSec() * ASSIST_POWER_PER_DEG_PER_SEC));
-            telemetry.addData("Turret", "%s %s", manual ? "MANUAL (driver 2)" : tracking ? "AUTO" : "HOLD CENTRE", st);
-        } else {
-            // No trusted angle: hold straight (Dec 5 decision, and never move a turret we cannot measure).
-            if (!turretStop) turret.center(dt); else turret.hold();
-            telemetry.addData("Turret", turretStop ? "EMERGENCY STOP (driver 2 Share releases)" : (turret.continuous() ? "STOPPED | " : "HELD STRAIGHT | ") + turret.feedbackStatus());
-        }
-        telemetry.addData("Target", turret.target().describe());
+        TurretSystem.Request r = new TurretSystem.Request();
+        r.nowSec = now; r.dt = dt; r.alliance = MatchSetup.alliance();
+        r.mode = manual ? (gamepad2.a ? TurretSystem.Mode.HOLD_CENTER : TurretSystem.Mode.MANUAL) : tracking ? TurretSystem.Mode.AUTO : TurretSystem.Mode.HOLD_CENTER;
+        r.manualDegPerSec = manualLeft;
+        r.leadLeftDeg = Math.toDegrees(trim.aimRad()) + (plan.allowed && plan.moving ? plan.aimLeftDeg : 0);
+        r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
+        r.yawRateDegPerSec = odometry.yawRateDeg(); r.vForwardInPerSec = odometry.speedForward(); r.vLeftInPerSec = odometry.speedLeft();
+        if (odometry.resets() != seenResets) { seenResets = odometry.resets(); turret.localizationReset(odometry.poseBeforeReset(), new double[]{0, 0, 0}); }
+        // The driver is turning = the right stick is past the assist override band (R3 clicks deflect it a little).
+        r.driverTurning = Math.abs(gamepad1.right_stick_x) > (assistHeld() ? controls.prefs().overrideStick : controls.prefs().deadband);
+        r.assistAllowed = assistHeld() && !manual && !mechStop;   // explicit held modifier only; R1 never authorizes it
+        r.aimToleranceIn = settings.aimToleranceIn;
+        aim = turret.update(r);
+        if (Double.isFinite(aim.target.tagRangeIn)) range = aim.target.tagRangeIn;
+        telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
+        telemetry.addData("Target", aim.target.describe());
+        if (!centreNote.isEmpty() && turret.needsCentreConfirm()) telemetry.addData("Turret centre", "NOT CONFIRMED: Create + D-pad left with the turret on its mark");
+        if (turret.pairingWarning()) telemetry.addData(">>> Turret angle", turret.pairingStatus());
     }
 
-    // ---------------------------------------------------------------- shooter, intake, transfer
-    private void shooterLoop(double now) {
-        if (edge(7, gamepad1.dpad_right)) ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN;
+    /**
+     * R13: the joint optimizer picks rpm + hood + moving lead for this ball and distance (Setup 3 table, Setup 8
+     * surface, MovingShot kinematics). Called once per loop in the shooter step; the turret uses last loop's lead.
+     */
+    private JointShotOptimizer.Plan shotPlan(BallType type) {
+        JointShotOptimizer.Request q = new JointShotOptimizer.Request();
+        q.type = type;
+        boolean hasPivot = Double.isFinite(aim.target.horizontalIn) && aim.target.horizontalIn > 1;
+        q.rangeIn = hasPivot ? aim.target.horizontalIn : range;
+        q.tableScale = hasPivot && Double.isFinite(range) ? range / aim.target.horizontalIn : 1;
+        q.turretDeg = aim.turretDeg; q.turretVelDegPerSec = aim.turretVelDegPerSec;
+        if (settings.odometryDone) { q.vForward = odometry.speedForward(); q.vLeft = odometry.speedLeft(); q.yawRateDegPerSec = odometry.yawRateDeg(); }
+        q.pivotForwardIn = turret.targeting().calibration().camera.pivotForwardIn;
+        q.pivotLeftIn = turret.targeting().calibration().camera.pivotLeftIn;
+        q.currentRpm = lastRpm; q.currentHood = holdHood;
+        q.rpmScale = trim.rpmScale(range);
+        q.bearingSigmaDeg = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA ? Double.NaN : aim.target.bearingSigmaDeg;
+        q.targetBearingDeg = aim.target.turretAngleDeg;
+        return optimizer.plan(q);
+    }
+
+    // ---------------------------------------------------------------- shooter, intake, transfer, feeder
+    private void shooterLoop(double now, double dt) {
+        if (edge(7, gamepad1.dpad_right)) { ball = !typeChosen ? BallType.POLLEN : ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; typeChosen = true; }
         if (edge(10, gamepad1.a && !gamepad1.options)) { latch = !latch; gamepad1.rumbleBlips(latch ? 2 : 1); }
+        if (edge(11, gamepad1.y)) { keepSpinning = !keepSpinning; spinSuppressed = false; }
+        if (gamepad1.b && !gamepad1.back) { keepSpinning = false; spinSuppressed = true; latch = false; }
 
-        // The ball sensor sees the next ball and picks pollen / nectar (three readings in a row).
-        boolean taught = color != null && color.taught(), loaded = false;
+        boolean taught = color != null && color.taught(), atStage = false;
+        BallType seen = null;
         if (taught) {
-            try {
-                color.read();
-                loaded = color.present();
-                BallType seen = color.classify();
-                otherBallVotes = loaded && seen != null && seen != ball ? otherBallVotes + 1 : 0;
-                if (otherBallVotes >= 3) { ball = seen; otherBallVotes = 0; }
-            } catch (RuntimeException e) { taught = false; loaded = false; }   // unplugged: same as not taught
+            try { color.read(); atStage = color.present(); seen = color.classify(); }
+            catch (RuntimeException e) { taught = false; }
         }
+        boolean autoShoot = gamepad1.right_bumper && !manual;
+        boolean manualShot = (gamepad1.x && !gamepad1.back) || (manual && gamepad2.right_bumper);
+        if (autoShoot || manualShot) spinSuppressed = false;
 
-        // Flywheel: R1 starts it, Circle stops it. Nothing else turns it on.
-        boolean fire = gamepad1.right_bumper || (manual && gamepad2.right_bumper);
-        if (gamepad1.b) { flywheelOn = false; latch = false; }
-        else if (fire) flywheelOn = true;
-
-        // Compression: pollen enters OPEN (nectar gap) and is shot SQUEEZED. After each pollen shot it opens for
-        // POLLEN_OPEN_SEC so the next pollen can get in.
-        boolean squeeze = ball == BallType.POLLEN && (loaded || fire) && now >= openUntil;
-        comp.select(ball, squeeze ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, now);
-        boolean compReady = !comp.calibrated() || comp.ready(now);
-
-        double shotRange = range * lead.rangeScale, target = shooterServos(shotRange) * trim.rpmScale(range), rpm = Double.NaN;
-        if (flywheel != null) rpm = Math.abs(flywheel.getVelocity()) * 60 / (bench.ticksPerRev > 0 ? bench.ticksPerRev : 28);
-        shot = shooter.update(flywheelOn, fire, rpm, target, compReady, !taught || loaded, now);
-        if (flywheel != null) {
-            double tpr = bench.ticksPerRev > 0 ? bench.ticksPerRev : 28;
-            if (shot.flywheelOn) flywheel.setVelocity(target * tpr / 60); else flywheel.setPower(0);
-        }
-        if (shot.shotSeen) { lastShotRange = range; if (ball == BallType.POLLEN) openUntil = now + POLLEN_OPEN_SEC; }
-        if (shot.justBecameReady && now - lastRumble > 0.6) { gamepad1.rumble(1, 1, 250); telemetry.speak("ready"); lastRumble = now; }
-
-        // Intake and transfer. Order of authority: L2 eject, Square override, shooter state machine, collecting.
-        boolean eject = gamepad1.left_trigger > 0.3, push = gamepad1.x && !gamepad1.back;
+        boolean staged = taught && atStage || seq.latchedBall() != null;
+        if (atStage) inventory.stageSeesBall();
         boolean collecting = gamepad1.right_trigger > 0.3 || latch;
-        boolean feeding = shot.state == ShooterStateMachine.State.FEEDING;
-        // Pollen re-load: while R1 is held and the plate is open after a shot, push the next pollen in.
-        boolean reload = fire && ball == BallType.POLLEN && now < openUntil;
-        // Lift while collecting until a ball reaches the sensor; without a sensor, only while the shooter is off.
-        boolean canLift = taught ? !loaded : shot.state == ShooterStateMachine.State.OFF;
-        double transferWant;
-        if (eject) transferWant = -1;
-        else if (push) transferWant = 1;
-        else if (shot.transfer != 0) transferWant = shot.transfer;
-        else if (reload) transferWant = 1;
-        else transferWant = collecting && canLift && !fire ? 1 : 0;
-        double amps = Double.NaN;
-        if (transfer instanceof DcMotorEx) try { amps = ((DcMotorEx) transfer).getCurrent(CurrentUnit.AMPS); } catch (RuntimeException ignored) { }
-        double transferPower = eject || push ? transferWant : jam.update(transferWant, amps, loaded, feeding, now);
-        set(intake, (eject ? -1 : collecting || feeding || push ? 1 : 0) * settings.intakePower);
-        set(transfer, transferPower * settings.transferPower);
+        if (collecting && !counting && !(taught && atStage)) inventory.collected();   // with the dip counter on, each ball is counted instead
+        stageNow = taught && atStage;
+        if (gamepad1.left_trigger > 0.3) { if (Double.isNaN(ejectSince)) ejectSince = now; else if (now - ejectSince > 1.0) { inventory.ejected(); countCheck.reset(-1, false); } } else ejectSince = Double.NaN;
+        boolean flywheelWanted = !spinSuppressed && (keepSpinning || autoShoot || manualShot || (mech.autoSpinWhenStaged && staged));
 
-        telemetry.addData("Shooter", "%s%s", shooter.describe(), push ? " | OVERRIDE (Square)" : "");
-        telemetry.addData("Ball", "%s%s", ball, !taught ? "  SENSOR NOT TAUGHT: run Setup 2, or D-pad right switches" : loaded ? "  LOADED" : "");
-        telemetry.addData("Compression", comp.describe(now));
-        if (taught && color.last() != null) telemetry.addData("Colour sensor", "%s  %.0f mm",
-                color.classify() == null ? (loaded ? "ball, colour unknown" : "no ball") : color.classify(), color.last().distanceMm);
-        telemetry.addData("Flywheel", "%.0f / %.0f rpm", Double.isFinite(rpm) ? rpm : 0, target);
-        telemetry.addData("Transfer", "jam: %s%s", jam.describe(), Double.isFinite(amps) ? String.format(Locale.US, " | %.1f A", amps) : "");
-        telemetry.addData("Distance", "%.0f in%s", range, Double.isFinite(turret.rangeIn) ? "" : "  (no tag: last one seen)");
-    }
+        // Shot settings for the latched ball and distance; frozen while a ball goes in.
+        BallType b = out.ball;
+        BallType forSettings = b != null ? b : ball;   // hood/rpm need a value; automatic shots are blocked while unknown
+        plan = shotPlan(forSettings);
+        double targetRpm = Double.isFinite(plan.rpm) ? plan.rpm : (forSettings == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm) * trim.rpmScale(range);
+        double hoodPos = Math.max(0, Math.min(1, (Double.isFinite(plan.hood) ? plan.hood : bench.hoodPosition) + (manual ? hoodTrim : 0)));
+        // R16: no rpm chatter from a noisy distance: small changes (under 1.5 %) keep the current setpoint.
+        if (!out.freezeShotSettings && Double.isFinite(holdRpm) && Math.abs(targetRpm - holdRpm) < 0.015 * holdRpm) targetRpm = holdRpm;
+        if (out.freezeShotSettings && Double.isFinite(holdRpm)) { targetRpm = holdRpm; hoodPos = holdHood; } else { holdRpm = targetRpm; holdHood = hoodPos; }
+        if (settings.servosDone && hood != null) hood.setPosition(hoodSettle.command(hoodPos, now));
+        comp.select(forSettings, out.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, now);
+        if (settings.servosDone && compression != null && Double.isFinite(comp.commanded())) compression.setPosition(comp.commanded());
 
-    /** Sets the hood for this ball and distance (compression is set by the CompressionController); returns the rpm. */
-    private double shooterServos(double shotRange) {
-        double[] shot = shots.at(ball, shotRange);
-        if (settings.servosDone) {
-            if (hood != null) hood.setPosition(Math.max(0, Math.min(1, (shot == null ? bench.hoodPosition : shot[1]) + (manual ? hoodTrim : 0))));
-            if (compression != null && Double.isFinite(comp.commanded())) compression.setPosition(comp.commanded());
+        double tpr = bench.ticksPerRev > 0 ? bench.ticksPerRev : 28;
+        double rpm = flywheel == null ? Double.NaN : Math.abs(flywheel.getVelocity()) * 60 / tpr;
+        ScoringSequencer.Input in = new ScoringSequencer.Input();
+        in.nowSec = now;
+        in.flywheelEnabled = flywheelWanted;
+        in.autoShoot = autoShoot;
+        in.manualShoot = manualShot && !autoShoot;
+        in.collect = collecting;
+        in.cancel = gamepad1.b && !gamepad1.back;
+        in.eject = gamepad1.left_trigger > 0.3;
+        in.rpm = rpm; in.targetRpm = targetRpm;
+        in.batteryVolts = battery == null ? Double.NaN : battery.getVoltage();
+        in.stageSensor = taught; in.ballAtStage = atStage; in.sensedType = seen; in.fallbackType = ball; in.fallbackExplicit = typeChosen;
+        in.knownBalls = inventory.knownCount();
+        in.compSetFor = comp.setFor();
+        in.hoodCalibrated = settings.servosDone && hood != null;
+        in.architecture = mech.architecture;
+        in.feederPresent = feeder != null;
+        in.compCalibrated = comp.calibrated(); in.compReady = comp.ready(now);
+        in.hoodReady = settings.servosDone && hood != null && hoodSettle.ready(now);
+        String domainBlock = faults.autoShotBlocker();
+        FireGate.Output autoGate = gate.check(gateInput(false));
+        FireGate.Output manualGate = gate.check(gateInput(true));
+        gateOut = manualShot && !autoShoot ? manualGate : autoGate;
+        in.aimOk = aim.aimOk && plan.allowed && domainBlock.isEmpty() && autoGate.ok;
+        in.aimWhy = !aim.aimOk ? aim.aimWhy : !plan.allowed ? plan.why : !domainBlock.isEmpty() ? domainBlock : autoGate.why;
+        // M4: a manual shot the wrong-way guard refuses is not fed (the flywheel keeps spinning).
+        if (in.manualShoot && !manualGate.ok) in.manualShoot = false;
+        in.jamFault = transferJam.state() == JamMonitor.State.FAULT || feederJam.state() == JamMonitor.State.FAULT;
+        in.estop = mechStop;
+        out = seq.update(in);
+        if (out.shotReleased) { inventory.released(); tips.released(out.ball); }
+        tips.hive(aim.target.state, aim.target.stateFresh);
+
+        if (flywheel != null) { if (out.flywheelOn && !mechStop) flywheel.setVelocity(targetRpm * tpr / 60); else flywheel.setPower(0); }
+        boolean feeding = out.state == ScoringSequencer.State.FEED_ONE_BALL;
+        if (feeding && Double.isNaN(feedStart)) feedStart = now;
+        double tAmps = current(transfer, mech.transfer.stallAmps), fAmps = current(feeder, mech.feeder.stallAmps);
+        double tw = out.transfer, fw = out.feeder;
+        boolean dedicated = mech.architecture == ScoringSequencer.Architecture.DEDICATED_FEEDER;
+        if (!in.eject && !mechStop) {
+            tw = transferJam.update(tw, tAmps, atStage, !dedicated && feeding, now);
+            fw = feederJam.update(fw, fAmps, atStage, dedicated && feeding, now);
         }
-        return shot != null ? shot[0] : ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm;
+        if (mechStop) { tw = 0; fw = 0; }
+        double intakeCmd = mechStop ? 0 : out.intake;
+        // Slow inward hold (OFF by default): only with a known count of 1..3, never while shooting, L2 or e-stop.
+        if (retention.config().enabled) intakeCmd = retention.intake(intakeCmd, in.eject, autoShoot || manualShot || feeding, mechStop, inventory.knownCount());
+        set(intake, mech.intake.output(intakeCmd, 0.02));
+        set(transfer, mech.transfer.output(tw, 0.02));
+        set(feeder, mech.feeder.output(fw, 0.02));
+        if (counting) countLoop(now, collecting, in.eject, feeding || autoShoot || manualShot, tw, taught, atStage);
+        lastRpm = rpm;
+        if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, plan);
+        attemptLoop(now, rpm, targetRpm, autoShoot, manualShot);
+        if ((autoShoot || manualShot) && !gateOut.ok) telemetry.addData(gateOut.wrongWay ? ">>> MANUAL SHOT BLOCKED" : "Moving-shot gate", gateOut.why);
+        shotReadyNow = out.ready;
+        releasedNow = out.shotReleased;
+
+        telemetry.addData("Shooter", out.status);
+        if (!out.waitingFor.isEmpty() && (autoShoot || manualShot)) telemetry.addData("BLOCKED", "%s -> %s", out.waitingFor, DriverFeedback.hint(out.waitingFor));
+        telemetry.addData("Balls", "%s | %s", inventory.describe(), out.ballState);
+        if (retention.config().enabled) telemetry.addData("Ball hold", retention.why());
+        telemetry.addData("Flywheel", "%.0f / %.0f rpm%s", Double.isFinite(rpm) ? rpm : 0, targetRpm, out.flywheelOn ? "" : " (off)");
+        telemetry.addData("Ball", "%s%s", b == null ? "TYPE UNKNOWN" : b, !taught ? (typeChosen ? "  (chosen, no colour sensor)" : "  NO COLOUR SENSOR: D-pad right picks the type") : atStage ? "  STAGED" : "");
+        telemetry.addData("Compression", comp.describe(now));
+        telemetry.addData("Hood", "%.3f %s", hoodPos, hoodSettle.ready(now) ? "(settled, ESTIMATED)" : "(moving, ESTIMATED)");
+        telemetry.addData("Jams", "transfer %s | feeder %s", transferJam.describe(), feeder == null ? "not fitted" : feederJam.describe());
+        telemetry.addData("Shot plan", plan.describe());
     }
+
+    private double current(DcMotor m, double stallAmps) {
+        if (!Double.isFinite(stallAmps) || !(m instanceof DcMotorEx)) return Double.NaN;   // not read unless used (loop time)
+        try { return ((DcMotorEx) m).getCurrent(CurrentUnit.AMPS); } catch (RuntimeException e) { return Double.NaN; }
+    }
+
+    private void logShot(double now, double rpm, double targetRpm, double hoodPos, JointShotOptimizer.Plan mv) {
+        ShotLog.Shot s = new ShotLog.Shot();
+        s.timeSec = now; s.ball = String.valueOf(seq.latchedBall() != null ? seq.latchedBall() : out.ball); s.manual = out.manual || out.status.contains("MANUAL");
+        s.targetCell = String.valueOf(aim.target.upCell); s.hiveState = String.valueOf(aim.target.state);
+        s.robotX = odometry.x(); s.robotY = odometry.y(); s.headingDeg = odometry.headingDeg(); s.speedFwd = odometry.speedForward(); s.speedLeft = odometry.speedLeft();
+        s.turretDeg = aim.turretDeg; s.turretVel = aim.turretVelDegPerSec; s.aimErrDeg = aim.errorDeg; s.targetSource = String.valueOf(aim.target.source);
+        s.targetAgeMs = aim.target.ageSec * 1000; s.distanceIn = aim.target.horizontalIn; s.rpmTarget = targetRpm; s.rpmBefore = holdRpm; s.rpmMin = rpm;
+        s.hood = hoodPos; s.compression = comp.commanded(); s.feeder = feeder == null ? "transfer" : "feeder";
+        s.releaseDelaySec = Double.isFinite(feedStart) ? now - feedStart : Double.NaN; s.evidence = out.releaseEvidence;
+        log.add(s);
+        feedStart = Double.NaN;
+        lastShotRange = range;
+    }
+
+    /** Setup 7b counter: one ball per speed dip while the driver collects, never above the 4-ball limit. */
+    private void countLoop(double now, boolean collecting, boolean eject, boolean shooting, double transferCmd, boolean taught, boolean atStage) {
+        boolean onTransfer = counter.config().motor == IntakeDipCounter.Motor.TRANSFER;
+        double cmd = mechStop ? 0 : onTransfer ? transferCmd : out.intake;
+        boolean suppress = !collecting || eject || mechStop || (onTransfer && shooting);
+        double speed;
+        try { speed = counterMotor.getVelocity(); } catch (RuntimeException e) { speed = Double.NaN; }
+        int limit = retention.config().limit;
+        if (counter.update(now, cmd, speed, suppress) && inventory.entered(limit)) countCheck.entered();
+        if (taught && countCheck.stage(now, atStage)) inventory.entered(limit);
+        telemetry.addData("Ball counter", "%s%s%s", counter.describe(), countCheck.missed() > 0 ? " | colour sensor added " + countCheck.missed() : "",
+                countStart.isEmpty() ? "" : " | start: " + countStart);
+        if (counter.jamNow()) telemetry.addLine(">>> Intake stalled on a ball (not counted)");
+    }
+
+    private void countCorrected() { if (counting) countCheck.reset(inventory.knownCount(), stageNow); }
 
     // ---------------------------------------------------------------- driver 2 calls the shots
     private void helperLoop(double now) {
-        // A double tap within 0.4 s is one call.
         boolean free = now - lastCall > 0.4, called = false;
-        if (edge(11, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); called = true; }
-        if (edge(12, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); called = true; }
-        if (edge(13, gamepad2.dpad_up && !manual) && free) { trim.shotLong(lastShotRange); called = true; }
-        if (edge(14, gamepad2.dpad_down && !manual) && free) { trim.shotShort(lastShotRange); called = true; }
-        if (edge(15, gamepad2.dpad_left && !manual) && free) { trim.shotLeft(); called = true; }
-        if (edge(16, gamepad2.dpad_right && !manual) && free) { trim.shotRight(); called = true; }
+        if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { BallCountCorrection.up(inventory, "driver 2"); countCorrected(); gamepad2.rumbleBlips(1); }
+        if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { BallCountCorrection.down(inventory, "driver 2"); countCorrected(); gamepad2.rumbleBlips(1); }
+        // One driver: the same correction on gamepad 1 (hold Options, then D-pad up/down).
+        if (edge(33, gamepad1.options && gamepad1.dpad_up && !gamepad1.back)) { BallCountCorrection.up(inventory, "driver 1"); countCorrected(); gamepad1.rumbleBlips(1); }
+        if (edge(34, gamepad1.options && gamepad1.dpad_down && !gamepad1.back)) { BallCountCorrection.down(inventory, "driver 1"); countCorrected(); gamepad1.rumbleBlips(1); }
+        if (edge(12, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); log.outcome("made"); attempts.outcome(now, "made"); called = true; }
+        if (edge(13, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); log.outcome("missed"); attempts.outcome(now, "missed"); called = true; }
+        if (edge(14, gamepad2.dpad_up && !gamepad2.options && !manual) && free) { trim.shotLong(lastShotRange); log.outcome("long"); attempts.outcome(now, "long"); called = true; }
+        if (edge(15, gamepad2.dpad_down && !gamepad2.options && !manual) && free) { trim.shotShort(lastShotRange); log.outcome("short"); attempts.outcome(now, "short"); called = true; }
+        if (edge(16, gamepad2.dpad_left && !manual) && free) { trim.shotLeft(); log.outcome("left"); attempts.outcome(now, "left"); called = true; }
+        if (edge(17, gamepad2.dpad_right && !manual) && free) { trim.shotRight(); log.outcome("right"); attempts.outcome(now, "right"); called = true; }
         if (called) lastCall = now;
         boolean pit = gamepad1.back;
-        if (edge(17, pit && gamepad1.x)) trim.reset();
+        if (edge(18, pit && gamepad1.x)) trim.reset();
         if (edge(19, pit && gamepad1.dpad_up)) setLead(0.1);
         if (edge(20, pit && gamepad1.dpad_down)) setLead(-0.1);
-        // One blip: call counted. Two: the aim was corrected.
         if (trim.takeDirty()) { ShotTrimStorage.save(trim); gamepad2.rumbleBlips(2); } else if (called) gamepad2.rumbleBlips(1);
-        telemetry.addData("Corrections", trim.describe());
+        telemetry.addData("Corrections", "%s | shots logged %d", trim.describe(), log.size());
         if (manual) telemetry.addData("Manual hood", "%+.2f (driver 2 right stick)", hoodTrim);
+    }
+
+    private boolean shotReadyNow, releasedNow;
+
+    private FireGate.Input gateInput(boolean manualShotNow) {
+        FireGate.Input g = new FireGate.Input();
+        g.manual = manualShotNow;
+        g.moving = plan.moving;
+        g.localized = odometry.usable() && settings.odometryDone;
+        g.cameraTarget = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA;
+        g.targetAgeSec = aim.target.ageSec;
+        g.targetBearingDeg = aim.target.turretAngleDeg;
+        g.predictedBearingDeg = aim.target.predictedTurretDeg;
+        g.turretDeg = aim.turretDeg;
+        g.accelInPerSec2 = motion.accel();
+        g.yawAccelDegPerSec2 = motion.yawAccel();
+        return g;
+    }
+
+    /** M5: about 10 rows a second while a shot button is held, plus every released ball; written off the loop thread. */
+    private void attemptLoop(double now, double rpm, double targetRpm, boolean autoShoot, boolean manualShot) {
+        boolean trying = autoShoot || manualShot;
+        if (attempts.due(now, trying, out.shotReleased)) {
+            ShotAttemptLog.Row a = new ShotAttemptLog.Row();
+            a.timeSec = now; a.mode = manualShot && !autoShoot ? "MANUAL" : "AUTO";
+            a.moving = plan.moving; a.movingOn = settings.movingShots;
+            a.speedFwd = odometry.speedForward(); a.speedLeft = odometry.speedLeft(); a.speed = motion.speed(); a.accel = motion.accel();
+            a.yawRate = odometry.yawRateDeg(); a.yawAccel = motion.yawAccel(); a.headingDeg = odometry.poseHeadingDeg();
+            a.distanceIn = aim.target.horizontalIn; a.effDistanceIn = plan.effectiveRangeIn; a.flightSec = plan.flightSec; a.leadDeg = plan.aimLeftDeg;
+            a.turretDeg = aim.turretDeg; a.targetBearingDeg = aim.target.turretAngleDeg; a.predictedBearingDeg = aim.target.predictedTurretDeg;
+            a.aimErrDeg = aim.errorDeg; a.targetSrc = String.valueOf(aim.target.source); a.targetAgeMs = aim.target.ageSec * 1000;
+            a.rpm = rpm; a.rpmTarget = targetRpm; a.planOk = plan.allowed; a.planWhy = plan.why;
+            a.gateOk = gateOut.ok && (manualShot && !autoShoot || aim.aimOk); a.gateWhy = !gateOut.ok ? gateOut.why : manualShot && !autoShoot ? "" : aim.aimWhy;
+            a.fired = out.shotReleased;
+            attempts.add(a);
+        }
+        // Save every 5 s while nothing is being fed, on a helper thread so the loop never waits for the file.
+        if (!writing && !trying && attempts.flushDue(now, 5)) {
+            final String text = attempts.toCsv();
+            attempts.flushed(now);
+            writing = true;
+            Thread t = new Thread(new Runnable() {
+                @Override public void run() { try { BringUpStorage.write(attemptsFile, text); } finally { writing = false; } }
+            }, "attempt-log");
+            t.setDaemon(true);
+            t.start();
+        }
+    }
+
+    /** Fault domains (R04): each one is reported here; telemetry shows the summary. */
+    private void faultLoop() {
+        boolean driveMissing = false;
+        for (DcMotor m : drive) driveMissing |= m == null;
+        faults.report(FaultDomains.Domain.DRIVE, driveMissing ? FaultDomains.Level.DEGRADED : FaultDomains.Level.OK, "a drive motor is missing");
+        faults.report(FaultDomains.Domain.LOCALIZATION, odometry.usable() ? FaultDomains.Level.OK : FaultDomains.Level.DEGRADED, "Pinpoint not usable: no moving shots / memory");
+        faults.report(FaultDomains.Domain.TURRET, turret.faulted() && !mechStop ? FaultDomains.Level.FAULT : FaultDomains.Level.OK, turret.faultWhy());
+        faults.report(FaultDomains.Domain.VISION, missing.contains("limelight") ? FaultDomains.Level.DEGRADED : FaultDomains.Level.OK, "no Limelight: manual shots only");
+        faults.report(FaultDomains.Domain.FLYWHEEL, flywheel == null ? FaultDomains.Level.FAULT : FaultDomains.Level.OK, "flywheel motor missing");
+        boolean pathFault = mech.architecture == ScoringSequencer.Architecture.DEDICATED_FEEDER && feeder == null;
+        faults.report(FaultDomains.Domain.BALL_PATH, pathFault ? FaultDomains.Level.FAULT : transfer == null ? FaultDomains.Level.FAULT : FaultDomains.Level.OK,
+                pathFault ? "feeder configured but missing" : "transfer motor missing");
+        faults.report(FaultDomains.Domain.HOOD_COMP, settings.servosDone && hood != null && comp.calibrated() ? FaultDomains.Level.OK : FaultDomains.Level.DEGRADED,
+                "hood/compression not calibrated: manual shots only");
+        telemetry.addData("Health", faults.summary());
+    }
+
+    /** Rate-limited rumble cues (R02). Never "scored": the robot cannot see that. */
+    private void rumbleLoop(double now) {
+        boolean[] fired = new boolean[DriverFeedback.Cue.values().length];
+        boolean seen = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA;
+        if (seen) { lastSeenSec = now; }
+        fired[DriverFeedback.Cue.REACQUIRED.ordinal()] = seenEdge.rise(seen) && everSeen;
+        everSeen |= seen;
+        fired[DriverFeedback.Cue.VISION_LOST.ordinal()] = lostEdge.rise(everSeen && now - lastSeenSec > 1.0 && (gamepad1.right_bumper || keepSpinning));
+        fired[DriverFeedback.Cue.READY.ordinal()] = readyEdge.rise(shotReadyNow);
+        fired[DriverFeedback.Cue.RELEASE_EVIDENCE.ordinal()] = releasedNow;
+        fired[DriverFeedback.Cue.APPROACHING_LIMIT.ordinal()] = limitEdge.rise(aim.nearLimit);
+        fired[DriverFeedback.Cue.JAM.ordinal()] = jamEdge.rise(transferJam.state() == JamMonitor.State.FAULT || feederJam.state() == JamMonitor.State.FAULT);
+        fired[DriverFeedback.Cue.FAULT.ordinal()] = faultEdge.rise(out.state == ScoringSequencer.State.FAULT || turret.faulted());
+        DriverFeedback.Cue c = rumble.pick(fired, now);
+        if (c != null) gamepad1.rumbleBlips(c.blips);
+    }
+
+    /**
+     * W01: match clock. Driver 2 always feels the cues; driver 1 when rumble is on in the driver prefs. Runs after the
+     * other rumble cues so a clock cue is not overwritten in the same loop.
+     */
+    private void clockLoop(double now) {
+        org.firstinspires.ftc.teamcode.match.MatchClock.Cue cue = clock.update(now);
+        if (cue != null) {
+            gamepad2.rumbleBlips(cue.blips);
+            if (controls.prefs().rumble) gamepad1.rumbleBlips(cue.blips);
+        }
+        telemetry.addData("Clock", clock.describe(now));
+        telemetry.addData("Tip (estimate)", tips.describe());
+    }
+
+    private int releases;
+    private double[] lastRelease;
+
+    /** Balls released since INIT (read by Tune: Everything). */
+    public int releaseCount() { return releases; }
+
+    /**
+     * The last release: {time s, robot speed forward in/s, left in/s, turret angle to the HIVE deg (+ left), table
+     * distance in, 1 if a compensated moving shot, lead deg}; null before the first.
+     */
+    public double[] lastRelease() { return lastRelease == null ? null : lastRelease.clone(); }
+
+    /** Lead used from now on, NOT saved (Tune: Everything saves it when the driver keeps it). */
+    public void liveLeadScale(double scale) {
+        if (!Double.isFinite(scale)) return;
+        moving.scale = Math.max(0, Math.min(3, scale));
+        if (optimizer != null) copyMoving();
     }
 
     private void setLead(double change) {
         settings.leadScale = Math.max(0, Math.min(3, settings.leadScale + change));
+        moving.scale = settings.leadScale;
+        if (optimizer != null) copyMoving();
         settings.save();
         note = String.format(Locale.US, "Moving-shot lead %.1f (saved)", settings.leadScale);
     }
 
     // ---------------------------------------------------------------- helpers
-    private DcMotor motor(String name, boolean reversed) {
+    private DcMotor motor(String name, boolean reversed, boolean required) {
         try {
             DcMotor m = hardwareMap.get(DcMotor.class, name);
             m.setDirection(reversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
@@ -357,13 +760,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
             m.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             m.setPower(0);
             return m;
-        } catch (RuntimeException e) { missing.add(name); return null; }
+        } catch (RuntimeException e) { if (required) missing.add(name); return null; }
     }
 
     private Servo servo(String name) {
         try {
             Servo s = hardwareMap.get(Servo.class, name);
-            if (s instanceof PwmControl) { ((PwmControl) s).setPwmRange(MatchTurret.AXON); ((PwmControl) s).setPwmDisable(); }
+            if (s instanceof PwmControl) { ((PwmControl) s).setPwmRange(TurretSystem.AXON); ((PwmControl) s).setPwmDisable(); }
             return s;
         } catch (RuntimeException e) { missing.add(name); return null; }
     }

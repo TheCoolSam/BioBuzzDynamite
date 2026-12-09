@@ -192,7 +192,7 @@ public final class TurretFeedbackCalibrationOpMode extends LinearOpMode {
     private String save(boolean verified) {
         if (!cal.usable()) return "NOT SAVED: " + cal.problems().get(0);
         cal.verified = verified;
-        return BringUpStorage.write(MatchTurret.FEEDBACK_FILE, cal.toText()) ? (verified ? "SAVED, VERIFIED. Restart OpModes to use it." : "SAVED (not verified: competition stays straight)") : "SAVE FAILED";
+        return BringUpStorage.write(MatchTurret.FEEDBACK_FILE, cal.toText()) ? (verified ? "SAVED, VERIFIED. Restart OpModes to use it." : "SAVED (not verified: competition stays straight)") : "SAVE FAILED: " + BringUpStorage.lastError();
     }
 
     /** Soft limits: the calibrated range minus 3 degrees each side. */

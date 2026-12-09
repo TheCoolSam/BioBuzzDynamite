@@ -9,7 +9,7 @@ import java.util.Properties;
 
 /**
  * Calibration for the CONTINUOUS (CR) turret pinion with an AndyMark HexBore absolute encoder (am-5200) on the turret,
- * read through its absolute ANALOG output. Pure logic, saved as text. Measured in "Setup 8: CR Turret Calibration".
+ * read through its absolute ANALOG output. Pure logic, saved as text. Measured in "Dec 8 CR Turret Cal (not used by Match)".
  *
  * <p>The encoder's analog output covers one encoder turn in about 0..1 V (AndyMark spec "0 -> ~1V"), then jumps back
  * to 0. This calibration only accepts a mounting where that jump is OUTSIDE the turret's travel: the whole travel must

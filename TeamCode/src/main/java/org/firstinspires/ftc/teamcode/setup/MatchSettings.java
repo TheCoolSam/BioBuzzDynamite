@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.setup;
 
+import org.firstinspires.ftc.teamcode.turret.TurretSetup;
+import org.firstinspires.ftc.teamcode.vision.hive.HiveCalibration;
+
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 import org.firstinspires.ftc.teamcode.scoring.ShotTable;
@@ -40,6 +43,24 @@ public final class MatchSettings {
     public double intakePower = 1, transferPower = 1;
     /** Transfer stall current, amps, measured in "Mechanism Test"; NaN = not measured (current jam check off). */
     public double transferStallAmps = Double.NaN;
+    /**
+     * Moving shots (MovingShot): average ball speed over the flight (NaN = not calibrated: stop to shoot), feeder-to-release
+     * delay, muzzle distance in front of the turret pivot, and the fastest robot speed at which moving shots were VALIDATED.
+     */
+    public double ballSpeedInPerSec = Double.NaN, releaseDelaySec = 0, muzzleForwardIn = 0, maxMovingShotInPerSec = 15;
+    /**
+     * Moving shots M1-M5 (Setup 9): OFF by default, so stationary shooting is exactly as before. When ON, a shot while
+     * moving aims at the virtual target from the measured flight times, and is only fed while the robot's acceleration
+     * is under maxShotAccelInPerSec2. movingCombinedOk = diagonal / driving-while-turning shots were validated.
+     */
+    public boolean movingShots, movingCombinedOk;
+    public double maxShotAccelInPerSec2 = 30;
+    /** Manual-shot wrong-way guard, deg (0 = off): refuse a manual shot while the camera sees our HIVE this far off. */
+    public double manualWrongWayDeg = 30;
+    /** Allowed sideways aim error at the opening, inches (half the opening minus half a ball, measured). */
+    public double aimToleranceIn = 3.0;
+    /** Hood servo: seconds for a full 0..1 move (estimate until measured). */
+    public double hoodFullMoveSec = 0.6;
     /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
     public boolean turretDone, servosDone, odometryDone;
 
@@ -70,6 +91,16 @@ public final class MatchSettings {
         s.intakePower = Math.max(0, Math.min(1, num(p, "intakePower", 1)));
         s.transferPower = Math.max(0, Math.min(1, num(p, "transferPower", 1)));
         s.transferStallAmps = num(p, "transferStallAmps", Double.NaN);
+        s.ballSpeedInPerSec = num(p, "ballSpeedInPerSec", Double.NaN);
+        s.releaseDelaySec = num(p, "releaseDelaySec", 0);
+        s.muzzleForwardIn = num(p, "muzzleForwardIn", 0);
+        s.maxMovingShotInPerSec = num(p, "maxMovingShotInPerSec", 15);
+        s.aimToleranceIn = num(p, "aimToleranceIn", 3.0);
+        s.movingShots = flag(p, "movingShots");
+        s.movingCombinedOk = flag(p, "movingCombinedOk");
+        s.maxShotAccelInPerSec2 = Math.max(0, num(p, "maxShotAccelInPerSec2", 30));
+        s.manualWrongWayDeg = Math.max(0, Math.min(180, num(p, "manualWrongWayDeg", 30)));
+        s.hoodFullMoveSec = num(p, "hoodFullMoveSec", 0.6);
         s.turretDone = flag(p, "turretDone");
         s.servosDone = flag(p, "servosDone");
         s.odometryDone = flag(p, "odometryDone");
@@ -84,7 +115,11 @@ public final class MatchSettings {
                 + "\npodX=" + podX + "\npodY=" + podY
                 + "\nswingArmPods=" + swingArmPods + "\npinpointTuned=" + pinpointTuned + "\nservosDone=" + servosDone + "\nodometryDone=" + odometryDone
                 + "\ncameraYawOffsetDeg=" + cameraYawOffsetDeg + "\ncameraPitchDeg=" + cameraPitchDeg + "\ncameraForwardIn=" + cameraForwardIn
-                + "\nintakePower=" + intakePower + "\ntransferPower=" + transferPower + "\ntransferStallAmps=" + transferStallAmps + "\n");
+                + "\nintakePower=" + intakePower + "\ntransferPower=" + transferPower + "\ntransferStallAmps=" + transferStallAmps
+                + "\nballSpeedInPerSec=" + ballSpeedInPerSec + "\nreleaseDelaySec=" + releaseDelaySec + "\nmuzzleForwardIn=" + muzzleForwardIn
+                + "\nmaxMovingShotInPerSec=" + maxMovingShotInPerSec + "\naimToleranceIn=" + aimToleranceIn + "\nhoodFullMoveSec=" + hoodFullMoveSec
+                + "\nmovingShots=" + movingShots + "\nmovingCombinedOk=" + movingCombinedOk + "\nmaxShotAccelInPerSec2=" + maxShotAccelInPerSec2
+                + "\nmanualWrongWayDeg=" + manualWrongWayDeg + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";
@@ -108,7 +143,19 @@ public final class MatchSettings {
         return legacy;
     }
 
+    public static TurretSetup turretSetup() { return TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE)); }
+
+    public static HiveCalibration hive() { return HiveCalibration.fromText(BringUpStorage.read(HiveCalibration.FILE)); }
+
     public static ShotTable shots() { return ShotTable.fromText(BringUpStorage.read(SHOTS)); }
+
+    public static org.firstinspires.ftc.teamcode.scoring.FlightTimeTable flightTimes() {
+        return org.firstinspires.ftc.teamcode.scoring.FlightTimeTable.fromText(BringUpStorage.read(org.firstinspires.ftc.teamcode.scoring.FlightTimeTable.FILE));
+    }
+
+    public static boolean saveFlightTimes(org.firstinspires.ftc.teamcode.scoring.FlightTimeTable t) {
+        return BringUpStorage.write(org.firstinspires.ftc.teamcode.scoring.FlightTimeTable.FILE, t.toText());
+    }
 
     public static boolean saveShots(ShotTable t) { return BringUpStorage.write(SHOTS, t.toText()); }
 

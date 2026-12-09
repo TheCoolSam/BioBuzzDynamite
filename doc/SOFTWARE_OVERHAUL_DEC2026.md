@@ -89,8 +89,11 @@ Nothing in this overhaul has run on the robot yet. "Unit-tested" means simulated
 - **Intake / transfer:** separate powers and an optional stall-current jam threshold (Setup 7). Motors
   are driven by power, so a motor swap (e.g. 1150 rpm intake, 435 rpm transfer) needs only a re-tune.
 - **Autos:** `BIOBUZZ Auto: Leave + Park` and `BIOBUZZ Auto: Preload + Park`. The preload shot only feeds
-  when flywheel at speed, compression ready, and (if the turret has feedback) the target is locked and
-  within 4 deg. Otherwise it skips and parks.
+  when flywheel at speed, compression ready, and our CELL is locked within 4 deg of the camera centre (always,
+  with or without turret feedback). With the turret held straight, the robot turns in place at the shot spot (at
+  most 15 deg, inside the heading-hold fault limit) to bring the CELL to the centre. Otherwise it skips and parks.
+- **Alliance in auto INIT:** until Square or Circle is pressed in that INIT, the screen shows "ALLIANCE NOT
+  PICKED" and gamepad 1 rumbles; the auto then runs with the last saved alliance.
 
 ## TeleOp controls that changed (BIOBUZZ Match)
 
@@ -141,6 +144,14 @@ Without the calibration, telemetry shows `Turret HELD STRAIGHT` and these do not
 
 ## Update Dec 8: CR pinion + AndyMark encoder (the +-125 deg turret)
 
+> **Dec 9 merge note (worlds-code on main).** The Phase 2/3 and worlds-code stack replaced the TeleOp turret with
+> `TurretSystem` (Setup 4 / 4b / 4c / 4d, saved in `biobuzz_turret_setup.txt`), which already has an "Axon CR +
+> AndyMark am-5200" backend and the Axon + HexBore pairing for an encoder geared faster than 1:1. BIOBUZZ Match and
+> the autos use that, not the Dec 8 path below. The Dec 8 classes stay (they compile, their tests run, and the old
+> MatchTurret tuning page uses them), and its OpMode is renamed so there is only one Setup 8 (Shooter AutoTune).
+> The Dec 8 e-stop fixes are kept in MatchTurret; TurretSystem had its own.
+
+
 +-125 deg is a requirement, so the turret moves to the CR route (option 2 above):
 
 - **Pinion servo reflashed to CR mode** (goBILDA `Axon_MAX_MK2_CR_Mode.sfm`, Axon Software MK2 v2.0.0, "Success
@@ -152,7 +163,7 @@ Without the calibration, telemetry shows `Turret HELD STRAIGHT` and these do not
 - New code: `turret/EncoderTurretCalibration` (saved in `biobuzz_turret_encoder.txt`), `turret/CrTurretDrive`
   (closed loop: P + damping + friction power, slow zone near the soft limits, never pushes past them, latched stop if
   it turns the wrong way), `turret/TurretAngleMap` (both sensors share the same health checks), and
-  **"Setup 8: CR Turret Calibration"**.
+  **"Dec 8 CR Turret Cal (not used by Match)"** (was "Setup 8: CR Turret Calibration").
 - `MatchTurret`: with a CR servo the turret is only powered from a trusted, verified encoder angle. Otherwise the
   power is 0 (the old dead-reckoned CR path no longer powers it). TeleOp telemetry says "STOPPED" instead of "HELD
   STRAIGHT".
@@ -162,18 +173,18 @@ Without the calibration, telemetry shows `Turret HELD STRAIGHT` and these do not
 ### Config changes for the CR turret
 1. `pinion`: change its type to **Continuous Rotation Servo** (same port).
 2. Add an **Analog Input named `turretEncoder`** on the port the AndyMark FTC cable is plugged into. Each REV
-   analog connector carries two channels; if Setup 8's LIVE page stays near 0 V while the turret turns, change the
+   analog connector carries two channels; if that OpMode's LIVE page stays near 0 V while the turret turns, change the
    channel number.
 3. `turretFeedback` (Axon 4th wire) is not used in CR mode.
 
-### Setup 8 in short (robot on blocks, pinion meshed)
+### Dec 8 CR Turret Cal in short (robot on blocks, pinion meshed)
 LIVE (smooth volts) -> ZERO (turret straight, Triangle; aim for ~0.5 V) -> DIRECTION (hold Cross) -> SCALE (known
 angle LEFT with a protractor, Cross) -> RANGE (jog slowly into each end, Square / Circle; it says whether +-125 is
 met) -> TUNE (hold Cross for 0/+30 steps) -> VERIFY (hold Cross; Triangle saves verified). Nothing moves unless a
 button is held.
 
 Status: compiled and unit-tested (simulated). **Not run on the robot.** CR turret tuning values (kP, friction,
-max power) are starting guesses until Setup 8 page 6.
+max power) are starting guesses until page 6 of that OpMode.
 
 ## Files
 
