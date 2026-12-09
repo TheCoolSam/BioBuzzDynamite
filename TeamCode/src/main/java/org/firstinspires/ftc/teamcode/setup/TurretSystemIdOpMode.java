@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.config.ProfileComparison;
@@ -30,7 +29,7 @@ import java.util.List;
  * Numbers shown are what this turret did here; targets (1 deg stationary error, 0.5 deg repeatability) are goals.
  */
 @TeleOp(name = "Setup 4c: Turret AutoTune (system ID)", group = "Setup")
-public final class TurretSystemIdOpMode extends LinearOpMode {
+public final class TurretSystemIdOpMode extends HostedOpMode {
     private final boolean[] was = new boolean[8];
 
     @Override
@@ -49,9 +48,9 @@ public final class TurretSystemIdOpMode extends LinearOpMode {
             try { id = new TurretSystemId(new TurretSystemId.Config(), baseline); } catch (IllegalArgumentException e) { refuse = e.getMessage(); }
         }
         String msg = "";
-        while (!isStarted() && !isStopRequested()) {
+        while (!started() && !stopped()) {
             turret.initLoop(getRuntime());
-            if (press(0, gamepad1.y)) msg = turret.confirmCentre(getRuntime());
+            if (press(0, g1().y)) msg = turret.confirmCentre(getRuntime());
             telemetry.addLine("Setup 4c: Turret AutoTune. Nothing near the turret. START, then HOLD Cross to measure.");
             telemetry.addData("Safe window", "%.0f .. %.0f deg (limits minus margins)", baseline.softMinDeg + 10, baseline.softMaxDeg - 10);
             if (!refuse.isEmpty()) telemetry.addData("CANNOT RUN", refuse);
@@ -65,23 +64,23 @@ public final class TurretSystemIdOpMode extends LinearOpMode {
         CrTurretController.Config cand = null;
         ProfileComparison.Result cmp = null;
         double prev = getRuntime();
-        while (opModeIsActive()) {
+        while (active()) {
             double now = getRuntime(), dt = Math.max(0.001, now - prev);
             prev = now;
-            if (gamepad1.b && !estop) { estop = true; turret.emergencyStop(); if (id != null) id.abort("operator stop"); }
+            if (g1().b && !estop) { estop = true; turret.emergencyStop(); if (id != null) id.abort("operator stop"); }
             TurretMeasurement m = turret.measure(now);
             double power = Double.NaN;
             if (estop || id == null) power = Double.NaN;
             else if (id.phase() != TurretSystemId.Phase.DONE && id.phase() != TurretSystemId.Phase.ABORTED) {
-                if (gamepad1.a) power = id.update(m, now, dt);   // released = paused, unpowered
+                if (g1().a) power = id.update(m, now, dt);   // released = paused, unpowered
             } else if (id.phase() == TurretSystemId.Phase.DONE && id.result().usable()) {
                 if (cand == null) { cand = id.candidate(); vBase = new TurretSystemId.Validation(new TurretSystemId.Config(), baseline); vCand = new TurretSystemId.Validation(new TurretSystemId.Config(), cand); }
-                if (gamepad1.x) {
+                if (g1().x) {
                     if (!vBase.done()) power = vBase.update(m, now, dt);
                     else if (!vCand.done()) power = vCand.update(m, now, dt);
                 }
                 if (vBase.done() && vCand.done() && cmp == null) cmp = new ProfileComparison().compare(vBase.trials, vCand.trials);
-                if (press(1, gamepad1.options) && cmp != null) {
+                if (press(1, g1().options) && cmp != null) {
                     if (cmp.verdict != ProfileComparison.Verdict.ACCEPT) msg = "NOT SAVED: candidate is " + cmp.verdict + " " + cmp.reasons;
                     else {
                         apply(setup.control, cand);

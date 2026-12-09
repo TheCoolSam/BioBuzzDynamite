@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -33,7 +32,7 @@ import java.util.Locale;
  * </ul>
  */
 @TeleOp(name = "Setup 7: Intake + Transfer + Feeder", group = "Setup")
-public final class MechanismTestOpMode extends LinearOpMode {
+public final class MechanismTestOpMode extends HostedOpMode {
     private static final double[] RPMS = {Double.NaN, 117, 223, 312, 435, 1150, 1620, 6000};
     private final boolean[] was = new boolean[20];
 
@@ -45,7 +44,7 @@ public final class MechanismTestOpMode extends LinearOpMode {
         for (int i = 0; i < 3; i++) motors[i] = motor(profiles[i].deviceName);
         BallColorSensor color;
         try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); } catch (RuntimeException e) { color = null; }
-        while (!isStarted() && !isStopRequested()) {
+        while (!started() && !stopped()) {
             for (int i = 0; i < 3; i++) telemetry.addData(profiles[i].name + " \"" + profiles[i].deviceName + "\"", motors[i] == null ? "MISSING" : profiles[i].describe());
             telemetry.addData("Ball sensor", color == null ? "MISSING" : color.taught() ? "taught" : "NOT TAUGHT (Setup 2)");
             telemetry.update();
@@ -54,35 +53,35 @@ public final class MechanismTestOpMode extends LinearOpMode {
         double releaseSum = 0, backoffUntil = Double.NEGATIVE_INFINITY;
         double peak = 0, pathStart = Double.NaN, releaseStart = Double.NaN, prev = getRuntime();
         String msg = "";
-        while (opModeIsActive()) {
+        while (active()) {
             double now = getRuntime(), dt = Math.max(0.001, now - prev);
             prev = now;
-            boolean create = gamepad1.back;
-            if (press(0, gamepad1.dpad_right && !create)) { sel = (sel + 1) % 3; peak = 0; }
-            if (press(1, gamepad1.dpad_left && !create)) { sel = (sel + 2) % 3; peak = 0; }
+            boolean create = g1().back;
+            if (press(0, g1().dpad_right && !create)) { sel = (sel + 1) % 3; peak = 0; }
+            if (press(1, g1().dpad_left && !create)) { sel = (sel + 2) % 3; peak = 0; }
             MechanismProfiles.Profile p = profiles[sel];
-            if (press(2, gamepad1.dpad_up && !create)) p.power = Math.min(1, p.power + 0.05);
-            if (press(3, gamepad1.dpad_down && !create)) p.power = Math.max(0.1, p.power - 0.05);
-            if (press(4, gamepad1.y)) p.reversed = !p.reversed;
-            if (press(5, gamepad1.dpad_up && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + 1) % RPMS.length];
-            if (press(6, gamepad1.dpad_down && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + RPMS.length - 1) % RPMS.length];
-            if (press(7, gamepad1.dpad_right && create)) p.slewPerSec = Math.min(20, p.slewPerSec + 1);
-            if (press(8, gamepad1.dpad_left && create)) p.slewPerSec = Math.max(0, p.slewPerSec - 1);
+            if (press(2, g1().dpad_up && !create)) p.power = Math.min(1, p.power + 0.05);
+            if (press(3, g1().dpad_down && !create)) p.power = Math.max(0.1, p.power - 0.05);
+            if (press(4, g1().y)) p.reversed = !p.reversed;
+            if (press(5, g1().dpad_up && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + 1) % RPMS.length];
+            if (press(6, g1().dpad_down && create)) p.motorRpm = RPMS[(indexOf(p.motorRpm) + RPMS.length - 1) % RPMS.length];
+            if (press(7, g1().dpad_right && create)) p.slewPerSec = Math.min(20, p.slewPerSec + 1);
+            if (press(8, g1().dpad_left && create)) p.slewPerSec = Math.max(0, p.slewPerSec - 1);
 
             boolean ball = false;
             if (color != null && color.taught()) { try { color.read(); ball = color.present(); } catch (RuntimeException ignored) { } }
-            if (press(9, gamepad1.a && !create)) { pathStart = now; msg = "Ball-path run..."; }
+            if (press(9, g1().a && !create)) { pathStart = now; msg = "Ball-path run..."; }
             boolean dedicated = mech.architecture == org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
-            if (press(14, gamepad1.y && create)) {
+            if (press(14, g1().y && create)) {
                 mech.architecture = dedicated ? org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.INTEGRATED_TRANSFER
                         : org.firstinspires.ftc.teamcode.scoring.ScoringSequencer.Architecture.DEDICATED_FEEDER;
                 dedicated = !dedicated;
                 releaseTimes = 0; releaseSum = 0;
                 msg = "Architecture: " + mech.architecture + " (Options to save)";
             }
-            if (press(15, gamepad1.b && create)) { backoffUntil = now + mech.isolationBackoffSec; msg = String.format(Locale.US, "Back-off pulse %.2f s: did the preload move AWAY and stay in?", mech.isolationBackoffSec); }
-            if (press(9, gamepad1.a && create)) { mech.isolationValidated = true; msg = "Pre-spin back-off marked VALIDATED (Options to save)"; }
-            if (press(10, gamepad1.b && !create)) { if (ball) { releaseStart = now; msg = (dedicated ? "Feeder" : "Transfer") + " release run..."; } else msg = "No ball at the sensor to release"; }
+            if (press(15, g1().b && create)) { backoffUntil = now + mech.isolationBackoffSec; msg = String.format(Locale.US, "Back-off pulse %.2f s: did the preload move AWAY and stay in?", mech.isolationBackoffSec); }
+            if (press(9, g1().a && create)) { mech.isolationValidated = true; msg = "Pre-spin back-off marked VALIDATED (Options to save)"; }
+            if (press(10, g1().b && !create)) { if (ball) { releaseStart = now; msg = (dedicated ? "Feeder" : "Transfer") + " release run..."; } else msg = "No ball at the sensor to release"; }
             boolean path = Double.isFinite(pathStart), release = Double.isFinite(releaseStart);
             if (path && (ball || now - pathStart > 4)) {
                 msg = ball ? String.format(Locale.US, "Ball reached the sensor in %.2f s", now - pathStart) : "NO BALL at the sensor after 4 s: stuck or not fed";
@@ -96,8 +95,8 @@ public final class MechanismTestOpMode extends LinearOpMode {
             }
 
             double[] want = new double[3];
-            if (gamepad1.right_bumper) want[sel] = 1;
-            if (gamepad1.left_trigger > 0.3) want[sel] = -1;
+            if (g1().right_bumper) want[sel] = 1;
+            if (g1().left_trigger > 0.3) want[sel] = -1;
             if (path) { want[0] = 1; want[1] = 1; }
             if (release) want[dedicated ? 2 : 1] = 1;
             if (now < backoffUntil) { want[1] = -1; if (!dedicated) want[0] = 0; }
@@ -105,13 +104,13 @@ public final class MechanismTestOpMode extends LinearOpMode {
 
             double amps = amps(motors[sel]);
             if (want[sel] > 0 && Double.isFinite(amps)) peak = Math.max(peak, amps); else if (want[sel] == 0) peak = 0;
-            if (press(11, gamepad1.x && !create)) {
+            if (press(11, g1().x && !create)) {
                 if (peak < 0.5) msg = "No load seen: hold R1 with it blocked first";
                 else { p.stallAmps = 0.8 * peak; msg = String.format(Locale.US, "%s jam threshold %.1f A (80%% of %.1f A peak)", p.name, p.stallAmps, peak); }
             }
-            if (press(12, gamepad1.x && create)) { p.stallAmps = Double.NaN; msg = p.name + " jam threshold cleared (current check off)"; }
-            if (press(16, gamepad1.left_bumper && create)) { mech.cycleBurst(); msg = "Burst cadence " + mech.describeBurst() + " (Options to save)"; }
-            if (press(13, gamepad1.options)) {
+            if (press(12, g1().x && create)) { p.stallAmps = Double.NaN; msg = p.name + " jam threshold cleared (current check off)"; }
+            if (press(16, g1().left_bumper && create)) { mech.cycleBurst(); msg = "Burst cadence " + mech.describeBurst() + " (Options to save)"; }
+            if (press(13, g1().options)) {
                 for (MechanismProfiles.Profile q : profiles) q.tuned = true;
                 msg = mech.save() ? "SAVED (all three marked tuned)" : "SAVE FAILED: " + BringUpStorage.lastError();
             }

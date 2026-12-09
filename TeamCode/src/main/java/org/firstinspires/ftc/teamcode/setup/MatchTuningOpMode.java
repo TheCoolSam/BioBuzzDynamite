@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -27,7 +26,7 @@ import java.util.Map;
  * does. Everything saves on the Control Hub and is used by "BIOBUZZ Match" and the BIOBUZZ autos.
  */
 @TeleOp(name = "BIOBUZZ Tuning", group = "Competition")
-public final class MatchTuningOpMode extends LinearOpMode {
+public final class MatchTuningOpMode extends HostedOpMode {
     private static final String[] PAGES = {"1 MOTOR DIRECTIONS", "2 PINPOINT", "3 HOOD + COMPRESSION", "4 FLYWHEEL PIDF", "5 TURRET", "6 SHOTS", "7 COLOURS + PEDRO"};
     private static final String[] MOTORS = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR,
             PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR, "intake", "transfer", "flywheel"};
@@ -55,6 +54,8 @@ public final class MatchTuningOpMode extends LinearOpMode {
     private int checkGroup = -2;
     private boolean testDone;
     private String msg = "", pedro;
+    /** Page shown first (Tune: Everything opens the FLYWHEEL PIDF page). */
+    int startPage;
 
     @Override public void runOpMode() {
         settings = MatchSettings.load();
@@ -85,11 +86,12 @@ public final class MatchTuningOpMode extends LinearOpMode {
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
         telemetry.update();
         waitForStart();
-        if (settings.turretDone && opModeIsActive()) powerTurret();
+        if (settings.turretDone && active()) powerTurret();
+        page = Math.max(0, Math.min(PAGES.length - 1, startPage));
 
         double last = getRuntime();
         try {
-            while (opModeIsActive()) {
+            while (active()) {
                 double t = getRuntime(), dt = Math.max(0.001, t - last);
                 last = t;
                 buttons();
@@ -143,12 +145,12 @@ public final class MatchTuningOpMode extends LinearOpMode {
                 if (flywheel != null) flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
             }
         }
-        for (int i = 0; i < 6; i++) if (motors[i] != null) motors[i].setPower(gamepad1.a && i == pick ? 0.3 : 0);
+        for (int i = 0; i < 6; i++) if (motors[i] != null) motors[i].setPower(g1().a && i == pick ? 0.3 : 0);
         if (flywheel != null) {
             mode(false);
-            boolean full = gamepad1.y && pick == 6 && rpm < MAX_RPM;
+            boolean full = g1().y && pick == 6 && rpm < MAX_RPM;
             boolean stopped = full && testDone && !Double.isNaN(testStart);
-            flywheel.setPower(stopped ? 0 : full ? 1 : gamepad1.a && pick == 6 ? 0.25 : 0);
+            flywheel.setPower(stopped ? 0 : full ? 1 : g1().a && pick == 6 ? 0.25 : 0);
             powerTest(full);
         }
         telemetry.addLine("ROBOT ON BLOCKS. D-pad up/down: motor. Hold Cross: spin it. Square: it went backwards, flip it.");
@@ -226,7 +228,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
         if (press(6)) pick = (pick + 2) % 3;
         if (press(7)) pick = (pick + 1) % 3;
         double step = (press(9) ? 1 : 0) - (press(8) ? 1 : 0);
-        step *= gamepad1.right_trigger > 0.3 ? 0.05 : 0.005;
+        step *= g1().right_trigger > 0.3 ? 0.05 : 0.005;
         if (pick == 0) bench.nectarCompression = clip01(bench.nectarCompression + step);
         if (pick == 1) bench.pollenCompression = clip01(bench.pollenCompression + step);
         if (pick == 2) bench.hoodPosition = clip01(bench.hoodPosition + step);
@@ -305,7 +307,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
 
     // ---------------------------------------------------------------- 5
     private void turretPage(double dt) {
-        MatchTurret.Waiter w = new MatchTurret.Waiter() { @Override public boolean sleep(long ms) { MatchTuningOpMode.this.sleep(ms); return opModeIsActive(); } };
+        MatchTurret.Waiter w = new MatchTurret.Waiter() { @Override public boolean sleep(long ms) { MatchTuningOpMode.this.sleep(ms); return active(); } };
         if (press(2)) { powerTurret(); msg = "Powered. The servo is at its middle: the turret must be on its mark."; }
         if (press(4)) {
             if (!turretOn) msg = "Press Cross first";
@@ -334,9 +336,9 @@ public final class MatchTuningOpMode extends LinearOpMode {
         } else if (jogSec > 0) {
             turret.raw(0);
             jogSec = 0;
-        } else if (turretOn) turret.move(stick() * 60, gamepad1.left_trigger > 0.3, odometry.yawRateDeg(), 0, dt);
+        } else if (turretOn) turret.move(stick() * 60, g1().left_trigger > 0.3, odometry.yawRateDeg(), 0, dt);
         // Robot turned by hand with the turret holding still: turning left must move the tag right. If not, left and right are swapped.
-        boolean still = turretOn && settings.turretDone && stick() == 0 && gamepad1.left_trigger <= 0.3 && jogSec == 0 && Double.isFinite(turret.txDeg);
+        boolean still = turretOn && settings.turretDone && stick() == 0 && g1().left_trigger <= 0.3 && jogSec == 0 && Double.isFinite(turret.txDeg);
         double yaw = odometry.headingDeg();
         if (!still || !Double.isFinite(yaw) || !Double.isFinite(checkTx) || turret.group() != checkGroup) { checkGroup = turret.group(); checkYaw = yaw; checkTx = turret.txDeg; }
         else if (Math.abs(yaw - checkYaw) > 10 && Math.abs(turret.txDeg - checkTx) > 5) {
@@ -365,12 +367,12 @@ public final class MatchTuningOpMode extends LinearOpMode {
         if (press(8)) shotHood = clip01(shotHood - 0.01);
         if (press(9)) shotHood = clip01(shotHood + 0.01);
         turret.look(AllianceColor.UNKNOWN);
-        if (turretOn) turret.move(stick() * 60, gamepad1.left_trigger > 0.3, odometry.yawRateDeg(), 0, dt);
+        if (turretOn) turret.move(stick() * 60, g1().left_trigger > 0.3, odometry.yawRateDeg(), 0, dt);
         if (settings.servosDone) {
             if (hood != null) { hood.setPosition(shotHood); enable(hood); }
             if (compression != null) { compression.setPosition(ball == BallType.NECTAR ? bench.nectarCompression : bench.pollenCompression); enable(compression); }
         }
-        boolean ready = flywheelOn && Math.abs(Math.abs(rpm) - shotRpm) < 0.04 * shotRpm, feed = ready && gamepad1.right_trigger > 0.3;
+        boolean ready = flywheelOn && Math.abs(Math.abs(rpm) - shotRpm) < 0.04 * shotRpm, feed = ready && g1().right_trigger > 0.3;
         if (flywheel != null) {
             mode(true);
             if (flywheelOn) flywheel.setVelocity(shotRpm * ticks() / 60); else flywheel.setPower(0);
@@ -411,8 +413,8 @@ public final class MatchTuningOpMode extends LinearOpMode {
     // ---------------------------------------------------------------- helpers
     private void buttons() {
         System.arraycopy(now, 0, was, 0, now.length);
-        boolean[] b = {gamepad1.left_bumper, gamepad1.right_bumper, gamepad1.a, gamepad1.b, gamepad1.x, gamepad1.y,
-                gamepad1.dpad_up, gamepad1.dpad_down, gamepad1.dpad_left, gamepad1.dpad_right, gamepad1.back};
+        boolean[] b = {g1().left_bumper, g1().right_bumper, g1().a, g1().b, g1().x, g1().y,
+                g1().dpad_up, g1().dpad_down, g1().dpad_left, g1().dpad_right, g1().back};
         System.arraycopy(b, 0, now, 0, b.length);
     }
 
@@ -420,7 +422,7 @@ public final class MatchTuningOpMode extends LinearOpMode {
     private boolean press(int i) { return now[i] && !was[i]; }
 
     /** Squared: small pushes move the turret slowly. */
-    private double stick() { double x = gamepad1.left_stick_x; return Math.abs(x) < 0.08 ? 0 : x * Math.abs(x); }
+    private double stick() { double x = g1().left_stick_x; return Math.abs(x) < 0.08 ? 0 : x * Math.abs(x); }
 
     private void save(String ok) { msg = settings.save() ? ok : "SAVE FAILED: " + BringUpStorage.lastError(); }
 

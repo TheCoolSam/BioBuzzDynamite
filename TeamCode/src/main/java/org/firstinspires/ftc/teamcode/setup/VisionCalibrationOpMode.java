@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
@@ -32,7 +31,7 @@ import java.util.Locale;
  * </ol>
  */
 @TeleOp(name = "Setup 6: Vision Calibration", group = "Setup")
-public final class VisionCalibrationOpMode extends LinearOpMode {
+public final class VisionCalibrationOpMode extends HostedOpMode {
     private static final String[] PAGES = {"1 GEOMETRY", "2 ORIENTATION", "3 TILT", "4 AIM POINT", "5 VALIDATE"};
     private static final String[] FIELDS = {"pitch up (deg)", "camera forward of pivot (in)", "camera left of pivot (in)", "camera up from pivot (in)",
             "yaw trim (deg, + = left)", "pivot forward of robot centre (in)", "pivot left of robot centre (in)"};
@@ -60,9 +59,9 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
         TurretSystem turret = new TurretSystem(hardwareMap, MatchSettings.turretSetup(), cal, missing);
         MatchOdometry odometry = new MatchOdometry(hardwareMap, MatchSettings.load(), missing, false);
         AllianceColor alliance = AllianceColor.RED;
-        while (!isStarted() && !isStopRequested()) {
+        while (!started() && !stopped()) {
             turret.initLoop(getRuntime());
-            if (press(9, gamepad1.y)) msg = turret.confirmCentre(getRuntime());
+            if (press(9, g1().y)) msg = turret.confirmCentre(getRuntime());
             telemetry.addLine("Turret on its centre mark" + (turret.needsCentreConfirm() ? ", then Triangle" : "") + ". START.");
             telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing);
             if (!msg.isEmpty()) telemetry.addData("Turret", msg);
@@ -70,21 +69,21 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
         }
         turret.start();
         double prev = getRuntime();
-        while (opModeIsActive()) {
+        while (active()) {
             double now = getRuntime(), dt = Math.max(0.001, now - prev);
             prev = now;
             odometry.update(now);
-            if (gamepad1.x && gamepad1.back) alliance = AllianceColor.BLUE;
-            if (gamepad1.b && gamepad1.back) alliance = AllianceColor.RED;
-            if (press(0, gamepad1.left_bumper)) page = (page + PAGES.length - 1) % PAGES.length;
-            if (press(1, gamepad1.right_bumper)) page = (page + 1) % PAGES.length;
-            if (press(2, gamepad1.options)) {
+            if (g1().x && g1().back) alliance = AllianceColor.BLUE;
+            if (g1().b && g1().back) alliance = AllianceColor.RED;
+            if (press(0, g1().left_bumper)) page = (page + PAGES.length - 1) % PAGES.length;
+            if (press(1, g1().right_bumper)) page = (page + 1) % PAGES.length;
+            if (press(2, g1().options)) {
                 msg = BringUpStorage.write(HiveCalibration.FILE, cal.toText()) ? "SAVED and applied" : "SAVE FAILED: " + BringUpStorage.lastError();
                 turret.targeting().setCalibration(cal);
             }
             TurretSystem.Request r = new TurretSystem.Request();
             r.nowSec = now; r.dt = dt; r.alliance = alliance; r.mode = TurretSystem.Mode.HOLD_CENTER;
-            boolean sweeping = page == 4 && valMode == 2 && gamepad1.a && !gamepad1.back;
+            boolean sweeping = page == 4 && valMode == 2 && g1().a && !g1().back;
             if (sweeping) {
                 // Latency test: turret sweeps +-~15 deg around centre while a still tag stays in view.
                 if (Double.isNaN(sweepStart)) sweepStart = now;
@@ -114,9 +113,9 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
 
     private void geometry() {
         CameraGeometry g = cal.camera;
-        if (press(3, gamepad1.dpad_down)) field = (field + 1) % FIELDS.length;
-        if (press(4, gamepad1.dpad_up)) field = (field + FIELDS.length - 1) % FIELDS.length;
-        int d = press(5, gamepad1.dpad_right) ? 1 : press(6, gamepad1.dpad_left) ? -1 : 0;
+        if (press(3, g1().dpad_down)) field = (field + 1) % FIELDS.length;
+        if (press(4, g1().dpad_up)) field = (field + FIELDS.length - 1) % FIELDS.length;
+        int d = press(5, g1().dpad_right) ? 1 : press(6, g1().dpad_left) ? -1 : 0;
         if (d != 0) {
             double s = d * STEPS[field];
             switch (field) {
@@ -138,7 +137,7 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
     private void orientation(HiveTargeting.Result t) {
         telemetry.addLine("HIVE clearly LEFT of the turret: Cross. Clearly RIGHT: Circle. Both must agree.");
         telemetry.addData("Code sees the target at", Double.isFinite(t.turretAngleDeg) ? String.format(Locale.US, "%.1f deg %s", Math.abs(t.turretAngleDeg), t.turretAngleDeg >= 0 ? "LEFT" : "RIGHT") : "no target");
-        boolean left = press(7, gamepad1.a), right = press(8, gamepad1.b);
+        boolean left = press(7, g1().a), right = press(8, g1().b);
         if ((left || right) && Double.isFinite(t.turretAngleDeg) && Math.abs(t.turretAngleDeg) > 5) {
             boolean agrees = left == t.turretAngleDeg > 0;
             if (!agrees) {
@@ -161,7 +160,7 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             telemetry.addData(k.toString(), "up %s, down %s%s", fmt(cal.tiltUpDeg[k.ordinal()]), fmt(cal.tiltDownDeg[k.ordinal()]), cal.tiltTaught(k) ? " (taught)" : "");
         double now = c == null ? Double.NaN : targeting.lastTiltDeg(c);
         telemetry.addData("Tilt now", c == null ? "no cluster" : String.format(Locale.US, "%s %.1f deg", c, now));
-        boolean up = gamepad1.x && !gamepad1.back, down = gamepad1.b && !gamepad1.back;
+        boolean up = g1().x && !g1().back, down = g1().b && !g1().back;
         if ((up || down) && c != null && Double.isFinite(now) && t.source == HiveTargeting.Source.CAMERA) { tiltSum += now; tiltN++; }
         if (!up && !down && tiltN > 0) {
             if (tiltN < 30) msg = "Only " + tiltN + " frames: hold longer";
@@ -183,11 +182,11 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
         if (c == null || s == null || !s.known()) { telemetry.addData("Need", "a cluster in view and a known HIVE state (page 3 first)"); return; }
         int k = s == HiveState.FAR_UP ? 0 : 1;
         double[] lat = cal.lateralIn[c.ordinal()], dep = cal.depthIn[c.ordinal()];
-        if (press(5, gamepad1.dpad_left)) lat[k] = (Double.isFinite(lat[k]) ? lat[k] : 0) + 0.25;
-        if (press(6, gamepad1.dpad_right)) lat[k] = (Double.isFinite(lat[k]) ? lat[k] : 0) - 0.25;
-        if (press(4, gamepad1.dpad_up)) dep[k] = (Double.isFinite(dep[k]) ? dep[k] : 0) + 0.25;
-        if (press(3, gamepad1.dpad_down)) dep[k] = (Double.isFinite(dep[k]) ? dep[k] : 0) - 0.25;
-        if (press(7, gamepad1.a)) { lat[k] = Double.NaN; dep[k] = Double.NaN; }
+        if (press(5, g1().dpad_left)) lat[k] = (Double.isFinite(lat[k]) ? lat[k] : 0) + 0.25;
+        if (press(6, g1().dpad_right)) lat[k] = (Double.isFinite(lat[k]) ? lat[k] : 0) - 0.25;
+        if (press(4, g1().dpad_up)) dep[k] = (Double.isFinite(dep[k]) ? dep[k] : 0) + 0.25;
+        if (press(3, g1().dpad_down)) dep[k] = (Double.isFinite(dep[k]) ? dep[k] : 0) - 0.25;
+        if (press(7, g1().a)) { lat[k] = Double.NaN; dep[k] = Double.NaN; }
         telemetry.addData("Editing", "%s seen, %s", c, s);
         telemetry.addData("Sideways / depth", "%s / %s in", fmt(lat[k]), fmt(dep[k]));
         telemetry.addData("Shootable now", t.shootable ? "YES" : "no: " + t.notShootableWhy);
@@ -195,8 +194,8 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
 
     /** Page 5: the R06 extras stay OFF until measured here. D-pad left/right picks the test. */
     private void validate(TurretSystem turret, HiveTargeting targeting, HiveTargeting.Result t, TurretSystem.Aim aim, double now, boolean sweeping) {
-        if (press(11, gamepad1.dpad_right)) valMode = (valMode + 1) % 3;
-        if (press(12, gamepad1.dpad_left)) valMode = (valMode + 2) % 3;
+        if (press(11, g1().dpad_right)) valMode = (valMode + 1) % 3;
+        if (press(12, g1().dpad_left)) valMode = (valMode + 2) % 3;
         String[] names = {"MIRROR (BLUE uses RED teaching)", "SINGLE-TAG NORMAL", "LATENCY"};
         telemetry.addData("Test", "%s   (D-pad left/right)", names[valMode]);
         if (valMode == 0) {
@@ -205,7 +204,7 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             HiveTagMap.Cell c = t.observedCell;
             boolean blue = c == HiveTagMap.Cell.BLUE_FAR || c == HiveTagMap.Cell.BLUE_AUDIENCE;
             double tilt = c == null ? Double.NaN : targeting.lastTiltDeg(c);
-            boolean up = gamepad1.x && !gamepad1.back, down = gamepad1.b && !gamepad1.back;
+            boolean up = g1().x && !g1().back, down = g1().b && !g1().back;
             if ((up || down) && blue && Double.isFinite(tilt) && t.source == HiveTargeting.Source.CAMERA) { tiltSum += tilt; tiltN++; }
             if (!up && !down && tiltN > 0) {
                 if (tiltN < 30) msg = "Only " + tiltN + " frames: hold longer";
@@ -220,7 +219,7 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             }
             if (up || down) was[13] = up;
             if (c != null) telemetry.addData("Seen", "%s tilt %s (BLUE up %s / down %s)", c, fmt(tilt), fmt(blueUp[c.ordinal()]), fmt(blueDown[c.ordinal()]));
-            if (press(14, gamepad1.a && gamepad1.back)) { cal.mirrorValidated = false; msg = "mirror OFF"; }
+            if (press(14, g1().a && g1().back)) { cal.mirrorValidated = false; msg = "mirror OFF"; }
         } else if (valMode == 1) {
             telemetry.addLine("Hold still with a FULL cluster (4 tags) in view at several distances/angles. Cross accepts.");
             if (turret.lastFrameNew()) {
@@ -240,12 +239,12 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             telemetry.addData("Frames", axisFinder.frames());
             telemetry.addData("Best axis", "%s, %s deg mean error", VisionValidation.AXES[b], fmt(axisFinder.meanErrorDeg(b)));
             telemetry.addData("Current", cal.singleTagNormalValidated ? "VALIDATED axis " + cal.tagNormalAxis : "off");
-            if (press(14, gamepad1.a && !gamepad1.back)) {
+            if (press(14, g1().a && !g1().back)) {
                 String axis = axisFinder.accepted(60, 4.0);
                 if (axis.isEmpty()) msg = "Not accepted: need 60 full-cluster frames and under 4 deg error";
                 else { cal.tagNormalAxis = axis; cal.singleTagNormalValidated = true; msg = "Single-tag normal VALIDATED (" + axis + "). Options saves."; }
             }
-            if (press(15, gamepad1.a && gamepad1.back)) { cal.singleTagNormalValidated = false; axisFinder = new VisionValidation.NormalAxisFinder(); msg = "single-tag normal OFF, data cleared"; }
+            if (press(15, g1().a && g1().back)) { cal.singleTagNormalValidated = false; axisFinder = new VisionValidation.NormalAxisFinder(); msg = "single-tag normal OFF, data cleared"; }
         } else {
             telemetry.addLine("A still tag in view. HOLD Cross: the turret sweeps ~+-15 deg. Triangle saves the result.");
             latency.turret(now, aim.turretDeg);
@@ -260,7 +259,7 @@ public final class VisionCalibrationOpMode extends LinearOpMode {
             double cur = Double.isFinite(cal.extraLatencySec) ? cal.extraLatencySec : 0;
             telemetry.addData("Samples", "%d frames, turret span %.0f deg", latency.samples(), latency.turretSpanDeg());
             telemetry.addData("Extra latency", Double.isFinite(extra) ? String.format(Locale.US, "%+.0f ms on top of the current %.0f ms", extra * 1000, cur * 1000) : "need more sweep data");
-            if (press(16, gamepad1.y) && Double.isFinite(extra)) {
+            if (press(16, g1().y) && Double.isFinite(extra)) {
                 cal.extraLatencySec = Math.max(0, cur + extra);
                 latency = new VisionValidation.LatencyFinder();
                 msg = String.format(Locale.US, "extra latency = %.0f ms. Options saves; sweep again to check it is ~0.", cal.extraLatencySec * 1000);

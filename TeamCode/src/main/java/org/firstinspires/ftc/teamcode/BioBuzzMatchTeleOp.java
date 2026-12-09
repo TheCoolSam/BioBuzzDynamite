@@ -207,14 +207,18 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         moving.muzzleForwardIn = settings.muzzleForwardIn;
         moving.scale = settings.leadScale;
         moving.maxValidatedSpeedInPerSec = settings.maxMovingShotInPerSec;
+        // Tune: Everything (moving-shot learning) turns moving shots on for its own run only; never in a match.
+        boolean movingOn = settings.movingShots || org.firstinspires.ftc.teamcode.match.TuneSession.movingShots();
+        if (org.firstinspires.ftc.teamcode.match.TuneSession.movingShots() && Double.isFinite(org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec()))
+            moving.maxValidatedSpeedInPerSec = org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec();
         optimizer = new JointShotOptimizer(new JointShotOptimizer.Config(), shots, ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE)));
         copyMoving();
         optimizer.benchFallback(bench.pollenRpm, bench.nectarRpm, bench.hoodPosition);
         // Moving shots: all OFF unless Setup 9 turned them on (then the virtual target, flight times and the gate).
-        optimizer.config().virtualTarget = settings.movingShots;
+        optimizer.config().virtualTarget = movingOn;
         optimizer.config().flights = MatchSettings.flightTimes();
         optimizer.config().combinedValidated = settings.movingCombinedOk;
-        gate.config().movingShots = settings.movingShots;
+        gate.config().movingShots = movingOn;
         gate.config().maxAccelInPerSec2 = settings.maxShotAccelInPerSec2;
         gate.config().manualWrongWayDeg = settings.manualWrongWayDeg;
     }
@@ -329,6 +333,11 @@ public final class BioBuzzMatchTeleOp extends OpMode {
      * every loop (for replay), the sample row ~10 Hz or on a release.
      */
     private void recordLoop(double now, double dt) {
+        if (out.shotReleased) {
+            releases++;
+            lastRelease = new double[]{now, odometry.speedForward(), odometry.speedLeft(),
+                    Double.isFinite(aim.target.turretAngleDeg) ? aim.target.turretAngleDeg : aim.turretDeg, range, plan.moving && plan.allowed ? 1 : 0, plan.aimLeftDeg};
+        }
         throughput.update(now, out.state.name(), out.waitingFor, gamepad1.right_bumper || gamepad1.x, out.shotReleased);
         matchLog.pose(now, odometry.x(), odometry.y(), odometry.poseHeadingDeg(), aim.turretDeg);
         if (turret.lastFrameNew()) matchLog.frame(turret.lastCaptureSec(), turret.lastFrameId(), now, turret.lastFrame());
@@ -713,6 +722,25 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         }
         telemetry.addData("Clock", clock.describe(now));
         telemetry.addData("Tip (estimate)", tips.describe());
+    }
+
+    private int releases;
+    private double[] lastRelease;
+
+    /** Balls released since INIT (read by Tune: Everything). */
+    public int releaseCount() { return releases; }
+
+    /**
+     * The last release: {time s, robot speed forward in/s, left in/s, turret angle to the HIVE deg (+ left), table
+     * distance in, 1 if a compensated moving shot, lead deg}; null before the first.
+     */
+    public double[] lastRelease() { return lastRelease == null ? null : lastRelease.clone(); }
+
+    /** Lead used from now on, NOT saved (Tune: Everything saves it when the driver keeps it). */
+    public void liveLeadScale(double scale) {
+        if (!Double.isFinite(scale)) return;
+        moving.scale = Math.max(0, Math.min(3, scale));
+        if (optimizer != null) copyMoving();
     }
 
     private void setLead(double change) {

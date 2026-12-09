@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -11,6 +10,7 @@ import com.qualcomm.robotcore.hardware.PwmControl;
 
 import org.firstinspires.ftc.teamcode.turret.CrTurretCalibrator;
 import org.firstinspires.ftc.teamcode.turret.CrTurretController;
+import org.firstinspires.ftc.teamcode.turret.TurretLimitFinder;
 import org.firstinspires.ftc.teamcode.turret.TurretSetup;
 import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.TurretMeasurement;
@@ -33,13 +33,15 @@ import java.util.Locale;
  *   <li>DIRECTION: hold R2 (small + power), release, then Cross = it turned LEFT, Circle = it turned RIGHT.</li>
  *   <li>ZERO: left stick jogs; on the centre mark press Triangle.</li>
  *   <li>RATIO: D-pad up/down sets the mark angle (LEFT +); jog to that mark, press Cross.</li>
- *   <li>LIMITS: jog slowly to the furthest SAFE point each way: Square = left end, Circle = right end.</li>
+ *   <li>LIMITS: HOLD R2 and the turret creeps LEFT until it stops by itself (hard stop or tight cable) and backs off a
+ *       little; HOLD L2 the same to the RIGHT. Letting go cuts the power at once. It never goes past 130 deg. Or jog
+ *       slowly by hand: Square = left end, Circle = right end. The match code keeps 8 deg inside the saved ends.</li>
  *   <li>VERIFY: Cross runs the closed loop through 0, +30, 0, -30, 0, near each limit, 0 and reports the error
  *       and how well it comes back to 0 (repeatability).</li>
  * </ol>
  */
 @TeleOp(name = "Setup 4b: CR Turret (250 deg)", group = "Setup")
-public final class CrTurretSetupOpMode extends LinearOpMode {
+public final class CrTurretSetupOpMode extends HostedOpMode {
     private static final String[] STEPS = {"1 BACKEND", "2 BAND", "3 NEUTRAL", "4 DIRECTION", "5 ZERO", "6 RATIO", "7 LIMITS", "8 VERIFY"};
     private static final double JOG_POWER = 0.25;
 
@@ -48,6 +50,8 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
     private AnalogInput axonIn, encIn;
     private DcMotorEx quad;
     private int step;
+    /** Step shown first (Tune: Everything opens ZERO when direction and ratio are already measured). */
+    int startStep;
     private boolean estop;
     private String msg = "";
     private final boolean[] was = new boolean[20];
@@ -71,7 +75,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         setup = TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
         if (setup.revision != TurretSetup.REVISION) setup = new TurretSetup();
         mapHardware();
-        while (!isStarted() && !isStopRequested()) {
+        while (!started() && !stopped()) {
             telemetry.addLine("Setup 4b: CR turret. Robot on blocks, turret free, cables free. START, then L1/R1 change step.");
             telemetry.addLine("Create = EMERGENCY STOP at any time. Options = save.");
             telemetry.addData("Saved", setup.toString());
@@ -79,14 +83,15 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
             telemetry.update();
         }
         if (cr instanceof PwmControl) ((PwmControl) cr).setPwmEnable();
+        step = Math.max(0, Math.min(STEPS.length - 1, startStep));
         double prev = getRuntime();
-        while (opModeIsActive()) {
+        while (active()) {
             double now = getRuntime(), dt = Math.max(0.001, now - prev);
             prev = now;
-            if (press(0, gamepad1.left_bumper)) { step = (step + STEPS.length - 1) % STEPS.length; leaveStep(); }
-            if (press(1, gamepad1.right_bumper)) { step = (step + 1) % STEPS.length; leaveStep(); }
-            if (press(2, gamepad1.back)) { estop = !estop; msg = estop ? "EMERGENCY STOP: Create again to release" : "released"; }
-            if (press(3, gamepad1.options)) msg = BringUpStorage.write(TurretSetup.FILE, setup.toText()) ? "SAVED" : "SAVE FAILED: " + BringUpStorage.lastError();
+            if (press(0, g1().left_bumper)) { step = (step + STEPS.length - 1) % STEPS.length; leaveStep(); }
+            if (press(1, g1().right_bumper)) { step = (step + 1) % STEPS.length; leaveStep(); }
+            if (press(2, g1().back)) { estop = !estop; msg = estop ? "EMERGENCY STOP: Create again to release" : "released"; }
+            if (press(3, g1().options)) msg = BringUpStorage.write(TurretSetup.FILE, setup.toText()) ? "SAVED" : "SAVE FAILED: " + BringUpStorage.lastError();
 
             double turns = readTurns();
             readRaw();
@@ -194,19 +199,19 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         return sensorSign() * (turns - zeroTurns) / ratio() * 360;
     }
 
-    private void leaveStep() { breakaway = null; awaitingDirAnswer = false; verify = -1; }
+    private void leaveStep() { breakaway = null; awaitingDirAnswer = false; verify = -1; finder.abort(); }
 
     // ---------------------------------------------------------------- steps
     private void backendStep() {
         TurretSetup.Backend[] all = TurretSetup.Backend.values();
         int i = setup.backend.ordinal();
-        if (press(4, gamepad1.dpad_up)) i = (i + 1) % all.length;
-        if (press(5, gamepad1.dpad_down)) i = (i + all.length - 1) % all.length;
+        if (press(4, g1().dpad_up)) i = (i + 1) % all.length;
+        if (press(5, g1().dpad_down)) i = (i + all.length - 1) % all.length;
         if (all[i] != setup.backend) { setup.backend = all[i]; unwrap.reset(); zeroTurns = Double.NaN; }
         AbsoluteEncoderFeedback.Mode[] modes = AbsoluteEncoderFeedback.Mode.values();
-        if (press(6, gamepad1.dpad_right)) { setup.encoder.mode = modes[(setup.encoder.mode.ordinal() + 1) % modes.length]; unwrap.reset(); }
-        if (press(7, gamepad1.dpad_left)) { setup.encoder.mode = modes[(setup.encoder.mode.ordinal() + modes.length - 1) % modes.length]; unwrap.reset(); }
-        if (press(8, gamepad1.y)) setup.crossCheckAxon = !setup.crossCheckAxon;
+        if (press(6, g1().dpad_right)) { setup.encoder.mode = modes[(setup.encoder.mode.ordinal() + 1) % modes.length]; unwrap.reset(); }
+        if (press(7, g1().dpad_left)) { setup.encoder.mode = modes[(setup.encoder.mode.ordinal() + modes.length - 1) % modes.length]; unwrap.reset(); }
+        if (press(8, g1().y)) setup.crossCheckAxon = !setup.crossCheckAxon;
         telemetry.addData("Backend (D-pad up/down)", "%s: %s", setup.backend, setup.describe());
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
             telemetry.addData("AndyMark mode (D-pad left/right)", setup.encoder.mode);
@@ -223,18 +228,18 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         telemetry.addLine(usesAxon() ? "Hold R2: the turret turns slowly (one Axon turn = about 144 deg of turret). Start near the centre."
                 : "Take the AndyMark encoder off (or turn its shaft by hand) through at least one full turn.");
         telemetry.addLine("Cross keeps the band once it shows a wrap. Square starts again.");
-        if (press(9, gamepad1.x)) band = new CrTurretCalibrator.Band();
-        if (press(10, gamepad1.a)) {
+        if (press(9, g1().x)) band = new CrTurretCalibrator.Band();
+        if (press(10, g1().a)) {
             if (!band.complete()) msg = "no full turn seen yet";
             else if (usesAxon()) { setup.axon.voltsAtTurnStart = band.lo; setup.axon.voltsAtTurnEnd = band.hi; unwrap.reset(); msg = "Axon band kept: " + band.describe(); }
             else { setup.encoder.voltsMin = band.lo; setup.encoder.voltsMax = band.hi; unwrap.reset(); msg = "AndyMark band kept: " + band.describe(); }
         }
-        return usesAxon() && gamepad1.right_trigger > 0.3 ? 0.12 + setup.control.neutral : 0;
+        return usesAxon() && g1().right_trigger > 0.3 ? 0.12 + setup.control.neutral : 0;
     }
 
     private double neutralStep(double turns, double dt) {
         telemetry.addLine("Cross: ramp the power each way until the turret just moves. Watch it; Create stops.");
-        if (press(10, gamepad1.a)) breakaway = new CrTurretCalibrator.Breakaway(0.04, 0.004, 0.4);
+        if (press(10, g1().a)) breakaway = new CrTurretCalibrator.Breakaway(0.04, 0.004, 0.4);
         if (breakaway == null) {
             telemetry.addData("Saved", "neutral %.3f, kS %.3f (%s)", setup.control.neutral, setup.control.kS, setup.neutralCalibrated ? "measured" : "NOT measured");
             return 0;
@@ -254,7 +259,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
 
     private double directionStep(double turns) {
         telemetry.addLine("Hold R2: small + power. Release, then: Cross = it turned LEFT, Circle = it turned RIGHT.");
-        boolean r2 = gamepad1.right_trigger > 0.3;
+        boolean r2 = g1().right_trigger > 0.3;
         if (r2 && Double.isNaN(dirStartTurns)) { dirStartTurns = turns; dirStartRaw = new double[]{axonRawTurns, encRawTurns, quadRaw}; }
         if (!r2 && Double.isFinite(dirStartTurns)) {
             dirMoved = turns - dirStartTurns; dirStartTurns = Double.NaN; awaitingDirAnswer = Math.abs(dirMoved) > 0.003;
@@ -262,7 +267,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         }
         if (awaitingDirAnswer) {
             telemetry.addData("Sensor moved", "%+.4f turns", dirMoved);
-            boolean left = press(10, gamepad1.a), right = press(11, gamepad1.b);
+            boolean left = press(10, g1().a), right = press(11, g1().b);
             if (left || right) {
                 if (right) { setup.servoReversed = !setup.servoReversed; mapHardware(); }
                 // After the flip, + power turns LEFT; the sensor sign is how it moved under LEFT.
@@ -289,14 +294,14 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
     }
 
     private double jog() {
-        double x = -gamepad1.left_stick_x;   // stick left = turret left (+)
+        double x = -g1().left_stick_x;   // stick left = turret left (+)
         if (Math.abs(x) < 0.08) return 0;
         return setup.control.neutral + Math.signum(x) * setup.control.kS + x * JOG_POWER;
     }
 
     private double zeroStep(double turns) {
         telemetry.addLine("Left stick jogs. Put the turret exactly on its centre mark, press Triangle.");
-        if (press(8, gamepad1.y) && Double.isFinite(turns)) {
+        if (press(8, g1().y) && Double.isFinite(turns)) {
             zeroTurns = turns;
             double f = turns - Math.floor(turns);
             if (usesAxon()) setup.axonZeroShaftFraction = f;
@@ -307,14 +312,14 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
     }
 
     private double ratioStep(double turns) {
-        if (press(4, gamepad1.dpad_up)) markDeg += 15;
-        if (press(5, gamepad1.dpad_down)) markDeg -= 15;
+        if (press(4, g1().dpad_up)) markDeg += 15;
+        if (press(5, g1().dpad_down)) markDeg -= 15;
         telemetry.addData("Mark (D-pad up/down)", "%.0f deg %s of centre", Math.abs(markDeg), markDeg >= 0 ? "LEFT" : "RIGHT");
         telemetry.addLine("ZERO first. Jog to that mark (draw it with a protractor), press Cross.");
         if (Double.isNaN(zeroTurns)) { telemetry.addLine("No centre recorded in this run: do ZERO."); return jog(); }
         double moved = turns - zeroTurns;
         telemetry.addData("Moved since centre", "%+.4f sensor turns", moved);
-        if (press(10, gamepad1.a)) {
+        if (press(10, g1().a)) {
             double r = CrTurretCalibrator.ratio(moved, markDeg);
             if (!Double.isFinite(r)) msg = "mark must be at least 30 deg away";
             else {
@@ -327,13 +332,32 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
         return jog();
     }
 
+    private final TurretLimitFinder finder = new TurretLimitFinder(new TurretLimitFinder.Config());
+
     private double limitsStep(double angle) {
-        telemetry.addLine("Jog SLOWLY to the furthest SAFE point each way (no cable pull, no hard stop).");
-        telemetry.addLine("Square = LEFT end, Circle = RIGHT end.");
+        telemetry.addLine("AUTO: HOLD R2 = creep LEFT until it stops by itself, HOLD L2 = creep RIGHT. Let go = stop at once.");
+        telemetry.addLine("By hand: jog SLOWLY (left stick) to the furthest SAFE point, Square = LEFT end, Circle = RIGHT end.");
+        telemetry.addLine("Cable pulling? Let go, then Square/Circle takes that point as the end.");
         telemetry.addData("Recorded", "left %.1f, right %.1f (%s)", setup.physicalMaxDeg, setup.physicalMinDeg, setup.limitsVerified ? "verified" : "not yet");
-        if (Double.isNaN(angle)) { telemetry.addLine("Angle unknown: DIRECTION, ZERO and RATIO first."); return 0; }
-        if (press(9, gamepad1.x)) { if (angle > 0) setup.physicalMaxDeg = angle; else msg = "the left end must be LEFT of centre (positive)"; }
-        if (press(11, gamepad1.b)) { if (angle < 0) setup.physicalMinDeg = angle; else msg = "the right end must be RIGHT of centre (negative)"; }
+        if (Double.isNaN(angle)) { finder.abort(); telemetry.addLine("Angle unknown: DIRECTION, ZERO and RATIO first."); return 0; }
+        if (press(9, g1().x)) { finder.abort(); if (angle > 0) setup.physicalMaxDeg = angle; else msg = "the left end must be LEFT of centre (positive)"; }
+        if (press(11, g1().b)) { finder.abort(); if (angle < 0) setup.physicalMinDeg = angle; else msg = "the right end must be RIGHT of centre (negative)"; }
+        boolean r2 = g1().right_trigger > 0.3, l2 = g1().left_trigger > 0.3;
+        double auto = Double.NaN;
+        if (press(12, r2 ^ l2) && !finder.running()) {
+            int dir = r2 ? 1 : -1;
+            double ks = dir > 0 ? setup.control.kSLeft : setup.control.kSRight;
+            finder.start(dir, angle, Double.isFinite(ks) ? ks : setup.control.kS, getRuntime());
+        }
+        if (finder.running()) {
+            boolean held = finder.direction() > 0 ? r2 && !l2 : l2 && !r2;
+            auto = setup.control.neutral + finder.update(getRuntime(), angle, held);
+            if (Double.isFinite(finder.end())) {
+                if (finder.direction() > 0) setup.physicalMaxDeg = finder.end(); else setup.physicalMinDeg = finder.end();
+                msg = finder.describe() + (finder.direction() > 0 ? ". Now HOLD L2 for the right end." : ". Now HOLD R2 for the left end (if not done).");
+            } else if (finder.state() == TurretLimitFinder.State.NOT_MOVING) msg = finder.describe();
+        }
+        telemetry.addData("Auto", finder.describe());
         setup.limitsVerified = Double.isFinite(setup.physicalMinDeg) && Double.isFinite(setup.physicalMaxDeg) && setup.physicalMinDeg < 0 && setup.physicalMaxDeg > 0;
         if (setup.limitsVerified) {
             setup.control.softMinDeg = setup.physicalMinDeg;
@@ -341,6 +365,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
             setup.encoder.travelMinDeg = setup.physicalMinDeg;
             setup.encoder.travelMaxDeg = setup.physicalMaxDeg;
         }
+        if (Double.isFinite(auto)) return auto;
         return 0.5 * jog();
     }
 
@@ -353,7 +378,7 @@ public final class CrTurretSetupOpMode extends LinearOpMode {
 
     private double verifyStep(double angle, double now, double dt) {
         telemetry.addLine("Cross: closed-loop test 0, +30, 0, -30, 0, near each limit, 0. Create stops.");
-        if (press(10, gamepad1.a)) {
+        if (press(10, g1().a)) {
             if (Double.isNaN(angle)) { msg = "angle unknown: earlier steps first"; return 0; }
             CrTurretController.Config k = setup.effectiveControl();
             controller = new CrTurretController(k);

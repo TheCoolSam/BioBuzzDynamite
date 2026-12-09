@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.setup;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -34,7 +33,7 @@ import java.util.Locale;
  * </ol>
  */
 @TeleOp(name = "Setup 7b: Ball Counter", group = "Setup")
-public final class BallCounterSetupOpMode extends LinearOpMode {
+public final class BallCounterSetupOpMode extends HostedOpMode {
     private final boolean[] was = new boolean[16];
 
     @Override
@@ -50,7 +49,7 @@ public final class BallCounterSetupOpMode extends LinearOpMode {
         IntakeDipCounter live = new IntakeDipCounter(cfg.copy());
         IntakeDipTuner.Suggestion sug = null;
         int fed = 3;
-        while (!isStarted() && !isStopRequested()) {
+        while (!started() && !stopped()) {
             telemetry.addData("Intake \"" + mech.intake.deviceName + "\"", intake == null ? "MISSING" : "ok");
             telemetry.addData("Transfer \"" + mech.transfer.deviceName + "\"", transfer == null ? "MISSING" : "ok");
             telemetry.addData("Saved counter", cfg.enabled && cfg.tuned ? String.format(Locale.US, "ON, %s, %.0f %% dip", cfg.motor, cfg.dipFraction * 100) : "OFF");
@@ -59,34 +58,34 @@ public final class BallCounterSetupOpMode extends LinearOpMode {
             telemetry.update();
         }
         String msg = "Square = empty run, Cross = ball run";
-        while (opModeIsActive()) {
+        while (active()) {
             double now = getRuntime();
-            boolean create = gamepad1.back;
-            if (press(0, gamepad1.dpad_right && !create) || press(1, gamepad1.dpad_left && !create)) {
+            boolean create = g1().back;
+            if (press(0, g1().dpad_right && !create) || press(1, g1().dpad_left && !create)) {
                 cfg.motor = cfg.motor == IntakeDipCounter.Motor.INTAKE ? IntakeDipCounter.Motor.TRANSFER : IntakeDipCounter.Motor.INTAKE;
                 tuner = new IntakeDipTuner(); live = new IntakeDipCounter(cfg.copy()); sug = null;
                 msg = "Counting on the " + cfg.motor + ": run empty (Square) and balls (Cross) again";
             }
-            if (press(2, gamepad1.x && !create)) { tuner.start(IntakeDipTuner.Phase.EMPTY); msg = "EMPTY run: hold R1 with no balls for 2+ s"; }
-            if (press(3, gamepad1.a && !create)) { tuner.start(IntakeDipTuner.Phase.BALLS); msg = "BALL run: hold R1, feed balls one at a time"; }
-            if (press(10, gamepad1.dpad_up && !create)) fed = Math.min(12, fed + 1);
-            if (press(11, gamepad1.dpad_down && !create)) fed = Math.max(1, fed - 1);
-            if (press(4, gamepad1.y && !create)) { sug = tuner.suggest(cfg, fed); msg = (sug.ok ? "OK: " : "NOT YET: ") + sug.why; }
-            if (press(5, gamepad1.a && create)) { hold.enabled = !hold.enabled; msg = "Slow hold " + (hold.enabled ? "ON" : "OFF") + " (Options to save)"; }
-            if (press(6, gamepad1.dpad_up && create)) hold.holdPower = Math.min(0.3, Math.round((hold.holdPower + 0.05) * 20) / 20.0);
-            if (press(7, gamepad1.dpad_down && create)) hold.holdPower = Math.max(0.05, Math.round((hold.holdPower - 0.05) * 20) / 20.0);
-            if (press(8, gamepad1.options && !create)) {
+            if (press(2, g1().x && !create)) { tuner.start(IntakeDipTuner.Phase.EMPTY); msg = "EMPTY run: hold R1 with no balls for 2+ s"; }
+            if (press(3, g1().a && !create)) { tuner.start(IntakeDipTuner.Phase.BALLS); msg = "BALL run: hold R1, feed balls one at a time"; }
+            if (press(10, g1().dpad_up && !create)) fed = Math.min(12, fed + 1);
+            if (press(11, g1().dpad_down && !create)) fed = Math.max(1, fed - 1);
+            if (press(4, g1().y && !create)) { sug = tuner.suggest(cfg, fed); msg = (sug.ok ? "OK: " : "NOT YET: ") + sug.why; }
+            if (press(5, g1().a && create)) { hold.enabled = !hold.enabled; msg = "Slow hold " + (hold.enabled ? "ON" : "OFF") + " (Options to save)"; }
+            if (press(6, g1().dpad_up && create)) hold.holdPower = Math.min(0.3, Math.round((hold.holdPower + 0.05) * 20) / 20.0);
+            if (press(7, g1().dpad_down && create)) hold.holdPower = Math.max(0.05, Math.round((hold.holdPower - 0.05) * 20) / 20.0);
+            if (press(8, g1().options && !create)) {
                 if (sug != null && sug.ok) { cfg = sug.config.copy(); live = new IntakeDipCounter(cfg.copy()); }
                 msg = save(cfg, hold) ? (cfg.enabled && cfg.tuned ? "SAVED: counter ON" : "SAVED: counter OFF (no passing suggestion)") : "SAVE FAILED: " + BringUpStorage.lastError();
             }
-            if (press(9, gamepad1.options && create)) {
+            if (press(9, g1().options && create)) {
                 cfg.enabled = false;
                 msg = save(cfg, hold) ? "SAVED: counter OFF" : "SAVE FAILED: " + BringUpStorage.lastError();
             }
 
             boolean ball = false;
             if (color != null && color.taught()) { try { color.read(); ball = color.present(); } catch (RuntimeException ignored) { } }
-            boolean run = gamepad1.right_bumper, back = gamepad1.left_trigger > 0.3, tryHold = gamepad1.left_bumper && !run && !back;
+            boolean run = g1().right_bumper, back = g1().left_trigger > 0.3, tryHold = g1().left_bumper && !run && !back;
             double in = back ? -1 : run ? 1 : 0, tr = back ? -1 : run && !ball ? 1 : 0;
             set(intake, mech.intake.output(tryHold ? hold.holdPower : in, 0.02));
             set(transfer, mech.transfer.output(tr, 0.02));
