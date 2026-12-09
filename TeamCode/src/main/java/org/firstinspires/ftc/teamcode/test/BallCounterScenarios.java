@@ -20,6 +20,7 @@ public final class BallCounterScenarios {
         counting();
         rejects();
         tuning();
+        twoShafts();
         inventory();
         crossCheck();
         retention();
@@ -31,14 +32,16 @@ public final class BallCounterScenarios {
     static final class Roller {
         final Random r;
         final double free, wobble;
-        double[] ballAt = new double[0];
+        double[] ballAt = new double[0], depths = null;
         double depth = 0.3, dipSec = 0.12, spinUp = 0.15;
         Roller(long seed, double free, double wobble) { r = new Random(seed); this.free = free; this.wobble = wobble; }
         double speed(double t, double start) {
             double s = free * Math.min(1, (t - start) / spinUp);
-            for (double b : ballAt) if (t >= b && t < b + dipSec) {
+            for (int i = 0; i < ballAt.length; i++) {
+                double b = ballAt[i];
+                if (t < b || t >= b + dipSec) continue;
                 double x = (t - b) / dipSec;   // down then back up
-                s *= 1 - depth * Math.sin(Math.PI * x);
+                s *= 1 - (depths == null ? depth : depths[i]) * Math.sin(Math.PI * x);
             }
             return s * (1 + wobble * (2 * r.nextDouble() - 1));
         }
@@ -149,21 +152,26 @@ public final class BallCounterScenarios {
     static void tuning() {
         IntakeDipTuner tu = new IntakeDipTuner();
         Roller roll = new Roller(11, 2400, 0.03);
-        IntakeDipTuner.Suggestion s = tu.suggest(new IntakeDipCounter.Config());
+        IntakeDipTuner.Suggestion s = tu.suggest(new IntakeDipCounter.Config(), 4);
         check(!s.ok && !s.config.enabled, "no runs: no suggestion, counter stays off");
         tu.start(IntakeDipTuner.Phase.EMPTY);
         for (double t = 0; t < 3; t += 0.02) tu.update(t, 1, roll.speed(t, 0));
         check(tu.emptySec() >= 2.0, "empty run time recorded");
         check(tu.noise() > 0.01 && tu.noise() < 0.08, "wobble recorded (" + tu.noise() + ")");
-        s = tu.suggest(new IntakeDipCounter.Config());
-        check(!s.ok && s.why.contains("balls"), "no balls yet: asks for balls");
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(!s.ok && s.why.contains("dips"), "no balls yet: not OK (" + s.why + ")");
+        check(!tu.suggest(new IntakeDipCounter.Config(), 2).ok, "fewer than 3 balls fed: not OK");
         tu.start(IntakeDipTuner.Phase.BALLS);
         roll = new Roller(12, 2400, 0.03);
         roll.ballAt = new double[]{1, 2, 3, 4};
         for (double t = 0; t < 5; t += 0.02) tu.update(t, 1, roll.speed(t, 0));
-        check(tu.balls() == 4, "4 ball dips recorded (" + tu.describe() + ")");
-        s = tu.suggest(new IntakeDipCounter.Config());
+        check(tu.dips() == 4, "4 ball dips recorded (" + tu.describe() + ")");
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
         check(s.ok, "clear dips: suggestion passes (" + s.why + ")");
+        check(s.replayBalls == 4 && s.replayEmpty == 0, "played back: 4 of 4, 0 empty");
+        check(Math.abs(s.dipsPerBall - 1) < 1e-9 && Double.isNaN(s.shaftGapSec), "one shaft: 1 dip per ball");
+        check(!tu.suggest(new IntakeDipCounter.Config(), 3).ok, "wrong number fed (3 for 4): not OK");
+        check(!tu.suggest(new IntakeDipCounter.Config(), 5).ok, "wrong number fed (5 for 4): not OK");
         check(s.threshold > tu.noise() && s.threshold < s.smallest, "threshold between wobble and the smallest ball");
         check(s.config.enabled && s.config.tuned && s.config.problems().isEmpty(), "passing suggestion turns the counter on");
         // The suggested settings count the same balls.
@@ -181,11 +189,81 @@ public final class BallCounterScenarios {
         roll = new Roller(16, 2400, 0.05);
         roll.ballAt = new double[]{1, 2, 3, 4}; roll.depth = 0.09;
         for (double t = 0; t < 5; t += 0.02) tu.update(t, 1, roll.speed(t, 0));
-        s = tu.suggest(new IntakeDipCounter.Config());
-        check(!s.ok && !s.config.enabled && s.why.contains("other motor"), "dips too close to the wobble: refused (" + s.why + ")");
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(!s.ok && !s.config.enabled, "dips too close to the wobble: refused (" + s.why + ")");
         // Motor choice is kept.
         IntakeDipCounter.Config base = new IntakeDipCounter.Config(); base.motor = IntakeDipCounter.Motor.TRANSFER;
-        check(tu.suggest(base).config.motor == IntakeDipCounter.Motor.TRANSFER, "suggestion keeps the motor choice");
+        check(tu.suggest(base, 4).config.motor == IntakeDipCounter.Motor.TRANSFER, "suggestion keeps the motor choice");
+    }
+
+    /** Two shafts on the intake motor: two dips per ball. */
+    static double[] pairs(double[] balls, double shaftGap) {
+        double[] t = new double[balls.length * 2];
+        for (int i = 0; i < balls.length; i++) { t[2 * i] = balls[i]; t[2 * i + 1] = balls[i] + shaftGap; }
+        return t;
+    }
+
+    static IntakeDipTuner tuned(long seed, double shaftGap, double[] balls, double[] depths, double dipSec) {
+        IntakeDipTuner tu = new IntakeDipTuner();
+        Roller roll = new Roller(seed, 2400, 0.02);
+        tu.start(IntakeDipTuner.Phase.EMPTY);
+        for (double t = 0; t < 3; t += 0.02) tu.update(t, 1, roll.speed(t, 0));
+        tu.start(IntakeDipTuner.Phase.BALLS);
+        roll = new Roller(seed + 1, 2400, 0.02);
+        roll.ballAt = pairs(balls, shaftGap); roll.depths = depths; roll.dipSec = dipSec;
+        for (double t = 0; t < balls[balls.length - 1] + 1.5; t += 0.02) tu.update(t, 1, roll.speed(t, 0));
+        return tu;
+    }
+
+    static void twoShafts() {
+        double[] four = {1, 2, 3, 4};
+        // The problem: with the old 0.2 s gap, a ball whose shafts are 0.3 s apart counts twice.
+        Roller roll = new Roller(31, 2400, 0.02);
+        roll.ballAt = pairs(four, 0.3);
+        check(run(on(), roll, 5.5, 1, 0.02) == 8, "old settings: 2 shafts 0.3 s apart count each ball twice");
+        for (double gap : new double[]{0.25, 0.3, 0.45, 0.55}) for (long seed = 40; seed < 46; seed++) {
+            IntakeDipTuner tu = tuned(seed * 10, gap, four, null, 0.12);
+            IntakeDipTuner.Suggestion s = tu.suggest(new IntakeDipCounter.Config(), 4);
+            String at = " (shaft gap " + gap + ", seed " + seed + ": " + s.why + ")";
+            check(s.ok, "two shafts: suggestion passes" + at);
+            check(Math.abs(s.dipsPerBall - 2) < 1e-9, "2 dips per ball" + at);
+            check(Math.abs(s.shaftGapSec - gap) < 0.06, "shaft gap measured" + at);
+            check(s.config.minGapSec > s.shaftGapSec && s.config.minGapSec < s.ballGapSec - 0.1, "count gap between the shafts and the next ball" + at);
+            check(s.replayBalls == 4, "played back: 4 of 4" + at);
+            // New balls, a bit irregular, 0.9..1.3 s apart: one count each.
+            Roller r = new Roller(seed * 10 + 5, 2400, 0.02);
+            r.ballAt = pairs(new double[]{1, 2.1, 3.0, 4.3, 5.4}, gap);
+            check(run(new IntakeDipCounter(s.config), r, 7, 1, 0.02) == 5, "match: 5 balls, 5 counted" + at);
+            r = new Roller(seed * 10 + 6, 2400, 0.02);
+            check(run(new IntakeDipCounter(s.config), r, 6, 1, 0.02) == 0, "match: empty, 0 counted" + at);
+            // Wrong number fed: never OK.
+            check(!tu.suggest(new IntakeDipCounter.Config(), 3).ok && !tu.suggest(new IntakeDipCounter.Config(), 8).ok,
+                    "wrong number fed is not OK" + at);
+        }
+        // Second shaft's dip much smaller than the first.
+        IntakeDipTuner tu = tuned(70, 0.3, four, new double[]{0.3, 0.1, 0.3, 0.1, 0.3, 0.1, 0.3, 0.1}, 0.12);
+        IntakeDipTuner.Suggestion s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(s.ok && s.replayBalls == 4, "a small second dip: still 4 of 4 (" + s.why + ")");
+        Roller r = new Roller(75, 2400, 0.02);
+        r.ballAt = pairs(new double[]{1, 2, 3}, 0.3); r.depths = new double[]{0.3, 0.1, 0.3, 0.1, 0.3, 0.1};
+        check(run(new IntakeDipCounter(s.config), r, 4.5, 1, 0.02) == 3, "a small second dip: 3 of 3 in a match");
+        // Shafts so close the dips overlap into one long dip: still one per ball, and not called a stall.
+        tu = tuned(80, 0.1, four, null, 0.2);
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(s.ok && s.replayBalls == 4, "overlapping shaft dips: 4 of 4 (" + s.why + ")");
+        r = new Roller(85, 2400, 0.02);
+        r.ballAt = pairs(new double[]{1, 2, 3}, 0.1); r.dipSec = 0.2;
+        IntakeDipCounter c = new IntakeDipCounter(s.config);
+        check(run(c, r, 4.5, 1, 0.02) == 3 && c.jams() == 0, "overlapping shaft dips: 3 of 3, no stall");
+        // A long slow second shaft (dips 0.35 s each, 0.4 s apart): the stall limit covers the whole ball.
+        tu = tuned(90, 0.4, four, null, 0.35);
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(s.ok && s.replayBalls == 4, "long dips: 4 of 4 (" + s.why + ")");
+        check(s.config.maxDipSec >= 0.6, "stall limit never under 0.6 s");
+        // Balls fed too fast for the shaft gap: refused, not a wrong OK.
+        tu = tuned(100, 0.5, new double[]{1, 1.7, 2.4, 3.1}, null, 0.12);
+        s = tu.suggest(new IntakeDipCounter.Config(), 4);
+        check(!s.ok && !s.config.enabled && s.why.contains("further apart"), "shafts 0.5 s apart, balls 0.7 s apart: refused (" + s.why + ")");
     }
 
     static void inventory() {

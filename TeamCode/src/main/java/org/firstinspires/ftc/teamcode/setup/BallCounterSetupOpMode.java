@@ -21,10 +21,12 @@ import java.util.Locale;
  *   <li>Hold R1: run intake + transfer inward at their Setup 7 power (the transfer stops when the colour sensor sees
  *       a ball, as in a match). L2: both backwards.</li>
  *   <li>Square: EMPTY run. Hold R1 with no balls for 2+ seconds: this records the motor's own wobble.</li>
- *   <li>Cross: BALL run. Hold R1 and feed balls ONE AT A TIME (at least 3, a second apart). Check the dip count on the
- *       screen matches the balls you fed. Empty the robot (L2) between runs.</li>
- *   <li>Triangle: suggestion. If ball dips are clearly bigger than the wobble it shows the threshold; if not, try the
- *       other motor.</li>
+ *   <li>Cross: BALL run. Hold R1 and feed balls ONE AT A TIME, about a second apart (at least 3). D-pad up/down: how
+ *       many balls you fed. An intake with two shafts makes two dips per ball, so the dip count can be double.
+ *       Empty the robot (L2) between runs.</li>
+ *   <li>Triangle: suggestion. It works out the dips per ball and the time between a ball's two dips, sets the counter
+ *       to count each ball once, then plays your runs back: it only says OK if the empty run counts 0 and the ball
+ *       run counts exactly the balls you fed.</li>
  *   <li>Options: save. The counter is only switched ON when the suggestion passed. Create + Options: save with the
  *       counter OFF.</li>
  *   <li>Create + Cross: slow hold on/off. Create + D-pad up/down: hold power (5..30 %). Hold L1: try the hold power on
@@ -47,6 +49,7 @@ public final class BallCounterSetupOpMode extends LinearOpMode {
         IntakeDipTuner tuner = new IntakeDipTuner();
         IntakeDipCounter live = new IntakeDipCounter(cfg.copy());
         IntakeDipTuner.Suggestion sug = null;
+        int fed = 3;
         while (!isStarted() && !isStopRequested()) {
             telemetry.addData("Intake \"" + mech.intake.deviceName + "\"", intake == null ? "MISSING" : "ok");
             telemetry.addData("Transfer \"" + mech.transfer.deviceName + "\"", transfer == null ? "MISSING" : "ok");
@@ -66,7 +69,9 @@ public final class BallCounterSetupOpMode extends LinearOpMode {
             }
             if (press(2, gamepad1.x && !create)) { tuner.start(IntakeDipTuner.Phase.EMPTY); msg = "EMPTY run: hold R1 with no balls for 2+ s"; }
             if (press(3, gamepad1.a && !create)) { tuner.start(IntakeDipTuner.Phase.BALLS); msg = "BALL run: hold R1, feed balls one at a time"; }
-            if (press(4, gamepad1.y && !create)) { sug = tuner.suggest(cfg); msg = (sug.ok ? "OK: " : "NOT YET: ") + sug.why; }
+            if (press(10, gamepad1.dpad_up && !create)) fed = Math.min(12, fed + 1);
+            if (press(11, gamepad1.dpad_down && !create)) fed = Math.max(1, fed - 1);
+            if (press(4, gamepad1.y && !create)) { sug = tuner.suggest(cfg, fed); msg = (sug.ok ? "OK: " : "NOT YET: ") + sug.why; }
             if (press(5, gamepad1.a && create)) { hold.enabled = !hold.enabled; msg = "Slow hold " + (hold.enabled ? "ON" : "OFF") + " (Options to save)"; }
             if (press(6, gamepad1.dpad_up && create)) hold.holdPower = Math.min(0.3, Math.round((hold.holdPower + 0.05) * 20) / 20.0);
             if (press(7, gamepad1.dpad_down && create)) hold.holdPower = Math.max(0.05, Math.round((hold.holdPower - 0.05) * 20) / 20.0);
@@ -96,9 +101,17 @@ public final class BallCounterSetupOpMode extends LinearOpMode {
             telemetry.addData("Counting on", "%s (D-pad L/R)", cfg.motor);
             telemetry.addData("Speed", "%.0f ticks/s%s", Math.abs(speed), run && Math.abs(speed) < 1 ? "  <<< 0 while running: encoder cable?" : "");
             telemetry.addData("Tuning", "%s: %s", tuner.phase(), tuner.describe());
+            telemetry.addData("Balls fed", "%d (D-pad up/down)", fed);
+            if (sug != null) {
+                telemetry.addData("Dips per ball", Double.isFinite(sug.dipsPerBall) ? String.format(Locale.US, "%.1f", sug.dipsPerBall) : "-");
+                telemetry.addData("Gap", "%s inside a ball, %s between balls",
+                        Double.isFinite(sug.shaftGapSec) ? String.format(Locale.US, "%.2f s", sug.shaftGapSec) : "-",
+                        Double.isFinite(sug.ballGapSec) ? String.format(Locale.US, "%.2f s", sug.ballGapSec) : "-");
+                if (sug.replayBalls >= 0) telemetry.addData("Played back", "%d of %d balls, %d on the empty run", sug.replayBalls, fed, sug.replayEmpty);
+            }
             if (cfg.tuned) telemetry.addData("Saved settings", live.describe());
             telemetry.addData("Slow hold", "%s at %.0f %% (Create+Cross, Create+D-pad, try with L1)", hold.enabled ? "ON" : "OFF", hold.holdPower * 100);
-            telemetry.addLine("R1 run | L2 back | Square empty | Cross balls | Triangle suggest | Options save | Create+Options save OFF");
+            telemetry.addLine("R1 run | L2 back | Square empty | Cross balls | D-pad balls fed | Triangle suggest | Options save | Create+Options save OFF");
             telemetry.update();
         }
         set(intake, 0); set(transfer, 0);
