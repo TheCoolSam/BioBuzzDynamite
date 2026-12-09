@@ -220,6 +220,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     /** Velocity mode: the shared ScoringSequencer fires (same interlocks as TeleOp). Open loop: the runner's own timer. */
     private ScoringSequencer seq = new ScoringSequencer(new ScoringSequencer.Config());
     private final org.firstinspires.ftc.teamcode.scoring.BallInventory inventory = new org.firstinspires.ftc.teamcode.scoring.BallInventory();
+    private boolean intakeRan;
     private org.firstinspires.ftc.teamcode.setup.BallColorSensor color;
     private org.firstinspires.ftc.teamcode.robot.JamMonitor transferJam, feederJam;
     private double startSec = Double.NaN;
@@ -587,6 +588,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             in.flywheelEnabled = lastCommand.flywheelOn;
             in.autoShoot = lastCommand.shootRequest;
             in.collect = lastCommand.intake;
+            if (lastCommand.intake) intakeRan = true;   // auto does not count balls coming in
             in.batteryVolts = battery == null ? Double.NaN : battery.getVoltage();
             if (openLoop.v()) {
                 // Power mode: readiness from the characterized detector; TIMED (no encoder) only if characterized.
@@ -647,6 +649,8 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     @Override
     public void stop() {
         stopAll();
+        // For the TeleOp ball counter (Setup 7b): hand over the count only if auto knows it exactly.
+        org.firstinspires.ftc.teamcode.match.BallCountHandoff.set(intakeRan ? -1 : inventory.knownCount());
         if (turret != null) turret.stop();
         dash.unregister();
     }

@@ -54,6 +54,21 @@ public final class BallInventory {
         lastChange = "released";
     }
 
+    /**
+     * The intake dip counter saw a ball come in. Never above {@code limit}: a dip at the limit is not a ball inside
+     * (it bounced off or was pushed away) and is refused. Returns true if the count went up.
+     */
+    public boolean entered(int limit) {
+        int cap = limit > 0 ? limit : Integer.MAX_VALUE;
+        if (capacity > 0) cap = Math.min(cap, capacity);
+        if (min >= cap) { lastChange = "dip at the " + cap + "-ball limit: not counted"; return false; }
+        min++;
+        if (known) max = min; else if (max < min) max = min;
+        known = min == max;
+        lastChange = "ball in (dip): " + (known ? String.valueOf(min) : "at least " + min);
+        return true;
+    }
+
     /** -1 when not exactly known. */
     public int knownCount() { return known ? min : -1; }
 

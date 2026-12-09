@@ -23,6 +23,10 @@ import org.firstinspires.ftc.teamcode.robot.DriverControls;
 import org.firstinspires.ftc.teamcode.robot.DriverFeedback;
 import org.firstinspires.ftc.teamcode.robot.FaultDomains;
 import org.firstinspires.ftc.teamcode.scoring.BallInventory;
+import org.firstinspires.ftc.teamcode.scoring.BallRetention;
+import org.firstinspires.ftc.teamcode.scoring.IntakeCountCheck;
+import org.firstinspires.ftc.teamcode.scoring.IntakeDipCounter;
+import org.firstinspires.ftc.teamcode.match.BallCountHandoff;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.robot.JamMonitor;
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
@@ -109,6 +113,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
             seenEdge = new DriverFeedback.Edge(), faultEdge = new DriverFeedback.Edge(), jamEdge = new DriverFeedback.Edge();
     private final FaultDomains faults = new FaultDomains();
     private final BallInventory inventory = new BallInventory();
+    /** Setup 7b: automatic count from the intake (or transfer) speed dip, its colour-sensor cross-check, and the slow hold. All OFF by default. */
+    private IntakeDipCounter counter;
+    private final IntakeCountCheck countCheck = new IntakeCountCheck();
+    private BallRetention retention;
+    private DcMotorEx counterMotor;
+    private boolean counting, stageNow;
+    private String countStart = "";
     private boolean typeChosen, mechStop, everSeen;
     private double ejectSince = Double.NaN, lastSeenSec = Double.NEGATIVE_INFINITY;
     private JamMonitor transferJam, feederJam;
@@ -163,6 +174,14 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         for (int i = 0; i < 4; i++) drive[i] = motor(names[i], reversed[i], true);
         intake = motor(mech.intake.deviceName, false, true);
         transfer = motor(mech.transfer.deviceName, false, true);
+        String bc = BringUpStorage.read(IntakeDipCounter.FILE);
+        counter = new IntakeDipCounter(IntakeDipCounter.Config.fromText(bc));
+        retention = new BallRetention(BallRetention.Config.fromText(bc));
+        retention.config().limit = mech.capacity > 0 ? Math.min(4, mech.capacity) : 4;   // G407: never more than 4
+        IntakeDipCounter.Config cc = counter.config();
+        DcMotor counted = cc.motor == IntakeDipCounter.Motor.TRANSFER ? transfer : intake;
+        counterMotor = counted instanceof DcMotorEx ? (DcMotorEx) counted : null;
+        counting = cc.enabled && cc.tuned && cc.problems().isEmpty() && counterMotor != null;
         feeder = motor(mech.feeder.deviceName, false, false);   // optional: the DC feeder is still being built
         try {
             flywheel = FlywheelPair.map(hardwareMap, "flywheel", FlywheelPair.SECOND_NAME);
@@ -229,6 +248,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (!turret.pairingStatus().isEmpty()) telemetry.addData("Turret angle", turret.pairingStatus());
         if (!centreNote.isEmpty()) telemetry.addData("Turret centre", centreNote);
         telemetry.addData("Turret", turret.setup().describe());
+        telemetry.addData("Ball counter", counting ? counter.config().motor.name().toLowerCase(Locale.US) + " dip counting ON (Setup 7b)" : "off (manual count: Options + D-pad up/down)");
+        if (retention.config().enabled) telemetry.addData("Ball hold", String.format(Locale.US, "ON at %.0f %% with 1..%d balls counted", retention.config().holdPower * 100, retention.config().limit - 1));
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
         telemetry.addData("Not set up yet", notTuned());
         telemetry.addData("Ball path", mech.describeArchitecture(feeder != null));
@@ -254,6 +275,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         lastSec = getRuntime();
         clock.start(lastSec);
         tips.reset("START");
+        if (counting) {
+            int fromAuto = BallCountHandoff.take(10);
+            if (fromAuto >= 0) { inventory.setKnown(fromAuto, "from auto"); countStart = fromAuto + " from auto"; }
+            else countStart = "count unknown: Options + D-pad up/down sets it";
+            countCheck.reset(inventory.knownCount(), false);
+        }
+        BallCountHandoff.clear();
     }
 
     @Override public void loop() {
@@ -443,8 +471,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         boolean staged = taught && atStage || seq.latchedBall() != null;
         if (atStage) inventory.stageSeesBall();
         boolean collecting = gamepad1.right_trigger > 0.3 || latch;
-        if (collecting && !(taught && atStage)) inventory.collected();
-        if (gamepad1.left_trigger > 0.3) { if (Double.isNaN(ejectSince)) ejectSince = now; else if (now - ejectSince > 1.0) inventory.ejected(); } else ejectSince = Double.NaN;
+        if (collecting && !counting && !(taught && atStage)) inventory.collected();   // with the dip counter on, each ball is counted instead
+        stageNow = taught && atStage;
+        if (gamepad1.left_trigger > 0.3) { if (Double.isNaN(ejectSince)) ejectSince = now; else if (now - ejectSince > 1.0) { inventory.ejected(); countCheck.reset(-1, false); } } else ejectSince = Double.NaN;
         boolean flywheelWanted = !spinSuppressed && (keepSpinning || autoShoot || manualShot || (mech.autoSpinWhenStaged && staged));
 
         // Shot settings for the latched ball and distance; frozen while a ball goes in.
@@ -505,9 +534,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
             fw = feederJam.update(fw, fAmps, atStage, dedicated && feeding, now);
         }
         if (mechStop) { tw = 0; fw = 0; }
-        set(intake, mech.intake.output(mechStop ? 0 : out.intake, 0.02));
+        double intakeCmd = mechStop ? 0 : out.intake;
+        // Slow inward hold (OFF by default): only with a known count of 1..3, never while shooting, L2 or e-stop.
+        if (retention.config().enabled) intakeCmd = retention.intake(intakeCmd, in.eject, autoShoot || manualShot || feeding, mechStop, inventory.knownCount());
+        set(intake, mech.intake.output(intakeCmd, 0.02));
         set(transfer, mech.transfer.output(tw, 0.02));
         set(feeder, mech.feeder.output(fw, 0.02));
+        if (counting) countLoop(now, collecting, in.eject, feeding || autoShoot || manualShot, tw, taught, atStage);
         lastRpm = rpm;
         if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, plan);
         attemptLoop(now, rpm, targetRpm, autoShoot, manualShot);
@@ -518,6 +551,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Shooter", out.status);
         if (!out.waitingFor.isEmpty() && (autoShoot || manualShot)) telemetry.addData("BLOCKED", "%s -> %s", out.waitingFor, DriverFeedback.hint(out.waitingFor));
         telemetry.addData("Balls", "%s | %s", inventory.describe(), out.ballState);
+        if (retention.config().enabled) telemetry.addData("Ball hold", retention.why());
         telemetry.addData("Flywheel", "%.0f / %.0f rpm%s", Double.isFinite(rpm) ? rpm : 0, targetRpm, out.flywheelOn ? "" : " (off)");
         telemetry.addData("Ball", "%s%s", b == null ? "TYPE UNKNOWN" : b, !taught ? (typeChosen ? "  (chosen, no colour sensor)" : "  NO COLOUR SENSOR: D-pad right picks the type") : atStage ? "  STAGED" : "");
         telemetry.addData("Compression", comp.describe(now));
@@ -545,14 +579,31 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         lastShotRange = range;
     }
 
+    /** Setup 7b counter: one ball per speed dip while the driver collects, never above the 4-ball limit. */
+    private void countLoop(double now, boolean collecting, boolean eject, boolean shooting, double transferCmd, boolean taught, boolean atStage) {
+        boolean onTransfer = counter.config().motor == IntakeDipCounter.Motor.TRANSFER;
+        double cmd = mechStop ? 0 : onTransfer ? transferCmd : out.intake;
+        boolean suppress = !collecting || eject || mechStop || (onTransfer && shooting);
+        double speed;
+        try { speed = counterMotor.getVelocity(); } catch (RuntimeException e) { speed = Double.NaN; }
+        int limit = retention.config().limit;
+        if (counter.update(now, cmd, speed, suppress) && inventory.entered(limit)) countCheck.entered();
+        if (taught && countCheck.stage(now, atStage)) inventory.entered(limit);
+        telemetry.addData("Ball counter", "%s%s%s", counter.describe(), countCheck.missed() > 0 ? " | colour sensor added " + countCheck.missed() : "",
+                countStart.isEmpty() ? "" : " | start: " + countStart);
+        if (counter.jamNow()) telemetry.addLine(">>> Intake stalled on a ball (not counted)");
+    }
+
+    private void countCorrected() { if (counting) countCheck.reset(inventory.knownCount(), stageNow); }
+
     // ---------------------------------------------------------------- driver 2 calls the shots
     private void helperLoop(double now) {
         boolean free = now - lastCall > 0.4, called = false;
-        if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { BallCountCorrection.up(inventory, "driver 2"); gamepad2.rumbleBlips(1); }
-        if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { BallCountCorrection.down(inventory, "driver 2"); gamepad2.rumbleBlips(1); }
+        if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { BallCountCorrection.up(inventory, "driver 2"); countCorrected(); gamepad2.rumbleBlips(1); }
+        if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { BallCountCorrection.down(inventory, "driver 2"); countCorrected(); gamepad2.rumbleBlips(1); }
         // One driver: the same correction on gamepad 1 (hold Options, then D-pad up/down).
-        if (edge(33, gamepad1.options && gamepad1.dpad_up && !gamepad1.back)) { BallCountCorrection.up(inventory, "driver 1"); gamepad1.rumbleBlips(1); }
-        if (edge(34, gamepad1.options && gamepad1.dpad_down && !gamepad1.back)) { BallCountCorrection.down(inventory, "driver 1"); gamepad1.rumbleBlips(1); }
+        if (edge(33, gamepad1.options && gamepad1.dpad_up && !gamepad1.back)) { BallCountCorrection.up(inventory, "driver 1"); countCorrected(); gamepad1.rumbleBlips(1); }
+        if (edge(34, gamepad1.options && gamepad1.dpad_down && !gamepad1.back)) { BallCountCorrection.down(inventory, "driver 1"); countCorrected(); gamepad1.rumbleBlips(1); }
         if (edge(12, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); log.outcome("made"); attempts.outcome(now, "made"); called = true; }
         if (edge(13, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); log.outcome("missed"); attempts.outcome(now, "missed"); called = true; }
         if (edge(14, gamepad2.dpad_up && !gamepad2.options && !manual) && free) { trim.shotLong(lastShotRange); log.outcome("long"); attempts.outcome(now, "long"); called = true; }
