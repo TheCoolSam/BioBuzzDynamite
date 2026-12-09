@@ -63,10 +63,22 @@ public final class MatchSettings {
     public double hoodFullMoveSec = 0.6;
     /** Steps finished. The TeleOp will not track, or power the hood and compression, until these are done. */
     public boolean turretDone, servosDone, odometryDone;
+    /**
+     * Flywheel speed loop scaled by 12 V / battery volts (FlywheelPair.BATTERY_COMP). ON unless saved off: that is
+     * how the flywheel has always run. BIOBUZZ Tuning page 4, Square.
+     */
+    public boolean flywheelBatteryComp = true;
+    /**
+     * BIOBUZZ Match reads each hub once per loop (MANUAL bulk caching) instead of re-reading when a value is read
+     * twice (AUTO). ON unless saved off. BIOBUZZ Tuning page 7, Square.
+     */
+    public boolean manualBulkReads = true;
 
-    public static MatchSettings load() {
+    public static MatchSettings load() { return fromText(BringUpStorage.read(FILE)); }
+
+    /** Parses the saved text; missing keys keep their defaults. Pure logic (desktop-tested). */
+    public static MatchSettings fromText(String text) {
         MatchSettings s = new MatchSettings();
-        String text = BringUpStorage.read(FILE);
         if (text == null) return s;
         Properties p = new Properties();
         try { p.load(new StringReader(text)); } catch (IOException | IllegalArgumentException e) { return s; }
@@ -104,11 +116,15 @@ public final class MatchSettings {
         s.turretDone = flag(p, "turretDone");
         s.servosDone = flag(p, "servosDone");
         s.odometryDone = flag(p, "odometryDone");
+        s.flywheelBatteryComp = p.getProperty("flywheelBatteryComp") == null || flag(p, "flywheelBatteryComp");
+        s.manualBulkReads = p.getProperty("manualBulkReads") == null || flag(p, "manualBulkReads");
         return s;
     }
 
-    public boolean save() {
-        return BringUpStorage.write(FILE, "turretSign=" + turretSign + "\ncameraSign=" + cameraSign
+    public boolean save() { return BringUpStorage.write(FILE, toText()); }
+
+    public String toText() {
+        return ("turretSign=" + turretSign + "\ncameraSign=" + cameraSign
                 + "\nturretSpanDeg=" + turretSpanDeg + "\nturretDegPerSec=" + turretDegPerSec + "\naimGain=" + aimGain + "\nturretMinPower=" + turretMinPower
                 + "\nleadScale=" + leadScale + "\npodsSwapped=" + podsSwapped + "\nxReversed=" + xReversed
                 + "\nyReversed=" + yReversed + "\nflywheelReversed=" + flywheelReversed + "\nturretDone=" + turretDone
@@ -119,7 +135,8 @@ public final class MatchSettings {
                 + "\nballSpeedInPerSec=" + ballSpeedInPerSec + "\nreleaseDelaySec=" + releaseDelaySec + "\nmuzzleForwardIn=" + muzzleForwardIn
                 + "\nmaxMovingShotInPerSec=" + maxMovingShotInPerSec + "\naimToleranceIn=" + aimToleranceIn + "\nhoodFullMoveSec=" + hoodFullMoveSec
                 + "\nmovingShots=" + movingShots + "\nmovingCombinedOk=" + movingCombinedOk + "\nmaxShotAccelInPerSec2=" + maxShotAccelInPerSec2
-                + "\nmanualWrongWayDeg=" + manualWrongWayDeg + "\n");
+                + "\nmanualWrongWayDeg=" + manualWrongWayDeg
+                + "\nflywheelBatteryComp=" + flywheelBatteryComp + "\nmanualBulkReads=" + manualBulkReads + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";

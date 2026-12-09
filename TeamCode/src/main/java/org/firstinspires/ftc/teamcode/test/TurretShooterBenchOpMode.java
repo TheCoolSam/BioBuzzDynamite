@@ -125,6 +125,7 @@ public class TurretShooterBenchOpMode extends OpMode {
     // ================================================================ lifecycle
     @Override
     public void init() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);
         FtcDashboard ftcDash = FtcDashboard.getInstance();
         dashboardTelemetry = ftcDash == null ? null : ftcDash.getTelemetry();
         telemetry.setMsTransmissionInterval(100);

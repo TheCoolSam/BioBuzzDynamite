@@ -42,6 +42,12 @@ public final class FlywheelPair {
      * scaled by 12 V / battery volts. Set false to go back to the hub's own velocity PIDF.
      */
     public static boolean SOFTWARE_VELOCITY = true;
+    /**
+     * Battery compensation of the software speed loop (F, P and D scaled by 12 V / filtered battery volts, the
+     * battery read at most every 100 ms). ON as it has always been; saved as "flywheelBatteryComp" in
+     * biobuzz_match.txt and loaded by {@link #map}. Turn off in BIOBUZZ Tuning, page 4, Square.
+     */
+    public static boolean BATTERY_COMP = true;
     /** Most power the integral term may add or remove. */
     public static double I_LIMIT = 0.15;
     /** The integral only builds when the error is smaller than this fraction of the target (no spin-up wind-up). */
@@ -109,6 +115,7 @@ public final class FlywheelPair {
         }
         List<VoltageSensor> batteries = new ArrayList<VoltageSensor>();
         for (VoltageSensor v : map.voltageSensor) batteries.add(v);
+        try { BATTERY_COMP = org.firstinspires.ftc.teamcode.setup.MatchSettings.load().flywheelBatteryComp; } catch (RuntimeException ignored) { }
         return new FlywheelPair(a, b, secondName, batteries);
     }
 
@@ -189,7 +196,7 @@ public final class FlywheelPair {
         lastUpdateNanos = now;
         double speed = Math.abs(first.getVelocity());
         double error = target - speed;
-        double scale = NOMINAL_VOLTS / batteryVolts(now);
+        double scale = batteryScale(now);
         if (dt > 0 && Math.abs(error) < I_ZONE * target) {
             integral += gains.i * error * dt / HUB_FULL_SCALE;
             integral = Math.max(-I_LIMIT, Math.min(I_LIMIT, integral));
@@ -212,6 +219,11 @@ public final class FlywheelPair {
         lastPower = Math.max(0.0, Math.min(1.0, power));
         return lastPower;
     }
+
+    private double batteryScale(long now) { return BATTERY_COMP ? NOMINAL_VOLTS / batteryVolts(now) : 1.0; }
+
+    /** What F, P and D are multiplied by right now (1.0 with battery compensation off). */
+    public double getBatteryScale() { return batteryScale(System.nanoTime()); }
 
     private double batteryVolts(long now) {
         if (lastVoltsNanos >= 0 && now - lastVoltsNanos < 100_000_000L) return volts;

@@ -38,6 +38,7 @@ public final class BallCounterSetupOpMode extends HostedOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         MechanismProfiles mech = MechanismProfiles.load(MatchSettings.load());
         String saved = BringUpStorage.read(IntakeDipCounter.FILE);
         IntakeDipCounter.Config cfg = IntakeDipCounter.Config.fromText(saved);

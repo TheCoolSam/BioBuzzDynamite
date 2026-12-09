@@ -50,11 +50,13 @@ import java.util.Locale;
  */
 @TeleOp(name = "Setup 8: Shooter AutoTune", group = "Setup")
 public final class ShooterAutoTuneOpMode extends HostedOpMode {
+    private final org.firstinspires.ftc.teamcode.robot.LoopTimer loopTimer = new org.firstinspires.ftc.teamcode.robot.LoopTimer();
     private static final double FEED_SEC = 0.5, LOAD_TIMEOUT_SEC = 3.0, RPM_TOL = 0.03;
     private final boolean[] was = new boolean[20];
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         MatchSettings settings = MatchSettings.load();
         MechanismProfiles mech = MechanismProfiles.load(settings);
         ShooterCalibrationStorage.Data bench = ShooterCalibrationStorage.load();
@@ -254,6 +256,7 @@ public final class ShooterAutoTuneOpMode extends HostedOpMode {
             telemetry.addData("Turret", aim.status);
             telemetry.addData("Drive", !canDrive ? "OFF: missing " + driveMissing : estop ? "STOPPED (Create+Triangle releases)"
                     : feeding || waitingCall ? "paused until the shot is called" : g1().left_trigger > 0.3 ? "slow (fine)" : "slow");
+            telemetry.addData("Loop", loopTimer.tickAndDescribe(getRuntime()));
             telemetry.update();
         }
         for (DcMotor m : drive) if (m != null) m.setPower(0);

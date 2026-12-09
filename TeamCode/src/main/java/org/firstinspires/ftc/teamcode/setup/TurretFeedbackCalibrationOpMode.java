@@ -50,6 +50,7 @@ public final class TurretFeedbackCalibrationOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         try { servo = hardwareMap.get(Servo.class, TurretHardwareConfig.SERVO_NAME); } catch (RuntimeException e) { servo = null; }
         try { in = hardwareMap.get(AnalogInput.class, MatchTurret.FEEDBACK_NAME); } catch (RuntimeException e) { in = null; }
         cal = TurretFeedbackCalibration.fromText(BringUpStorage.read(MatchTurret.FEEDBACK_FILE));

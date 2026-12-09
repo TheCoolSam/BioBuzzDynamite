@@ -69,6 +69,7 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     private double[] startPidf;
 
     @Override public void runOpMode() throws InterruptedException {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         boolean[] redo = new boolean[IDS.length];
         int cursor = 0;
         while (!isStarted() && !isStopRequested()) {

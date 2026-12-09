@@ -45,6 +45,7 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         telemetry.addLine("A: devices (nothing moves)");
         telemetry.addLine("X: mechanisms, ROBOT ON BLOCKS");
         telemetry.addLine("Y: floor drive check, 1 m clear floor");

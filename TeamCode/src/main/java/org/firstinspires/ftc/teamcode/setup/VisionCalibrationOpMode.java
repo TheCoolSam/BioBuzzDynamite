@@ -53,6 +53,7 @@ public final class VisionCalibrationOpMode extends HostedOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         cal = MatchSettings.hive();
         if (cal.revision != HiveCalibration.REVISION) cal = new HiveCalibration();
         List<String> missing = new ArrayList<String>();

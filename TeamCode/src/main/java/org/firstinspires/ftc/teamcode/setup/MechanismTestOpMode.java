@@ -38,6 +38,7 @@ public final class MechanismTestOpMode extends HostedOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         MechanismProfiles mech = MechanismProfiles.load(MatchSettings.load());
         MechanismProfiles.Profile[] profiles = {mech.intake, mech.transfer, mech.feeder};
         DcMotor[] motors = new DcMotor[3];

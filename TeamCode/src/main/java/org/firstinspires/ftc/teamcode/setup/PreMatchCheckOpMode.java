@@ -33,6 +33,7 @@ public final class PreMatchCheckOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         MatchSettings settings = MatchSettings.load();
         MechanismProfiles mech = MechanismProfiles.load(settings);
         TurretSetup ts = MatchSettings.turretSetup();
