@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.match.MatchSetup;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.BasicDrive;
+import org.firstinspires.ftc.teamcode.scoring.BallCountCorrection;
 import org.firstinspires.ftc.teamcode.robot.DriverControls;
 import org.firstinspires.ftc.teamcode.robot.DriverFeedback;
 import org.firstinspires.ftc.teamcode.robot.FaultDomains;
@@ -67,7 +68,8 @@ import java.util.Locale;
  * sensor; automatic shots need a chosen type). Create + Circle: EMERGENCY STOP of turret + ball path + flywheel
  * (again to release). INIT: Square BLUE, Circle RED, Triangle = "turret is on its centre mark" (CR turret).
  * Create + D-pad left: confirm the centre again (refused while moving/powered). Pit: Create + Square forgets driver
- * 2's corrections, Create + D-pad up/down lead.
+ * 2's corrections, Create + D-pad up/down lead. One driver: hold Options, then D-pad up/down = "I count one more /
+ * one fewer ball" (same as driver 2's; Options blocks the D-pad up/down toggles while held).
  *
  * <p><b>Driver 2 (optional)</b>: Triangle turret MANUAL on/off (Limelight trouble): left stick turns it, D-pad L/R
  * nudges, hold Cross centres, right stick trims the hood, R1 = manual shot. Share: EMERGENCY STOP of turret + ball
@@ -316,7 +318,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private void driveLoop(double now) {
         double x = gamepad1.left_stick_x, y = -gamepad1.left_stick_y, turnStick = -gamepad1.right_stick_x;
         double heading = odometry.headingDeg();
-        if (edge(4, gamepad1.dpad_down && !gamepad1.back)) { holdOn = !holdOn; hold = null; holdFaults = 0; }
+        if (edge(4, gamepad1.dpad_down && !gamepad1.back && !gamepad1.options)) { holdOn = !holdOn; hold = null; holdFaults = 0; }
         DriverControls.Input di = new DriverControls.Input();
         di.forward = y; di.left = -x; di.turn = turnStick;
         di.precision = gamepad1.left_bumper;
@@ -367,7 +369,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     // ---------------------------------------------------------------- turret
     private void turretLoop(double now, double dt) {
         if (edge(31, gamepad1.back && gamepad1.dpad_left)) centreNote = turret.confirmCentre(now);
-        if (edge(5, gamepad1.dpad_up && !gamepad1.back)) tracking = !tracking;
+        if (edge(5, gamepad1.dpad_up && !gamepad1.back && !gamepad1.options)) tracking = !tracking;
         if (edge(21, gamepad2.y)) { manual = !manual; gamepad2.rumbleBlips(manual ? 2 : 1); }
         double manualLeft = 0;
         if (manual) {
@@ -546,8 +548,11 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     // ---------------------------------------------------------------- driver 2 calls the shots
     private void helperLoop(double now) {
         boolean free = now - lastCall > 0.4, called = false;
-        if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { inventory.setKnown(Math.max(0, inventory.min()) + (inventory.knownCount() >= 0 ? 1 : 0), "driver 2"); gamepad2.rumbleBlips(1); }
-        if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { inventory.setKnown(Math.max(0, (inventory.knownCount() >= 0 ? inventory.knownCount() : inventory.min()) - 1), "driver 2"); gamepad2.rumbleBlips(1); }
+        if (edge(24, gamepad2.options && gamepad2.dpad_up && !manual)) { BallCountCorrection.up(inventory, "driver 2"); gamepad2.rumbleBlips(1); }
+        if (edge(25, gamepad2.options && gamepad2.dpad_down && !manual)) { BallCountCorrection.down(inventory, "driver 2"); gamepad2.rumbleBlips(1); }
+        // One driver: the same correction on gamepad 1 (hold Options, then D-pad up/down).
+        if (edge(33, gamepad1.options && gamepad1.dpad_up && !gamepad1.back)) { BallCountCorrection.up(inventory, "driver 1"); gamepad1.rumbleBlips(1); }
+        if (edge(34, gamepad1.options && gamepad1.dpad_down && !gamepad1.back)) { BallCountCorrection.down(inventory, "driver 1"); gamepad1.rumbleBlips(1); }
         if (edge(12, gamepad2.a && !gamepad2.options && !manual) && free) { trim.made(); log.outcome("made"); attempts.outcome(now, "made"); called = true; }
         if (edge(13, gamepad2.b && !gamepad2.options && !manual) && free) { trim.missed(); log.outcome("missed"); attempts.outcome(now, "missed"); called = true; }
         if (edge(14, gamepad2.dpad_up && !gamepad2.options && !manual) && free) { trim.shotLong(lastShotRange); log.outcome("long"); attempts.outcome(now, "long"); called = true; }

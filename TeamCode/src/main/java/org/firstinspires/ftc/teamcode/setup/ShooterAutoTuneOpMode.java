@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
+import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.planning.pickup.BallType;
 import org.firstinspires.ftc.teamcode.robot.FlywheelPair;
 import org.firstinspires.ftc.teamcode.scoring.CompressionController;
@@ -31,6 +32,11 @@ import java.util.Locale;
  * Setup 7 (ball path). Robot STILL for stationary trials (moving trials are recorded with their speed for later
  * validation; moving shots stay off until validated). Gamepad 1:
  * <ul>
+ *   <li>DRIVE (slow, robot-centric): left stick drives, right stick X turns, hold LT for finer. Capped at 35 % power
+ *       (15 % with LT). Driving is off while a ball is fired and until the shot is called; RT only fires once the
+ *       sticks have been centred 0.5 s and the robot is still.</li>
+ *   <li>Create+Triangle: STOP everything (drive, flywheel, ball path, turret); again to release. The Driver Station
+ *       STOP button always works too.</li>
  *   <li>Create+Square / Create+Circle: alliance BLUE / RED (the turret tracks; distance from the camera).</li>
  *   <li>Y: ball type. LB: load one ball. RT: fire (waits for rpm, hood, compression).</li>
  *   <li>After the shot: A = MADE, D-pad up = LONG, down = SHORT, left = LEFT, right = RIGHT, X = other miss,
@@ -74,6 +80,22 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
         if (dedicated && feeder == null) missing.add(mech.feeder.deviceName + " (DEDICATED_FEEDER selected in Setup 7)");
         BallColorSensor color = null;
         try { color = new BallColorSensor(BringUpStorage.colors()); color.initialize(hardwareMap); } catch (RuntimeException e) { color = null; }
+        // Slow driving between shot spots (same motor names and directions as the match TeleOp).
+        DcMotor[] drive = new DcMotor[4];
+        String[] driveNames = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR, PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR};
+        boolean[] driveReversed = DriveDirections.reversed();
+        List<String> driveMissing = new ArrayList<String>();
+        for (int i = 0; i < 4; i++) {
+            drive[i] = hardwareMap.tryGet(DcMotor.class, driveNames[i]);
+            if (drive[i] == null) { driveMissing.add(driveNames[i]); continue; }
+            drive[i].setDirection(driveReversed[i] ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+            drive[i].setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            drive[i].setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+            drive[i].setPower(0);
+        }
+        boolean canDrive = driveMissing.isEmpty();
+        TuningDrive driver = new TuningDrive(new TuningDrive.Config());
+        boolean estop = false;
         CompressionController comp = new CompressionController(settings.compression(bench));
         ShotTable table = MatchSettings.shots();
         ShotSurface surface = ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE));
@@ -85,7 +107,8 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
         while (!isStarted() && !isStopRequested()) {
             turret.initLoop(getRuntime());
             if (press(0, gamepad1.y)) telemetry.addData("Turret", turret.confirmCentre(getRuntime()));
-            telemetry.addLine("Setup 8: Shooter AutoTune. Robot still, facing the HIVE. START.");
+            telemetry.addLine("Setup 8: Shooter AutoTune. START, then drive slowly between spots (left stick, right stick X turns).");
+            telemetry.addData("Driving", canDrive ? "slow drive ready (35 %, LT 15 %). Create+Triangle stops everything" : "OFF: missing " + driveMissing);
             telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing);
             telemetry.addData("Trials so far", "pollen %d, nectar %d", surface.count(BallType.POLLEN), surface.count(BallType.NECTAR));
             telemetry.update();
@@ -107,6 +130,11 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
             odometry.update(now);
             if (gamepad1.back && gamepad1.x) alliance = AllianceColor.BLUE;
             if (gamepad1.back && gamepad1.b) alliance = AllianceColor.RED;
+            if (press(13, gamepad1.back && gamepad1.y)) {
+                estop = !estop;
+                if (estop) { turret.emergencyStop(); loadUntil = -1; feedUntil = -1; msg = "STOPPED: drive, flywheel, ball path, turret. Create+Triangle releases."; }
+                else { turret.clearEmergencyStop(); msg = "Released."; }
+            }
             TurretSystem.Request r = new TurretSystem.Request();
             r.nowSec = now; r.dt = dt; r.alliance = alliance; r.mode = TurretSystem.Mode.AUTO;
             r.robotX = odometry.x(); r.robotY = odometry.y(); r.headingDeg = odometry.poseHeadingDeg(); r.localized = odometry.usable();
@@ -124,10 +152,10 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
             if (Double.isFinite(wantHood)) hood.setPosition(Math.max(0, Math.min(1, wantHood)));
             double actual = Math.abs(flywheel.getVelocity()) * 60 / tpr;
             boolean atSpeed = Double.isFinite(wantRpm) && Math.abs(actual - wantRpm) <= RPM_TOL * wantRpm;
-            if (Double.isFinite(wantRpm)) flywheel.setVelocity(wantRpm * tpr / 60); else flywheel.setPower(0);
+            if (Double.isFinite(wantRpm) && !estop) flywheel.setVelocity(wantRpm * tpr / 60); else flywheel.setPower(0);
 
             // Load one ball (LB).
-            if (gamepad1.left_bumper && !waitingCall && loadUntil < now) { loadUntil = now + LOAD_TIMEOUT_SEC; ballSeenAt = -1; msg = "Loading..."; }
+            if (gamepad1.left_bumper && !waitingCall && !estop && loadUntil < now) { loadUntil = now + LOAD_TIMEOUT_SEC; ballSeenAt = -1; msg = "Loading..."; }
             boolean loading = now < loadUntil;
             if (loading && color != null && color.taught()) {
                 try { color.read(); } catch (RuntimeException ignored) { }
@@ -135,7 +163,9 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
             }
             // Fire (RT) only when everything is ready and the distance is known.
             if (press(3, gamepad1.right_trigger > 0.5) && !waitingCall) {
-                if (!Double.isFinite(range)) msg = "No distance: the camera must see the HIVE tags";
+                if (estop) msg = "STOPPED: Create+Triangle releases";
+                else if (!driver.still(now, Math.hypot(odometry.speedForward(), odometry.speedLeft()))) msg = "Stop driving first: sticks centred and the robot still, then RT";
+                else if (!Double.isFinite(range)) msg = "No distance: the camera must see the HIVE tags";
                 else if (!atSpeed) msg = String.format(Locale.US, "Flywheel %.0f / %.0f rpm: wait", actual, wantRpm);
                 else if (!comp.ready(now)) msg = "Compression still moving";
                 else {
@@ -149,10 +179,16 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
             boolean feeding = now < feedUntil;
             detector.update(now, feeding, actual, wantRpm);
             if (detector.exit() && !dedicated) feedUntil = -1;   // ball out: stop the transfer before the next one goes
-            double push = loading || (!dedicated && feeding) ? 0.6 : 0;
-            if (intake != null) intake.setPower(mech.intake.output(loading ? 0.6 : 0, dt));
+            double push = !estop && (loading || (!dedicated && feeding)) ? 0.6 : 0;
+            if (estop) { loading = false; feeding = false; }
+            if (intake != null) intake.setPower(mech.intake.output(loading && !estop ? 0.6 : 0, dt));
             if (transfer != null) transfer.setPower(mech.transfer.output(push, dt));
             if (feeder != null) feeder.setPower(mech.feeder.output(dedicated && feeding ? 1 : 0, dt));
+
+            // Drive: off while stopped, while a ball is fired and until the shot is called (clean trials).
+            double[] dp = driver.powers(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.right_stick_x,
+                    gamepad1.left_trigger > 0.3, canDrive && !estop && !feeding && !waitingCall, now);
+            for (int i = 0; i < 4; i++) if (drive[i] != null) drive[i].setPower(dp[i]);
 
             // The call.
             if (waitingCall && !feeding) {
@@ -198,8 +234,11 @@ public final class ShooterAutoTuneOpMode extends LinearOpMode {
             telemetry.addData("Trials", "pollen %d, nectar %d", surface.count(BallType.POLLEN), surface.count(BallType.NECTAR));
             if (waitingCall) telemetry.addData("Measured miss", "%s%.0f in (right stick, R3 toggles)", missMeasured ? "" : "(not used) ", missAlong);
             telemetry.addData("Turret", aim.status);
+            telemetry.addData("Drive", !canDrive ? "OFF: missing " + driveMissing : estop ? "STOPPED (Create+Triangle releases)"
+                    : feeding || waitingCall ? "paused until the shot is called" : gamepad1.left_trigger > 0.3 ? "slow (fine)" : "slow");
             telemetry.update();
         }
+        for (DcMotor m : drive) if (m != null) m.setPower(0);
         flywheel.setPower(0);
         if (intake != null) intake.setPower(0);
         if (transfer != null) transfer.setPower(0);
