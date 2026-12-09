@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.turret;
 
 import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.AxonMultiTurnFeedback;
+import org.firstinspires.ftc.teamcode.turret.feedback.PairedTurretAngle;
 
 import java.io.IOException;
 import java.io.StringReader;
@@ -33,6 +34,13 @@ public final class TurretSetup {
     public int revision = REVISION;
     public Backend backend = Backend.POSITIONAL_SERVO;
     public String servoName = "pinion", axonFeedbackName = "turretFeedback", encoderAnalogName = "turretEncoder", encoderQuadMotorName = "turretQuad";
+    /**
+     * Optional (Setup 4d): the HexBore absolute encoder read NEXT TO the Axon so the turret knows its angle at power-up
+     * without the centre mark. Only for the AXON_CR_ANALOG backend. OFF by default.
+     */
+    public final PairedTurretAngle.Config paired = new PairedTurretAngle.Config();
+    /** Analog Input name of the HexBore encoder used for the pairing (a different name from the Axon's). */
+    public String pairedEncoderName = "turretAbsEncoder";
     public final AxonMultiTurnFeedback.Config axon = new AxonMultiTurnFeedback.Config();
     public final AbsoluteEncoderFeedback.Config encoder = new AbsoluteEncoderFeedback.Config();
     public final CrTurretController.Config control = new CrTurretController.Config();
@@ -109,6 +117,27 @@ public final class TurretSetup {
         return k;
     }
 
+    /**
+     * The pairing settings with the Axon values (ratio, direction, centre reading) and the search range filled in from
+     * this setup, so the two can never drift apart. Search = the widest of the operational and measured physical
+     * limits, plus 15 deg each side (an out-of-travel start is still found, not mistaken).
+     */
+    public PairedTurretAngle.Config pairedConfig() {
+        PairedTurretAngle.Config c = paired;
+        c.axonRatio = axon.servoTurnsPerTurretTurn;
+        c.axonSign = axon.sign;
+        c.axonZero = axonZeroShaftFraction;
+        double lo = operationalMinDeg, hi = operationalMaxDeg;
+        if (Double.isFinite(physicalMinDeg)) lo = Math.min(lo, physicalMinDeg);
+        if (Double.isFinite(physicalMaxDeg)) hi = Math.max(hi, physicalMaxDeg);
+        c.searchMinDeg = lo - 15;
+        c.searchMaxDeg = hi + 15;
+        return c;
+    }
+
+    /** The pairing is switched on, for a backend that can use it. */
+    public boolean pairingOn() { return paired.enabled && backend == Backend.AXON_CR_ANALOG; }
+
     /** "-45..+45 deg (limits NOT measured)" - what the match code really uses. */
     public String travelDescribe() {
         if (!continuous()) return "positional servo travel (Setup 4, about +-70 deg)";
@@ -145,6 +174,9 @@ public final class TurretSetup {
         put(b, "ctl.kA", control.kA); put(b, "ctl.kI", control.kI); put(b, "ctl.iLimit", control.iLimit); put(b, "ctl.kSLeft", control.kSLeft); put(b, "ctl.kSRight", control.kSRight);
         put(b, "ctl.holdGainScale", control.holdGainScale); put(b, "ctl.holdBand", control.holdBandDeg); put(b, "ctl.stallPower", control.stallPower);
         put(b, "ctl.stopMargin", control.stopMarginDeg); put(b, "ctl.maxBrakePower", control.maxBrakePower);
+        put(b, "pair.enabled", paired.enabled); put(b, "pair.verified", paired.verified); put(b, "pair.encoderName", pairedEncoderName);
+        put(b, "pair.encRatio", paired.encRatio); put(b, "pair.encSign", paired.encSign); put(b, "pair.voltsMin", paired.encVoltsMin);
+        put(b, "pair.voltsMax", paired.encVoltsMax); put(b, "pair.encZero", paired.encZero); put(b, "pair.agreeDeg", paired.agreeDeg);
         return b.toString();
     }
 
@@ -180,6 +212,11 @@ public final class TurretSetup {
         k.holdGainScale = num(p, "ctl.holdGainScale", k.holdGainScale); k.holdBandDeg = num(p, "ctl.holdBand", k.holdBandDeg);
         k.stallPower = num(p, "ctl.stallPower", k.stallPower); k.stopMarginDeg = num(p, "ctl.stopMargin", k.stopMarginDeg);
         k.maxBrakePower = num(p, "ctl.maxBrakePower", k.maxBrakePower);
+        s.paired.enabled = bool(p, "pair.enabled"); s.paired.verified = bool(p, "pair.verified");
+        s.pairedEncoderName = p.getProperty("pair.encoderName", s.pairedEncoderName).trim();
+        s.paired.encRatio = num(p, "pair.encRatio", 4.0); s.paired.encSign = (int) num(p, "pair.encSign", 0);
+        s.paired.encVoltsMin = num(p, "pair.voltsMin", 0.0); s.paired.encVoltsMax = num(p, "pair.voltsMax", Double.NaN);
+        s.paired.encZero = num(p, "pair.encZero", Double.NaN); s.paired.agreeDeg = num(p, "pair.agreeDeg", 4);
         for (String key : p.stringPropertyNames()) {
             String v = p.getProperty(key).trim();
             if (NUMERIC.contains("," + key + ",") && !v.isEmpty() && !v.equals("NaN")) {
@@ -192,7 +229,8 @@ public final class TurretSetup {
     private static final String NUMERIC = ",revision,axon.ratio,axon.voltsStart,axon.voltsEnd,axon.sign,axon.maxShaftTurnsPerSec,axon.zeroShaftFraction,"
             + "enc.ratio,enc.sign,enc.quadSign,enc.voltsMin,enc.voltsMax,enc.zeroTurns,enc.countsPerRev,ctl.softMin,ctl.softMax,ctl.kP,ctl.kV,ctl.kD,ctl.kS,"
             + "ctl.neutral,ctl.maxPower,ctl.maxVel,ctl.maxAccel,ctl.brake,physicalMin,physicalMax,opMin,opMax,ctl.kA,ctl.kI,ctl.iLimit,ctl.kSLeft,ctl.kSRight,"
-            + "ctl.holdGainScale,ctl.holdBand,ctl.stallPower,ctl.stopMargin,ctl.maxBrakePower,axon.uncertainty,";
+            + "ctl.holdGainScale,ctl.holdBand,ctl.stallPower,ctl.stopMargin,ctl.maxBrakePower,axon.uncertainty,"
+            + "pair.encRatio,pair.encSign,pair.voltsMin,pair.voltsMax,pair.encZero,pair.agreeDeg,";
 
     private static void put(StringBuilder b, String k, Object v) { b.append(k).append('=').append(v).append('\n'); }
 

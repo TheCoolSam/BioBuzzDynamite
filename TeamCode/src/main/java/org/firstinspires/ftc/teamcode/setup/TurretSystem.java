@@ -25,6 +25,7 @@ import org.firstinspires.ftc.teamcode.turret.TurretUnwindPlanner;
 import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.AxonMultiTurnFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.FeedbackCrossCheck;
+import org.firstinspires.ftc.teamcode.turret.feedback.PairedTurretAngle;
 import org.firstinspires.ftc.teamcode.turret.feedback.TurretMeasurement;
 import org.firstinspires.ftc.teamcode.vision.hive.HiveCalibration;
 import org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting;
@@ -105,7 +106,11 @@ public final class TurretSystem {
     private Servo servo;
     private CRServo cr;
     private Limelight3A camera;
-    private AnalogInput axonIn, encIn;
+    private AnalogInput axonIn, encIn, pairIn;
+    /** Optional power-up angle from the Axon + HexBore pair (Setup 4d). Null when off. */
+    private PairedTurretAngle.Tracker pairing;
+    private PairedTurretAngle.Config pairConfig;
+    private String pairNote = "";
     private DcMotorEx quad;
     private AxonMultiTurnFeedback axon;
     private AbsoluteEncoderFeedback encoder;
@@ -144,6 +149,11 @@ public final class TurretSystem {
             if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG || setup.crossCheckAxon) {
                 try { axonIn = map.get(AnalogInput.class, setup.axonFeedbackName); } catch (RuntimeException e) { axonIn = null; missing.add(setup.axonFeedbackName + " (Analog Input)"); }
                 axon = new AxonMultiTurnFeedback(setup.axon);
+            }
+            if (setup.pairingOn()) {
+                pairConfig = setup.pairedConfig();
+                try { pairIn = map.get(AnalogInput.class, setup.pairedEncoderName); } catch (RuntimeException e) { pairIn = null; missing.add(setup.pairedEncoderName + " (Analog Input, HexBore encoder)"); }
+                pairing = new PairedTurretAngle.Tracker(pairConfig);
             }
             if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
                 if (setup.encoder.usesAnalog()) try { encIn = map.get(AnalogInput.class, setup.encoderAnalogName); } catch (RuntimeException e) { encIn = null; missing.add(setup.encoderAnalogName + " (Analog Input)"); }
@@ -215,7 +225,7 @@ public final class TurretSystem {
 
     /** True when this backend needs the driver to confirm the centre mark before the turret may move. */
     public boolean needsCentreConfirm() {
-        if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG) return axon != null && !axon.referenced();
+        if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG) return axon != null && (!axon.referenced() || pairing != null && pairing.faulted());
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) return setup.encoder.mode == AbsoluteEncoderFeedback.Mode.QUADRATURE && !measurement.referenced;
         return false;
     }
@@ -242,6 +252,7 @@ public final class TurretSystem {
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK && encoder != null) ok = encoder.referenceAt(0, lastQuadCounts);
         if (ok && axon != null && setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) axon.referenceAt(0);
         if (!ok) return "could not confirm: " + measurement.fault;
+        if (pairing != null) pairing.manualCentre();
         if (crossCheck != null) crossCheck.clear();
         freeze.reset();
         // A confirm re-references the angle; it does NOT clear a stall or an emergency stop (those need Share).
@@ -344,6 +355,7 @@ public final class TurretSystem {
         if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG) {
             measurement = axon == null ? TurretMeasurement.invalid(TurretMeasurement.Source.AXON_CR_ANALOG, now, false, "no feedback")
                     : axon.update(axonIn == null ? Double.NaN : volts(axonIn), now);
+            if (pairing != null && axon != null) measurement = paired(measurement, now);
         } else if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) {
             double v = encIn == null ? Double.NaN : volts(encIn);
             double q = Double.NaN;
@@ -371,6 +383,40 @@ public final class TurretSystem {
             measurement = TurretMeasurement.invalid(measurement.source, now, false, "FEEDBACK FROZEN while powered: sensor/wire? Re-reference");
         return measurement;
     }
+
+    /**
+     * Axon + HexBore pairing (Setup 4d, off by default). Before a reference: once both sensors agree on one angle with
+     * the turret still, the Axon count is referenced there (no centre mark needed). After: every loop the counted
+     * angle is compared with a fresh solve; a lasting disagreement stops the turret until a hand confirm. Anything
+     * the pair cannot settle leaves today's behaviour (centre mark + confirm) in charge.
+     */
+    private TurretMeasurement paired(TurretMeasurement m, double now) {
+        double axonFrac = axon.lastShaftFraction();
+        double encFrac = PairedTurretAngle.encoderFraction(pairConfig, pairIn == null ? Double.NaN : volts(pairIn));
+        if (!axon.referenced()) {
+            double at = pairing.beforeReference(axonFrac, encFrac, axon.rawTurretRateDegPerSec(), now);
+            if (Double.isFinite(at) && axon.referenceAt(at)) {
+                pairNote = String.format(Locale.US, "angle found by the Axon + encoder pair: %+.1f deg", at);
+                freeze.reset();
+                if (crossCheck != null) crossCheck.clear();
+            }
+            return m;
+        }
+        if (pairing.check(m.usable() ? m.angleDeg : Double.NaN, axonFrac, encFrac, now))
+            return TurretMeasurement.invalid(m.source, now, false, pairing.warning());
+        return m;
+    }
+
+    /** Pairing status for INIT telemetry: "" when off. */
+    public String pairingStatus() {
+        if (pairing == null) return setup.paired.enabled && !setup.pairingOn() ? "pairing is ON but only works with the Axon CR backend" : "";
+        String w = pairing.warning();
+        if (!w.isEmpty()) return ">>> " + w;
+        return pairNote.isEmpty() ? pairing.status() : pairNote + " | " + pairing.status();
+    }
+
+    /** The pairing has a warning the drivers must see. */
+    public boolean pairingWarning() { return pairing != null && !pairing.warning().isEmpty(); }
 
     private static double volts(AnalogInput a) {
         try { return a.getVoltage(); } catch (RuntimeException e) { return Double.NaN; }

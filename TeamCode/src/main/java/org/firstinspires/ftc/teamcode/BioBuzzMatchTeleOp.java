@@ -224,6 +224,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Moving shots", settings.movingShots ? String.format(Locale.US, "ON (up to %.0f in/s, accel %.0f)", settings.maxMovingShotInPerSec, settings.maxShotAccelInPerSec2)
                 : "OFF (stationary shooting as before)");
         if (turret.needsCentreConfirm()) telemetry.addLine(">>> TURRET ON ITS CENTRE MARK, then press TRIANGLE <<<");
+        if (!turret.pairingStatus().isEmpty()) telemetry.addData("Turret angle", turret.pairingStatus());
         if (!centreNote.isEmpty()) telemetry.addData("Turret centre", centreNote);
         telemetry.addData("Turret", turret.setup().describe());
         telemetry.addData("Missing", missing.isEmpty() ? "nothing" : missing.toString());
@@ -396,6 +397,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
         telemetry.addData("Target", aim.target.describe());
         if (!centreNote.isEmpty() && turret.needsCentreConfirm()) telemetry.addData("Turret centre", "NOT CONFIRMED: Create + D-pad left with the turret on its mark");
+        if (turret.pairingWarning()) telemetry.addData(">>> Turret angle", turret.pairingStatus());
     }
 
     /**
