@@ -72,6 +72,7 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         setup = TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
         if (setup.revision != TurretSetup.REVISION) setup = new TurretSetup();
         mapHardware();

@@ -146,6 +146,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private boolean keepSpinning, spinSuppressed, latch, holdOn = true, tracking = true, manual, turretStop;
     private double hoodTrim, lastSec, lastTurnSec, lastRumble, lastCall = -1, holdHood = Double.NaN, holdRpm = Double.NaN, feedStart = Double.NaN;
     private double range = 60, lastShotRange = 60, loopAvg, loopMax;
+    /** MANUAL bulk reads, or null for AUTO. beginLoop() first thing in init_loop, start and loop. */
+    private org.firstinspires.ftc.teamcode.robot.HubBulkCache bulk;
     private int holdFaults;
     private HeadingHold hold;
     private ScoringSequencer.Output out = new ScoringSequencer.Output();
@@ -167,7 +169,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         bench = ShooterCalibrationStorage.load();
         shots = MatchSettings.shots();
         trim = ShotTrimStorage.load();
-        for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        // One bulk read per hub per loop (MANUAL, cleared at the top of init_loop / start / loop), or AUTO if saved off.
+        if (settings.manualBulkReads) bulk = org.firstinspires.ftc.teamcode.robot.BulkReads.manual(hardwareMap);
+        else org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);
 
         String[] names = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR, PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR};
         boolean[] reversed = DriveDirections.reversed();
@@ -232,6 +236,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private static JamMonitor.Config jamConfig(double amps) { JamMonitor.Config c = new JamMonitor.Config(); c.stallAmps = amps; return c; }
 
     @Override public void init_loop() {
+        if (bulk != null) bulk.beginLoop();
         double now = getRuntime();
         MatchSetup.pickFromGamepad(gamepad1.x, gamepad1.b);
         turret.initLoop(now);
@@ -274,6 +279,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     }
 
     @Override public void start() {
+        if (bulk != null) bulk.beginLoop();
         turret.start();
         if (settings.servosDone) for (Servo s : new Servo[]{hood, compression}) if (s instanceof PwmControl) ((PwmControl) s).setPwmEnable();
         lastSec = getRuntime();
@@ -289,6 +295,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     }
 
     @Override public void loop() {
+        if (bulk != null) bulk.beginLoop();
         double now = getRuntime(), dt = Math.max(0.001, now - lastSec);
         lastSec = now;
         loopAvg += 0.05 * (dt - loopAvg);
@@ -305,7 +312,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         recordLoop(now, dt);
         clockLoop(now);
         telemetry.addData("Alliance", MatchSetup.alliance() == AllianceColor.UNKNOWN ? "NOT PICKED: the turret targets nothing (pick it in the auto INIT)" : MatchSetup.alliance());
-        telemetry.addData("Loop", profiler.describe());
+        telemetry.addData("Loop", "%s | %.0f ms avg, worst %.0f | hub reads %s", profiler.describe(), loopAvg * 1000, loopMax * 1000, bulk != null ? "once per loop" : "AUTO");
+        if (flywheel != null) telemetry.addData("Battery", "%.1f V | flywheel compensation %s", flywheel.getBatteryVolts(),
+                org.firstinspires.ftc.teamcode.robot.FlywheelPair.BATTERY_COMP ? String.format(Locale.US, "ON x%.2f", flywheel.getBatteryScale()) : "OFF");
         telemetry.addData("Throughput", throughput.describe());
         String advice = org.firstinspires.ftc.teamcode.analytics.ZoneAdvisor.advise(range, optimizer.envelope(out.ball != null ? out.ball : ball), aim.turretDeg,
                 turret.setup().continuous() ? turret.setup().effectiveControl().softMaxDeg : 60);
@@ -315,6 +324,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     }
 
     @Override public void stop() {
+        // Back to AUTO: whatever runs next on these hubs (Tune: Everything's next step) never sees a stale cache.
+        if (bulk != null) { org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap); bulk = null; }
         for (DcMotor m : drive) set(m, 0);
         set(intake, 0); set(transfer, 0); set(feeder, 0);
         if (flywheel != null) flywheel.setPower(0);

@@ -36,6 +36,7 @@ public final class CompressionCalibrationOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         Servo s;
         try { s = hardwareMap.get(Servo.class, "compression"); } catch (RuntimeException e) { s = null; }
         CompressionController.Calibration c = CompressionController.Calibration.fromText(BringUpStorage.read(MatchSettings.COMPRESSION_FILE));

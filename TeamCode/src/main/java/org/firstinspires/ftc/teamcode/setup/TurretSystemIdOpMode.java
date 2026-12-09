@@ -34,6 +34,7 @@ public final class TurretSystemIdOpMode extends HostedOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         TurretSetup setup = MatchSettings.turretSetup();
         HiveCalibration hive = MatchSettings.hive();
         List<String> missing = new ArrayList<String>();

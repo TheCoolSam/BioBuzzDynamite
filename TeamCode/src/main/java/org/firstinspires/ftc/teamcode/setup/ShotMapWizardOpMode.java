@@ -60,6 +60,7 @@ public final class ShotMapWizardOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         bench = ShooterCalibrationStorage.load();
         StringBuilder missing = new StringBuilder();
         try {

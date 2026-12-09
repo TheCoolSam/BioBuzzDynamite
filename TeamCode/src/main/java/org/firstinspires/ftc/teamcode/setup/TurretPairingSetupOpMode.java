@@ -42,6 +42,7 @@ public final class TurretPairingSetupOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         TurretSetup setup = TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
         CRServo cr = null;
         AnalogInput axonIn = null, encIn = null;

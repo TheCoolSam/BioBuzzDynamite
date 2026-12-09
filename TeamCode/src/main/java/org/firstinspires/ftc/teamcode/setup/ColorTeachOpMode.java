@@ -27,6 +27,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         BallColorSensor sensor = new BallColorSensor(null);
         String status;
         try { sensor.initialize(hardwareMap); status = "Sensor OK"; }

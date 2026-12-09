@@ -65,6 +65,7 @@ public final class CrTurretCalibrationOpMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         try { cr = hardwareMap.get(CRServo.class, TurretHardwareConfig.SERVO_NAME); } catch (RuntimeException e) { cr = null; }
         try { in = hardwareMap.get(AnalogInput.class, MatchTurret.ENCODER_NAME); } catch (RuntimeException e) { in = null; }
         if (cr instanceof PwmControl) ((PwmControl) cr).setPwmRange(MatchTurret.AXON);

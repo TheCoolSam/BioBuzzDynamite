@@ -27,6 +27,7 @@ import java.util.Map;
  */
 @TeleOp(name = "BIOBUZZ Tuning", group = "Competition")
 public final class MatchTuningOpMode extends HostedOpMode {
+    private final org.firstinspires.ftc.teamcode.robot.LoopTimer loopTimer = new org.firstinspires.ftc.teamcode.robot.LoopTimer();
     private static final String[] PAGES = {"1 MOTOR DIRECTIONS", "2 PINPOINT", "3 HOOD + COMPRESSION", "4 FLYWHEEL PIDF", "5 TURRET", "6 SHOTS", "7 COLOURS + PEDRO"};
     private static final String[] MOTORS = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR,
             PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR, "intake", "transfer", "flywheel"};
@@ -58,6 +59,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
     int startPage;
 
     @Override public void runOpMode() {
+        org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
         settings = MatchSettings.load();
         bench = ShooterCalibrationStorage.load();
         shots = MatchSettings.shots();
@@ -119,6 +121,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
                 }
                 if (!msg.isEmpty()) telemetry.addLine(">> " + msg);
                 if (!missing.isEmpty()) telemetry.addData("MISSING", missing);
+                telemetry.addData("Loop", loopTimer.tickAndDescribe(t));
                 telemetry.update();
             }
         } finally {
@@ -299,7 +302,14 @@ public final class MatchTuningOpMode extends HostedOpMode {
                 gains(bench.p, bench.i, bench.f);
             }
         }
+        if (!running && press(4)) {
+            settings.flywheelBatteryComp = !settings.flywheelBatteryComp;
+            FlywheelPair.BATTERY_COMP = settings.flywheelBatteryComp;
+            save("Flywheel battery compensation " + (settings.flywheelBatteryComp ? "ON" : "OFF") + ", saved");
+        }
         telemetry.addLine("Cross: start the automatic PIDF tune. Circle: stop. Triangle: ball. D-pad up/down: speed.");
+        telemetry.addData("Square: battery compensation", "%s | %.1f V%s", FlywheelPair.BATTERY_COMP ? "ON" : "OFF",
+                flywheel == null ? Double.NaN : flywheel.getBatteryVolts(), FlywheelPair.BATTERY_COMP ? "" : " (re-run the PIDF tune after changing it)");
         telemetry.addData("Ball / speed", "%s  %.0f rpm", ball, ball == BallType.NECTAR ? bench.nectarRpm : bench.pollenRpm);
         telemetry.addData("Flywheel", "%.0f rpm  %s", rpm, running ? tuner.phase() + " " + tuner.message() : "");
         telemetry.addData("P I F", "%.2f  %.2f  %.2f", bench.p, bench.i, bench.f);
@@ -405,6 +415,11 @@ public final class MatchTuningOpMode extends HostedOpMode {
     // ---------------------------------------------------------------- 7
     private void otherPage() {
         if (pedro == null) pedro = org.firstinspires.ftc.teamcode.pedro.PedroSaved.missing();
+        if (press(4)) {
+            settings.manualBulkReads = !settings.manualBulkReads;
+            save("BIOBUZZ Match hub reads: " + (settings.manualBulkReads ? "once per loop (MANUAL)" : "AUTO") + ", saved");
+        }
+        telemetry.addData("Square: BIOBUZZ Match hub reads", settings.manualBulkReads ? "once per loop (MANUAL, faster)" : "AUTO (the old way)");
         telemetry.addLine("Ball colours: run \"Setup 2: Color Sensor Teach\" (3 minutes).");
         telemetry.addLine("Pedro (drives the auto): " + (pedro.isEmpty() ? "DONE" : pedro));
         telemetry.addLine("Laptop or phone on the robot Wi-Fi: http://192.168.43.1:10158");
