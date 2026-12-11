@@ -78,8 +78,18 @@ public final class MatchSettings {
      * default; it still measures and shows the gap while off. BIOBUZZ Tuning page 7, Triangle.
      */
     public boolean cameraPoseResets;
+    /**
+     * Turret hard cap, deg each way from centre (the battery is on the turret). Every OpMode that moves the turret
+     * stays inside it; saved turret limits are used only inside it. Default 100. BIOBUZZ Tuning page 7, D-pad.
+     */
+    public double turretCapDeg = org.firstinspires.ftc.teamcode.turret.TurretCap.DEFAULT_DEG;
 
-    public static MatchSettings load() { return fromText(BringUpStorage.read(FILE)); }
+    /** Loads the saved settings and applies the saved turret cap ({@link org.firstinspires.ftc.teamcode.turret.TurretCap}). */
+    public static MatchSettings load() {
+        MatchSettings s = fromText(BringUpStorage.read(FILE));
+        org.firstinspires.ftc.teamcode.turret.TurretCap.set(s.turretCapDeg);
+        return s;
+    }
 
     /** Parses the saved text; missing keys keep their defaults. Pure logic (desktop-tested). */
     public static MatchSettings fromText(String text) {
@@ -124,10 +134,14 @@ public final class MatchSettings {
         s.flywheelBatteryComp = p.getProperty("flywheelBatteryComp") == null || flag(p, "flywheelBatteryComp");
         s.manualBulkReads = p.getProperty("manualBulkReads") == null || flag(p, "manualBulkReads");
         s.cameraPoseResets = flag(p, "cameraPoseResets");
+        s.turretCapDeg = org.firstinspires.ftc.teamcode.turret.TurretCap.valid(num(p, "turretCapDeg", org.firstinspires.ftc.teamcode.turret.TurretCap.DEFAULT_DEG));
         return s;
     }
 
-    public boolean save() { return BringUpStorage.write(FILE, toText()); }
+    public boolean save() {
+        org.firstinspires.ftc.teamcode.turret.TurretCap.set(turretCapDeg);
+        return BringUpStorage.write(FILE, toText());
+    }
 
     public String toText() {
         return ("turretSign=" + turretSign + "\ncameraSign=" + cameraSign
@@ -143,7 +157,8 @@ public final class MatchSettings {
                 + "\nmovingShots=" + movingShots + "\nmovingCombinedOk=" + movingCombinedOk + "\nmaxShotAccelInPerSec2=" + maxShotAccelInPerSec2
                 + "\nmanualWrongWayDeg=" + manualWrongWayDeg
                 + "\nflywheelBatteryComp=" + flywheelBatteryComp + "\nmanualBulkReads=" + manualBulkReads
-                + "\ncameraPoseResets=" + cameraPoseResets + "\n");
+                + "\ncameraPoseResets=" + cameraPoseResets
+                + "\nturretCapDeg=" + turretCapDeg + "\n");
     }
 
     public static final String COMPRESSION_FILE = "biobuzz_compression.txt";
@@ -167,7 +182,11 @@ public final class MatchSettings {
         return legacy;
     }
 
-    public static TurretSetup turretSetup() { return TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE)); }
+    /** The saved turret setup. Also applies the saved turret cap, which its effective limits stay inside. */
+    public static TurretSetup turretSetup() {
+        load();
+        return TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
+    }
 
     public static HiveCalibration hive() { return HiveCalibration.fromText(BringUpStorage.read(HiveCalibration.FILE)); }
 

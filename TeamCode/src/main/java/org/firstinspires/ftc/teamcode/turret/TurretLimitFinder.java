@@ -78,9 +78,10 @@ public final class TurretLimitFinder {
             if (back || !held) { state = State.FOUND; return 0; }
             return -dir * c.backOffPower;
         }
-        if (dir * angleDeg >= c.hardCapDeg) {
-            state = State.CAPPED; endDeg = dir * c.hardCapDeg;
-            why = String.format(Locale.US, "no stop found before %.0f deg: the end is set there", c.hardCapDeg);
+        double cap = Math.min(c.hardCapDeg, TurretCap.deg());
+        if (dir * angleDeg >= cap) {
+            state = State.CAPPED; endDeg = dir * cap;
+            why = String.format(Locale.US, "no stop found before %.0f deg (turret cap): the end is set there", cap);
             return 0;
         }
         if (dir * (angleDeg - reachedDeg) > 0) reachedDeg = angleDeg;

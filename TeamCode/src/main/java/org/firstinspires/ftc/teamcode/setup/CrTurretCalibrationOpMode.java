@@ -69,6 +69,7 @@ public final class CrTurretCalibrationOpMode extends LinearOpMode {
         try { cr = hardwareMap.get(CRServo.class, TurretHardwareConfig.SERVO_NAME); } catch (RuntimeException e) { cr = null; }
         try { in = hardwareMap.get(AnalogInput.class, MatchTurret.ENCODER_NAME); } catch (RuntimeException e) { in = null; }
         if (cr instanceof PwmControl) ((PwmControl) cr).setPwmRange(MatchTurret.AXON);
+        MatchSettings.load();   // applies the saved turret cap
         cal = EncoderTurretCalibration.fromText(BringUpStorage.read(MatchTurret.ENCODER_FILE));
         if (cal.revision != EncoderTurretCalibration.REVISION) cal = new EncoderTurretCalibration();
         cal.verified = false;   // any change here needs a new VERIFY
@@ -104,7 +105,11 @@ public final class CrTurretCalibrationOpMode extends LinearOpMode {
                 case 5: power = closedLoop(now, true); tuneStep(); break;
                 default: power = closedLoop(now, false); verifyStep();
             }
+            // Battery on the turret: with a known angle, nothing pushes further out past the hard cap.
+            if (feedback != null && feedback.ok() && Double.isFinite(power))
+                power = org.firstinspires.ftc.teamcode.turret.TurretCap.guard(power, feedback.angleDeg(), cal.powerSign > 0);
             cr.setPower(Double.isFinite(power) ? power : 0);
+            telemetry.addData("Turret cap", org.firstinspires.ftc.teamcode.turret.TurretCap.describe() + (feedback == null ? " | NO ANGLE YET: jog in small steps and watch the battery wires" : ""));
             show(v);
         }
         cr.setPower(0);

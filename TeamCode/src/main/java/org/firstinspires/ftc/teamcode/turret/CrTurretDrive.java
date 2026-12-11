@@ -36,7 +36,9 @@ public final class CrTurretDrive {
         if (cal == null || !feedbackOk || !Double.isFinite(measuredDeg)) { o.status = "no trusted angle: stopped"; return o; }
         if (!Double.isFinite(targetDeg)) { o.status = "no target: stopped"; return o; }
         double vel = Double.isFinite(velocityDegPerSec) ? velocityDegPerSec : 0;
-        double target = Math.max(cal.minDeg, Math.min(cal.maxDeg, targetDeg));
+        // Battery on the turret: the saved soft limits are used only inside the hard cap.
+        double lo = Math.max(cal.minDeg, -TurretCap.deg()), hi = Math.min(cal.maxDeg, TurretCap.deg());
+        double target = Math.max(lo, Math.min(hi, targetDeg));
         double err = target - measuredDeg;
         if (Math.abs(err) <= cal.toleranceDeg && Math.abs(vel) < SETTLED_DEG_PER_SEC) {
             wrongSince = Double.NaN;
@@ -47,7 +49,7 @@ public final class CrTurretDrive {
         double u = cal.kP * err - cal.kD * vel;
         if (Math.abs(err) > cal.toleranceDeg && u != 0) u += Math.signum(u) * cal.minPower;
         // Soft limits: never push further out; slow down when close.
-        double room = u > 0 ? cal.maxDeg - measuredDeg : measuredDeg - cal.minDeg;
+        double room = u > 0 ? hi - measuredDeg : measuredDeg - lo;
         double cap = cal.maxPower;
         if (room <= 0) cap = 0;
         else if (room < SLOW_ZONE_DEG) cap = Math.max(Math.min(cal.maxPower, cal.minPower + 0.02), cal.maxPower * room / SLOW_ZONE_DEG);

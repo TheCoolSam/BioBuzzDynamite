@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.setup;
 
+import org.firstinspires.ftc.teamcode.turret.TurretCap;
+
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -184,11 +186,12 @@ public final class TurretSystem {
             try { axonIn = map.get(AnalogInput.class, MatchTurret.FEEDBACK_NAME); } catch (RuntimeException e) { axonIn = null; }
             if (servo != null && axonIn != null && posCal.usable() && posCal.verified) {
                 posFeedback = new PositionalTurretFeedback(posCal, axonIn.getMaxVoltage());
-                posControl = new PositionalTurretController(posCal.minDeg, posCal.maxDeg);
+                double lo = Math.max(posCal.minDeg, -TurretCap.deg()), hi = Math.min(posCal.maxDeg, TurretCap.deg());
+                posControl = new PositionalTurretController(lo, hi);
                 TurretAimSolver.Config sc = new TurretAimSolver.Config();
-                sc.minDeg = posCal.minDeg; sc.maxDeg = posCal.maxDeg;
+                sc.minDeg = lo; sc.maxDeg = hi;
                 solver = new TurretAimSolver(sc);
-                planner = planner(posCal.minDeg, posCal.maxDeg);
+                planner = planner(lo, hi);
             } else {
                 // No measured angle: the chassis aims (turret straight). A wide "turret range" of 0 makes every target
                 // need the chassis, which is exactly right here.
@@ -315,6 +318,8 @@ public final class TurretSystem {
         if (stopped || cr == null || measurement == null || !measurement.usable() || !Double.isFinite(power)) { powerOff(); return; }
         double cap = setup.control.maxPower;
         double p = Math.max(-cap, Math.min(cap, power));
+        // Battery on the turret: never push further out past the hard cap (+ power = LEFT = + angle).
+        p = TurretCap.guard(p - setup.control.neutral, measurement.angleDeg, true) + setup.control.neutral;
         if (!pwmOn && cr instanceof PwmControl) ((PwmControl) cr).setPwmEnable();
         pwmOn = true;
         lastPower = p;
@@ -582,8 +587,10 @@ public final class TurretSystem {
         if (o.fault || !a.measurement.usable()) { powerOff(); return o.status; }
         if (!pwmOn && cr instanceof PwmControl) { ((PwmControl) cr).setPwmEnable(); }
         pwmOn = true;
-        lastPower = o.power;   // already bounded by the controller AFTER neutral/friction
-        cr.setPower(o.power);
+        // Belt and braces for the battery on the turret: nothing pushes further out past the hard cap.
+        double power = TurretCap.guard(o.power - setup.control.neutral, a.measurement.angleDeg, true) + setup.control.neutral;
+        lastPower = power;   // already bounded by the controller AFTER neutral/friction
+        cr.setPower(power);
         return o.status + (hasTarget ? "" : Double.isFinite(searchDeg) ? " (looking toward the HIVE)" : " (no HIVE seen yet: holding)");
     }
 

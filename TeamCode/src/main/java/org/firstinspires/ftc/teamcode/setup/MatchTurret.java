@@ -14,6 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Position;
 import org.firstinspires.ftc.teamcode.match.AllianceColor;
 import org.firstinspires.ftc.teamcode.turret.CrTurretDrive;
 import org.firstinspires.ftc.teamcode.turret.EncoderTurretCalibration;
+import org.firstinspires.ftc.teamcode.turret.TurretCap;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretController;
 import org.firstinspires.ftc.teamcode.turret.PositionalTurretFeedback;
 import org.firstinspires.ftc.teamcode.turret.TurretAimSolver;
@@ -105,7 +106,7 @@ public final class MatchTurret {
         try { camera = map.get(Limelight3A.class, "limelight"); camera.pipelineSwitch(0); camera.start(); }
         catch (RuntimeException e) { camera = null; missing.add("limelight"); }
         // Positional: the servo's own travel is the limit. Continuous: only an estimate, so stop well short.
-        travel = new TurretTravel(cr != null ? 105 : Math.max(10, Math.min(130, settings.turretSpanDeg / 2 - 3)));
+        travel = new TurretTravel(TurretCap.limit(cr != null ? 105 : Math.max(10, Math.min(130, settings.turretSpanDeg / 2 - 3))));
 
         HiveTargetSelector.Config vc = new HiveTargetSelector.Config();
         vc.cameraSign = settings.cameraSign;
@@ -119,10 +120,10 @@ public final class MatchTurret {
         try { feedbackInput = map.get(AnalogInput.class, FEEDBACK_NAME); } catch (RuntimeException e) { feedbackInput = null; }
         if (servo != null && feedbackInput != null && feedbackCal.usable()) {
             feedback = new PositionalTurretFeedback(feedbackCal, feedbackInput.getMaxVoltage());
-            control = new PositionalTurretController(feedbackCal.minDeg, feedbackCal.maxDeg);
+            control = new PositionalTurretController(Math.max(feedbackCal.minDeg, -TurretCap.deg()), Math.min(feedbackCal.maxDeg, TurretCap.deg()));
             TurretAimSolver.Config sc = new TurretAimSolver.Config();
-            sc.minDeg = feedbackCal.minDeg;
-            sc.maxDeg = feedbackCal.maxDeg;
+            sc.minDeg = Math.max(feedbackCal.minDeg, -TurretCap.deg());
+            sc.maxDeg = Math.min(feedbackCal.maxDeg, TurretCap.deg());
             solver = new TurretAimSolver(sc);
         }
         // CR pinion: measured angle from the AndyMark encoder on the turret.
@@ -130,10 +131,10 @@ public final class MatchTurret {
         try { encoderInput = map.get(AnalogInput.class, ENCODER_NAME); } catch (RuntimeException e) { encoderInput = null; }
         if (cr != null && encoderInput != null && encoderCal.usable()) {
             feedback = new PositionalTurretFeedback(encoderCal, encoderInput.getMaxVoltage());
-            control = new PositionalTurretController(encoderCal.minDeg, encoderCal.maxDeg);
+            control = new PositionalTurretController(Math.max(encoderCal.minDeg, -TurretCap.deg()), Math.min(encoderCal.maxDeg, TurretCap.deg()));
             TurretAimSolver.Config sc = new TurretAimSolver.Config();
-            sc.minDeg = encoderCal.minDeg;
-            sc.maxDeg = encoderCal.maxDeg;
+            sc.minDeg = Math.max(encoderCal.minDeg, -TurretCap.deg());
+            sc.maxDeg = Math.min(encoderCal.maxDeg, TurretCap.deg());
             solver = new TurretAimSolver(sc);
             crDrive = new CrTurretDrive();
         }
@@ -348,8 +349,18 @@ public final class MatchTurret {
         drive(travel.step(rate, dt));
     }
 
-    /** Tuning only: this much power, no limits. Continuous pinion only. */
-    public void raw(double power) { if (cr != null) cr.setPower(clip(power)); }
+    /**
+     * Tuning only: this much power. Continuous pinion only. The battery is on the turret, so it only runs with a
+     * measured angle, and never pushes further out past the hard cap ({@link TurretCap}).
+     */
+    public void raw(double power) {
+        if (cr == null) return;
+        if (!feedbackReady() || crDrive == null) { cr.setPower(0); return; }
+        cr.setPower(clip(TurretCap.guard(power, measuredDeg(), encoderCal.powerSign > 0)));
+    }
+
+    /** raw() can move the turret (it needs a measured angle now that the battery is on the turret). */
+    public boolean rawAllowed() { return cr != null && feedbackReady() && crDrive != null; }
 
     /** Stop where it is. */
     public void hold() { if (cr != null) cr.setPower(0); }
