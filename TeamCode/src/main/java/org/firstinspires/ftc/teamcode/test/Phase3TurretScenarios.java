@@ -110,11 +110,15 @@ public final class Phase3TurretScenarios {
         TurretSystem.FeedbackFreeze z = new TurretSystem.FeedbackFreeze();
         check(!z.update(10, 0.1, 0) && !z.update(10, 0.1, 1.0), "freeze: identical readings at low power are a still turret, not a fault");
         z.update(10, 0.5, 2.0);
-        check(!z.update(10, 0.5, 2.3), "freeze: not yet (0.3 s)");
-        check(z.update(10, 0.5, 2.6), "freeze: identical for 0.5 s while pushed = frozen feedback");
-        check(z.update(11, 0.0, 2.7), "freeze: LATCHED, a later change does not silently clear it");
+        check(!z.update(10, 0.5, 2.2), "freeze: not yet (0.2 s)");
+        check(z.update(10, 0.5, 2.31), "freeze: no movement for 0.3 s while pushed = dead feedback");
+        check(z.update(11, 0.0, 2.4), "freeze: LATCHED, a later change does not silently clear it");
         z.reset();
         check(!z.update(11, 0.5, 3.0), "freeze: explicit reset clears it");
+        TurretSystem.FeedbackFreeze moving = new TurretSystem.FeedbackFreeze();
+        boolean any = false;
+        for (int i = 0; i <= 100; i++) any |= moving.update(i * 0.4, 0.3, i * 0.02);   // 20 deg/s, slow but moving
+        check(!any, "freeze: a turret really moving (20 deg/s) is never called dead");
     }
 
     static void setupFile() {

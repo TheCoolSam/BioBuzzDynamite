@@ -160,7 +160,8 @@ public final class TurretPairingScenarios {
         s.paired.enabled = true; s.paired.verified = true; s.paired.encRatio = 3.98; s.paired.encSign = -1;
         s.paired.encVoltsMin = 0.004; s.paired.encVoltsMax = 0.997; s.paired.encZero = 0.42; s.axonZeroShaftFraction = 0.77;
         TurretSetup r = TurretSetup.fromText(s.toText());
-        check(r.pairingOn() && r.paired.verified && r.paired.encRatio == 3.98 && r.paired.encSign == -1 && r.paired.encZero == 0.42
+        check(!r.pairingOn() && r.countsOnPairedEncoder(), "HexBore only (Dec 11): the turret counts on the HexBore itself, pairing is never on");
+        check(r.paired.verified && r.paired.encRatio == 3.98 && r.paired.encSign == -1 && r.paired.encZero == 0.42
                 && r.pairedEncoderName.equals("turretAbsEncoder") && r.malformed.isEmpty(), "pairing settings survive save/load");
         PairedTurretAngle.Config pc = r.pairedConfig();
         check(pc.axonRatio == 2.5 && pc.axonZero == 0.77 && pc.searchMinDeg == -135 && pc.searchMaxDeg == 135, "Axon values and search range come from the turret setup");

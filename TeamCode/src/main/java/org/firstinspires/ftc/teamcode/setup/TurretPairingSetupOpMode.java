@@ -59,7 +59,8 @@ public final class TurretPairingSetupOpMode extends LinearOpMode {
         PairedTurretAngle.Config pc = setup.pairedConfig();
         PairingCalibrator cal = new PairingCalibrator(pc);
         AxonMultiTurnFeedback axon = new AxonMultiTurnFeedback(setup.axon);
-        String ready = setup.backend != TurretSetup.Backend.AXON_CR_ANALOG ? "Setup 4b backend must be \"Axon CR + 4th wire\""
+        String ready = setup.countsOnPairedEncoder() ? "NOT USED: the turret counts turns on the HexBore itself (Setup 4b). Nothing to pair."
+                : setup.backend != TurretSetup.Backend.AXON_CR_ANALOG ? "Setup 4b backend must be \"Axon CR + 4th wire\""
                 : !setup.axon.problems().isEmpty() ? "Setup 4b first: Axon " + setup.axon.problems().get(0)
                 : !setup.directionVerified ? "Setup 4b first: direction" : "";
 

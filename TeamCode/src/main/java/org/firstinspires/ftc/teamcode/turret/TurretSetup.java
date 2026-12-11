@@ -31,16 +31,31 @@ public final class TurretSetup {
         AXON_CR_ANDYMARK
     }
 
+    /**
+     * Dec 11 2026: the Axon's own 4th-wire port does not work on Ragnar, so the turn-counting backend
+     * ({@link Backend#AXON_CR_ANALOG}) reads the HexBore absolute encoder ({@link #HEXBORE}, about 4:1) instead, and the
+     * Axon wire is never read. Set false only if a working Axon 4th wire comes back.
+     */
+    public static final boolean HEXBORE_ONLY = true;
+    /** Analog Input name of the HexBore encoder in the robot configuration. */
+    public static final String HEXBORE = "turretAbsEncoder";
+    /** Name the Axon 4th wire had before {@link #HEXBORE_ONLY}; a file without the name was measured on it. */
+    public static final String OLD_AXON_WIRE = "turretFeedback";
+
     public int revision = REVISION;
     public Backend backend = Backend.POSITIONAL_SERVO;
-    public String servoName = "pinion", axonFeedbackName = "turretFeedback", encoderAnalogName = "turretEncoder", encoderQuadMotorName = "turretQuad";
+    /**
+     * axonFeedbackName = the analog sensor the turn-counting backend reads. With {@link #HEXBORE_ONLY} it is always
+     * the HexBore; a calibration measured on another sensor is thrown away when the file is read (see fromText).
+     */
+    public String servoName = "pinion", axonFeedbackName = HEXBORE_ONLY ? HEXBORE : OLD_AXON_WIRE, encoderAnalogName = "turretEncoder", encoderQuadMotorName = "turretQuad";
     /**
      * Optional (Setup 4d): the HexBore absolute encoder read NEXT TO the Axon so the turret knows its angle at power-up
      * without the centre mark. Only for the AXON_CR_ANALOG backend. OFF by default.
      */
     public final PairedTurretAngle.Config paired = new PairedTurretAngle.Config();
     /** Analog Input name of the HexBore encoder used for the pairing (a different name from the Axon's). */
-    public String pairedEncoderName = "turretAbsEncoder";
+    public String pairedEncoderName = HEXBORE;
     public final AxonMultiTurnFeedback.Config axon = new AxonMultiTurnFeedback.Config();
     public final AbsoluteEncoderFeedback.Config encoder = new AbsoluteEncoderFeedback.Config();
     public final CrTurretController.Config control = new CrTurretController.Config();
@@ -139,7 +154,33 @@ public final class TurretSetup {
     }
 
     /** The pairing is switched on, for a backend that can use it. */
-    public boolean pairingOn() { return paired.enabled && backend == Backend.AXON_CR_ANALOG; }
+    public boolean pairingOn() { return paired.enabled && backend == Backend.AXON_CR_ANALOG && !countsOnPairedEncoder(); }
+
+    /** The turn-counting sensor IS the HexBore: there is nothing to pair it with (Setup 4d is not used). */
+    public boolean countsOnPairedEncoder() { return axonFeedbackName.equals(pairedEncoderName); }
+
+    /**
+     * Point the turn-counting backend at the HexBore. Everything measured on the old sensor (band, direction, centre,
+     * ratio) no longer applies and must be measured again in Setup 4b; the servo's neutral/friction and the limits in
+     * degrees still hold. Pairing and the Axon cross-check are switched off (they would read the same sensor twice).
+     *
+     * @return true if anything was reset
+     */
+    public boolean useHexBoreFeedback() {
+        if (axonFeedbackName.equals(HEXBORE) && pairedEncoderName.equals(HEXBORE)) return false;
+        resetToHexBore();
+        return true;
+    }
+
+    private void resetToHexBore() {
+        axonFeedbackName = HEXBORE;
+        pairedEncoderName = HEXBORE;
+        axon.voltsAtTurnStart = Double.NaN; axon.voltsAtTurnEnd = Double.NaN; axon.sign = 1;
+        axonZeroShaftFraction = Double.NaN;
+        directionVerified = false; ratioVerified = false;
+        paired.enabled = false; paired.verified = false;
+        crossCheckAxon = false;
+    }
 
     /** "-45..+45 deg (limits NOT measured)" - what the match code really uses. */
     public String travelDescribe() {
@@ -151,7 +192,8 @@ public final class TurretSetup {
     public String describe() {
         switch (backend) {
             case POSITIONAL_SERVO: return "positional Axon (servo mode): about +-70 deg, does NOT reach 250 deg";
-            case AXON_CR_ANALOG: return "Axon CR + 4th wire (multi-turn, centre mark at INIT)";
+            case AXON_CR_ANALOG: return countsOnPairedEncoder() ? "Axon CR + HexBore \"" + axonFeedbackName + "\" (counts turns, centre mark at INIT)"
+                    : "Axon CR + 4th wire (multi-turn, centre mark at INIT)";
             default: return "Axon CR + AndyMark am-5200 (" + encoder.mode + ")";
         }
     }
@@ -220,6 +262,10 @@ public final class TurretSetup {
         s.paired.encRatio = num(p, "pair.encRatio", 4.0); s.paired.encSign = (int) num(p, "pair.encSign", 0);
         s.paired.encVoltsMin = num(p, "pair.voltsMin", 0.0); s.paired.encVoltsMax = num(p, "pair.voltsMax", Double.NaN);
         s.paired.encZero = num(p, "pair.encZero", Double.NaN); s.paired.agreeDeg = num(p, "pair.agreeDeg", 4);
+        // A calibration measured on the Axon 4th wire (or a file from before the name was saved) is not used for the
+        // HexBore: reset it so Setup 4b measures the HexBore. The Axon wire is never read.
+        if (HEXBORE_ONLY && !(p.getProperty("axonFeedbackName", OLD_AXON_WIRE).trim().equals(HEXBORE)
+                && p.getProperty("pair.encoderName", HEXBORE).trim().equals(HEXBORE))) s.resetToHexBore();
         for (String key : p.stringPropertyNames()) {
             String v = p.getProperty(key).trim();
             if (NUMERIC.contains("," + key + ",") && !v.isEmpty() && !v.equals("NaN")) {
