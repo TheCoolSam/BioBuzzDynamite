@@ -19,7 +19,7 @@ The names it expects in the Robot Configuration are the same ones the rest of th
 | 0 LEAVE ONLY | Drive the PARK legs. Points for leaving, nothing else. Use this first, and as your fallback. |
 | 1 PRELOAD + PARK | Spin the flywheel from the first loop. Optionally move to a shot spot. Fire the preload. Park. |
 | 2 PRELOAD + PICKUP + SECOND SHOT + PARK | As 1, then drive out with the intake on, retrace back, fire again, park. |
-| 3 DESIGNED PRELOAD PATH | What **BIOBUZZ Auto: Preload + Park** runs. A fixed path from `auto/DesignedPreloadPath.java`: forward 28 in to the shot spot, shoot, left 31 in, forward 71 in, left 16 in into the red base. Nothing to set in INIT but alliance and preload; change the numbers in that file. |
+| 3 DESIGNED PRELOAD PATH | What **BIOBUZZ Auto: Preload + Park** runs. A fixed path from `auto/DesignedPreloadPath.java`: shoot from the start spot, then forward 24 in, left 24 in, forward 60 in, left 24 in to the red base. Nothing to set in INIT but alliance and preload; change the numbers in that file. |
 
 Every route ends by parking. Safety behaviour you don't have to set up:
 

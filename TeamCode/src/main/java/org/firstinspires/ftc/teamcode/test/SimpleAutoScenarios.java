@@ -627,14 +627,21 @@ public final class SimpleAutoScenarios {
                 if (s.kind == SimpleAutoPlan.Kind.DRIVE) drives.add((s.y != 0 ? (s.y > 0 ? "F" : "B") : (s.x > 0 ? "R" : "L")) + Math.round(s.inches));
             }
             double side = DesignedPreloadPath.sideways(blue);
-            String l = side > 0 ? "L" : "R";
             List<String> want = new ArrayList<String>();
-            want.add("F" + Math.round(DesignedPreloadPath.SHOT_FORWARD_IN));
-            want.add(l + Math.round(DesignedPreloadPath.LANE_LEFT_IN - DesignedPreloadPath.SHOT_LEFT_IN));
-            want.add("F" + Math.round(DesignedPreloadPath.PARK_FORWARD_IN - DesignedPreloadPath.SHOT_FORWARD_IN));
-            want.add(l + Math.round(DesignedPreloadPath.PARK_LEFT_IN - DesignedPreloadPath.LANE_LEFT_IN));
+            List<DesignedPreloadPath.Point> pts = new ArrayList<DesignedPreloadPath.Point>();
+            pts.add(new DesignedPreloadPath.Point("START", 0, 0));
+            pts.add(DesignedPreloadPath.shot());
+            pts.addAll(DesignedPreloadPath.parkPoints());
+            for (int i = 1; i < pts.size(); i++) {
+                double df = pts.get(i).forwardIn - pts.get(i - 1).forwardIn, dl = pts.get(i).leftIn - pts.get(i - 1).leftIn;
+                if (df != 0) want.add((df > 0 ? "F" : "B") + Math.round(Math.abs(df)));
+                if (dl != 0) want.add((dl * side > 0 ? "L" : "R") + Math.round(Math.abs(dl)));
+            }
             check(drives.equals(want), who + " designed legs are " + want + " (got " + drives + ")");
-            check(shootAt == 1 && firstPark == 2, who + " shoots at the spot, then every later leg is a park leg");
+            int shotLegs = DesignedPreloadPath.SHOT_FORWARD_IN == 0 && DesignedPreloadPath.SHOT_LEFT_IN == 0 ? 0 : 1;
+            check(shootAt == shotLegs && firstPark == shotLegs + 1, who + " shoots at the spot, then every later leg is a park leg");
+            check(want.equals(java.util.Arrays.asList("F24", side > 0 ? "L24" : "R24", "F60", side > 0 ? "L24" : "R24")),
+                    who + " is Sam's path: shoot at the start, fwd 1, left 1, fwd 2.5, left 1 tile (" + want + ")");
             // Absolute planned ends: the shot spot, then the parked spot.
             SimpleAutoRunner runner = new SimpleAutoRunner(steps, new SimpleAutoRunner.Params());
             double[] end = null;
@@ -650,9 +657,9 @@ public final class SimpleAutoScenarios {
             check(r.commandsZeroAtEnd, who + " designed route: everything off at the end");
         }
         // The path never drives up the HIVE side: it goes left (out to the lane) before it goes far forward.
-        check(DesignedPreloadPath.LANE_LEFT_IN >= 26 && DesignedPreloadPath.SHOT_FORWARD_IN <= 30,
+        check(DesignedPreloadPath.LANE_LEFT_IN >= 20 && DesignedPreloadPath.LANE_FORWARD_IN <= 30,
                 "lane is left of the HIVE before the long forward leg");
-        check(DesignedPreloadPath.describe(false).startsWith("fwd 1.2 tiles (SHOT) SHOOT, left 1.3 tiles (LANE)"),
+        check(DesignedPreloadPath.describe(false).startsWith("at the start SHOOT, fwd 1.0 tiles (CLEAR WALL), left 1.0 tiles (LANE), fwd 2.5 tiles (PARK ROW), left 1.0 tiles (PARK)"),
                 "INIT text reads the path in tiles: " + DesignedPreloadPath.describe(false));
     }
 
