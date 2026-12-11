@@ -42,7 +42,7 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     static final String[] IDS = {"pad", "pidf", "limits", "sysid", "feed", "counter", "camera", "shots", "flight", "moving"};
     static final String[] TITLES = {
             "Touchpad check", "Flywheel PIDF (self-tune)", "Turret limits (finds them itself)", "Turret AutoTune (4c)",
-            "Intake + transfer + feeder (7)", "Ball counter (7b)", "Camera + HIVE (6)", "Stationary shots (8)",
+            "Intake + transfer + feeder (7)", "Ball counter (7b, optional)", "Camera + HIVE (6)", "Stationary shots (8)",
             "Flight times (physics)", "Moving shots (learn the lead)"};
     static final int[] MINUTES = {1, 5, 10, 10, 10, 8, 15, 35, 1, 25};
     static final String[] HOW = {
@@ -51,7 +51,7 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
             "Robot ON BLOCKS. L1/R1 to step 5 ZERO (turret on the mark, Triangle), R1 to 7 LIMITS, HOLD R2 then L2, Options saves.",
             "Robot on blocks. Hold Cross to measure, then hold Square to compare, Options saves if better.",
             "Follow the screen; Options saves when all three are tuned.",
-            "Pick the motor, empty run (Square), ball run (Cross), Triangle, Options saves.",
+            "Needs the counted motor's encoder cable. Pick the motor, empty run (Square), ball run (Cross), Triangle, Options saves.",
             "Follow the screen; Options saves.",
             "Drive to 3-5 distances. LB load, RT fire, then click = made or swipe the miss. Options twice proposes the table.",
             "Nothing moves: works the flight times out from the tuned shots.",
@@ -89,7 +89,8 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
                 boolean todo = redo[i] || !(progress.done(IDS[i]) || ok[i]);
                 if (todo) left += MINUTES[i];
                 telemetry.addLine(String.format(Locale.US, "%s%d %s: %s%s", i == cursor ? "> " : "  ", i + 1, TITLES[i],
-                        redo[i] ? "REDO" : progress.done(IDS[i]) ? progress.describe(IDS[i]) : ok[i] ? "already saved, skipped" : progress.describe(IDS[i]),
+                        redo[i] ? "REDO" : progress.done(IDS[i]) ? progress.describe(IDS[i]) : optionalSkip(i) ? "optional, skipped (needs the intake encoder): Cross to do it"
+                                : ok[i] ? "already saved, skipped" : progress.describe(IDS[i]),
                         i == first ? "  <- starts here" : ""));
             }
             telemetry.addData("Time left (estimate)", "%d min", left);
@@ -384,10 +385,23 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
             IntakeDipCounter.Config c = IntakeDipCounter.Config.fromText(BringUpStorage.read(IntakeDipCounter.FILE));
             ok[5] = c.enabled && c.tuned && c.problems().isEmpty();
         } catch (RuntimeException ignored) { }
+        if (optionalSkip(5)) ok[5] = true;   // optional: the robot runs fine without a ball count
         try { ok[6] = MatchSettings.hive().problems().isEmpty(); } catch (RuntimeException ignored) { }
         try { ok[8] = MatchSettings.flightTimes().size(BallType.POLLEN) > 0; } catch (RuntimeException ignored) { }
         ok[0] = progress.padChecked;
         return ok;
+    }
+
+    /**
+     * The ball counter needs the intake (or transfer) motor's encoder, and the robot works without a count, so the step
+     * only runs when picked (D-pad to it, Cross) or when a counter is already saved and needs a redo.
+     */
+    private boolean optionalSkip(int i) {
+        if (!IDS[i].equals("counter")) return false;
+        try {
+            IntakeDipCounter.Config c = IntakeDipCounter.Config.fromText(BringUpStorage.read(IntakeDipCounter.FILE));
+            return !(c.enabled && c.tuned);
+        } catch (RuntimeException e) { return true; }
     }
 
     /** The step saved something during this run. */
