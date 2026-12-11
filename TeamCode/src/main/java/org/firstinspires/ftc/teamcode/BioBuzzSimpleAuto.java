@@ -78,15 +78,19 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
     public static final class LeavePark extends BioBuzzSimpleAuto { @Override protected int fixedRoute() { return 0; } }
 
     /**
-     * Preload shot, then park. The shot only happens when the flywheel is at speed, the compression has had time to
-     * arrive, and a valid, locked CELL of our alliance is within AIM_TOLERANCE_DEG; otherwise it is skipped and the
-     * robot still parks.
+     * Preload shot, then park, on the fixed path in {@link org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath}
+     * (nothing to set in INIT but the alliance and the preload). The shot only happens when the flywheel is at speed, the
+     * compression has had time to arrive, and a valid, locked CELL of our alliance is within AIM_TOLERANCE_DEG (or the
+     * armed fixed-spot shot); otherwise it is skipped and the robot still parks.
      */
     @Autonomous(name = "BIOBUZZ Auto: Preload + Park", group = "Competition", preselectTeleOp = "BIOBUZZ Match")
-    public static final class PreloadPark extends BioBuzzSimpleAuto { @Override protected int fixedRoute() { return 1; } }
+    public static final class PreloadPark extends BioBuzzSimpleAuto { @Override protected int fixedRoute() { return SimpleAutoPlan.ROUTE_DESIGNED; } }
+
+    /** True when this run drives the pre-designed path (no distances set in INIT). */
+    private boolean designed() { return Math.round(route.v()) == SimpleAutoPlan.ROUTE_DESIGNED; }
 
     private static final PwmControl.PwmRange AXON_PWM_RANGE = new PwmControl.PwmRange(500, 2500, 20000);
-    private static final String[] ROUTE_NAMES = {"0 LEAVE ONLY", "1 PRELOAD SHOT + PARK", "2 PRELOAD + PICKUP + SECOND SHOT + PARK"};
+    private static final String[] ROUTE_NAMES = {"0 LEAVE ONLY", "1 PRELOAD SHOT + PARK", "2 PRELOAD + PICKUP + SECOND SHOT + PARK", "3 DESIGNED PRELOAD PATH"};
 
     // ---------------------------------------------------------------- tunables
     private final DashboardTunables dash = new DashboardTunables("Simple Auto");
@@ -359,17 +363,21 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             if (gamepad1.x) { blue.local(true); alliancePicked = true; }
             if (gamepad1.b) { blue.local(false); alliancePicked = true; }
             if (fixedRoute() < 0 && press(0, gamepad1.a)) route.local(Math.round(route.v()) == 0 ? 1 : 0);   // Cross: shoot preload yes/no
+        }
+        if (fixedRoute() >= 0) route.local(fixedRoute());
+        if (!lb && !designed()) {   // the designed path has no distances to set
             if (press(1, gamepad1.dpad_up)) parkFwd.local(parkFwd.v() + 1);
             if (press(2, gamepad1.dpad_down)) parkFwd.local(Math.max(0, parkFwd.v() - 1));
             double side = blue.v() ? -1 : 1;   // stored as the Red number; Blue mirrors it
             if (press(3, gamepad1.dpad_right)) parkStrafe.local(parkStrafe.v() + side);
             if (press(4, gamepad1.dpad_left)) parkStrafe.local(parkStrafe.v() - side);
             if (press(5, gamepad1.y)) parkStrafe.local(0);                                         // Triangle: no sideways move
+        }
+        if (!lb) {
             if (press(7, gamepad1.right_bumper)) preloadCount.local((Math.round(preloadCount.v()) + 1) % 4);   // R1: preload count 0..3
             if (press(8, gamepad1.right_trigger > 0.5)) preloadType.local(Math.round(preloadType.v()) == 0 ? 1 : 0);   // R2: pollen / nectar
             if (press(9, gamepad1.left_trigger > 0.5)) upInInit = upInInit.next();   // L2: which CELL is up (fixed-spot shot)
         }
-        if (fixedRoute() >= 0) route.local(fixedRoute());
         turret.initLoop(getRuntime());
         if (press(6, gamepad1.back)) turretNote = turret.confirmCentre(getRuntime());
         MatchSetup.setAlliance(blue.v() ? AllianceColor.BLUE : AllianceColor.RED);   // carries into TeleOp
@@ -397,9 +405,14 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         multi.addData("Shoot preload", "%s%s", shoot ? "YES (only if ready and aimed), then park" : "NO, just leave + park", fixedRoute() < 0 ? "   (Cross)" : "");
         if (shoot) multi.addData("Shot needs", "flywheel at speed, compression %s, the up CELL aimed within %.1f in | turret %s",
                 comp.calibrated() ? "ready" : "NOT CALIBRATED: preload will NOT be fired", match.aimToleranceIn, turret.setup().describe() + " (robot may turn up to " + Math.round(chassisAimMaxDeg()) + " deg to face the CELL)");
-        multi.addData("1. Forward", "%.0f in   (D-pad up/down)", parkFwd.v());
-        multi.addData("2. Sideways", "%s   (D-pad left/right, Triangle = 0)",
-                strafeNow == 0 ? "none" : String.format(Locale.US, "%.0f in %s", Math.abs(strafeNow), strafeNow > 0 ? "RIGHT" : "LEFT"));
+        if (designed()) {
+            multi.addData("Path (fixed, DesignedPreloadPath.java)", org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath.describe(blue.v()));
+            multi.addLine("Start: back on the near wall, 3rd tile column from your alliance's base wall, facing the HIVE.");
+        } else {
+            multi.addData("1. Forward", "%.0f in   (D-pad up/down)", parkFwd.v());
+            multi.addData("2. Sideways", "%s   (D-pad left/right, Triangle = 0)",
+                    strafeNow == 0 ? "none" : String.format(Locale.US, "%.0f in %s", Math.abs(strafeNow), strafeNow > 0 ? "RIGHT" : "LEFT"));
+        }
         multi.addData("Save", "Options   (%s)", saveStatus.isEmpty() ? "not saved: these numbers reset if the app restarts" : saveStatus);
         multi.addLine(follower != null || odometry.usable() ? "Distance: measured by Pinpoint (accurate)"
                 : "Distance: TIMED, NOT ACCURATE. Fix: BIOBUZZ Tuning page 2 (push forward, push left).");
@@ -568,7 +581,10 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
             fi.preloadStep = runner.shooting() && runner.stepIndex() == firstShootIndex;
             fi.odometryUsable = odometry.usable();
             fi.alongIn = odometry.alongIn() - startAlong; fi.rightIn = odometry.rightIn() - startRight;
-            fi.spotAlongIn = shotMoveFwd.v(); fi.spotRightIn = shotMoveStrafe.v() * (blue.v() ? -1 : 1);
+            if (designed()) {
+                fi.spotAlongIn = org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath.SHOT_FORWARD_IN;
+                fi.spotRightIn = -org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath.SHOT_LEFT_IN * org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath.sideways(blue.v());
+            } else { fi.spotAlongIn = shotMoveFwd.v(); fi.spotRightIn = shotMoveStrafe.v() * (blue.v() ? -1 : 1); }
             fi.headingDeg = odometry.headingDeg();
             fi.turretDeg = aim.turretDeg;
             fi.turretHeldStraight = !turret.setup().continuous() && aim.measurement != null && !aim.measurement.usable() && Double.isFinite(aim.turretDeg) && aim.turretDeg == 0;

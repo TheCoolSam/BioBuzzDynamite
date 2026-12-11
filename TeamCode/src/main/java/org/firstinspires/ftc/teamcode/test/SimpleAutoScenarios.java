@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.test;
 
 import org.firstinspires.ftc.teamcode.auto.FlywheelReadyDetector;
 import org.firstinspires.ftc.teamcode.auto.HeadingHold;
+import org.firstinspires.ftc.teamcode.auto.DesignedPreloadPath;
 import org.firstinspires.ftc.teamcode.auto.SimpleAutoPlan;
 import org.firstinspires.ftc.teamcode.auto.SimpleAutoRunner;
 
@@ -150,6 +151,7 @@ public final class SimpleAutoScenarios {
         safetyAndSlew();
         headingHold();
         measuredLegs();
+        designedRoute();
         System.out.println("SIMPLE AUTO CHECKS PASSED (" + checks + ")");
     }
 
@@ -160,8 +162,8 @@ public final class SimpleAutoScenarios {
         check(!SimpleAutoPlan.validate(c).isEmpty(), "zero forward speed rejected");
         c = new SimpleAutoPlan.Config(); c.inPerSecStrafe = Double.NaN;
         check(!SimpleAutoPlan.validate(c).isEmpty(), "NaN strafe speed rejected");
-        c = new SimpleAutoPlan.Config(); c.route = 3;
-        check(!SimpleAutoPlan.validate(c).isEmpty(), "route 3 rejected");
+        c = new SimpleAutoPlan.Config(); c.route = 4;
+        check(!SimpleAutoPlan.validate(c).isEmpty(), "route 4 rejected");
         c = new SimpleAutoPlan.Config(); c.route = -1;
         check(!SimpleAutoPlan.validate(c).isEmpty(), "route -1 rejected");
         c = new SimpleAutoPlan.Config(); c.shots = 0;
@@ -603,6 +605,55 @@ public final class SimpleAutoScenarios {
         double m = Double.MAX_VALUE;
         for (double x : xs) m = Math.min(m, x);
         return xs.isEmpty() ? 0 : m;
+    }
+
+    // ------------------------------------------------------------------------------------------ designed preload path
+    private static void designedRoute() {
+        check(DesignedPreloadPath.problems().isEmpty(), "designed path numbers are usable: " + DesignedPreloadPath.problems());
+        for (boolean blue : new boolean[]{false, true}) {
+            String who = blue ? "BLUE" : "RED";
+            SimpleAutoPlan.Config c = new SimpleAutoPlan.Config();
+            c.route = SimpleAutoPlan.ROUTE_DESIGNED; c.blue = blue; c.shots = 1;
+            // The INIT/Dashboard distances must NOT change the designed path.
+            c.shotMoveForwardIn = 5; c.shotMoveStrafeIn = 9; c.parkForwardIn = 13; c.parkStrafeIn = 40;
+            check(SimpleAutoPlan.validate(c).isEmpty(), who + " designed route validates");
+            List<SimpleAutoPlan.Step> steps = SimpleAutoPlan.build(c);
+            List<String> drives = new ArrayList<String>();
+            int shootAt = -1, firstPark = -1;
+            for (int i = 0; i < steps.size(); i++) {
+                SimpleAutoPlan.Step s = steps.get(i);
+                if (s.kind == SimpleAutoPlan.Kind.SHOOT) shootAt = i;
+                if (s.park && firstPark < 0) firstPark = i;
+                if (s.kind == SimpleAutoPlan.Kind.DRIVE) drives.add((s.y != 0 ? (s.y > 0 ? "F" : "B") : (s.x > 0 ? "R" : "L")) + Math.round(s.inches));
+            }
+            double side = DesignedPreloadPath.sideways(blue);
+            String l = side > 0 ? "L" : "R";
+            List<String> want = new ArrayList<String>();
+            want.add("F" + Math.round(DesignedPreloadPath.SHOT_FORWARD_IN));
+            want.add(l + Math.round(DesignedPreloadPath.LANE_LEFT_IN - DesignedPreloadPath.SHOT_LEFT_IN));
+            want.add("F" + Math.round(DesignedPreloadPath.PARK_FORWARD_IN - DesignedPreloadPath.SHOT_FORWARD_IN));
+            want.add(l + Math.round(DesignedPreloadPath.PARK_LEFT_IN - DesignedPreloadPath.LANE_LEFT_IN));
+            check(drives.equals(want), who + " designed legs are " + want + " (got " + drives + ")");
+            check(shootAt == 1 && firstPark == 2, who + " shoots at the spot, then every later leg is a park leg");
+            // Absolute planned ends: the shot spot, then the parked spot.
+            SimpleAutoRunner runner = new SimpleAutoRunner(steps, new SimpleAutoRunner.Params());
+            double[] end = null;
+            for (int i = 0; i < 4000 && !runner.update(DT, true).done; i++) {
+                if (runner.shooting()) runner.released(1, false);
+                end = runner.plannedEnd();
+            }
+            check(end != null && Math.abs(end[0] - DesignedPreloadPath.PARK_FORWARD_IN) < 1e-9
+                    && Math.abs(end[1] + DesignedPreloadPath.PARK_LEFT_IN * side) < 1e-9, who + " plan ends at the park spot (" + java.util.Arrays.toString(end) + ")");
+            Run r = simulate(c, new SimpleAutoRunner.Params(), openLoop(), new SimFlywheel(4800, 0.7));
+            check(r.finishTime < 30, who + " designed route finishes inside 30 s (" + r.finishTime + ")");
+            check(r.pulses == 1 && !r.feedWhileMoving, who + " designed route fires once, standing still");
+            check(r.commandsZeroAtEnd, who + " designed route: everything off at the end");
+        }
+        // The path never drives up the HIVE side: it goes left (out to the lane) before it goes far forward.
+        check(DesignedPreloadPath.LANE_LEFT_IN >= 26 && DesignedPreloadPath.SHOT_FORWARD_IN <= 30,
+                "lane is left of the HIVE before the long forward leg");
+        check(DesignedPreloadPath.describe(false).startsWith("fwd 1.2 tiles (SHOT) SHOOT, left 1.3 tiles (LANE)"),
+                "INIT text reads the path in tiles: " + DesignedPreloadPath.describe(false));
     }
 
     private static void check(boolean condition, String label) {
