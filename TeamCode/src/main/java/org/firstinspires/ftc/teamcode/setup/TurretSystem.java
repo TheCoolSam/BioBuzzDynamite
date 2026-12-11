@@ -148,7 +148,7 @@ public final class TurretSystem {
                 cr.setDirection(setup.servoReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);   // + power = LEFT
                 if (cr instanceof PwmControl) { ((PwmControl) cr).setPwmRange(AXON); ((PwmControl) cr).setPwmDisable(); }
             } catch (RuntimeException e) { cr = null; missing.add(setup.servoName + " (Continuous Rotation Servo)"); }
-            if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG || setup.crossCheckAxon) {
+            if (setup.backend == TurretSetup.Backend.AXON_CR_ANALOG || setup.crossCheckAxon && !setup.countsOnPairedEncoder()) {
                 try { axonIn = map.get(AnalogInput.class, setup.axonFeedbackName); } catch (RuntimeException e) { axonIn = null; missing.add(setup.axonFeedbackName + " (Analog Input)"); }
                 axon = new AxonMultiTurnFeedback(setup.axon);
             }
@@ -167,7 +167,7 @@ public final class TurretSystem {
                     quad.setMode(com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 } catch (RuntimeException e) { quad = null; missing.add(setup.encoderQuadMotorName + " (motor port for the encoder)"); }
                 encoder = new AbsoluteEncoderFeedback(setup.encoder);
-                if (setup.crossCheckAxon) crossCheck = new FeedbackCrossCheck(3, 8, 0.4);
+                if (setup.crossCheckAxon && axon != null) crossCheck = new FeedbackCrossCheck(3, 8, 0.4);
             }
             if (setup.usable()) {
                 CrTurretController.Config k = setup.effectiveControl();
@@ -336,22 +336,28 @@ public final class TurretSystem {
         return controllerFault ? controllerWhy : "";
     }
 
-    /** Frozen-feedback detector: identical readings for {@link #FROZEN_SEC} while pushed above {@link #FROZEN_POWER}. Pure logic. */
+    /**
+     * Dead-sensor detector: while the turret is pushed above {@link #FROZEN_POWER}, the reading must move more than
+     * {@link #FROZEN_DEG} within {@link #FROZEN_SEC}. A reading that stays put (or only jitters, as an unplugged analog
+     * input can) while pushed that hard is a dead sensor, not a still turret. Kept short so a turret whose sensor dies
+     * cannot swing far before it is stopped (the turret cap trusts the same reading). Pure logic.
+     */
     public static final class FeedbackFreeze {
-        public static final double FROZEN_SEC = 0.5, FROZEN_POWER = 0.25;
-        private double last = Double.NaN, since = Double.NaN;
+        public static final double FROZEN_SEC = 0.3, FROZEN_POWER = 0.25, FROZEN_DEG = 2.0;
+        private double lo = Double.NaN, hi = Double.NaN, since = Double.NaN;
         private boolean latched;
 
         /** @return true while frozen; LATCHED until {@link #reset()} (re-reference or e-stop release). */
         public boolean update(double reading, double pushPower, double now) {
             if (latched) return true;
-            if (!Double.isFinite(reading) || pushPower < FROZEN_POWER || reading != last) { last = reading; since = Double.NaN; return false; }
-            if (Double.isNaN(since)) since = now;
+            if (!Double.isFinite(reading) || pushPower < FROZEN_POWER) { lo = hi = since = Double.NaN; return false; }
+            if (Double.isNaN(since) || Math.max(hi, reading) - Math.min(lo, reading) > FROZEN_DEG) { lo = hi = reading; since = now; return false; }
+            lo = Math.min(lo, reading); hi = Math.max(hi, reading);
             latched = now - since >= FROZEN_SEC;
             return latched;
         }
 
-        public void reset() { last = Double.NaN; since = Double.NaN; latched = false; }
+        public void reset() { lo = hi = since = Double.NaN; latched = false; }
     }
 
     // ---------------------------------------------------------------- feedback
@@ -385,7 +391,7 @@ public final class TurretSystem {
         // A reading that does not change at all while the turret is being pushed is a dead sensor, not a still turret.
         if (setup.continuous() && measurement.usable()
                 && freeze.update(measurement.angleDeg, pwmOn ? Math.abs(lastPower - setup.control.neutral) : 0, now))
-            measurement = TurretMeasurement.invalid(measurement.source, now, false, "FEEDBACK FROZEN while powered: sensor/wire? Re-reference");
+            measurement = TurretMeasurement.invalid(measurement.source, now, false, "FEEDBACK NOT MOVING while powered: sensor/wire? Turret stopped (driver 2 Share to retry)");
         return measurement;
     }
 
@@ -414,7 +420,7 @@ public final class TurretSystem {
 
     /** Pairing status for INIT telemetry: "" when off. */
     public String pairingStatus() {
-        if (pairing == null) return setup.paired.enabled && !setup.pairingOn() ? "pairing is ON but only works with the Axon CR backend" : "";
+        if (pairing == null) return setup.paired.enabled && !setup.pairingOn() && !setup.countsOnPairedEncoder() ? "pairing is ON but only works with the Axon CR backend" : "";
         String w = pairing.warning();
         if (!w.isEmpty()) return ">>> " + w;
         return pairNote.isEmpty() ? pairing.status() : pairNote + " | " + pairing.status();

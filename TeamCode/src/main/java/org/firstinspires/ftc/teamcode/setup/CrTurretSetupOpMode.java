@@ -143,7 +143,8 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
 
     private void devices() {
         telemetry.addData("CR servo \"" + setup.servoName + "\"", cr == null ? "MISSING (must be Continuous Rotation)" : "ok");
-        telemetry.addData("Axon 4th wire \"" + setup.axonFeedbackName + "\"", axonIn == null ? "missing" : String.format(Locale.US, "%.3f V", axonIn.getVoltage()));
+        telemetry.addData((setup.countsOnPairedEncoder() ? "Turn-counting HexBore \"" : "Axon 4th wire \"") + setup.axonFeedbackName + "\"",
+                axonIn == null ? "MISSING (Analog Input)" : String.format(Locale.US, "%.3f V", axonIn.getVoltage()));
         telemetry.addData("AndyMark analog \"" + setup.encoderAnalogName + "\"", encIn == null ? "missing" : String.format(Locale.US, "%.3f V", encIn.getVoltage()));
         telemetry.addData("AndyMark quadrature port \"" + setup.encoderQuadMotorName + "\"", quad == null ? "missing" : quad.getCurrentPosition() + " counts");
     }
@@ -230,7 +231,8 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
         if (usesQuad() && setup.encoder.mode == AbsoluteEncoderFeedback.Mode.QUADRATURE) { telemetry.addLine("Quadrature only: no analog band needed. Next step."); return 0; }
         band.add(volts());
         telemetry.addData("Band", band.describe());
-        telemetry.addLine(usesAxon() ? "Hold R2: the turret turns slowly (one Axon turn = about 144 deg of turret). Start near the centre."
+        telemetry.addLine(usesAxon() ? (setup.countsOnPairedEncoder() ? "Hold R2: the turret turns slowly (one HexBore turn = about 90 deg of turret at 4:1). Start at the centre, let go as soon as Band shows a wrap."
+                        : "Hold R2: the turret turns slowly (one Axon turn = about 144 deg of turret). Start near the centre.")
                 : "Take the AndyMark encoder off (or turn its shaft by hand) through at least one full turn.");
         telemetry.addLine("Cross keeps the band once it shows a wrap. Square starts again.");
         if (press(9, g1().x)) band = new CrTurretCalibrator.Band();
@@ -331,7 +333,7 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
                 if (usesAxon() || setup.crossCheckAxon) setup.axon.servoTurnsPerTurretTurn = r;
                 if (setup.backend == TurretSetup.Backend.AXON_CR_ANDYMARK) setup.encoder.encoderTurnsPerTurretTurn = r;
                 setup.ratioVerified = true;
-                msg = String.format(Locale.US, "measured ratio %.3f sensor turns per turret turn%s", r, usesAxon() ? " (80T/200T would be 2.5)" : "");
+                msg = String.format(Locale.US, "measured ratio %.3f sensor turns per turret turn%s", r, usesAxon() ? (setup.countsOnPairedEncoder() ? " (HexBore: about 4)" : " (80T/200T would be 2.5)") : "");
             }
         }
         return jog();

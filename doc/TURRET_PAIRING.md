@@ -2,6 +2,14 @@
 
 Written Dec 9, 2026. **Not tested on the robot.** Desktop tests: `test/TurretPairingScenarios.java`.
 
+> **Dec 11, 2026: not used on Ragnar.** The Axon's feedback port does not work, so the turret now counts turns on the
+> HexBore itself (`turretAbsEncoder`, about 4:1, a wrap every 90 deg) and the Axon wire (`turretFeedback`) is never
+> read (`TurretSetup.HEXBORE_ONLY`). With one sensor there is nothing to pair, so pairing stays off and Setup 4d says
+> "NOT USED". The turret works like the Axon setup did: turret on its centre mark at INIT, confirm, and the code
+> counts the wraps from there. A turret setup file measured on the Axon wire is reset when read, so Setup 4b must be
+> run again (BAND, DIRECTION, ZERO, RATIO about 4.0; neutral and limits are kept). Tests:
+> `test/HexBoreTurretScenarios.java`.
+
 ## What it does
 
 The turret Axon's feedback wire repeats every 144 deg of turret (80T pinion on the 200T ring = 2.5:1), so today

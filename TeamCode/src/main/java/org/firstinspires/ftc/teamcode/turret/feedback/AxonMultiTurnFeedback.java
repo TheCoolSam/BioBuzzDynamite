@@ -33,8 +33,16 @@ public final class AxonMultiTurnFeedback {
         public double voltsAtTurnStart = Double.NaN, voltsAtTurnEnd = Double.NaN;
         /** +1 if the voltage rises when the turret turns LEFT, -1 if it falls (measured in Setup 4). */
         public int sign = 1;
-        /** Fastest the shaft can turn, measured, plus margin. Used for the impossible-step check. */
+        /**
+         * Fastest the shaft can turn, plus margin, for a sensor geared {@link #REFERENCE_RATIO}:1 (the Axon). Used for the
+         * impossible-step and gap checks. A sensor geared faster (the HexBore, about 4:1) turns faster for the same
+         * turret speed, so the limit is scaled by the measured ratio: see {@link #maxSensorTurnsPerSec()}.
+         */
         public double maxShaftTurnsPerSec = 2.0;
+        public static final double REFERENCE_RATIO = 2.5;
+
+        /** The step/gap limit actually used: the same TURRET speed whatever the gearing (never below the saved value). */
+        public double maxSensorTurnsPerSec() { return maxShaftTurnsPerSec * Math.max(1, servoTurnsPerTurretTurn / REFERENCE_RATIO); }
         /** Readings this far outside the calibrated band are not a feedback signal (unplugged, shorted). */
         public double outsideBandVolts = 0.08;
         /** Off until Setup 4 has shown it picks the right candidate every time. */
@@ -88,10 +96,10 @@ public final class AxonMultiTurnFeedback {
         } else if (Double.isFinite(previousShaft) && Double.isFinite(lastSec)) {
             double dt = nowSec - lastSec;
             // The longest gap after which the wrap direction is still certain.
-            if (dt * c.maxShaftTurnsPerSec >= 0.45) return lose(nowSec, String.format(Locale.US, "FEEDBACK GAP %.0f ms: turns may be miscounted. RE-CENTRE + CONFIRM", dt * 1000));
+            if (dt * c.maxSensorTurnsPerSec() >= 0.45) return lose(nowSec, String.format(Locale.US, "FEEDBACK GAP %.0f ms: turns may be miscounted. RE-CENTRE + CONFIRM", dt * 1000));
             double step = shaft - previousShaft;
             step -= Math.floor(step + 0.5);
-            if (Math.abs(step) > c.maxShaftTurnsPerSec * Math.max(dt, 0.005) + 0.03)
+            if (Math.abs(step) > c.maxSensorTurnsPerSec() * Math.max(dt, 0.005) + 0.03)
                 return lose(nowSec, String.format(Locale.US, "IMPOSSIBLE FEEDBACK STEP (%.2f turn in %.0f ms). RE-CENTRE + CONFIRM", step, dt * 1000));
             shaftTurns += step;
             trackRate(step, dt);
