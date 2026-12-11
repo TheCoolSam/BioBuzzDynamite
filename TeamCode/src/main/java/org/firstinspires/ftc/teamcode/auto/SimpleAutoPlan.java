@@ -16,6 +16,8 @@ import java.util.List;
  *   <li>0 LEAVE: drive the PARK legs only (leave the starting zone).</li>
  *   <li>1 PRELOAD: optional move to a shot spot, fire the preload, then PARK legs.</li>
  *   <li>2 PRELOAD + PICKUP: as 1, then drive out with the intake on, drive back, fire again, then PARK legs.</li>
+ *   <li>3 DESIGNED PRELOAD: the fixed path in {@link DesignedPreloadPath} (shot spot, then a park route around the HIVE).
+ *       The SHOT_MOVE and PARK numbers of the Config are not used.</li>
  * </ul>
  * Blue mirrors every strafe distance, so one set of Red numbers drives both alliances.
  */
@@ -25,6 +27,7 @@ public final class SimpleAutoPlan {
     public static final int ROUTE_LEAVE = 0;
     public static final int ROUTE_PRELOAD = 1;
     public static final int ROUTE_PRELOAD_PICKUP = 2;
+    public static final int ROUTE_DESIGNED = 3;
     public static final double MAX_LEG_INCHES = 144.0;
 
     public enum Kind { WAIT, DRIVE, SHOOT }
@@ -74,7 +77,8 @@ public final class SimpleAutoPlan {
     public static List<String> validate(Config c) {
         List<String> problems = new ArrayList<String>();
         if (c == null) { problems.add("no config"); return problems; }
-        if (c.route < ROUTE_LEAVE || c.route > ROUTE_PRELOAD_PICKUP) problems.add("ROUTE must be 0, 1 or 2");
+        if (c.route < ROUTE_LEAVE || c.route > ROUTE_DESIGNED) problems.add("ROUTE must be 0, 1, 2 or 3");
+        if (c.route == ROUTE_DESIGNED) for (String p : DesignedPreloadPath.problems()) problems.add("designed path: " + p);
         if (!(c.shots >= 1 && c.shots <= 4)) problems.add("SHOTS must be 1 to 4 (robot holds at most 4)");
         if (!finite(c.inPerSecForward) || c.inPerSecForward <= 0) problems.add("IN_PER_SEC_FORWARD must be > 0 (measure it)");
         if (!finite(c.inPerSecStrafe) || c.inPerSecStrafe <= 0) problems.add("IN_PER_SEC_STRAFE must be > 0 (measure it)");
@@ -94,6 +98,20 @@ public final class SimpleAutoPlan {
         double mirror = c.blue ? -1.0 : 1.0;
         List<Step> steps = new ArrayList<Step>();
         if (c.startDelaySec > 0) steps.add(new Step(Kind.WAIT, "START DELAY", 0, 0, 0, c.startDelaySec, false, false, 0));
+
+        if (c.route == ROUTE_DESIGNED) {
+            // Strafe here is +right; the designed path is written as +left.
+            double side = -DesignedPreloadPath.sideways(c.blue);
+            DesignedPreloadPath.Point shot = DesignedPreloadPath.shot();
+            legs(steps, c, "TO SHOT SPOT", shot.forwardIn, shot.leftIn * side, false, false);
+            steps.add(new Step(Kind.SHOOT, "SHOOT PRELOAD", 0, 0, 0, 0, false, false, c.shots));
+            DesignedPreloadPath.Point prev = shot;
+            for (DesignedPreloadPath.Point p : DesignedPreloadPath.parkPoints()) {
+                legs(steps, c, "PARK: " + p.name, p.forwardIn - prev.forwardIn, (p.leftIn - prev.leftIn) * side, false, true);
+                prev = p;
+            }
+            return Collections.unmodifiableList(steps);
+        }
 
         if (c.route >= ROUTE_PRELOAD) {
             legs(steps, c, "SHOT MOVE", c.shotMoveForwardIn, c.shotMoveStrafeIn * mirror, false, false);
