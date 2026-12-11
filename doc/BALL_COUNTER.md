@@ -2,6 +2,11 @@
 
 Both are OFF until you turn them on in **Setup 7b: Ball Counter**. With them off, the robot behaves exactly as before, and the manual count (Options + D-pad up/down on either gamepad) still works.
 
+**The encoder is optional.** The counter needs the counted motor's encoder cable. Without it:
+- BIOBUZZ Match: if the counter is saved ON but the motor's speed reads 0 for about 1 s while it runs, the counter turns itself OFF for that match and the count becomes unknown (shooting is never blocked by an unknown count).
+- Tune: Everything skips the ball counter step unless you pick it (D-pad to it, Cross).
+- To turn a saved counter off by controller: Setup 7b, Create + Options.
+
 ## What it does
 
 - **Counter.** Each ball grabbed by the intake slows the roller for a moment. The robot counts one ball per slow-down while R2 (or the Cross latch) is collecting.

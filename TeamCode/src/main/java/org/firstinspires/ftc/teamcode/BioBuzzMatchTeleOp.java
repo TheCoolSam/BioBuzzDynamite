@@ -123,6 +123,9 @@ public final class BioBuzzMatchTeleOp extends OpMode {
     private BallRetention retention;
     private DcMotorEx counterMotor;
     private boolean counting, stageNow;
+    /** Turns the counter off by itself when the counted motor's encoder reads 0 while it runs (no encoder cable). */
+    private final org.firstinspires.ftc.teamcode.scoring.EncoderCheck counterEncoder = new org.firstinspires.ftc.teamcode.scoring.EncoderCheck();
+    private String counterOff = "";
     private String countStart = "";
     private boolean typeChosen, mechStop, everSeen;
     private double ejectSince = Double.NaN, lastSeenSec = Double.NEGATIVE_INFINITY;
@@ -582,6 +585,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         set(transfer, mech.transfer.output(tw, 0.02));
         set(feeder, mech.feeder.output(fw, 0.02));
         if (counting) countLoop(now, collecting, in.eject, feeding || autoShoot || manualShot, tw, taught, atStage);
+        else if (!counterOff.isEmpty()) telemetry.addData("Ball counter", counterOff);
         lastRpm = rpm;
         if (out.shotReleased) logShot(now, rpm, targetRpm, hoodPos, plan);
         attemptLoop(now, rpm, targetRpm, autoShoot, manualShot);
@@ -627,6 +631,14 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         boolean suppress = !collecting || eject || mechStop || (onTransfer && shooting);
         double speed;
         try { speed = counterMotor.getVelocity(); } catch (RuntimeException e) { speed = Double.NaN; }
+        counterEncoder.minPower = counter.config().minPower;
+        if (counterEncoder.update(now, cmd, speed)) {
+            // No encoder (or it stopped reading): run without a count, exactly as with the counter off.
+            counting = false;
+            inventory.setUnknown("ball counter off: no encoder reading");
+            counterOff = "OFF by itself: the " + counter.config().motor.name().toLowerCase(Locale.US) + " encoder reads 0 while running (manual count: Options + D-pad up/down)";
+            return;
+        }
         int limit = retention.config().limit;
         if (counter.update(now, cmd, speed, suppress) && inventory.entered(limit)) countCheck.entered();
         if (taught && countCheck.stage(now, atStage)) inventory.entered(limit);
