@@ -338,6 +338,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
         int jog = now[9] ? 1 : now[8] ? -1 : 0;
         if (jog != 0 && !turretOn) msg = "Press Cross first";
         else if (jog != 0 && !turret.continuous()) msg = "Positional servo: use the left stick";
+        else if (jog != 0 && !turret.rawAllowed()) msg = "Turret jog is off here without a measured angle (battery on the turret). Use Setup 4b to jog it.";
         else if (jog != 0) {
             jogSec += dt;
             jogPower = Math.min(0.6, 0.05 + 0.1 * jogSec);
@@ -424,6 +425,14 @@ public final class MatchTuningOpMode extends HostedOpMode {
             settings.cameraPoseResets = !settings.cameraPoseResets;
             save("Camera position resets " + (settings.cameraPoseResets ? "ON" : "OFF") + ", saved");
         }
+        if (press(6) || press(7)) {
+            double step = press(6) ? 5 : -5;
+            settings.turretCapDeg = Math.max(org.firstinspires.ftc.teamcode.turret.TurretCap.MIN_DEG,
+                    Math.min(org.firstinspires.ftc.teamcode.turret.TurretCap.MAX_DEG, settings.turretCapDeg + step));
+            save(String.format(Locale.US, "Turret cap +-%.0f deg saved. Restart the OpMode you drive with to use it.", settings.turretCapDeg));
+        }
+        telemetry.addData("D-pad up/down: TURRET CAP", "+-%.0f deg each way%s", settings.turretCapDeg,
+                settings.turretCapDeg > org.firstinspires.ftc.teamcode.turret.TurretCap.DEFAULT_DEG ? "  (WIDER than 100: is the battery off the turret?)" : "  (battery on the turret)");
         telemetry.addData("Triangle: camera position resets", settings.cameraPoseResets ? "ON (Pinpoint nudged back after a slip)" : "OFF (gap shown in Match, nothing moves)");
         telemetry.addLine("Ball colours: run \"Setup 2: Color Sensor Teach\" (3 minutes).");
         telemetry.addLine("Pedro (drives the auto): " + (pedro.isEmpty() ? "DONE" : pedro));

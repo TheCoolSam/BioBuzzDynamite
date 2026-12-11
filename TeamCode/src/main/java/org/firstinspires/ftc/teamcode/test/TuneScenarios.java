@@ -20,6 +20,8 @@ public final class TuneScenarios {
     private static void check(boolean ok, String what) { if (!ok) throw new AssertionError("FAILED: " + what); passed++; }
 
     public static void main(String[] args) {
+        // These checks cover the turret logic at its full range; the battery cap has its own suite (TurretCapScenarios).
+        org.firstinspires.ftc.teamcode.turret.TurretCap.set(org.firstinspires.ftc.teamcode.turret.TurretCap.MAX_DEG);
         touchpad();
         limits();
         physics();

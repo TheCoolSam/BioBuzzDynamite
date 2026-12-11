@@ -407,6 +407,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         for (String h : hardwareProblems) multi.addData("HARDWARE", h);
         if (turret.needsCentreConfirm()) multi.addLine(">>> TURRET ON ITS CENTRE MARK, then press CREATE <<<");
         if (!turretNote.isEmpty()) multi.addData("Turret centre", turretNote);
+        multi.addData("Turret travel", turret.setup().travelDescribe());
         if (fixedSpot.v() && shoot) {
             org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell measured = org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.fromNumber(fixedSpotCell.v());
             multi.addData("Fixed-spot preload", "%s   (L2: which CELL is UP now = %s)", measured == org.firstinspires.ftc.teamcode.auto.FixedSpotShot.Cell.NOT_SET

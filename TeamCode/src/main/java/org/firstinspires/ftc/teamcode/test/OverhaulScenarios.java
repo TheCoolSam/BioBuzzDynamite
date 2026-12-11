@@ -39,6 +39,8 @@ public final class OverhaulScenarios {
     }
 
     public static void main(String[] args) {
+        // These checks cover the turret logic at its full range; the battery cap has its own suite (TurretCapScenarios).
+        org.firstinspires.ftc.teamcode.turret.TurretCap.set(org.firstinspires.ftc.teamcode.turret.TurretCap.MAX_DEG);
         feedbackCalibration();
         feedback();
         controller();

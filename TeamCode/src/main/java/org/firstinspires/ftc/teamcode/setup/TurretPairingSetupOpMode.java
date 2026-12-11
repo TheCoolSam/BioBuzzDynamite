@@ -23,7 +23,7 @@ import java.util.Locale;
  * <p>Robot configuration: the HexBore's ANALOG output on an analog port, as an "Analog Input" named
  * {@code turretAbsEncoder} (a different name from the Axon's wire).
  *
- * <p>L1/R1 change step. D-pad left/right jogs the turret slowly (never past 130 deg, counted by the Axon).
+ * <p>L1/R1 change step. D-pad left/right jogs the turret slowly (never past the turret cap, 100 deg by default, counted by the Axon).
  * <b>Create = EMERGENCY STOP</b> (again to release). Options saves.
  * <ol>
  *   <li>CENTRE: turret on its centre mark by hand (power off), Cross.</li>
@@ -43,6 +43,7 @@ public final class TurretPairingSetupOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
+        MatchSettings.load();   // applies the saved turret cap
         TurretSetup setup = TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
         CRServo cr = null;
         AnalogInput axonIn = null, encIn = null;
@@ -99,8 +100,9 @@ public final class TurretPairingSetupOpMode extends LinearOpMode {
 
             double power = 0;
             boolean canJog = ready.isEmpty() && Double.isFinite(counted) && !estop;
-            if (canJog && gamepad1.dpad_left && counted < CAP_DEG) power = JOG_POWER;      // + = LEFT
-            if (canJog && gamepad1.dpad_right && counted > -CAP_DEG) power = -JOG_POWER;
+            double cap = org.firstinspires.ftc.teamcode.turret.TurretCap.limit(CAP_DEG);   // battery on the turret
+            if (canJog && gamepad1.dpad_left && counted < cap) power = JOG_POWER;      // + = LEFT
+            if (canJog && gamepad1.dpad_right && counted > -cap) power = -JOG_POWER;
 
             switch (step) {
                 case 0:
@@ -156,6 +158,7 @@ public final class TurretPairingSetupOpMode extends LinearOpMode {
             if (cr != null) cr.setPower(estop ? 0 : power);
             if (estop) telemetry.addLine("*** EMERGENCY STOP: turret power off ***");
             if (!pc.problems().isEmpty()) telemetry.addData("Still needed", pc.problems().get(0));
+            telemetry.addData("Turret cap", org.firstinspires.ftc.teamcode.turret.TurretCap.describe());
             if (!msg.isEmpty()) telemetry.addData("Last", msg);
             telemetry.update();
         }

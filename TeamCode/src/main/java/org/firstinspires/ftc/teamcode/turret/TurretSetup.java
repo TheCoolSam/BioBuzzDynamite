@@ -101,6 +101,9 @@ public final class TurretSetup {
         }
         k.softMinDeg = Math.max(k.softMinDeg, operationalMinDeg);
         k.softMaxDeg = Math.min(k.softMaxDeg, operationalMaxDeg);
+        // Battery on the turret: never past the hard cap, whatever was measured or saved.
+        k.softMinDeg = Math.max(k.softMinDeg, -TurretCap.deg());
+        k.softMaxDeg = Math.min(k.softMaxDeg, TurretCap.deg());
         if (!(k.softMinDeg < 0)) k.softMinDeg = -1;
         if (!(k.softMaxDeg > 0)) k.softMaxDeg = 1;
         return k;
@@ -140,9 +143,9 @@ public final class TurretSetup {
 
     /** "-45..+45 deg (limits NOT measured)" - what the match code really uses. */
     public String travelDescribe() {
-        if (!continuous()) return "positional servo travel (Setup 4, about +-70 deg)";
+        if (!continuous()) return "positional servo travel (Setup 4, about +-70 deg) | cap " + TurretCap.describe();
         CrTurretController.Config k = effectiveControl();
-        return String.format(Locale.US, "%.0f..%+.0f deg%s", k.softMinDeg, k.softMaxDeg, limitsVerified ? "" : " (limits NOT measured: conservative)");
+        return String.format(Locale.US, "%.0f..%+.0f deg%s | cap %s", k.softMinDeg, k.softMaxDeg, limitsVerified ? "" : " (limits NOT measured: conservative)", TurretCap.describe());
     }
 
     public String describe() {

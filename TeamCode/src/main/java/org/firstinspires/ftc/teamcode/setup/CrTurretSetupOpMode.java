@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.PwmControl;
 import org.firstinspires.ftc.teamcode.turret.CrTurretCalibrator;
 import org.firstinspires.ftc.teamcode.turret.CrTurretController;
 import org.firstinspires.ftc.teamcode.turret.TurretLimitFinder;
+import org.firstinspires.ftc.teamcode.turret.TurretCap;
 import org.firstinspires.ftc.teamcode.turret.TurretSetup;
 import org.firstinspires.ftc.teamcode.turret.feedback.AbsoluteEncoderFeedback;
 import org.firstinspires.ftc.teamcode.turret.feedback.TurretMeasurement;
@@ -34,7 +35,7 @@ import java.util.Locale;
  *   <li>ZERO: left stick jogs; on the centre mark press Triangle.</li>
  *   <li>RATIO: D-pad up/down sets the mark angle (LEFT +); jog to that mark, press Cross.</li>
  *   <li>LIMITS: HOLD R2 and the turret creeps LEFT until it stops by itself (hard stop or tight cable) and backs off a
- *       little; HOLD L2 the same to the RIGHT. Letting go cuts the power at once. It never goes past 130 deg. Or jog
+ *       little; HOLD L2 the same to the RIGHT. Letting go cuts the power at once. It never goes past the turret cap (100 deg by default, battery on the turret). Or jog
  *       slowly by hand: Square = left end, Circle = right end. The match code keeps 8 deg inside the saved ends.</li>
  *   <li>VERIFY: Cross runs the closed loop through 0, +30, 0, -30, 0, near each limit, 0 and reports the error
  *       and how well it comes back to 0 (repeatability).</li>
@@ -73,6 +74,7 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
     @Override
     public void runOpMode() {
         org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
+        MatchSettings.load();   // applies the saved turret cap
         setup = TurretSetup.fromText(BringUpStorage.read(TurretSetup.FILE));
         if (setup.revision != TurretSetup.REVISION) setup = new TurretSetup();
         mapHardware();
@@ -119,6 +121,7 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
             if (cr != null) cr.setPower(estop ? 0 : Math.max(-1, Math.min(1, power)));
             if (estop) telemetry.addLine("*** EMERGENCY STOP: turret power off ***");
             telemetry.addData("Still needed", setup.problems().isEmpty() ? "nothing: Options to save" : setup.problems().toString());
+            telemetry.addData("Turret cap", TurretCap.describe());
             if (!msg.isEmpty()) telemetry.addData("Last", msg);
             telemetry.update();
         }
@@ -183,7 +186,8 @@ public final class CrTurretSetupOpMode extends HostedOpMode {
     private double limitGuard(double power, double angle) {
         if (!Double.isFinite(angle) || power == 0) return power;
         double push = power - setup.control.neutral;
-        double max = SETUP_HARD_CAP_DEG, min = -SETUP_HARD_CAP_DEG;
+        double cap = Math.min(SETUP_HARD_CAP_DEG, TurretCap.deg());   // battery on the turret
+        double max = cap, min = -cap;
         if (setup.limitsVerified && step != 6) { max = Math.min(max, setup.physicalMaxDeg); min = Math.max(min, setup.physicalMinDeg); }
         if (angle >= max && push > 0 || angle <= min && push < 0) {
             telemetry.addLine(String.format(Locale.US, "LIMIT: %.0f deg reached, only power back toward the centre", angle));
