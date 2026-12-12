@@ -1,5 +1,7 @@
 # START HERE: set up, tune and drive the robot (Dec 2026)
 
+> **Short on time?** [TONIGHT_TUNING.md](TONIGHT_TUNING.md) has only the steps needed for auto aim and pollen shots.
+
 This is the only guide you need. Do the parts in order. Every step says **what to press**, **what you should see**, and **what to do if it goes wrong**.
 
 **This event:**
