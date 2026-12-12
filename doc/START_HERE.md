@@ -119,7 +119,7 @@ Pick **BIOBUZZ Tuning**, then INIT and START. **L1 / R1** change the page. Each 
 |---|---|---|
 | 1 MOTOR DIRECTIONS | Robot on blocks. D-pad up/down picks a motor, hold Cross to spin it. Went backwards? Press Square to flip it. | It was done before and no motor wires were swapped. |
 | 2 PINPOINT | Press Circle, push the robot 2 ft forward, press Cross. Press Circle, push it 2 ft left, press Triangle. | Already done. |
-| 3 HOOD + COMPRESSION | D-pad up/down picks HOOD, POLLEN compression, or OPEN compression. Left/right moves it. Cross powers it. **Square saves.** | Already done. |
+| 3 HOOD + COMPRESSION | D-pad up/down picks HOOD or POLLEN compression (ignore OPEN: pollen only, the plate never moves). Left/right moves it. Cross powers it. **Square saves.** | Already done. |
 
 Pages 5 and 6 are old. Skip them, because Tune: Everything does the turret and the shots.
 

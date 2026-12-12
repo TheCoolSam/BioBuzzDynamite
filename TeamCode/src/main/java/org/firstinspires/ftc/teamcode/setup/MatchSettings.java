@@ -169,6 +169,20 @@ public final class MatchSettings {
      * used (NOT measured; the screen says so). Otherwise unusable (compression not driven).
      */
     public CompressionController.Calibration compression(ShooterCalibrationStorage.Data bench) {
+        // Pollen only (match/GameScope): the plate never moves. It holds the POLLEN setting from BIOBUZZ Tuning page 3
+        // all match (load and shoot), so no Setup 5 file and no "open" position are needed.
+        if (org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY && servosDone && bench != null && Double.isFinite(bench.pollenCompression)) {
+            CompressionController.Calibration fixed = new CompressionController.Calibration();
+            fixed.pollenPosition = bench.pollenCompression;
+            fixed.nectarPosition = bench.pollenCompression;
+            fixed.loadPosition = bench.pollenCompression;
+            fixed.safeMin = Math.max(0, bench.pollenCompression - 0.02);
+            fixed.safeMax = Math.min(1, bench.pollenCompression + 0.02);
+            fixed.fullMoveSec = 0.3;
+            fixed.extraSec = 0;
+            fixed.verified = false;
+            return fixed;
+        }
         CompressionController.Calibration c = CompressionController.Calibration.fromText(BringUpStorage.read(COMPRESSION_FILE));
         if (c.usable() || !servosDone || bench == null) return c;
         CompressionController.Calibration legacy = new CompressionController.Calibration();
