@@ -169,7 +169,7 @@ public final class ConfigStore {
     public boolean save(String name, String text, long nowMillis, String note) {
         lastError = "";
         if (isLog(name)) return io.write(name, text) || fail("could not write " + name);
-        if (locked()) return fail("COMPETITION LOCK is on: unlock in Dynamite AutoTune to change " + name);
+        if (locked()) return fail("COMPETITION LOCK is on (file biobuzz_competition_lock.txt on the Control Hub): delete that file to change " + name);
         String tmp = name + ".tmp";
         if (!io.write(tmp, text)) return fail("could not write " + tmp);
         String back = io.read(tmp);

@@ -212,6 +212,11 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
             m.setDirection(dir);
             m.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
             m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            // Say which name is spinning BEFORE it moves, so a swapped port shows up as the wrong part moving.
+            telemetry.addLine(">>> NOW SPINNING: '" + name + "'");
+            telemetry.addLine("Is that really the " + name + "? If a different part moves, swap the names in the config.");
+            telemetry.update();
+            sleep(1000);
             m.setPower(power);
             sleep((long) (sec * 1000));
             int ticks = m.getCurrentPosition();

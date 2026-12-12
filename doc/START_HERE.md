@@ -53,23 +53,27 @@ Names are **case-sensitive**: `frontLeft` works, but `FrontLeft` and `frontleft`
 
 ### The list
 
-| Name (type exactly) | Type to pick on the Driver Hub | Where it is plugged in |
-|---|---|---|
-| `flywheel` | goBILDA 5202/3/4 series (motor) | Control Hub, Motor 0 |
-| `intake` | goBILDA 5202/3/4 series | Control Hub, Motor 1 |
-| `backLeft` | goBILDA 5202/3/4 series | Control Hub, Motor 2 |
-| `frontLeft` | goBILDA 5202/3/4 series | Control Hub, Motor 3 |
-| `frontRight` | goBILDA 5202/3/4 series | Expansion Hub, Motor 0 |
-| `backRight` | goBILDA 5202/3/4 series | Expansion Hub, Motor 1 |
-| `transfer` | goBILDA 5202/3/4 series | Expansion Hub, Motor 2 |
-| `hood` | Servo | Control Hub, Servo 0 |
-| `compression` | Servo | Control Hub, Servo 1 |
-| **`pinion`** | **Continuous Rotation Servo** ⚠️ | Control Hub, Servo 5 |
-| `turretAbsEncoder` | Analog Input | the Analog port the HexBore encoder cable is in |
-| `colorSensor` | REV Color Sensor V3 | Control Hub, I2C Bus 3 |
-| `pinpoint` | goBILDA Pinpoint Odometry Computer | the I2C bus the Pinpoint is plugged into |
-| `imu` | (already there by itself) | Control Hub, I2C Bus 0 |
-| `limelight` | Limelight3A (it appears after **Scan**) | Control Hub USB |
+The robot was **rewired in Dec 2026**, so the port numbers are whatever each cable is really plugged into now. Follow each cable from the part to the hub, write the port in the last column, and use that in the config.
+
+| Name (type exactly) | Type to pick on the Driver Hub | Part | Port (write it in) |
+|---|---|---|---|
+| `frontLeft` | goBILDA 5202/3/4 series (motor) | front left wheel | |
+| `backLeft` | goBILDA 5202/3/4 series | back left wheel | |
+| `frontRight` | goBILDA 5202/3/4 series | front right wheel | |
+| `backRight` | goBILDA 5202/3/4 series | back right wheel | |
+| `flywheel` | goBILDA 5202/3/4 series | shooter wheel motor | |
+| `intake` | goBILDA 5202/3/4 series | intake motor | |
+| `transfer` | goBILDA 5202/3/4 series | motor that moves balls up | |
+| `hood` | Servo | shot-angle servo | |
+| `compression` | Servo | squeeze-plate servo | |
+| **`pinion`** | **Continuous Rotation Servo** ⚠️ | turret Axon | |
+| `turretAbsEncoder` | Analog Input | turret HexBore encoder | |
+| `colorSensor` | REV Color Sensor V3 | sensor at the ramp | I2C bus: |
+| `pinpoint` | goBILDA Pinpoint Odometry Computer | odometry computer | I2C bus: |
+| `imu` | (already there by itself) | inside the Control Hub | Control Hub I2C 0 |
+| `limelight` | Limelight3A (it appears after **Scan**) | camera | Control Hub USB |
+
+Easiest way to find a motor's port: make the config with your best guess, then run Self-Check with **Square** (robot on blocks). It spins one motor at a time and names it, so a wrong guess shows up as the wrong part moving. Swap the names and run it again.
 
 > ⚠️ **The turret servo `pinion` MUST be "Continuous Rotation Servo", not "Servo".** The turret Axon was reprogrammed to continuous rotation (CR) mode, so when it gets power it spins and keeps spinning. If the config says "Servo", the turret won't move and Self-Check shows **WRONG TYPE**.
 >
