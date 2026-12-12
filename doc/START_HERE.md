@@ -121,7 +121,7 @@ Pick **BIOBUZZ Tuning**, then INIT and START. **L1 / R1** change the page. Each 
 
 | Page | What you do | Skip it when |
 |---|---|---|
-| 1 MOTOR DIRECTIONS | Robot on blocks. D-pad up/down picks a motor, hold Cross to spin it. Went backwards? Press Square to flip it. | It was done before and no motor wires were swapped. |
+| 1 MOTOR DIRECTIONS | Robot on blocks. D-pad up/down picks a motor, hold Cross to spin it. Went backwards? Press Square to flip it. | Skip the **wheels** here: Tune: Everything step 2 does them. Use this page only for intake / transfer / flywheel directions. |
 | 2 PINPOINT | Press Circle, push the robot 2 ft forward, press Cross. Press Circle, push it 2 ft left, press Triangle. | Already done. |
 | 3 HOOD + COMPRESSION | D-pad up/down picks HOOD or POLLEN compression (ignore OPEN: pollen only, the plate never moves). Left/right moves it. Cross powers it. **Square saves.** | Already done. |
 
@@ -152,15 +152,22 @@ Steps that are already saved are **skipped automatically**. To redo one, go to i
 | # | Step | You need | In short |
 |---|---|---|---|
 | 1 | Touchpad check | controller | Swipe up, swipe right, click. |
-| 2 | Flywheel speed control | robot still, flywheel clear | Press Cross and wait about a minute. It saves itself. |
-| 3 | **Turret setup (4b)** | **robot ON BLOCKS**, `pinion` = CR servo | See below. **Must be redone** after the HexBore change. |
-| 4 | Turret smoothness (4c) | on blocks | Hold Cross, then hold Square, then Options. |
-| 5 | Intake + transfer + feeder | on blocks, pollen balls | Follow the screen. Options saves. |
-| 6 | Ball counter | optional | Skipped unless you pick it. Fine to leave off. |
-| 7 | Camera + HIVE | on the field, tape measure | Follow the screen. Options saves. |
-| 8 | **Pollen shots** | on the field, 5+ pollen, a watcher | See below. |
+| 2 | **Wheel directions** | **robot ON BLOCKS**, Setup 1 with no FAIL | See below. Saves for the match, the autos and Pedro. |
+| 3 | Flywheel speed control | robot still, flywheel clear | Press Cross and wait about a minute. It saves itself. |
+| 4 | **Turret setup (4b)** | **robot ON BLOCKS**, `pinion` = CR servo | See below. **Must be redone** after the HexBore change. |
+| 5 | Turret smoothness (4c) | on blocks | Hold Cross, then hold Square, then Options. |
+| 6 | Intake + transfer + feeder | on blocks, pollen balls | Follow the screen. Options saves. |
+| 7 | Ball counter | optional | Skipped unless you pick it. Fine to leave off. |
+| 8 | Camera + HIVE | on the field, tape measure | Follow the screen. Options saves. |
+| 9 | **Pollen shots** | on the field, 5+ pollen, a watcher | See below. |
 
-**Step 3, turret setup, in detail.** **Create** = emergency stop at any time. **L1/R1** go to the next or previous part.
+**Step 2, wheel directions, in detail.** Robot on blocks, all four wheels off the floor. "Forward" means the wheel would drive the robot forward: the **top of the wheel moves toward the front** of the robot.
+1. Click the touchpad. The screen names the next wheel (for example **FRONT LEFT, 'frontLeft'**), then that wheel alone spins for about a second.
+2. Answer: **Cross** = it rolled FORWARD. **Circle** = it went BACKWARD (it gets flipped). **Triangle** = spin it again.
+3. **Square** = a *different* wheel moved. Then press the D-pad for the wheel that really moved: **up** = front left, **right** = front right, **left** = back left, **down** = back right. That means the names are on the wrong ports in the config. The screen says exactly which two names to swap, and **nothing is saved** until the config is fixed and the step is redone.
+4. After all four, all the wheels spin together. If they all roll forward, press **Cross** to save. **Circle** checks each wheel again.
+
+**Step 4, turret setup, in detail.** **Create** = emergency stop at any time. **L1/R1** go to the next or previous part.
 1. **BACKEND:** D-pad until it says **"Axon CR + HexBore"**.
 2. **BAND:** hold **R2**. The turret turns slowly. Let go when Band shows a wrap, then press **Cross**.
 3. **NEUTRAL:** press **Cross** and watch. It finds the smallest power that moves the turret.
@@ -171,7 +178,7 @@ Steps that are already saved are **skipped automatically**. To redo one, go to i
 8. **VERIFY:** press **Cross**. It moves to 0, +30, 0, -30, 0 and shows how close it got.
 9. "Still needed" says **nothing**, so press **Options** to save.
 
-**Step 8, pollen shots, in detail.**
+**Step 9, pollen shots, in detail.**
 1. Drive (slowly) to a spot 3-4 ft from the HIVE and **stop**.
 2. Press **L1** to load one ball, then **R2** to fire.
 3. Say where it went. **Click the touchpad** = MADE. **Swipe** up = long, down = short, left or right = missed to that side.
@@ -260,10 +267,10 @@ When driver 2 is *not* steering the turret, their buttons call each shot for the
 | Self-Check: `FAIL: ADD it ...` | Add that name and type to the config (Part A). |
 | Self-Check: `WRONG TYPE` on `pinion` | Change `pinion` to **Continuous Rotation Servo**, then Save and activate. |
 | Turret doesn't move at all | `pinion` type (above), the Axon in CR mode, the servo cable on Servo 5, or the e-stop is on (Create + Circle releases it). |
-| Turret aims the wrong way or drifts | Turret not on the centre mark at INIT: STOP, put it on the mark, INIT, press Create. Still wrong? Redo Tune: Everything step 3. |
+| Turret aims the wrong way or drifts | Turret not on the centre mark at INIT: STOP, put it on the mark, INIT, press Create. Still wrong? Redo Tune: Everything step 4. |
 | `turretAbsEncoder` number doesn't change | HexBore cable unplugged, or on the other number of that analog port (Part A tip). |
 | R1 doesn't shoot | Look at the screen: "STOP TO SHOOT" means the robot is still moving. "NOT CALIBRATED" means do BIOBUZZ Tuning page 3. No HIVE seen: use Square for a manual shot. |
-| Shots land long or short at one distance | Redo Tune: Everything step 8 at that distance. |
+| Shots land long or short at one distance | Redo Tune: Everything step 9 at that distance. |
 | "Not set up yet: ..." on the INIT screen | It names the step to do. |
 
 **Programs on the Driver Hub.** Everything you see is used. The old setup programs were deleted in Dec 2026 (they are still in the git history).

@@ -117,7 +117,7 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
         for (VoltageSensor v : hardwareMap.voltageSensor) volts = Math.max(volts, v.getVoltage());
         put("Battery", volts >= 12.5 ? String.format(Locale.US, "PASS (%.2f V)", volts)
                 : String.format(Locale.US, "WARN: %.2f V. Charge before tuning (speeds depend on it).", volts));
-        put("Pollen shots saved", String.format(Locale.US, "%d distances (Tune: Everything step 8 adds them)", MatchSettings.shots().size(org.firstinspires.ftc.teamcode.planning.pickup.BallType.POLLEN)));
+        put("Pollen shots saved", String.format(Locale.US, "%d distances (Tune: Everything step 9 adds them)", MatchSettings.shots().size(org.firstinspires.ftc.teamcode.planning.pickup.BallType.POLLEN)));
         // Summary first, so it is the first line on the screen.
         Map<String, String> all = new LinkedHashMap<String, String>(results);
         results.clear();

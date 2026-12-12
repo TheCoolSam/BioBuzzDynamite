@@ -40,15 +40,16 @@ import java.util.Locale;
 @TeleOp(name = "Tune: Everything (2 h)", group = "Setup")
 public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host {
     // Pollen only, no shooting while moving (match/GameScope): the flight-time and moving-shot steps are gone.
-    static final String[] IDS = {"pad", "pidf", "limits", "sysid", "feed", "counter", "camera", "shots"};
+    static final String[] IDS = {"pad", "drive", "pidf", "limits", "sysid", "feed", "counter", "camera", "shots"};
     static final String[] TITLES = {
-            "Touchpad check", "Flywheel speed control (self-tunes)", "Turret setup (4b): direction, centre, limits",
+            "Touchpad check", "Wheel directions (drive motors)", "Flywheel speed control (self-tunes)", "Turret setup (4b): direction, centre, limits",
             "Turret smoothness (4c, recommended)", "Intake + transfer + feeder (7)", "Ball counter (optional)",
             "Camera + HIVE (6)", "Pollen shots (8)"};
-    static final int[] MINUTES = {1, 5, 15, 10, 10, 8, 15, 35};
+    static final int[] MINUTES = {1, 3, 5, 15, 10, 10, 8, 15, 35};
     /** What the step is for, in one line. */
     static final String[] WHY = {
             "Teaches the code which way your touchpad swipes go (you use swipes to call shots later).",
+            "Makes every drive wheel spin the right way. Saved once, used by BIOBUZZ Match, the autos and Pedro.",
             "Makes the flywheel hold its speed so every shot leaves the same way.",
             "Teaches the turret which way is left, where the centre is, and how far it may turn.",
             "Measures how the turret speeds up and stops, so it aims without shaking.",
@@ -59,9 +60,10 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     /** What must be true before starting. */
     static final String[] NEED = {
             "Just the PS5 controller.",
+            "Robot ON BLOCKS (all four wheels off the floor), config checked with Setup 1 (no FAIL).",
             "Robot still, nothing touching the flywheel, battery over 12.5 V.",
             "Robot ON BLOCKS (wheels off the floor), turret free, cables free. Pinion configured as CONTINUOUS ROTATION servo.",
-            "Robot on blocks, turret setup (step 3) done.",
+            "Robot on blocks, turret setup (step 4) done.",
             "Robot on blocks, a few pollen balls.",
             "The counted motor's encoder cable plugged in, a few pollen balls.",
             "Robot on the field (or a HIVE / AprilTag in view), a tape measure.",
@@ -69,6 +71,7 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     /** How you know it worked. */
     static final String[] DONE_WHEN = {
             "The screen says 'touchpad ok'.",
+            "All four wheels answered, the last check rolls all four forward, the screen says SAVED.",
             "The screen says SAVED (about a minute). Purple light + 2 rumbles.",
             "'Still needed' says nothing, VERIFY comes back to 0, Options says SAVED.",
             "Options says it saved (only saves if it is better).",
@@ -78,6 +81,8 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
             "3+ distances have made shots, Options twice saves the table. Two fingers 1 s when finished."};
     static final String[] HOW = {
             "Swipe UP once, then RIGHT once, then click (press the touchpad down).",
+            "Click the touchpad to start. One wheel spins at a time. CROSS = it rolled FORWARD, CIRCLE = BACKWARD (it gets flipped), "
+                    + "TRIANGLE = spin it again, SQUARE = a DIFFERENT wheel moved (then D-pad picks which one).",
             "Cross starts the self-tune (about a minute). It saves itself. Do not touch the flywheel.",
             "L1/R1 changes step. 1 BACKEND: D-pad until it says 'Axon CR + HexBore'. 2 BAND: hold R2 until it wraps, Cross. "
                     + "3 NEUTRAL: Cross. 4 DIRECTION: hold R2, let go, Cross if it turned LEFT / Circle if RIGHT. 5 ZERO: stick to the centre mark, Triangle. "
@@ -156,6 +161,7 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         header(i, "click the touchpad to START");
         switch (IDS[i]) {
             case "pad": padStep(); break;
+            case "drive": driveStep(); break;
             default: hostStep(i);
         }
         if (!opModeIsActive()) return;
@@ -179,6 +185,120 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         }
         try { step.runHosted(this, hardwareMap, telemetry); }
         catch (RuntimeException e) { note = "stopped with an error: " + e.getMessage(); doneSeen = false; }
+    }
+
+    /**
+     * Wheel directions: robot on blocks, one wheel at a time with the SAVED direction; the driver says which way it went.
+     * Saves under the same keys DriveDirections reads (BIOBUZZ Match, autos, Pedro). A name on the wrong port is reported
+     * and nothing is saved until the configuration is fixed.
+     */
+    private void driveStep() {
+        final double POWER = 0.3, SPIN_SEC = 1.2, NOTICE_SEC = 1.0;
+        com.qualcomm.robotcore.hardware.DcMotor[] m = new com.qualcomm.robotcore.hardware.DcMotor[4];
+        StringBuilder missing = new StringBuilder();
+        for (int i = 0; i < 4; i++) {
+            try {
+                m[i] = hardwareMap.get(com.qualcomm.robotcore.hardware.DcMotor.class, DriveDirectionCheck.NAMES[i]);
+                m[i].setMode(com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                m[i].setZeroPowerBehavior(com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE);
+                m[i].setPower(0);
+            } catch (RuntimeException e) { missing.append(missing.length() > 0 ? ", " : "").append(DriveDirectionCheck.NAMES[i]); }
+        }
+        DriveDirectionCheck chk = new DriveDirectionCheck(DriveDirections.reversed());
+        // 0 wait for click, 1 notice, 2 spinning, 3 ask, 4 which wheel moved, 5 final notice, 6 final spin, 7 final ask, 8 saved
+        int phase = 0;
+        double phaseAt = getRuntime();
+        String msg = "";
+        try {
+            while (opModeIsActive() && !finishNow) {
+                double now = getRuntime();
+                twoFingers(now);
+                TouchpadCall.Call call = PadSignals.read(calls, gamepad1, now);
+                boolean cross = press(5, gamepad1.a), circle = press(6, gamepad1.b), tri = press(7, gamepad1.y), sq = press(8, gamepad1.x);
+                boolean up = press(9, gamepad1.dpad_up), down = press(10, gamepad1.dpad_down), left = press(11, gamepad1.dpad_left), right = press(12, gamepad1.dpad_right);
+                int w = Math.min(chk.current(), 3);
+                telemetry.addLine("WHEEL DIRECTIONS (robot ON BLOCKS, wheels off the floor)");
+                if (missing.length() > 0) {
+                    telemetry.addLine("MISSING in the config: " + missing + ". Run Setup 1 (Cross), fix the config, then redo this step.");
+                    telemetry.addLine("Two fingers on the touchpad 1 s = leave this step.");
+                    telemetry.update();
+                    continue;
+                }
+                switch (phase) {
+                    case 0:
+                        telemetry.addLine("FORWARD = the wheel would drive the robot forward: on blocks, the TOP of the wheel moves toward the FRONT of the robot.");
+                        telemetry.addLine(">>> Click the touchpad to start. <<<");
+                        if (call != null && call.made()) { phase = 1; phaseAt = now; }
+                        break;
+                    case 1:
+                        telemetry.addLine(String.format(Locale.US, ">>> NEXT: the %s wheel ('%s') spins in a moment. Watch it. <<<", DriveDirectionCheck.LABELS[w], DriveDirectionCheck.NAMES[w]));
+                        if (now - phaseAt > NOTICE_SEC) { phase = 2; phaseAt = now; }
+                        break;
+                    case 2:
+                        telemetry.addLine(String.format(Locale.US, ">>> SPINNING: %s wheel ('%s') <<<", DriveDirectionCheck.LABELS[w], DriveDirectionCheck.NAMES[w]));
+                        m[w].setDirection(chk.reversed(w) ? com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE : com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD);
+                        m[w].setPower(POWER);
+                        if (now - phaseAt > SPIN_SEC) { m[w].setPower(0); phase = 3; phaseAt = now; }
+                        break;
+                    case 3:
+                        telemetry.addLine(String.format(Locale.US, "The %s wheel ('%s'): which way did it go?", DriveDirectionCheck.LABELS[w], DriveDirectionCheck.NAMES[w]));
+                        telemetry.addLine("CROSS = FORWARD (right)   CIRCLE = BACKWARD (flip it)");
+                        telemetry.addLine("TRIANGLE = spin it again   SQUARE = a DIFFERENT wheel moved");
+                        if (cross) { chk.answer(DriveDirectionCheck.Answer.FORWARD); msg = DriveDirectionCheck.LABELS[w] + ": OK"; phase = chk.finished() ? 5 : 1; phaseAt = now; }
+                        else if (circle) { chk.answer(DriveDirectionCheck.Answer.BACKWARD); msg = DriveDirectionCheck.LABELS[w] + ": FLIPPED"; phase = chk.finished() ? 5 : 1; phaseAt = now; }
+                        else if (tri) { phase = 1; phaseAt = now; }
+                        else if (sq) phase = 4;
+                        break;
+                    case 4: {
+                        telemetry.addLine(String.format(Locale.US, "'%s' made a different wheel spin. Which wheel MOVED?", DriveDirectionCheck.NAMES[w]));
+                        telemetry.addLine("D-pad UP = FRONT LEFT   RIGHT = FRONT RIGHT   LEFT = BACK LEFT   DOWN = BACK RIGHT   (Circle = back)");
+                        int moved = up ? 0 : left ? 1 : right ? 2 : down ? 3 : -1;
+                        if (circle) phase = 3;
+                        else if (moved == w) { msg = "That IS the " + DriveDirectionCheck.LABELS[w] + " wheel: answer Cross or Circle"; phase = 3; }
+                        else if (moved >= 0) { chk.otherWheel(moved); msg = "CONFIG SWAP noted for '" + DriveDirectionCheck.NAMES[w] + "'"; phase = chk.finished() ? 5 : 1; phaseAt = now; }
+                        break;
+                    }
+                    case 5:
+                        if (chk.configSwapped()) {
+                            telemetry.addLine(">>> NOT SAVED: names are on the wrong ports in the robot config. <<<");
+                            telemetry.addLine(chk.swapReport());
+                            telemetry.addLine("Fix: Driver Hub menu > Configure Robot > Edit, swap those names, Save. Then STOP, INIT Tune: Everything, redo this step.");
+                            telemetry.addLine("Two fingers on the touchpad 1 s = leave this step.");
+                            break;
+                        }
+                        telemetry.addLine("Last check: ALL FOUR wheels spin together in a moment. All must roll FORWARD.");
+                        if (now - phaseAt > NOTICE_SEC) { phase = 6; phaseAt = now; }
+                        break;
+                    case 6:
+                        telemetry.addLine(">>> ALL FOUR SPINNING <<<");
+                        for (int i = 0; i < 4; i++) {
+                            m[i].setDirection(chk.reversed(i) ? com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE : com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD);
+                            m[i].setPower(POWER);
+                        }
+                        if (now - phaseAt > SPIN_SEC) { for (com.qualcomm.robotcore.hardware.DcMotor x : m) x.setPower(0); phase = 7; }
+                        break;
+                    case 7:
+                        telemetry.addLine("Did ALL FOUR roll FORWARD?  CROSS = yes, SAVE   CIRCLE = no, check each wheel again   TRIANGLE = spin all again");
+                        if (cross && chk.canSave()) {
+                            java.util.Map<String, String> all = org.firstinspires.ftc.teamcode.auto.SimpleAutoStorage.load();
+                            boolean ok = org.firstinspires.ftc.teamcode.auto.SimpleAutoStorage.save(chk.putInto(all));
+                            msg = ok ? "SAVED: " + chk.changes() : "SAVE FAILED: " + BringUpStorage.lastError();
+                            if (ok) { doneSeen = true; note = "wheels " + chk.changes(); signals.show(gamepad1, PadSignals.State.DONE, now); phase = 8; phaseAt = now; }
+                        } else if (circle) { chk.restart(); phase = 1; phaseAt = now; msg = "Checking each wheel again"; }
+                        else if (tri) { phase = 5; phaseAt = now; }
+                        break;
+                    default:
+                        telemetry.addLine("SAVED. BIOBUZZ Match, the autos and Pedro use these directions. Next step in 3 s.");
+                        if (now - phaseAt > 3) return;
+                }
+                for (int i = 0; i < 4; i++)
+                    telemetry.addData(DriveDirectionCheck.LABELS[i], "%s%s", chk.reversed(i) ? "REVERSE" : "FORWARD", i == w && !chk.finished() ? "  <- now" : "");
+                if (!msg.isEmpty()) telemetry.addData("Last", msg);
+                telemetry.update();
+            }
+        } finally {
+            for (com.qualcomm.robotcore.hardware.DcMotor x : m) if (x != null) x.setPower(0);
+        }
     }
 
     /** Touchpad direction check: swipe up, swipe right, click. */
@@ -282,15 +402,15 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         boolean[] ok = new boolean[IDS.length];
         try {
             TurretSetup t = MatchSettings.turretSetup();
-            ok[2] = t.limitsVerified && Double.isFinite(t.physicalMinDeg) && Double.isFinite(t.physicalMaxDeg);
+            ok[idx("limits")] = t.limitsVerified && Double.isFinite(t.physicalMinDeg) && Double.isFinite(t.physicalMaxDeg);
         } catch (RuntimeException ignored) { }
         try {
             IntakeDipCounter.Config c = IntakeDipCounter.Config.fromText(BringUpStorage.read(IntakeDipCounter.FILE));
-            ok[5] = c.enabled && c.tuned && c.problems().isEmpty();
+            ok[idx("counter")] = c.enabled && c.tuned && c.problems().isEmpty();
         } catch (RuntimeException ignored) { }
-        if (optionalSkip(5)) ok[5] = true;   // optional: the robot runs fine without a ball count
-        try { ok[6] = MatchSettings.hive().problems().isEmpty(); } catch (RuntimeException ignored) { }
-        ok[0] = progress.padChecked;
+        if (optionalSkip(idx("counter"))) ok[idx("counter")] = true;   // optional: the robot runs fine without a ball count
+        try { ok[idx("camera")] = MatchSettings.hive().problems().isEmpty(); } catch (RuntimeException ignored) { }
+        ok[idx("pad")] = progress.padChecked;
         return ok;
     }
 
@@ -345,6 +465,11 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     }
 
     private void save() { BringUpStorage.write(TuneProgress.FILE, progress.toText()); }
+
+    private static int idx(String id) {
+        for (int i = 0; i < IDS.length; i++) if (IDS[i].equals(id)) return i;
+        throw new IllegalArgumentException(id);
+    }
 
     private boolean press(int i, boolean b) { boolean p = b && !was[i]; was[i] = b; return p; }
 }
