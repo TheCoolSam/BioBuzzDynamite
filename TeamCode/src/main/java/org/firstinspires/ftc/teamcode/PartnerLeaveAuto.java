@@ -32,6 +32,8 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  * </ul>
  * Leg 2 always drives the opposite way to leg 1.
  */
+// Hidden on OUR Driver Hub. When you give this file to a partner, delete the next line.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @Autonomous(name = "Partner Leave Auto", group = "Partner")
 public class PartnerLeaveAuto extends LinearOpMode {
 

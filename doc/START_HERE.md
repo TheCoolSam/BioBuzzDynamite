@@ -13,6 +13,36 @@ This is the only guide you need. Do the parts in order. Every step says **what t
 
 ---
 
+## Part 0. Using the Driver Hub (read this first)
+
+The **Driver Hub** is the small tablet the drivers hold. The **Control Hub** is the box on the robot. They talk over Wi-Fi.
+
+**Turn on and connect**
+1. Put a charged battery in the robot and turn the robot's power switch on. The Control Hub light turns green after about 30 seconds.
+2. Turn on the Driver Hub (hold its power button). It opens the **Driver Station** app by itself.
+3. Wait until the top of the screen shows the robot's name and a **green** connection. A **red** one means it's not connected: wait, or restart both.
+4. Plug the two PS5 controllers into the Driver Hub's USB ports.
+
+**Tell it which controller is which (every time you plug them in)**
+- **Driver 1:** hold **Options + Cross** on that controller. The Driver Hub shows a "User 1" controller icon.
+- **Driver 2:** hold **Options + Circle** on the other controller. It shows "User 2".
+- If the robot doesn't react to a controller, do this again.
+
+**Run a program**
+1. Tap the **left arrow** (Autonomous list) or the **right arrow** (TeleOp list) at the top.
+2. Tap the program name, for example **BIOBUZZ Match**.
+3. Press **INIT**. The program loads and the screen shows its setup questions. **Nothing moves during INIT.**
+4. Press the **START ▶** button. Now it runs.
+5. Press **STOP ■** to end it. **STOP always stops everything. Use it any time something looks wrong.**
+
+**The screen.** The big text area (the "telemetry") is where every program talks to you. Read it. It tells you what to press next and what's wrong.
+
+**The three dots ⋮ menu** (top right) has **Configure Robot** (Part A), **Settings**, and **Restart Robot**. If anything acts strange, **Restart Robot** fixes most things.
+
+**Battery:** the voltage is shown at the top. Under **12.5 V**, swap the battery before tuning or a match.
+
+---
+
 ## Part A. The robot configuration ("config")
 
 ### What is a config?
@@ -150,15 +180,42 @@ Run **Pre-Match Check (read-only)**. Nothing moves. Everything should say READY.
 
 ---
 
-## Part D. Every match
+## Part D. Running an autonomous (the first 30 seconds of a match)
 
-1. Pick the auto: **BIOBUZZ Auto: Preload + Park** (or Leave + Park), then INIT.
-2. Pick the alliance: **Square = BLUE, Circle = RED**. Check the screen shows the right one.
-3. **Turret on its centre mark, then press Create.** The screen says `TURRET ON ITS CENTRE MARK, then press CREATE` until you do. The turret counts its turns from this point, so if it's not on the mark it aims wrong all match.
-4. Preload: **R1** sets how many balls are loaded (they are always pollen).
-5. After auto, **BIOBUZZ Match** is picked by itself. Press INIT, check the alliance (Square BLUE / Circle RED), and press **Create** if the turret asks again.
+There are two autos. Both switch to **BIOBUZZ Match** by themselves when they finish.
+
+| Auto | What it does |
+|---|---|
+| **BIOBUZZ Auto: Preload + Park** | Shoots the preloaded pollen, then drives a fixed path to park. **Use this one.** |
+| **BIOBUZZ Auto: Leave + Park** | Only drives out and parks (no shooting). Backup if the shooter or turret has trouble. |
+
+**Before the match:**
+1. **Place the robot** square against the wall (the screen tells you where for Preload + Park: back on the near wall, 3rd tile column from your alliance's base wall, facing the HIVE).
+2. **Turret on its centre mark.**
+3. Load the pollen preload. Don't let it touch the flywheel.
+4. On the Driver Hub: **left arrow** (Autonomous), then pick the auto and press **INIT**.
+5. **Alliance:** press **Square = BLUE** or **Circle = RED** on driver 1's controller. Check the screen shows the right colour. If it says `ALLIANCE NOT PICKED`, you didn't press it.
+6. **Turret centre:** press **Create**. The line `TURRET ON ITS CENTRE MARK, then press CREATE` goes away.
+7. **Preload count:** press **R1** until it matches the number of balls loaded.
+8. *Leave + Park only:* D-pad up/down sets how far forward (inches) and left/right how far sideways. **Options** saves these numbers.
+9. Put the controller down. **Don't press START yourself in a real match:** the field timer does it. In practice, press START.
+
+**After the auto:** the Driver Hub has already picked **BIOBUZZ Match**. Press **INIT**, check the alliance, and press **Create** if the turret asks. Press START when the TeleOp period begins.
 
 ---
+
+## Part D2. Driving a match (BIOBUZZ Match)
+
+1. Pick **BIOBUZZ Match** (right arrow, TeleOp list), then INIT.
+2. Press **Square = BLUE / Circle = RED**. With the turret on its mark, press **Create**.
+3. Press START. Then:
+   - **Drive:** the left stick moves (forward, back, sideways) and the right stick turns. Hold **L1** for slow, careful driving.
+   - **Pick up balls:** hold **R2** (intake on). Tap **Cross** to keep the intake on without holding.
+   - **Shoot:** drive in range of the HIVE, **stop**, and **hold R1**. The turret aims by itself and each ball fires when the flywheel is ready. Keep holding until the robot is empty.
+   - **Stuck ball:** hold **L2** to run everything backwards.
+   - **Camera can't see the HIVE?** Hold **Square** for a manual shot (fires wherever the turret is pointing).
+   - **Something wrong:** **Circle** cancels shooting. **Create + Circle** is an emergency stop for the turret, flywheel and ball path (press again to release). **STOP ■** on the Driver Hub stops everything.
+4. The controller **rumbles** when the robot is ready to shoot, when the turret reaches its limit, or when the camera loses the target.
 
 ## Part E. Controls in BIOBUZZ Match
 
@@ -205,4 +262,6 @@ When driver 2 is *not* steering the turret, their buttons call each shot for the
 | Shots land long or short at one distance | Redo Tune: Everything step 8 at that distance. |
 | "Not set up yet: ..." on the INIT screen | It names the step to do. |
 
-To see the old, hidden setup programs again, delete the `@Disabled` line at the top of their file.
+**Programs on the Driver Hub.** Everything you see is used. The old setup programs were deleted in Dec 2026 (they are still in the git history).
+- TeleOp list: BIOBUZZ Match, BIOBUZZ Tuning, Pre-Match Check, Tune: Everything, Setup 1, 2, 4b, 4c, 6, 7, 7b, 8.
+- Autonomous list: Preload + Park, Leave + Park.
