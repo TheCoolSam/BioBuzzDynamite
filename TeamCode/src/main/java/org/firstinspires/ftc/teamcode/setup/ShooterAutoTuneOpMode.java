@@ -149,7 +149,7 @@ public final class ShooterAutoTuneOpMode extends HostedOpMode {
             TurretSystem.Aim aim = turret.update(r);
             double range = aim.target.tagRangeIn;
 
-            if (press(1, g1().y && !g1().back) && !waitingCall) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; next = null; }
+            if (press(1, g1().y && !g1().back) && !waitingCall && !org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; next = null; }
             if (next == null || !waitingCall && Double.isFinite(range) && press(2, g1().left_bumper)) {
                 next = design.next(surface, table, ball, Double.isFinite(range) ? range : 72, ball == BallType.POLLEN ? bench.pollenRpm : bench.nectarRpm, bench.hoodPosition);
             }

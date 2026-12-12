@@ -43,6 +43,8 @@ import java.util.Locale;
  * </ul>
  * The release delay is measured from every shot's flywheel dip; flight time is estimated (25 %).
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): shots are tuned in Setup 8 (Tune: Everything step 8). Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Setup 3: Shot Map Wizard", group = "Setup")
 public final class ShotMapWizardOpMode extends LinearOpMode {
     private static final double WHEEL_DIAMETER_IN = 72.0 / 25.4, SLIP = 0.5;
@@ -124,7 +126,7 @@ public final class ShotMapWizardOpMode extends LinearOpMode {
             }
 
             if (back.press(gamepad1.back)) { LauncherSetup s = measureStops(); if (s != null) setup = s; continue; }
-            if (y.press(gamepad1.y)) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; search.reset(startPitch(ball == BallType.POLLEN ? pollen : nectar, range)); waitingCall = false; msg = "Ball: " + ball; continue; }
+            if (y.press(gamepad1.y) && !org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; search.reset(startPitch(ball == BallType.POLLEN ? pollen : nectar, range)); waitingCall = false; msg = "Ball: " + ball; continue; }
             if (left.press(gamepad1.dpad_left) && !waitingCall) { range = Math.max(12, range - 6); search.reset(startPitch(points, range)); }
             if (right.press(gamepad1.dpad_right) && !waitingCall) { range = Math.min(180, range + 6); search.reset(startPitch(points, range)); }
             if (rb.press(gamepad1.right_bumper)) rpmTrim[bi] += 100;

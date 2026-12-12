@@ -35,6 +35,8 @@ import java.util.Locale;
  * </ol>
  * Nothing is saved until VERIFY's Triangle (or Options to save unverified).
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): Axon 4th wire does not work on this robot; Setup 4b is the turret setup. Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Setup 4: Turret Feedback Calibration", group = "Setup")
 public final class TurretFeedbackCalibrationOpMode extends LinearOpMode {
     private static final String[] STEPS = {"1 LIVE", "2 RANGE", "3 SWEEP", "4 ZERO", "5 SCALE", "6 VERIFY"};

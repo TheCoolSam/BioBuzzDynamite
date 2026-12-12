@@ -1,3 +1,5 @@
+> **Team 9225: new here, or setting up / tuning the robot? Read [doc/START_HERE.md](doc/START_HERE.md) first.** It covers the robot config, the tuning order, and the match controls. This event: pollen only, no shooting while moving.
+
 ## NOTICE
 
 This repository contains the public FTC SDK for the BIOBUZZ (2026-2027) competition season.

@@ -22,8 +22,10 @@ import java.util.Locale;
  */
 @TeleOp(name = "Setup 2: Color Sensor Teach", group = "Setup")
 public final class ColorTeachOpMode extends LinearOpMode {
-    private static final String[] CLASSES = {"pollen", "nectar red", "nectar blue"};
-    private static final BallType[] TYPES = {BallType.POLLEN, BallType.NECTAR, BallType.NECTAR};
+    private static final boolean POLLEN_ONLY = org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY;
+    /** Pollen-only events teach just the pollen ball (the sensor then only has to tell "ball" from "no ball"). */
+    private static final String[] CLASSES = POLLEN_ONLY ? new String[]{"pollen"} : new String[]{"pollen", "nectar red", "nectar blue"};
+    private static final BallType[] TYPES = POLLEN_ONLY ? new BallType[]{BallType.POLLEN} : new BallType[]{BallType.POLLEN, BallType.NECTAR, BallType.NECTAR};
 
     @Override
     public void runOpMode() {
@@ -33,7 +35,10 @@ public final class ColorTeachOpMode extends LinearOpMode {
         try { sensor.initialize(hardwareMap); status = "Sensor OK"; }
         catch (RuntimeException e) { status = "No color sensor named \"" + BallColorSensor.NAME + "\" (REV Color Sensor V3) in the configuration"; }
         telemetry.addLine(status);
-        telemetry.addLine("Press START, then follow the steps on screen.");
+        telemetry.addLine("COLOR SENSOR TEACH (about 2 minutes, nothing moves)");
+        telemetry.addLine("Teaches the sensor what 'no ball' and 'a pollen ball' look like.");
+        telemetry.addLine("You need: one pollen ball, and the ball path EMPTY.");
+        telemetry.addLine("Press START (the play button), then follow STEP 1, 2, 3 on screen.");
         telemetry.update();
         waitForStart();
         if (status.startsWith("No")) { while (opModeIsActive()) { telemetry.addLine(status); telemetry.update(); idle(); } return; }
@@ -42,7 +47,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
         BallColorClassifier built = BringUpStorage.colors();
         int selected = 0, emptyCount = 0;
         boolean pa = false, pb = false, px = false, py = false, pu = false, pd = false;
-        String message = built != null ? "Loaded the saved colours. Re-teach to replace them." : "Step 1: ball path empty, press Square.";
+        String message = built != null ? "Loaded the saved colours. Re-teach to replace them." : "STEP 1: take every ball out of the robot, then press SQUARE.";
 
         while (opModeIsActive()) {
             BallColorClassifier.Sample s = sensor.read();
@@ -50,7 +55,8 @@ public final class ColorTeachOpMode extends LinearOpMode {
             if (gamepad1.dpad_down && !pd) selected = (selected + 1) % CLASSES.length;
             if (gamepad1.x && !px) {
                 for (int i = 0; i < 25 && opModeIsActive(); i++) { teacher.addEmpty(sensor.read().distanceMm); emptyCount++; sleep(40); }
-                message = "Empty recorded. Step 2: pick a ball with the D-pad, hold it at the hole, press Cross.";
+                message = POLLEN_ONLY ? "Empty recorded. STEP 2: hold the POLLEN ball against the sensor hole, press CROSS. Do it 3-5 times, turning the ball a little each time."
+                        : "Empty recorded. Step 2: pick a ball with the D-pad, hold it at the hole, press Cross.";
             }
             if (gamepad1.a && !pa) {
                 double r = 0, g = 0, b = 0, d = 0;
@@ -64,7 +70,7 @@ public final class ColorTeachOpMode extends LinearOpMode {
                         "NOT COUNTED: %.0f mm, about the same as empty (%.0f mm). Hold the ball closer, press Cross again.", ball.distanceMm, teacher.emptyMm());
                 else {
                     teacher.add(CLASSES[selected], TYPES[selected], ball);
-                    message = String.format(Locale.US, "Got %s sample %d. Turn the ball a little, press Cross again (3-5 total).",
+                    message = String.format(Locale.US, "Got %s sample %d. Turn the ball a little, press CROSS again (3-5 total). Then STEP 3: press TRIANGLE to save.",
                             CLASSES[selected], teacher.count(CLASSES[selected]));
                 }
             }
@@ -75,9 +81,9 @@ public final class ColorTeachOpMode extends LinearOpMode {
             }
             if (gamepad1.y && !py) {
                 try {
-                    built = teacher.build();
+                    built = teacher.build(!POLLEN_ONLY);
                     message = BringUpStorage.write(BringUpStorage.COLORS, built.toText())
-                            ? "SAVED. Test: hold each ball at the hole and watch 'Reads as'." : "Built, but saving FAILED (see log).";
+                            ? "SAVED! Check: hold the ball at the hole -> 'Reads as' says POLLEN. Take it away -> 'no ball'. Then press STOP. Done." : "Built, but saving FAILED (see log).";
                 } catch (RuntimeException e) {
                     message = "Not saved: " + e.getMessage();
                     com.qualcomm.robotcore.util.RobotLog.ii("ColorTeach", message);
@@ -92,11 +98,12 @@ public final class ColorTeachOpMode extends LinearOpMode {
             telemetry.addData("Empty readings", emptyCount);
             telemetry.addData("Live", "r %.3f  g %.3f  b %.3f  distance %.0f mm", s.r, s.g, s.b, s.distanceMm);
             if (built != null) {
-                BallType t = built.classify(s);
+                BallType t = POLLEN_ONLY ? (built.present(s) ? BallType.POLLEN : null) : built.classify(s);
                 telemetry.addData("Reads as", built.present(s) ? (t == null ? "BALL, UNKNOWN COLOUR" : t.toString()) : "no ball");
                 telemetry.addData("Saved", built.describe());
             }
-            telemetry.addLine("Square empty | D-pad pick ball | Cross sample | Triangle build+save | Circle clear");
+            telemetry.addLine(POLLEN_ONLY ? "SQUARE = record empty | CROSS = record pollen | TRIANGLE = save | CIRCLE = start over"
+                    : "Square empty | D-pad pick ball | Cross sample | Triangle build+save | Circle clear");
             telemetry.update();
         }
     }

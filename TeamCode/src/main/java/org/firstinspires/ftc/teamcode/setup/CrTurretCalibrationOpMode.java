@@ -35,6 +35,8 @@ import java.util.Locale;
  *       passing run). Options saves unverified.</li>
  * </ol>
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): Dec 8 path, not used by BIOBUZZ Match. Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Dec 8 CR Turret Cal (not used by Match)", group = "Setup")
 public final class CrTurretCalibrationOpMode extends LinearOpMode {
     private static final String[] STEPS = {"1 LIVE", "2 ZERO", "3 DIRECTION", "4 SCALE", "5 RANGE", "6 TUNE", "7 VERIFY"};

@@ -47,7 +47,12 @@ public final class BallColorSensor implements RobotHardwareConfig.EntryClassifie
 
     public boolean present() { return classifier != null && classifier.present(last); }
 
-    @Override public BallType classify() { return classifier == null ? null : classifier.classify(last); }
+    /** Pollen-only events ({@link org.firstinspires.ftc.teamcode.match.GameScope#POLLEN_ONLY}): any ball present is POLLEN. */
+    @Override public BallType classify() {
+        if (classifier == null) return null;
+        if (org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) return classifier.present(last) ? BallType.POLLEN : null;
+        return classifier.classify(last);
+    }
 
     public BallColorClassifier classifier() { return classifier; }
 }

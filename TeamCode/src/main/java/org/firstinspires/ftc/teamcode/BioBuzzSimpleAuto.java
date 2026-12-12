@@ -375,7 +375,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         }
         if (!lb) {
             if (press(7, gamepad1.right_bumper)) preloadCount.local((Math.round(preloadCount.v()) + 1) % 4);   // R1: preload count 0..3
-            if (press(8, gamepad1.right_trigger > 0.5)) preloadType.local(Math.round(preloadType.v()) == 0 ? 1 : 0);   // R2: pollen / nectar
+            if (!org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY && press(8, gamepad1.right_trigger > 0.5)) preloadType.local(Math.round(preloadType.v()) == 0 ? 1 : 0);   // R2: pollen / nectar
             if (press(9, gamepad1.left_trigger > 0.5)) upInInit = upInInit.next();   // L2: which CELL is up (fixed-spot shot)
         }
         turret.initLoop(getRuntime());
@@ -429,7 +429,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
                     : "spot measured for " + measured + ": vision shot unless that CELL is up", upInInit);
         }
         int pc = (int) Math.round(preloadCount.v());
-        multi.addData("Preload (KNOWN)", "%d %s   (R1 count, R2 type)", pc, Math.round(preloadType.v()) == 0 ? "POLLEN" : "NECTAR");
+        multi.addData("Preload (KNOWN)", org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY ? "%d %s   (R1 changes the count)" : "%d %s   (R1 count, R2 type)", pc, org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY || Math.round(preloadType.v()) == 0 ? "POLLEN" : "NECTAR");
         multi.addData("Ball path", mech.describeArchitecture(feeder != null));
         multi.addLine("Robot square against the wall, turret on its centre mark. Load exactly the preload above, NOT touching the flywheel.");
         if (pitWheelTest.v()) multi.addLine(">> PIT WHEEL TEST ON (robot on blocks!): hold L1 + Square/Triangle/Cross/Circle. Turn it off before a match.");
@@ -548,7 +548,7 @@ public abstract class BioBuzzSimpleAuto extends OpMode {
         aim = turret.update(tr);
         if (Double.isFinite(aim.target.tagRangeIn)) tagRange = aim.target.tagRangeIn;
         boolean external = true;   // R12: the shared ScoringSequencer fires in EVERY flywheel mode (no timed bypass)
-        BallType preType = Math.round(preloadType.v()) == 0 ? BallType.POLLEN : BallType.NECTAR;
+        BallType preType = org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY || Math.round(preloadType.v()) == 0 ? BallType.POLLEN : BallType.NECTAR;
         BallType shotType = seqOut.ball != null ? seqOut.ball : preType;
         comp.select(shotType, seqOut.compressionShoot ? CompressionController.Step.SHOOT : CompressionController.Step.LOAD, nowSec);
         org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Request oq = new org.firstinspires.ftc.teamcode.scoring.JointShotOptimizer.Request();

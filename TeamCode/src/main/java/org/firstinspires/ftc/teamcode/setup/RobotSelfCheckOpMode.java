@@ -46,9 +46,10 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         org.firstinspires.ftc.teamcode.robot.BulkReads.auto(hardwareMap);   // one bulk read per hub, refreshed automatically
-        telemetry.addLine("A: devices (nothing moves)");
-        telemetry.addLine("X: mechanisms, ROBOT ON BLOCKS");
-        telemetry.addLine("Y: floor drive check, 1 m clear floor");
+        telemetry.addLine("ROBOT SELF-CHECK. Press START (play button), then:");
+        telemetry.addLine("CROSS: config check. Nothing moves. Lists every device name and says exactly what to fix.");
+        telemetry.addLine("SQUARE: mechanism check. ROBOT ON BLOCKS. Each motor spins for a moment.");
+        telemetry.addLine("TRIANGLE: floor check. 1 m of clear floor. Short drive moves.");
         telemetry.update();
         waitForStart();
         boolean pa = false, px = false, py = false;
@@ -57,7 +58,7 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
             if (gamepad1.x && !px) mechanisms();
             if (gamepad1.y && !py) floor();
             pa = gamepad1.a; px = gamepad1.x; py = gamepad1.y;
-            show("A devices | X mechanisms (on blocks) | Y floor drive");
+            show("CROSS config check | SQUARE mechanisms (on blocks) | TRIANGLE floor drive");
             idle();
         }
         stopAll();
@@ -74,37 +75,27 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
     // ------------------------------------------------------------------ A: devices
     private void devices() {
         results.clear();
-        for (String n : DRIVE) presence(DcMotor.class, n, "drive motor");
-        presence(DcMotor.class, "flywheel", "flywheel motor");
-        presence(DcMotor.class, FlywheelPair.SECOND_NAME, "second flywheel motor (optional)");
-        presence(DcMotor.class, "intake", "intake motor");
-        presence(DcMotor.class, "transfer", "transfer motor");
-        try { hardwareMap.get(CRServo.class, "feeder"); put("feeder", "PASS"); }
-        catch (RuntimeException e) { put("feeder", "WARN: no feeder configured. OK: the transfer feeds the flywheel instead."); }
-        presence(Servo.class, "hood", "hood servo");
-        presence(Servo.class, "compression", "compression servo");
-        presence(TurretHardwareConfig.SERVO_NAME, "turret yaw servo");
-        try {
-            AnalogInput fb = hardwareMap.get(AnalogInput.class, TurretHardwareConfig.ENCODER_NAME);
-            double v = fb.getVoltage();
-            put(TurretHardwareConfig.ENCODER_NAME, v > 0.05 && v < fb.getMaxVoltage() - 0.05
-                    ? String.format(Locale.US, "PASS (%.3f V; turn the turret by hand: it should change)", v)
-                    : String.format(Locale.US, "WARN: %.3f V at a rail. Check the Axon feedback wire.", v));
-        } catch (RuntimeException e) {
-            put(TurretHardwareConfig.ENCODER_NAME, "OK to skip (BIOBUZZ Match does not use it): no '" + TurretHardwareConfig.ENCODER_NAME
-                    + "' (Analog Input) in the configuration. Plug the turret Axon's 4th (feedback) wire into an analog port.");
+        // 1) Every name the robot needs, with the right TYPE (the most common mistake: pinion set as a normal Servo).
+        int bad = 0;
+        for (ConfigGuide.Entry e : ConfigGuide.ALL) {
+            if (e.kind == ConfigGuide.Kind.PINPOINT || e.kind == ConfigGuide.Kind.LIMELIGHT || e.kind == ConfigGuide.Kind.COLOR_SENSOR) continue;   // checked below
+            String r = check(e);
+            if (!r.startsWith("PASS")) bad++;
+            put(e.name, r);
         }
-        put("Turret config", TurretHardwareConfig.BACKEND.toString().equals("UNSELECTED")
-                ? "WARN: turret backend not chosen yet. Run 'Turret Hardware Bench' first." : "PASS");
+        try { hardwareMap.get(DcMotor.class, FlywheelPair.SECOND_NAME); put(FlywheelPair.SECOND_NAME, "PASS (second flywheel motor)"); }
+        catch (RuntimeException e) { put(FlywheelPair.SECOND_NAME, "OK: not used (only for a second flywheel motor)"); }
+        try { hardwareMap.get(CRServo.class, "feeder"); put("feeder", "PASS"); }
+        catch (RuntimeException e) { put("feeder", "OK: not used (the transfer feeds the flywheel)"); }
         put("Pedro config", PedroConstants.HARDWARE_AND_TUNING_CONFIRMED ? "PASS"
-                : "WARN: Pedro not tuned yet. Run AutoTune (doc/PEDRO_AUTOTUNE_GUIDE.md).");
+                : "OK for now: Pedro paths not tuned (the BIOBUZZ autos do not need it).");
         try {
             GoBildaPinpointDriver p = hardwareMap.get(GoBildaPinpointDriver.class, PedroConstants.PINPOINT_NAME);
             p.update();
             GoBildaPinpointDriver.DeviceStatus st = p.getDeviceStatus();
             put("Pinpoint", st == GoBildaPinpointDriver.DeviceStatus.READY ? "PASS (READY)"
                     : "FAIL: status " + st + ". Check the I2C cable and that both pods are plugged in.");
-        } catch (RuntimeException e) { put("Pinpoint", "FAIL: no '" + PedroConstants.PINPOINT_NAME + "' (goBILDA Pinpoint) in the configuration"); }
+        } catch (RuntimeException e) { bad++; put("Pinpoint", "FAIL: " + ConfigGuide.fix(entry(ConfigGuide.Kind.PINPOINT))); }
         try {
             Limelight3A ll = hardwareMap.get(Limelight3A.class, "limelight");
             ll.pipelineSwitch(0);
@@ -114,22 +105,58 @@ public final class RobotSelfCheckOpMode extends LinearOpMode {
             put("Limelight", r == null ? "FAIL: no data. USB-C cable / power?"
                     : (r.isValid() ? String.format(Locale.US, "PASS (sees a tag, tx %.1f)", r.getTx()) : "PASS (connected; show it an AprilTag to check aiming)"));
             ll.stop();
-        } catch (RuntimeException e) { put("Limelight", "FAIL: no 'limelight' (Limelight 3A) in the configuration"); }
+        } catch (RuntimeException e) { bad++; put("Limelight", "FAIL: " + ConfigGuide.fix(entry(ConfigGuide.Kind.LIMELIGHT))); }
         try {
             BallColorSensor c = new BallColorSensor(BringUpStorage.colors());
             c.initialize(hardwareMap);
             BallColorClassifier.Sample s = c.read();
             put("Color sensor", !Double.isFinite(s.distanceMm) ? "FAIL: no distance reading"
                     : String.format(Locale.US, "PASS (%.0f mm, %s)", s.distanceMm, c.taught() ? "taught" : "NOT TAUGHT: run Setup 2"));
-        } catch (RuntimeException e) { put("Color sensor", "FAIL: no '" + BallColorSensor.NAME + "' (REV Color Sensor V3) in the configuration"); }
+        } catch (RuntimeException e) { bad++; put("Color sensor", "FAIL: " + ConfigGuide.fix(entry(ConfigGuide.Kind.COLOR_SENSOR))); }
         double volts = 0;
         for (VoltageSensor v : hardwareMap.voltageSensor) volts = Math.max(volts, v.getVoltage());
         put("Battery", volts >= 12.5 ? String.format(Locale.US, "PASS (%.2f V)", volts)
                 : String.format(Locale.US, "WARN: %.2f V. Charge before tuning (speeds depend on it).", volts));
-        put("Shot map", String.format(Locale.US, "pollen %d / nectar %d distances%s",
-                BringUpStorage.shotPoints(org.firstinspires.ftc.teamcode.planning.pickup.BallType.POLLEN),
-                BringUpStorage.shotPoints(org.firstinspires.ftc.teamcode.planning.pickup.BallType.NECTAR),
-                BringUpStorage.launcher() == null ? " | hood stops NOT measured (Setup 3, step 1)" : ""));
+        put("Pollen shots saved", String.format(Locale.US, "%d distances (Tune: Everything step 8 adds them)", MatchSettings.shots().size(org.firstinspires.ftc.teamcode.planning.pickup.BallType.POLLEN)));
+        // Summary first, so it is the first line on the screen.
+        Map<String, String> all = new LinkedHashMap<String, String>(results);
+        results.clear();
+        put(">>> CONFIG", bad == 0 ? "ALL GOOD. Next: press Square (robot on blocks) to spin each motor."
+                : bad + " PROBLEM(S). Fix each FAIL line on the Driver Hub: menu > Configure Robot > Edit > (hub) > Save > Activate. Then run this again.");
+        results.putAll(all);
+    }
+
+    private static ConfigGuide.Entry entry(ConfigGuide.Kind k) {
+        for (ConfigGuide.Entry e : ConfigGuide.ALL) if (e.kind == k) return e;
+        throw new IllegalStateException("no " + k);
+    }
+
+    /** PASS, or what to change on the Driver Hub. */
+    private String check(ConfigGuide.Entry e) {
+        String fix = "FAIL: " + ConfigGuide.fix(e);
+        switch (e.kind) {
+            case MOTOR:
+                return has(DcMotor.class, e.name) ? "PASS" : fix;
+            case SERVO:
+                if (has(Servo.class, e.name)) return "PASS";
+                return has(CRServo.class, e.name) ? "FAIL: WRONG TYPE. '" + e.name + "' is a Continuous Rotation Servo; change it to 'Servo'." : fix;
+            case CR_SERVO:
+                if (has(CRServo.class, e.name)) return "PASS (Continuous Rotation). The Axon must also be in CR mode: powered, it spins and does not stop.";
+                return has(Servo.class, e.name) ? "FAIL: WRONG TYPE. '" + e.name + "' is set as 'Servo'. Change it to 'Continuous Rotation Servo', Save, Activate." : fix;
+            case ANALOG:
+                try {
+                    AnalogInput a = hardwareMap.get(AnalogInput.class, e.name);
+                    double v = a.getVoltage();
+                    return v < 0.01 ? String.format(Locale.US, "WARN: reads %.3f V. Turn the turret by hand: if it stays 0, the cable is unplugged or on the other number of that port.", v)
+                            : String.format(Locale.US, "PASS (%.3f V). Turn the turret by hand: this number must change.", v);
+                } catch (RuntimeException ex) { return fix; }
+            default:
+                return "PASS";
+        }
+    }
+
+    private boolean has(Class<?> type, String name) {
+        try { hardwareMap.get(type, name); return true; } catch (RuntimeException e) { return false; }
     }
 
     private void presence(Class<?> type, String name, String what) {

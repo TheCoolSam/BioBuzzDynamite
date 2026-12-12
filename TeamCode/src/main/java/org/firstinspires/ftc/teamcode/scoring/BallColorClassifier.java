@@ -95,7 +95,10 @@ public final class BallColorClassifier {
             return s != null && s.distanceMm < emptyMm() - CLEAR_MM;
         }
 
-        public BallColorClassifier build() {
+        public BallColorClassifier build() { return build(true); }
+
+        /** needNectar = false for a pollen-only event: empty + pollen samples are enough. */
+        public BallColorClassifier build(boolean needNectar) {
             if (empty.isEmpty()) throw new IllegalStateException("Record the empty reading first");
             List<ColorClass> out = new ArrayList<ColorClass>();
             double farthestBall = 0;
@@ -122,7 +125,8 @@ public final class BallColorClassifier {
                 out.add(new ColorClass(names.get(i), types.get(i), sr, sg, spread));
                 if (types.get(i) == BallType.POLLEN) pollen = true; else nectar = true;
             }
-            if (!pollen || !nectar) throw new IllegalStateException("Teach both pollen and nectar");
+            if (!pollen) throw new IllegalStateException("Teach the pollen ball (at least 2 samples)");
+            if (needNectar && !nectar) throw new IllegalStateException("Teach both pollen and nectar");
             for (int a = 0; a < out.size(); a++) for (int b = 0; b < out.size(); b++) {
                 ColorClass x = out.get(a), y = out.get(b);
                 if (x.type == y.type) continue;

@@ -75,8 +75,9 @@ import java.util.Locale;
  * 2's corrections, Create + D-pad up/down lead. One driver: hold Options, then D-pad up/down = "I count one more /
  * one fewer ball" (same as driver 2's; Options blocks the D-pad up/down toggles while held).
  *
- * <p><b>Driver 2 (optional)</b>: Triangle turret MANUAL on/off (Limelight trouble): left stick turns it, D-pad L/R
- * nudges, hold Cross centres, right stick trims the hood, R1 = manual shot. Share: EMERGENCY STOP of turret + ball
+ * <p><b>Driver 2 (optional)</b>: push the LEFT STICK sideways = driver 2 takes the turret (MANUAL, 2 rumbles); left stick
+ * turns it, D-pad L/R nudges, hold Cross centres, right stick trims the hood, R1 (either driver) = manual shot.
+ * Triangle = give the turret back to auto aim (or take it without moving it). Share: EMERGENCY STOP of turret + ball
  * path + flywheel (again to release; also clears a turret stall). Options + D-pad up/down: "I count N balls in the
  * robot" (inventory). Otherwise calls each shot for the log and the trims: Cross made, Circle missed, D-pad up long,
  * down short, left/right.
@@ -221,8 +222,13 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         moving.muzzleForwardIn = settings.muzzleForwardIn;
         moving.scale = settings.leadScale;
         moving.maxValidatedSpeedInPerSec = settings.maxMovingShotInPerSec;
+        // GameScope: this event has NO shooting while moving, whatever an old settings file says.
+        if (!org.firstinspires.ftc.teamcode.match.GameScope.MOVING_SHOTS_ALLOWED) settings.movingShots = false;
+        // Pollen only: every ball is pollen, no need to pick a type with the D-pad.
+        if (org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) { ball = BallType.POLLEN; typeChosen = true; }
         // Tune: Everything (moving-shot learning) turns moving shots on for its own run only; never in a match.
-        boolean movingOn = settings.movingShots || org.firstinspires.ftc.teamcode.match.TuneSession.movingShots();
+        boolean movingOn = org.firstinspires.ftc.teamcode.match.GameScope.MOVING_SHOTS_ALLOWED
+                && (settings.movingShots || org.firstinspires.ftc.teamcode.match.TuneSession.movingShots());
         if (org.firstinspires.ftc.teamcode.match.TuneSession.movingShots() && Double.isFinite(org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec()))
             moving.maxValidatedSpeedInPerSec = org.firstinspires.ftc.teamcode.match.TuneSession.maxSpeedInPerSec();
         optimizer = new JointShotOptimizer(new JointShotOptimizer.Config(), shots, ShotSurface.fromCsv(BringUpStorage.read(ShotSurface.FILE)));
@@ -250,7 +256,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         double now = getRuntime();
         MatchSetup.pickFromGamepad(gamepad1.x, gamepad1.b);
         turret.initLoop(now);
-        if (edge(30, gamepad1.y)) centreNote = turret.confirmCentre(now);
+        if (edge(30, gamepad1.y || gamepad1.back)) centreNote = turret.confirmCentre(now);   // Triangle or Create (Create = same as the auto)
         odometry.update(now);
         telemetry.addLine("Nothing moves until START.");
         telemetry.addData("ALLIANCE: Square = BLUE, Circle = RED", MatchSetup.alliance());
@@ -262,8 +268,10 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         telemetry.addData("Direction check", "heading %.0f, turret %.0f: turn each LEFT by hand, both must go UP",
                 odometry.poseHeadingDeg(), turretNow);
         telemetry.addData("Moving shots", settings.movingShots ? String.format(Locale.US, "ON (up to %.0f in/s, accel %.0f)", settings.maxMovingShotInPerSec, settings.maxShotAccelInPerSec2)
-                : "OFF (stationary shooting as before)");
-        if (turret.needsCentreConfirm()) telemetry.addLine(">>> TURRET ON ITS CENTRE MARK, then press TRIANGLE <<<");
+                : "OFF: stop the robot to shoot (R1 waits until it is still)");
+        if (org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) telemetry.addData("Balls", "POLLEN ONLY (every ball is treated as pollen)");
+        telemetry.addData("Driver 2 (optional)", "push LEFT STICK sideways = take the turret, Triangle = give it back");
+        if (turret.needsCentreConfirm()) telemetry.addLine(">>> TURRET ON ITS CENTRE MARK, then press CREATE (or Triangle) <<<");
         if (!turret.pairingStatus().isEmpty()) telemetry.addData("Turret angle", turret.pairingStatus());
         if (!centreNote.isEmpty()) telemetry.addData("Turret centre", centreNote);
         telemetry.addData("Turret", turret.setup().describe());
@@ -442,6 +450,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         if (edge(31, gamepad1.back && gamepad1.dpad_left)) centreNote = turret.confirmCentre(now);
         if (edge(5, gamepad1.dpad_up && !gamepad1.back && !gamepad1.options)) tracking = !tracking;
         if (edge(21, gamepad2.y)) { manual = !manual; gamepad2.rumbleBlips(manual ? 2 : 1); }
+        // Driver 2 takes the turret just by pushing the LEFT STICK sideways (no button first). Triangle gives it back.
+        if (!manual && !mechStop && Math.abs(gamepad2.left_stick_x) > 0.5) { manual = true; gamepad2.rumbleBlips(2); }
         double manualLeft = 0;
         if (manual) {
             if (edge(22, gamepad2.options)) { manualFlip = !manualFlip; gamepad2.rumbleBlips(manualFlip ? 2 : 1); }
@@ -468,7 +478,7 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         aim = turret.update(r);
         cameraPoseCheck(now);
         if (Double.isFinite(aim.target.tagRangeIn)) range = aim.target.tagRangeIn;
-        telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
+        telemetry.addData("Turret", "%s%s [%s, ff %.0f deg/s]", manual ? "MANUAL (driver 2; Triangle = back to auto) " : tracking ? "AUTO " : "HOLD ", aim.status, aim.plan, aim.targetRateDegPerSec);
         telemetry.addData("Target", aim.target.describe());
         if (!centreNote.isEmpty() && turret.needsCentreConfirm()) telemetry.addData("Turret centre", "NOT CONFIRMED: Create + D-pad left with the turret on its mark");
         if (turret.pairingWarning()) telemetry.addData(">>> Turret angle", turret.pairingStatus());
@@ -485,19 +495,28 @@ public final class BioBuzzMatchTeleOp extends OpMode {
         q.rangeIn = hasPivot ? aim.target.horizontalIn : range;
         q.tableScale = hasPivot && Double.isFinite(range) ? range / aim.target.horizontalIn : 1;
         q.turretDeg = aim.turretDeg; q.turretVelDegPerSec = aim.turretVelDegPerSec;
-        if (settings.odometryDone) { q.vForward = odometry.speedForward(); q.vLeft = odometry.speedLeft(); q.yawRateDegPerSec = odometry.yawRateDeg(); }
+        boolean stillOnly = !org.firstinspires.ftc.teamcode.match.GameScope.MOVING_SHOTS_ALLOWED;
+        // Moving shots allowed: the optimizer adds a lead for the robot's motion. Not allowed: plan a standing-still shot.
+        if (settings.odometryDone && !stillOnly) { q.vForward = odometry.speedForward(); q.vLeft = odometry.speedLeft(); q.yawRateDegPerSec = odometry.yawRateDeg(); }
         q.pivotForwardIn = turret.targeting().calibration().camera.pivotForwardIn;
         q.pivotLeftIn = turret.targeting().calibration().camera.pivotLeftIn;
         q.currentRpm = lastRpm; q.currentHood = holdHood;
         q.rpmScale = trim.rpmScale(range);
         q.bearingSigmaDeg = aim.target.source == org.firstinspires.ftc.teamcode.vision.hive.HiveTargeting.Source.CAMERA ? Double.NaN : aim.target.bearingSigmaDeg;
         q.targetBearingDeg = aim.target.turretAngleDeg;
-        return optimizer.plan(q);
+        JointShotOptimizer.Plan p = optimizer.plan(q);
+        // No shooting while moving: an automatic shot waits until the robot is (nearly) still: under 3 in/s and 10 deg/s.
+        if (stillOnly && settings.odometryDone && p.allowed
+                && (Math.hypot(odometry.speedForward(), odometry.speedLeft()) >= 3 || Math.abs(odometry.yawRateDeg()) >= 10)) {
+            p.allowed = false;
+            p.why = "STOP TO SHOOT (shooting while moving is off)";
+        }
+        return p;
     }
 
     // ---------------------------------------------------------------- shooter, intake, transfer, feeder
     private void shooterLoop(double now, double dt) {
-        if (edge(7, gamepad1.dpad_right)) { ball = !typeChosen ? BallType.POLLEN : ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; typeChosen = true; }
+        if (edge(7, gamepad1.dpad_right) && !org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) { ball = !typeChosen ? BallType.POLLEN : ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; typeChosen = true; }
         if (edge(10, gamepad1.a && !gamepad1.options)) { latch = !latch; gamepad1.rumbleBlips(latch ? 2 : 1); }
         if (edge(11, gamepad1.y)) { keepSpinning = !keepSpinning; spinSuppressed = false; }
         if (gamepad1.b && !gamepad1.back) { keepSpinning = false; spinSuppressed = true; latch = false; }
@@ -509,7 +528,8 @@ public final class BioBuzzMatchTeleOp extends OpMode {
             catch (RuntimeException e) { taught = false; }
         }
         boolean autoShoot = gamepad1.right_bumper && !manual;
-        boolean manualShot = (gamepad1.x && !gamepad1.back) || (manual && gamepad2.right_bumper);
+        // While driver 2 has the turret, R1 on EITHER controller is a manual shot (fires when the flywheel is at speed).
+        boolean manualShot = (gamepad1.x && !gamepad1.back) || (manual && (gamepad2.right_bumper || gamepad1.right_bumper));
         if (autoShoot || manualShot) spinSuppressed = false;
 
         boolean staged = taught && atStage || seq.latchedBall() != null;

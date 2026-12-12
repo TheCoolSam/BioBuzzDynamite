@@ -34,6 +34,8 @@ import java.util.Locale;
  *   <li>SWITCH: hold Triangle 1 s to turn the pairing ON/OFF (ON only once verified). OFF = exactly today's behaviour.</li>
  * </ol>
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): pairing is never on (HexBore only). Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Setup 4d: Turret Pairing (Axon + HexBore)", group = "Setup")
 public final class TurretPairingSetupOpMode extends LinearOpMode {
     private static final String[] STEPS = {"1 CENTRE", "2 BAND", "3 RATIO", "4 VERIFY", "5 SWITCH"};

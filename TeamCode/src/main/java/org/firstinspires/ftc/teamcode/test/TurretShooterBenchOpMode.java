@@ -20,6 +20,8 @@ import org.firstinspires.ftc.teamcode.scoring.FlywheelAutoTuner;
 import org.firstinspires.ftc.teamcode.scoring.ShooterCalibrationStorage;
 
 /** D-pad jogs the hood and compression. Flywheel and calibration controls live in FTC Dashboard. */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): bench tool; BIOBUZZ Tuning page 4 tunes the flywheel. Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Shooter & Hood Bench Tuner", group = "Bench")
 public class TurretShooterBenchOpMode extends OpMode {
 

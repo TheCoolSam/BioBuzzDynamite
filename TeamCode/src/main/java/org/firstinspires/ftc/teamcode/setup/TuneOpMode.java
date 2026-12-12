@@ -35,27 +35,59 @@ import java.util.Locale;
  *   <li>The Driver Station STOP stops everything, always.</li>
  * </ul>
  * INIT: D-pad up/down picks a step, Cross = redo it even if done, Square = forget it. Create+Square / Create+Circle
- * = alliance BLUE / RED (for the moving-shot step).
+ * = alliance BLUE / RED (for the shots step). Pollen only, no moving shots (see match/GameScope).
  */
 @TeleOp(name = "Tune: Everything (2 h)", group = "Setup")
 public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host {
-    static final String[] IDS = {"pad", "pidf", "limits", "sysid", "feed", "counter", "camera", "shots", "flight", "moving"};
+    // Pollen only, no shooting while moving (match/GameScope): the flight-time and moving-shot steps are gone.
+    static final String[] IDS = {"pad", "pidf", "limits", "sysid", "feed", "counter", "camera", "shots"};
     static final String[] TITLES = {
-            "Touchpad check", "Flywheel PIDF (self-tune)", "Turret limits (finds them itself)", "Turret AutoTune (4c)",
-            "Intake + transfer + feeder (7)", "Ball counter (7b, optional)", "Camera + HIVE (6)", "Stationary shots (8)",
-            "Flight times (physics)", "Moving shots (learn the lead)"};
-    static final int[] MINUTES = {1, 5, 10, 10, 10, 8, 15, 35, 1, 25};
+            "Touchpad check", "Flywheel speed control (self-tunes)", "Turret setup (4b): direction, centre, limits",
+            "Turret smoothness (4c, recommended)", "Intake + transfer + feeder (7)", "Ball counter (optional)",
+            "Camera + HIVE (6)", "Pollen shots (8)"};
+    static final int[] MINUTES = {1, 5, 15, 10, 10, 8, 15, 35};
+    /** What the step is for, in one line. */
+    static final String[] WHY = {
+            "Teaches the code which way your touchpad swipes go (you use swipes to call shots later).",
+            "Makes the flywheel hold its speed so every shot leaves the same way.",
+            "Teaches the turret which way is left, where the centre is, and how far it may turn.",
+            "Measures how the turret speeds up and stops, so it aims without shaking.",
+            "Checks intake, transfer and feeder spin the right way and sets their power.",
+            "Counts balls from the intake motor. The robot works fine without it: two fingers 1 s skips it.",
+            "Tells the code where the Limelight sits on the turret, so distances to the HIVE are right.",
+            "Shoots pollen from 3-5 distances and saves the speed + hood that score at each one."};
+    /** What must be true before starting. */
+    static final String[] NEED = {
+            "Just the PS5 controller.",
+            "Robot still, nothing touching the flywheel, battery over 12.5 V.",
+            "Robot ON BLOCKS (wheels off the floor), turret free, cables free. Pinion configured as CONTINUOUS ROTATION servo.",
+            "Robot on blocks, turret setup (step 3) done.",
+            "Robot on blocks, a few pollen balls.",
+            "The counted motor's encoder cable plugged in, a few pollen balls.",
+            "Robot on the field (or a HIVE / AprilTag in view), a tape measure.",
+            "Robot on the field, alliance picked, 5+ pollen balls, someone to watch where each ball lands."};
+    /** How you know it worked. */
+    static final String[] DONE_WHEN = {
+            "The screen says 'touchpad ok'.",
+            "The screen says SAVED (about a minute). Purple light + 2 rumbles.",
+            "'Still needed' says nothing, VERIFY comes back to 0, Options says SAVED.",
+            "Options says it saved (only saves if it is better).",
+            "Options says SAVED after all three are tuned.",
+            "Options says SAVED.",
+            "Options says SAVED.",
+            "3+ distances have made shots, Options twice saves the table. Two fingers 1 s when finished."};
     static final String[] HOW = {
-            "Swipe UP once, then RIGHT once, then click.",
-            "Robot still, flywheel clear. Cross starts the self-tune (about a minute). It saves itself.",
-            "Robot ON BLOCKS. L1/R1 to step 5 ZERO (turret on the mark, Triangle), R1 to 7 LIMITS, HOLD R2 then L2, Options saves.",
-            "Robot on blocks. Hold Cross to measure, then hold Square to compare, Options saves if better.",
+            "Swipe UP once, then RIGHT once, then click (press the touchpad down).",
+            "Cross starts the self-tune (about a minute). It saves itself. Do not touch the flywheel.",
+            "L1/R1 changes step. 1 BACKEND: D-pad until it says 'Axon CR + HexBore'. 2 BAND: hold R2 until it wraps, Cross. "
+                    + "3 NEUTRAL: Cross. 4 DIRECTION: hold R2, let go, Cross if it turned LEFT / Circle if RIGHT. 5 ZERO: stick to the centre mark, Triangle. "
+                    + "6 RATIO: stick to the 90 deg mark, Cross. 7 LIMITS: HOLD R2, then HOLD L2. 8 VERIFY: Cross. Options saves. Create = emergency stop.",
+            "Hold Cross to measure, then hold Square to compare. Options saves if better.",
             "Follow the screen; Options saves when all three are tuned.",
-            "Needs the counted motor's encoder cable. Pick the motor, empty run (Square), ball run (Cross), Triangle, Options saves.",
+            "Pick the motor, empty run (Square), ball run (Cross), Triangle, Options saves.",
             "Follow the screen; Options saves.",
-            "Drive to 3-5 distances. LB load, RT fire, then click = made or swipe the miss. Options twice proposes the table.",
-            "Nothing moves: works the flight times out from the tuned shots.",
-            "Match controls. Drive slowly past the HIVE and shoot ONE ball at a time; click/swipe each. Speeds: 6, 10, 14, 20 in/s."};
+            "Drive to a spot, STOP. L1 loads a ball, R2 fires. Then click the touchpad = MADE, or swipe the way it missed "
+                    + "(up long, down short, left, right). 3 shots per spot, then move. Options twice saves the table."};
 
     private final TuneProgress progress = TuneProgress.fromText(BringUpStorage.read(TuneProgress.FILE));
     private final TouchpadCall calls = new TouchpadCall(PadSignals.savedConfig());
@@ -81,8 +113,11 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
             if (gamepad1.back && gamepad1.x) MatchSetup.setAlliance(AllianceColor.BLUE);
             if (gamepad1.back && gamepad1.b) MatchSetup.setAlliance(AllianceColor.RED);
             int first = TuneProgress.next(0, IDS, ok, redo, progress);
-            telemetry.addLine("TUNE: EVERYTHING. START, then click the touchpad to begin each step.");
-            telemetry.addLine("Two fingers on the touchpad 1 s = finish/skip a step. D-pad: pick, Cross: redo, Square: forget.");
+            telemetry.addLine("TUNE: EVERYTHING - the guided tutorial. It does each step in order and skips what is already saved.");
+            telemetry.addLine("HOW IT WORKS: press START (play button). Each step shows WHY / YOU NEED / HOW / DONE WHEN at the bottom.");
+            telemetry.addLine("Click the touchpad (press it down) to begin a step. Two fingers on the touchpad for 1 s = finish or skip it.");
+            telemetry.addLine("Want to redo a step that is already saved? D-pad to it, press Cross (shows REDO). Square = forget it.");
+            telemetry.addLine("Pick the alliance NOW for the shots step: Create+Square = BLUE, Create+Circle = RED.");
             telemetry.addData("Alliance (Create+Square/Circle)", MatchSetup.alliance());
             int left = 0;
             for (int i = 0; i < IDS.length; i++) {
@@ -121,8 +156,6 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         header(i, "click the touchpad to START");
         switch (IDS[i]) {
             case "pad": padStep(); break;
-            case "flight": flightStep(); break;
-            case "moving": movingStep(); break;
             default: hostStep(i);
         }
         if (!opModeIsActive()) return;
@@ -175,145 +208,12 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         }
     }
 
-    /** Flight times from the tuned shots. Writes rows only where none exist (Square replaces all). */
-    private void flightStep() {
-        ShotTable shots = MatchSettings.shots();
-        LauncherSetup launcher = BringUpStorage.launcher();
-        FlightTimeTable flights = MatchSettings.flightTimes();
-        String result = fill(shots, flights, launcher, false);
-        while (opModeIsActive() && !finishNow) {
-            double now = getRuntime();
-            twoFingers(now);
-            if (press(4, gamepad1.x)) { flights = MatchSettings.flightTimes(); result = fill(shots, flights, launcher, true); }
-            TouchpadCall.Call call = PadSignals.read(calls, gamepad1, now);
-            if (call != null && call.made()) break;
-            telemetry.addLine("FLIGHT TIMES FROM PHYSICS (nothing moves)");
-            telemetry.addLine(result);
-            telemetry.addData("Pollen", flights.describe(BallType.POLLEN));
-            telemetry.addData("Nectar", flights.describe(BallType.NECTAR));
-            telemetry.addData("Hood stops", launcher == null ? "NOT measured (Setup 3 Create): rough wheel estimate only" : "measured: launch angle used");
-            telemetry.addLine("Click = next step. Square = replace every row with physics.");
-            telemetry.update();
-        }
-    }
-
-    private String fill(ShotTable shots, FlightTimeTable flights, LauncherSetup launcher, boolean replace) {
-        StringBuilder b = new StringBuilder();
-        int n = 0;
-        for (BallType t : new BallType[]{BallType.POLLEN, BallType.NECTAR}) {
-            List<FlightPhysics.Estimate> e = FlightPhysics.fill(shots, t, flights, launcher, replace);
-            n += e.size();
-            if (!e.isEmpty()) b.append(t).append(": ").append(e.get(0).describe()).append(" .. ").append(e.get(e.size() - 1).describe()).append(". ");
-        }
-        if (n == 0) return shots.size(BallType.POLLEN) + shots.size(BallType.NECTAR) == 0 ? "NO SHOT TABLE: do the stationary shots first." : "Nothing new to fill (rows already there).";
-        boolean ok = MatchSettings.saveFlightTimes(flights);
-        if (ok) { doneSeen = true; note = n + " rows from physics"; }
-        return (ok ? "SAVED " : "SAVE FAILED: " + BringUpStorage.lastError() + " ") + n + " rows. " + b;
-    }
-
-    /** The match TeleOp with moving shots on for this run only; touchpad calls teach the lead. */
-    private void movingStep() {
-        MatchSettings settings = MatchSettings.load();
-        LeadLearner learner = new LeadLearner(new LeadLearner.Config(), settings.leadScale);
-        if (MatchSettings.flightTimes().size() == 0) fill(MatchSettings.shots(), MatchSettings.flightTimes(), BringUpStorage.launcher(), false);
-        TuneSession.learnMovingShots(25);
-        BioBuzzMatchTeleOp tele = new BioBuzzMatchTeleOp();
-        tele.hardwareMap = hardwareMap; tele.telemetry = telemetry; tele.gamepad1 = gamepad1; tele.gamepad2 = gamepad2;
-        LeadLearner.Shot pending = null;
-        double pendingAt = -1, triangleSince = Double.NaN;
-        String said = "";
-        int seen = 0;
-        boolean running = false;
-        try {
-            tele.init();
-            while (opModeIsActive() && !finishNow && !running) {
-                tele.gamepad1 = gamepad1; tele.gamepad2 = gamepad2;
-                tele.init_loop();
-                double now = getRuntime();
-                twoFingers(now);
-                TouchpadCall.Call c = PadSignals.read(calls, gamepad1, now);
-                if (c != null && c.made()) running = true;
-                telemetry.addLine("MOVING SHOTS: click the touchpad to drive. Moving shots are ON for this run only.");
-                if (!MatchSetup.picked()) telemetry.addLine("Alliance NOT picked: stop, pick it in this OpMode's INIT (Create+Square/Circle).");
-                telemetry.update();
-            }
-            if (!running) return;
-            tele.start();
-            while (opModeIsActive() && !finishNow) {
-                double now = getRuntime();
-                tele.gamepad1 = gamepad1; tele.gamepad2 = gamepad2;
-                tele.loop();
-                twoFingers(now);
-                if (tele.releaseCount() != seen) {
-                    seen = tele.releaseCount();
-                    double[] r = tele.lastRelease();
-                    if (r != null) { pending = new LeadLearner.Shot(r[1], r[2], r[3]); pending.distanceIn = r[4]; pendingAt = now; }
-                }
-                if (pending != null && now - pendingAt > 15) pending = null;
-                TouchpadCall.Call c = PadSignals.read(calls, gamepad1, now);
-                if (c == null) c = PadSignals.read(calls2, gamepad2, now);
-                if (c != null && pending != null) {
-                    said = learner.record(pending, c);
-                    tele.liveLeadScale(learner.scale());
-                    pending = null;
-                    signals.show(gamepad1, PadSignals.State.RECORDED, now);
-                } else if (c != null) said = "no ball fired since the last call";
-                signals.show(gamepad1, pending != null ? PadSignals.State.WAITING_CALL : PadSignals.State.READY, now);
-                if (learner.settled() && Double.isNaN(doneAt)) { doneSeen = true; doneAt = now; signals.show(gamepad1, PadSignals.State.DONE, now); }
-                telemetry.addData("LEAD", "%.2f (step %.2f, %d calls, %d from motion)%s", learner.scale(), learner.step(), learner.calls(), learner.motionCalls(),
-                        learner.settled() ? "  SETTLED: two fingers 1 s to keep it" : "");
-                telemetry.addData("Hits by speed", learner.bands());
-                if (pending != null) telemetry.addData("CALL IT", "%.0f in/s: click = made, swipe = the miss", pending.speed());
-                if (!said.isEmpty()) telemetry.addData("Last call", said);
-                telemetry.update();
-            }
-            if (!opModeIsActive()) return;
-            // Keep the result: the lead always (it only matters with moving shots on); moving shots on only by choice.
-            if (learner.calls() > 0) {
-                MatchSettings s = MatchSettings.load();
-                s.leadScale = learner.scale();
-                boolean saved = s.save();
-                double fastest = learner.fastestGood(4, 0.75);
-                note = String.format(Locale.US, "lead %.2f, %s", learner.scale(), learner.bands());
-                doneSeen = learner.motionCalls() >= 3;
-                finishNow = false;
-                while (opModeIsActive() && !finishNow) {
-                    double now = getRuntime();
-                    twoFingers(now);
-                    if (gamepad1.y) { if (Double.isNaN(triangleSince)) triangleSince = now; } else triangleSince = Double.NaN;
-                    if (Double.isFinite(triangleSince) && now - triangleSince > 1 && Double.isFinite(fastest) && !s.movingShots) {
-                        s.movingShots = true; s.maxMovingShotInPerSec = fastest;
-                        said = s.save() ? String.format(Locale.US, "MOVING SHOTS ON up to %.0f in/s (saved)", fastest) : "SAVE FAILED: " + BringUpStorage.lastError();
-                    }
-                    TouchpadCall.Call c = PadSignals.read(calls, gamepad1, now);
-                    if (c != null && c.made()) break;
-                    telemetry.addLine(saved ? String.format(Locale.US, "LEAD %.2f SAVED.", learner.scale()) : "LEAD NOT SAVED: " + BringUpStorage.lastError());
-                    telemetry.addData("Hits by speed", learner.bands());
-                    telemetry.addData("Moving shots", s.movingShots ? String.format(Locale.US, "ON up to %.0f in/s", s.maxMovingShotInPerSec)
-                            : Double.isFinite(fastest) ? String.format(Locale.US, "OFF. HOLD Triangle 1 s = ON up to %.0f in/s (3 of 4 made there)", fastest)
-                            : "OFF (not enough made yet: need 4+ shots and 3 of 4 made in the slowest band)");
-                    if (!said.isEmpty()) telemetry.addLine(said);
-                    telemetry.addLine("Click = next.");
-                    telemetry.update();
-                }
-            }
-        } catch (RuntimeException e) {
-            note = "stopped with an error: " + e.getMessage();
-            doneSeen = false;
-        } finally {
-            try { tele.stop(); } catch (RuntimeException ignored) { }
-            TuneSession.clear();
-        }
-    }
-
-    private final TouchpadCall calls2 = new TouchpadCall(PadSignals.savedConfig());
-
     private void allDone() {
         signals.show(gamepad1, PadSignals.State.DONE, getRuntime());
         while (opModeIsActive()) {
             telemetry.addLine("ALL TUNING DONE.");
             for (int i = 0; i < IDS.length; i++) telemetry.addLine(String.format(Locale.US, "%d %s: %s", i + 1, TITLES[i], progress.describe(IDS[i])));
-            telemetry.addLine("Then: Pre-Match Check, and a practice match in BIOBUZZ Match.");
+            telemetry.addLine("NEXT: STOP this OpMode. Run 'Pre-Match Check', then a practice match in 'BIOBUZZ Match'.");
             telemetry.update();
             idle();
         }
@@ -367,8 +267,11 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
     private void header(int i, String what) {
         try {
             telemetry.log().clear();
-            telemetry.log().add(String.format(Locale.US, "TUNE %d/%d %s: %s", i + 1, IDS.length, TITLES[i], what));
-            telemetry.log().add(HOW[i]);
+            telemetry.log().add(String.format(Locale.US, "STEP %d of %d: %s  >>> %s", i + 1, IDS.length, TITLES[i], what));
+            telemetry.log().add("WHY: " + WHY[i]);
+            telemetry.log().add("YOU NEED: " + NEED[i]);
+            telemetry.log().add("HOW: " + HOW[i]);
+            telemetry.log().add("DONE WHEN: " + DONE_WHEN[i]);
         } catch (RuntimeException ignored) { }
     }
 
@@ -387,7 +290,6 @@ public final class TuneOpMode extends LinearOpMode implements HostedOpMode.Host 
         } catch (RuntimeException ignored) { }
         if (optionalSkip(5)) ok[5] = true;   // optional: the robot runs fine without a ball count
         try { ok[6] = MatchSettings.hive().problems().isEmpty(); } catch (RuntimeException ignored) { }
-        try { ok[8] = MatchSettings.flightTimes().size(BallType.POLLEN) > 0; } catch (RuntimeException ignored) { }
         ok[0] = progress.padChecked;
         return ok;
     }

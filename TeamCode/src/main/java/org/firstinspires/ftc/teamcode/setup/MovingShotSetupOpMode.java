@@ -30,6 +30,8 @@ import java.util.Locale;
  * </ul>
  * Raise a limit only after the test order in doc/MOVING_SHOTS.md has passed at that speed.
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): no shooting while moving this event (match/GameScope). Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Setup 9: Moving Shots", group = "Setup")
 public final class MovingShotSetupOpMode extends LinearOpMode {
     private static final int[] FPS = {120, 240, 480, 960};

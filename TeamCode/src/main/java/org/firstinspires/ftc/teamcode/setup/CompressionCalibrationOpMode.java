@@ -25,6 +25,8 @@ import java.util.Locale;
  *   <li>Options saves (only when everything is set). The TeleOp and the autos use it after a restart.</li>
  * </ol>
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): compression is set on BIOBUZZ Tuning page 3. Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Setup 5: Compression Calibration", group = "Setup")
 public final class CompressionCalibrationOpMode extends LinearOpMode {
     private final boolean[] was = new boolean[12];

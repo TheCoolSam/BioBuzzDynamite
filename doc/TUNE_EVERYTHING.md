@@ -1,5 +1,7 @@
 # Tune: Everything (patch 0007)
 
+> **Dec 2026 update:** pollen only, no shooting while moving. Steps 9 (flight times) and 10 (moving shots) were removed, leaving 8 steps. Each step now shows WHY / YOU NEED / HOW / DONE WHEN. The step-by-step tutorial is [START_HERE.md](START_HERE.md).
+
 One OpMode, **Tune: Everything (2 h)**, runs every tuning step in order. It skips steps that are already saved and OK, keeps its progress in `biobuzz_tune_progress.txt` across restarts, and moves on by itself when a step saves.
 
 Match code is unchanged unless you turn moving shots on at the end of the moving step (hold Triangle 1 s).

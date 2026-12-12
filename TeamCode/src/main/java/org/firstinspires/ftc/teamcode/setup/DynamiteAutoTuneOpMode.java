@@ -21,6 +21,8 @@ import java.util.Map;
  *   <li>BACKUP: Options = export everything to {@value #BACKUP}; Create + Options = restore it (press twice).</li>
  * </ul>
  */
+// Hidden from the Driver Hub list (Dec 2026, easier tuning): Pre-Match Check shows what is missing; hidden to keep the list short. Delete this line to show it again.
+@com.qualcomm.robotcore.eventloop.opmode.Disabled
 @TeleOp(name = "Dynamite AutoTune (config hub)", group = "Setup")
 public final class DynamiteAutoTuneOpMode extends LinearOpMode {
     public static final String BACKUP = "biobuzz_backup_latest.txt";

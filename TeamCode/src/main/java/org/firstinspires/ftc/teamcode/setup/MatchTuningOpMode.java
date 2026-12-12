@@ -28,7 +28,7 @@ import java.util.Map;
 @TeleOp(name = "BIOBUZZ Tuning", group = "Competition")
 public final class MatchTuningOpMode extends HostedOpMode {
     private final org.firstinspires.ftc.teamcode.robot.LoopTimer loopTimer = new org.firstinspires.ftc.teamcode.robot.LoopTimer();
-    private static final String[] PAGES = {"1 MOTOR DIRECTIONS", "2 PINPOINT", "3 HOOD + COMPRESSION", "4 FLYWHEEL PIDF", "5 TURRET", "6 SHOTS", "7 COLOURS + PEDRO"};
+    private static final String[] PAGES = {"1 MOTOR DIRECTIONS", "2 PINPOINT", "3 HOOD + COMPRESSION", "4 FLYWHEEL PIDF", "5 TURRET (old, skip: use Setup 4b)", "6 SHOTS (simple)", "7 COLOURS + PEDRO"};
     private static final String[] MOTORS = {PedroConstants.FRONT_LEFT_MOTOR, PedroConstants.BACK_LEFT_MOTOR,
             PedroConstants.FRONT_RIGHT_MOTOR, PedroConstants.BACK_RIGHT_MOTOR, "intake", "transfer", "flywheel"};
     private static final String[] KEYS = {"REVERSE_FRONT_LEFT", "REVERSE_BACK_LEFT", "REVERSE_FRONT_RIGHT", "REVERSE_BACK_RIGHT", "REVERSE_INTAKE", "REVERSE_TRANSFER"};
@@ -227,7 +227,9 @@ public final class MatchTuningOpMode extends HostedOpMode {
 
     // ---------------------------------------------------------------- 3
     private void servoPage() {
-        String[] names = {"NECTAR compression", "POLLEN compression", "HOOD"};
+        // Pollen-only: the "nectar" setting is still used as the OPEN position the plate sits at while balls load.
+        String[] names = org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY ? new String[]{"OPEN compression (loading)", "POLLEN compression (shooting)", "HOOD"}
+                : new String[]{"NECTAR compression", "POLLEN compression", "HOOD"};
         if (press(6)) pick = (pick + 2) % 3;
         if (press(7)) pick = (pick + 1) % 3;
         double step = (press(9) ? 1 : 0) - (press(8) ? 1 : 0);
@@ -255,7 +257,8 @@ public final class MatchTuningOpMode extends HostedOpMode {
         telemetry.addLine("D-pad up/down: which. Left/right: move (hold R2 = big steps). Cross: power it / go there. Circle: limp. Square: SAVE.");
         for (int i = 0; i < 3; i++)
             telemetry.addData((i == pick ? ">> " : "   ") + names[i], fmt(i == 0 ? bench.nectarCompression : i == 1 ? bench.pollenCompression : bench.hoodPosition));
-        telemetry.addLine(pick == 0 ? "Hands clear, press Cross. Nectar ball in: move until it is squeezed right."
+        telemetry.addLine(pick == 0 && org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY ? "Hands clear, press Cross. Move until the plate is OPEN: a pollen ball rolls through without touching."
+                : pick == 0 ? "Hands clear, press Cross. Nectar ball in: move until it is squeezed right."
                 : pick == 1 ? "Press Triangle for a guess. Pollen ball in: move until it is squeezed right."
                 : "Hands clear, press Cross. Move until the hood just rests on the backplate. Straining: press Circle.");
     }
@@ -265,7 +268,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
         boolean running = tuner != null && tuner.running();
         boolean nectar = ball == BallType.NECTAR;
         if (!running) {
-            if (press(5)) ball = nectar ? BallType.POLLEN : BallType.NECTAR;
+            if (press(5) && !org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) ball = nectar ? BallType.POLLEN : BallType.NECTAR;
             double d = (press(6) ? 50 : 0) - (press(7) ? 50 : 0);
             if (nectar) bench.nectarRpm = rpmLimit(bench.nectarRpm + d); else bench.pollenRpm = rpmLimit(bench.pollenRpm + d);
             if (press(2)) {
@@ -307,7 +310,8 @@ public final class MatchTuningOpMode extends HostedOpMode {
             FlywheelPair.BATTERY_COMP = settings.flywheelBatteryComp;
             save("Flywheel battery compensation " + (settings.flywheelBatteryComp ? "ON" : "OFF") + ", saved");
         }
-        telemetry.addLine("Cross: start the automatic PIDF tune. Circle: stop. Triangle: ball. D-pad up/down: speed.");
+        telemetry.addLine(org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY ? "Cross: start the automatic PIDF tune (about a minute, keep clear). Circle: stop. D-pad up/down: pollen speed."
+                : "Cross: start the automatic PIDF tune. Circle: stop. Triangle: ball. D-pad up/down: speed.");
         telemetry.addData("Square: battery compensation", "%s | %.1f V%s", FlywheelPair.BATTERY_COMP ? "ON" : "OFF",
                 flywheel == null ? Double.NaN : flywheel.getBatteryVolts(), FlywheelPair.BATTERY_COMP ? "" : " (re-run the PIDF tune after changing it)");
         telemetry.addData("Ball / speed", "%s  %.0f rpm", ball, ball == BallType.NECTAR ? bench.nectarRpm : bench.pollenRpm);
@@ -370,7 +374,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
 
     // ---------------------------------------------------------------- 6
     private void shotPage(double dt) {
-        if (press(5)) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; loadShot(); }
+        if (press(5) && !org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY) { ball = ball == BallType.POLLEN ? BallType.NECTAR : BallType.POLLEN; loadShot(); }
         if (press(2)) flywheelOn = !flywheelOn;
         if (press(3)) flywheelOn = false;
         if (press(6)) shotRpm = rpmLimit(shotRpm + 50);
@@ -400,7 +404,7 @@ public final class MatchTuningOpMode extends HostedOpMode {
         if (press(10)) { shots.clear(ball); MatchSettings.saveShots(shots); msg = "Deleted all " + ball + " shots"; }
         if (!settings.servosDone) telemetry.addLine("DO PAGE 3 FIRST: hood and compression are limp.");
         telemetry.addLine("Left stick: turret.  Hold L2: aim at the tag.  Cross: flywheel.  R2: shoot.  D-pad up/down: speed, left/right: hood.  Square: that one scored, SAVE.");
-        telemetry.addLine("Triangle: other ball.  Create: delete this ball's shots.");
+        telemetry.addLine(org.firstinspires.ftc.teamcode.match.GameScope.POLLEN_ONLY ? "Create: delete all pollen shots (start over)." : "Triangle: other ball.  Create: delete this ball's shots.");
         telemetry.addData("Ball / distance", "%s  %s", ball, Double.isFinite(turret.rangeIn) ? String.format(Locale.US, "%.0f in", turret.rangeIn) : "NO TAG");
         telemetry.addData("Flywheel", "%.0f / %.0f rpm%s", rpm, shotRpm, ready ? "  READY" : "");
         telemetry.addData("Hood", fmt(shotHood));
