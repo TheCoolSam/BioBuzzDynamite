@@ -1,0 +1,32 @@
+{
+ "front": {
+  "output_XZ": [
+   234.74008426964446,
+   22.0
+  ],
+  "plane_Y": 72.0,
+  "center_distance_mm": 116.44565943447536,
+  "equivalent_equal_16T_belt_pitch_length_mm": 312.89131886895075,
+  "nonbelt_AABB_pairs_within_4_mm": {
+   "pivot pulley": [],
+   "bed pulley": [],
+   "input stub envelope": [],
+   "bed stub envelope": []
+  }
+ },
+ "rear": {
+  "output_XZ": [
+   42.5,
+   32.0
+  ],
+  "plane_Y": 55.0,
+  "center_distance_mm": 198.01073203238252,
+  "equivalent_equal_16T_belt_pitch_length_mm": 476.02146406476504,
+  "nonbelt_AABB_pairs_within_4_mm": {
+   "pivot pulley": [],
+   "bed pulley": [],
+   "input stub envelope": [],
+   "bed stub envelope": []
+  }
+ }
+}

@@ -25,6 +25,10 @@ The [P5 check](../shooter/P5-direct/README.md) screens exact 96 and 120 mm Rhino
 
 [P6 lower entry](P6-entry/README.md) found a steep square edge. A beveled paddle with a raised and shifted rear belt axle reduces the entry to 13.1 degrees and clears the local belt solids, but does not hold the ball under power as it leaves the bed. Not ready to fabricate.
 
+## Keep the intake bed independent of the paddle
+
+[P7 drive-routing comparison](P7-bed-drive/README.md) tests taking power from the fixed intake pivot to either bed axle so the paddle can reverse without reversing the intake. No route is assigned a build release.
+
 ## Reproduce local geometry without the fixture bank
 
 From CAD/ in Python 3.11 or 3.12, install requirements.txt and run:
