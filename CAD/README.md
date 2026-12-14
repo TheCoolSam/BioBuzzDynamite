@@ -6,6 +6,8 @@
 
 Start with [CURRENT.md](CURRENT.md) for the lead configuration, open build gates and motor count. [Transfer evidence](transfer/REVIEW-STATUS.md) links the comparison studies.
 
+The [I33 common receiver slider](shooter/P11-upper-handoff/whole-path/I33-slider/I33-COMMON-SLIDER-HOLD.md) includes editable BREP, source, and mode-change checks. Both endpoints clear in CAD; intermediate clearance is only 0.615 mm. Review only.
+
 ## Start here
 
 - `studies/foundation` — Astra's recovered assembly, shared inputs, and coordinate system.

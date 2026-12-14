@@ -1,0 +1,37 @@
+{
+ "scope": "Represented I33 parts, called with exact parameters; end-state balls only, no steady traction, tolerances, bearings under load, or whole-robot release.",
+ "rows": [
+  {
+   "mode": "Pollen",
+   "worst": [
+    5.233406025487987,
+    "-1/shaft allowance",
+    -20.0,
+    -1.0,
+    [
+     6.703012450091616,
+     -1.0602349547932708,
+     219.39540134041994
+    ]
+   ],
+   "hard_flags": 0,
+   "sampled_centers": 10179
+  },
+  {
+   "mode": "Nectar",
+   "worst": [
+    1.0216930003759543,
+    "-1/bearing",
+    7.5,
+    -1.0,
+    [
+     1.7101721426892478,
+     -0.9911297162670301,
+     222.18614372434956
+    ]
+   ],
+   "hard_flags": 0,
+   "sampled_centers": 2106
+  }
+ ]
+}
