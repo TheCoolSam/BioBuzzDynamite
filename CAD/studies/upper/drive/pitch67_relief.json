@@ -1,0 +1,20 @@
+{
+  "Pollen": {
+    "volume_fraction_remaining": 0.8392334667621466,
+    "retained_solids": 2,
+    "moving_clear_mm": [
+      2.4645271772462647
+    ],
+    "initial_volume": 4101.838848519977,
+    "residual": 3442.4004369430713
+  },
+  "Nectar": {
+    "volume_fraction_remaining": 1.0,
+    "retained_solids": 1,
+    "moving_clear_mm": [
+      3.839347302798783
+    ],
+    "initial_volume": 4101.838848519979,
+    "residual": 4101.838848519979
+  }
+}

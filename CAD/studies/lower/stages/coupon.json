@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "mode": "Pollen",
+      "placements": 50,
+      "solids": 108,
+      "bounds": [
+        [
+          94.03286890851962,
+          -72.48355532260209,
+          12.839195458225388
+        ],
+        [
+          193.96713109148038,
+          72.48355532260209,
+          72.28080454177461
+        ]
+      ],
+      "rail_volume": 4925.134197634268,
+      "valid_shapes": true
+    },
+    {
+      "mode": "Nectar",
+      "placements": 50,
+      "solids": 108,
+      "bounds": [
+        [
+          94.03286890851962,
+          -82.13924798406062,
+          19.35204239439208
+        ],
+        [
+          193.96713109148038,
+          82.13924798406062,
+          86.59595760560791
+        ]
+      ],
+      "rail_volume": 4925.134197634268,
+      "valid_shapes": true
+    }
+  ],
+  "warning": "Mid-span geometric cassette. No rigid mount, physical bearing tolerances, final idler, retention, force or motor drive. Asymmetric 26 mm rail is tested separately from 22\u201324 mm envelope."
+}

@@ -1,0 +1,5 @@
+# D40 shift-rail locating-rod packaging — HOLD
+Two suitable envelopes for each translating bank at the paired 34 mm datum. Rod proxies Ø6 and carriage block Ø13 × 12. Up to three carriage stations across each stroke were checked against ball, OEM fixture triangle mesh and geared bank proxies. Fixed rod is a continuous cylindrical envelope. Endpoint fixture transforms were used separately; body support, shaft retention, fasteners, structural stiffness and no-bump under drivetrain load remain open.
+- −Y bank: both like guide sections use (axial, local normal) = (+64, −20) mm in the D35 wheel datum, X91 and X233. Stroke 11.6469 mm, rod envelope length 35.6469 mm, nearest included frame 2.8285 mm (FR bridge).
+- +Y bank: both like guide sections use (+56, −20), X59 and X233. Stroke 17.2672 mm, rod envelope 41.2672 mm, nearest included frame 2.4372 mm (RL barrel).
+- Separate guide lengths and stroke vectors, no shared mirrored slide. Brackets must establish a closed load path to fixed chassis (standing preference for goRAIL and M4 retention). Use the 2.4–2.8 mm margins as warning, not install proof. Early fit test only.

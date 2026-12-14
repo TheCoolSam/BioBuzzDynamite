@@ -1,0 +1,33 @@
+{
+  "R92_guide_rail_intersection_mm3": 608.7623654837315,
+  "layout": [
+    -61.0,
+    32.0,
+    301.0
+  ],
+  "max_internal_intersection_mm3": 0,
+  "local_stroke_check": "continuous exact straight full-stroke sweep",
+  "scene": {
+    "Pollen": {
+      "mesh_min": [
+        10.0,
+        "",
+        0.0,
+        0.0
+      ],
+      "retained_count": 122,
+      "roundtrip_bbox_absmax": 0.0
+    },
+    "Nectar": {
+      "mesh_min": [
+        10.0,
+        "",
+        0.0,
+        0.0
+      ],
+      "retained_count": 122,
+      "roundtrip_bbox_absmax": 0.0
+    }
+  },
+  "passing_local_variants": 3
+}

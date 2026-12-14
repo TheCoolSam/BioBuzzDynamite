@@ -1,0 +1,92 @@
+{
+ "RAGNAR-9225-J211-B-overlay.tar.gz": {
+  "bytes": 291797,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "13d271dede5998bb0082c3c954946cfb6e78bf52ea99cdb68734cb142ded8a56"
+ },
+ "RAGNAR-9225-J211-C-window.tar.gz": {
+  "bytes": 141508,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "988fa5763b8b1a328972ad81c0ca36041f89907f9452b41213e9d5a27ad98dcf"
+ },
+ "RAGNAR-9225-J211-P17-service.tar.gz": {
+  "bytes": 2702363,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "451d30fb2700c565e1b5e41b36790c570a02ee4d8229a63c282ca4732814e4d5"
+ },
+ "RAGNAR-9225-Y08-compact-encoder.tar.gz": {
+  "bytes": 3746812,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "1d8e897e8d1174ea14eff71cfecb457bc7ce7534e6acd272e6353a8d85eb0ff7"
+ },
+ "RAGNAR_9225_821_view_cache.tar": {
+  "bytes": 16168960,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "c39274e46138ce8d5a39f7b265ed78061826326a9636384cc91b84e1901cab03"
+ },
+ "RAGNAR_9225_K03_RECOVER.py": {
+  "bytes": 29543969,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "3ff8d2699eb892beae396d5e01d0f16a1867172e3221b6fbae8a27ef73e1067c"
+ },
+ "RAGNAR_K04B_T10_v2_20261213.tar": {
+  "bytes": 5447680,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "187ec4a5ba401a257d16ca7a2c6818ce09a37969da8fc4842a3ea5eb2a3d35c6"
+ },
+ "RAGNAR_P10_source.py": {
+  "bytes": 52260,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "83310e1ec917b4ce9d2c76d163f18ed2092c7193b957537ae1ea641ef79bbe6c"
+ },
+ "RAGNAR_P12_front_exchange.tar": {
+  "bytes": 26961920,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "8fbf44fbad5329d420af39d2e967b7eaaa04eb7d414bb21362682df63ccfae8a"
+ },
+ "Ragnar-C23-Y02-checkpoint-20261212.tar.gz": {
+  "bytes": 45809987,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "e70ee438bcef04cc43db0d9bf95a5f3e004f89ffa8223a0f3634ec40451be68f"
+ },
+ "Ragnar-H01-P01-geometry-20261212.tar.gz": {
+  "bytes": 1341577,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "842a29a62b06319ebb64d13e416f0efa4044ea7e1e6c2c326647fc0c43d54a91"
+ },
+ "Ragnar-H08B-delta-20261213.tar.gz": {
+  "bytes": 469256,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "6d6d4a7a4485b2b92d1014e76f2741d15e48110dad905d5bc7a8c9951b2e2ed1"
+ },
+ "Ragnar-H09-bridge-20261213.tar.gz": {
+  "bytes": 349335,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "1c72c2adcd1abc5e49d30a8c0c1344dbca51abe14df8064e4182785df24044f4"
+ },
+ "Ragnar-H12-level-guides-20261213.tar.gz": {
+  "bytes": 393081,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "685362c6e910086518be98cc880ad162a3d5d03891d6088f484dd7417d847d15"
+ },
+ "Ragnar-Y02-integrated-source-20261212.tar.gz": {
+  "bytes": 1161044,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "02f137debf2829e713f88f01602215e24e045663089e8d4c810a3c33afd7f520"
+ },
+ "Ragnar-Y02-verified-addendum-20261212.tar.gz": {
+  "bytes": 455624,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "26cf3c9520047dd6f98e99541ba5918221c0ae1da3aef2d445afb2d3dbe08e01"
+ },
+ "Ragnar-Y03-upper-race-20261212.tar.gz": {
+  "bytes": 2246797,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "5176e6ff21e1653b22d0a03e68ac57bbd4c3026fdf31b920d83b27a1d6b889c6"
+ },
+ "Ragnar-Y06-upright-K03-20261213.tar.gz": {
+  "bytes": 8099312,
+  "library_file_id": "[private archive ID omitted]",
+  "sha256": "3c2a33e713d40f999f560831fe07535fc9da0a38e01cd31f7bd654210f3b7aaa"
+ }
+}

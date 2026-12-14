@@ -1,0 +1,1082 @@
+[
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.3119846395637538,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.2559749263784425,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -53.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      3.1631229894129405,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -49.0,
+    "z": 289.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.9814360572992484,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -61.0,
+    "z": 283.0,
+    "angles": [
+      30.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.705372359878993,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 283.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.556903722609313,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 283.0,
+    "angles": [
+      18.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.556903722609313,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 283.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.556903722609313,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 283.0,
+    "angles": [
+      22.0,
+      18.0
+    ],
+    "width": 8.0,
+    "minimum": [
+      2.556903722609313,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  },
+  {
+    "x": -57.0,
+    "z": 283.0,
+    "angles": [
+      26.0,
+      18.0
+    ],
+    "width": 6.0,
+    "minimum": [
+      2.556903722609313,
+      "N extension/arc ball 22 1.0"
+    ],
+    "travel": 28.0,
+    "shapeP": {
+      "guideY": 22.0,
+      "radius": 105.0,
+      "start": -18.0
+    },
+    "shapeN": {
+      "guideY": 18.0,
+      "radius": 129.0,
+      "start": -18.0
+    }
+  }
+]

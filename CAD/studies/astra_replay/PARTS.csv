@@ -1,0 +1,4 @@
+item,count,dimensions_mm,material,status
+R86 + R93 guide,1,28 stroke and 12 saddle length,unselected,HOLD
+R93 keeper,1,30 x 12 x 3 two 4.4 through bores on 21 pitch,unselected,HOLD
+R93 rail size reference,1,8 x 8 x 52 centered X-61 Y46 Z301,unselected,HOLD
