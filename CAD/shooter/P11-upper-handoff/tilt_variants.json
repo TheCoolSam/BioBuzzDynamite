@@ -1,0 +1,257 @@
+{
+  "baseline": [
+    {
+      "size": "Pollen",
+      "capture_Z": 214.0,
+      "exit_angle": 45.0,
+      "minimum_far_wheel_capture": 1.1728181118062153,
+      "maximum_near_wheel_overlap": 5.459949462410712,
+      "required_lateral_mm": 11.667261889578034,
+      "arrival_Z": 225.66726188957804,
+      "support": {
+        "paddle_ref_stop_Z": 171.94,
+        "minimum_signed_ball_to_pad_box_mm": 0.0,
+        "sample": 0,
+        "yaw": -145,
+        "component": 0
+      }
+    },
+    {
+      "size": "Nectar",
+      "capture_Z": 224.0,
+      "exit_angle": 45.0,
+      "minimum_far_wheel_capture": 4.525869170979611,
+      "maximum_near_wheel_overlap": 8.151696362843218,
+      "required_lateral_mm": 1.0606601717798214,
+      "arrival_Z": 225.06066017177983,
+      "support": {
+        "paddle_ref_stop_Z": 171.526,
+        "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+        "sample": 0,
+        "yaw": -145,
+        "component": 0
+      }
+    }
+  ],
+  "best_witnesses": [
+    {
+      "score": 2.2719650878118287,
+      "receiver_XZ_tilt_shared_gap_delta": [
+        10.0,
+        216.0,
+        45.0,
+        -1.0
+      ],
+      "modes": [
+        {
+          "size": "Pollen",
+          "capture_Z": 216.06,
+          "exit_angle": 35.0,
+          "minimum_far_wheel_capture": 2.2719650878118287,
+          "maximum_near_wheel_overlap": 6.459864080063397,
+          "required_lateral_mm": 12.082492653262628,
+          "arrival_Z": 224.52025243617794,
+          "support": {
+            "paddle_ref_stop_Z": 174.0,
+            "minimum_signed_ball_to_pad_box_mm": 0.0,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        },
+        {
+          "size": "Nectar",
+          "capture_Z": 222.474,
+          "exit_angle": 35.0,
+          "minimum_far_wheel_capture": 5.522372313011381,
+          "maximum_near_wheel_overlap": 9.217537158115633,
+          "required_lateral_mm": 1.4335160775057356,
+          "arrival_Z": 223.47775876361433,
+          "support": {
+            "paddle_ref_stop_Z": 170.0,
+            "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 2.2493498803483973,
+      "receiver_XZ_tilt_shared_gap_delta": [
+        6.0,
+        220.0,
+        50.0,
+        -1.0
+      ],
+      "modes": [
+        {
+          "size": "Pollen",
+          "capture_Z": 215.06,
+          "exit_angle": 40.0,
+          "minimum_far_wheel_capture": 2.2493498803483973,
+          "maximum_near_wheel_overlap": 6.459999163431419,
+          "required_lateral_mm": 11.873688868344159,
+          "arrival_Z": 225.02320795014137,
+          "support": {
+            "paddle_ref_stop_Z": 173.0,
+            "minimum_signed_ball_to_pad_box_mm": 0.0,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        },
+        {
+          "size": "Nectar",
+          "capture_Z": 224.474,
+          "exit_angle": 40.0,
+          "minimum_far_wheel_capture": 5.7681593151259705,
+          "maximum_near_wheel_overlap": 9.373962602893506,
+          "required_lateral_mm": 0.9575555538987225,
+          "arrival_Z": 225.27748451210817,
+          "support": {
+            "paddle_ref_stop_Z": 172.0,
+            "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 2.2008144342708604,
+      "receiver_XZ_tilt_shared_gap_delta": [
+        8.0,
+        220.0,
+        55.0,
+        -1.0
+      ],
+      "modes": [
+        {
+          "size": "Pollen",
+          "capture_Z": 216.06,
+          "exit_angle": 45.0,
+          "minimum_far_wheel_capture": 2.2008144342708604,
+          "maximum_near_wheel_overlap": 6.459957223134111,
+          "required_lateral_mm": 11.313708498984761,
+          "arrival_Z": 227.37370849898477,
+          "support": {
+            "paddle_ref_stop_Z": 174.0,
+            "minimum_signed_ball_to_pad_box_mm": 0.0,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        },
+        {
+          "size": "Nectar",
+          "capture_Z": 224.474,
+          "exit_angle": 45.0,
+          "minimum_far_wheel_capture": 5.740946371154912,
+          "maximum_near_wheel_overlap": 9.362108249500949,
+          "required_lateral_mm": 0.8838834764831844,
+          "arrival_Z": 225.35788347648318,
+          "support": {
+            "paddle_ref_stop_Z": 172.0,
+            "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 2.1208654626857353,
+      "receiver_XZ_tilt_shared_gap_delta": [
+        10.0,
+        220.0,
+        60.0,
+        -1.0
+      ],
+      "modes": [
+        {
+          "size": "Pollen",
+          "capture_Z": 216.06,
+          "exit_angle": 50.0,
+          "minimum_far_wheel_capture": 2.1208654626857353,
+          "maximum_near_wheel_overlap": 6.45998127957764,
+          "required_lateral_mm": 10.766692462249534,
+          "arrival_Z": 228.8912444222429,
+          "support": {
+            "paddle_ref_stop_Z": 174.0,
+            "minimum_signed_ball_to_pad_box_mm": 0.0,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        },
+        {
+          "size": "Nectar",
+          "capture_Z": 223.474,
+          "exit_angle": 50.0,
+          "minimum_far_wheel_capture": 5.646749604080341,
+          "maximum_near_wheel_overlap": 9.314151868346698,
+          "required_lateral_mm": 1.1248783169514438,
+          "arrival_Z": 224.8145777754582,
+          "support": {
+            "paddle_ref_stop_Z": 171.0,
+            "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 1.9991282105662478,
+      "receiver_XZ_tilt_shared_gap_delta": [
+        12.0,
+        220.0,
+        65.0,
+        -1.0
+      ],
+      "modes": [
+        {
+          "size": "Pollen",
+          "capture_Z": 216.06,
+          "exit_angle": 55.0,
+          "minimum_far_wheel_capture": 1.9991282105662478,
+          "maximum_near_wheel_overlap": 6.459993019332877,
+          "required_lateral_mm": 10.32437585431883,
+          "arrival_Z": 230.80473679720185,
+          "support": {
+            "paddle_ref_stop_Z": 174.0,
+            "minimum_signed_ball_to_pad_box_mm": 0.0,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        },
+        {
+          "size": "Nectar",
+          "capture_Z": 222.474,
+          "exit_angle": 55.0,
+          "minimum_far_wheel_capture": 5.478454951117776,
+          "maximum_near_wheel_overlap": 9.202405958774236,
+          "required_lateral_mm": 1.2905469817898538,
+          "arrival_Z": 224.3170920996502,
+          "support": {
+            "paddle_ref_stop_Z": 170.0,
+            "minimum_signed_ball_to_pad_box_mm": -7.105427357601002e-15,
+            "sample": 0,
+            "yaw": -145,
+            "component": 0
+          }
+        }
+      ]
+    }
+  ],
+  "minimum_reserved_lift_stroke_mm": 2.0,
+  "shared_exit_angle_for_both_sizes": true,
+  "sampled_yaw_for_stated_pad_candidate": 291,
+  "meaning": "Ball and padded rigid wheel envelopes, fixed paddle on release; no modeled opposing hood capture or hardware routing. Pollen/Nectar top heights capped by actual P4 trajectory."
+}
