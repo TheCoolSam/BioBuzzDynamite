@@ -1,0 +1,10 @@
+{
+ "scoped_fixture_boxes": 3998,
+ "rear_routes_pass": 80,
+ "rear_route_rejects": [],
+ "independent_battery_cases": 0,
+ "battery_examples": [],
+ "pair_candidates": 0,
+ "best": [],
+ "scope": "No old battery hardware retained, must replace seat, strap and harness. Conservative strip AABBs, six representative poses only; no motor mount landing, tension or wear certification."
+}

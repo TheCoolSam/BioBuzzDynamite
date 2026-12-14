@@ -1,0 +1,107 @@
+{
+ "motor_pose": {
+  "pose": [
+   -76.0,
+   40.0,
+   48.0
+  ],
+  "orient": "parallelY+",
+  "plane": 58.0,
+  "min_belt_gap": 19.136550637955082,
+  "nearest": [
+   "P0",
+   "Y/YAxon"
+  ],
+  "nominal_pitch_length": 156.2430324685476
+ },
+ "pack_T": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   8.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   192.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   226.5
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "pack_bounds": [
+  [
+   -39.25,
+   178.5,
+   136.0
+  ],
+  [
+   55.25,
+   205.5,
+   283.25
+  ]
+ ],
+ "removal_axis": [
+  0,
+  0,
+  1
+ ],
+ "battery_exit_AABB_candidates_within_5mm": [
+  [
+   2.6516578225193754,
+   "P+",
+   "H/Tilt_lead"
+  ],
+  [
+   3.99276519016324,
+   "N+",
+   "H/PAxon"
+  ]
+ ],
+ "lower_stub_AABB_candidates_within_5mm": [],
+ "bearing_AABB_candidates_within_5mm": [],
+ "seat_beam_AABB_candidates_within_5mm": {
+  "Forward seat beam reserve HOLD": [
+   [
+    0.0,
+    "P0",
+    "Y/RingOuter"
+   ],
+   [
+    0.0,
+    "P-",
+    "Y/YawGear"
+   ]
+  ],
+  "Rear seat beam reserve HOLD": [
+   [
+    0.0,
+    "P-",
+    "Y/YawGear"
+   ],
+   [
+    0.0,
+    "P0",
+    "Y/RingOuter"
+   ]
+  ]
+ },
+ "P4_shaft_axis": [
+  -39.5,
+  37.0
+ ],
+ "nominal_output_to_belt_plane_y": 18.0,
+ "absolute_limit": "No actual battery strap/anchors/disconnect, selected mounts, shaft retaining features, or upper module. Seat beams are unanchored envelopes, and cannot attach to the outer guard.",
+ "step_body_count": 9
+}
