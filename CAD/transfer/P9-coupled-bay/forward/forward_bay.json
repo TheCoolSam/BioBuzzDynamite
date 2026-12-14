@@ -1,0 +1,148 @@
+{
+  "pose": [
+    230,
+    160,
+    200,
+    90,
+    0
+  ],
+  "bounds": [
+    [
+      216.5,
+      112.75,
+      200.0
+    ],
+    [
+      243.5,
+      207.25,
+      347.25
+    ]
+  ],
+  "transform": [
+    [
+      6.123233995736766e-17,
+      -1.0,
+      0.0,
+      230.0
+    ],
+    [
+      1.0,
+      6.123233995736766e-17,
+      0.0,
+      160.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      290.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "static_flags": [],
+  "rotating_flags": [],
+  "grid_count": [
+    0,
+    12
+  ],
+  "ball_path_spare_mm": 115.52083930624053,
+  "raised_hood": {
+    "cases": [
+      {
+        "mode": "Pollen",
+        "pitch": -20.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      },
+      {
+        "mode": "Pollen",
+        "pitch": 0.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      },
+      {
+        "mode": "Pollen",
+        "pitch": 20.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      },
+      {
+        "mode": "Nectar",
+        "pitch": -20.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      },
+      {
+        "mode": "Nectar",
+        "pitch": 0.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      },
+      {
+        "mode": "Nectar",
+        "pitch": 20.0,
+        "placements": 284,
+        "near": [],
+        "count_within_2": 0
+      }
+    ],
+    "nearest": null,
+    "pruning_note": "All in-height raised fixtures were separated by the radial gate (>8 mm before allowance). Exact nearest part and distance were not computed."
+  },
+  "raised_hood_service_center": [],
+  "vertical_egress_old_fixture_bounds": {
+    "service_center": [
+      [
+        7.0,
+        "P/LBridge"
+      ],
+      [
+        7.0,
+        "P/LFoot"
+      ],
+      [
+        16.425399780273438,
+        "P/LArm"
+      ]
+    ],
+    "service_forward_left": [
+      [
+        7.0,
+        "P/LBridge"
+      ],
+      [
+        7.0,
+        "P/LFoot"
+      ],
+      [
+        16.425399780273438,
+        "P/LArm"
+      ]
+    ],
+    "service_forward_right": [
+      [
+        7.0,
+        "P/LBridge"
+      ],
+      [
+        7.0,
+        "P/LFoot"
+      ],
+      [
+        16.425399780273438,
+        "P/LArm"
+      ]
+    ]
+  },
+  "witness_scope": "P9 motor envelope unchanged, battery moves forward. Geometry only. Neither drift/COM, attachment/harness, latch, connector access nor actual jam service is proven."
+}

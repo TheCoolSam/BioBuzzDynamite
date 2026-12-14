@@ -1,0 +1,147 @@
+{
+ "reference_after_removal": {
+  "placements": 785,
+  "bounds": [
+   [
+    -146.0,
+    -219.50000006566162,
+    0.004822324218750396
+   ],
+   [
+    302.88604786430216,
+    214.86,
+    422.8553533566
+   ]
+  ],
+  "nominal_size_mm": [
+   448.88604786430216,
+   434.36000006566167,
+   422.8553533566
+  ],
+  "padded_size_mm": [
+   449.4860478643022,
+   434.9600000656617,
+   423.45053103238126
+  ],
+  "padded_start_spare_mm": [
+   7.713952135697809,
+   22.2399999343383,
+   33.749468967618725
+  ],
+  "limit_parts": [
+   [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel"
+   ],
+   [
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ]
+  ]
+ },
+ "after_overlays": {
+  "placements": 810,
+  "bounds": [
+   [
+    -146.0,
+    -219.50000006566162,
+    0.004822324218750396
+   ],
+   [
+    302.88604786430216,
+    214.86,
+    422.8553533566
+   ]
+  ],
+  "nominal_size_mm": [
+   448.88604786430216,
+   434.36000006566167,
+   422.8553533566
+  ],
+  "padded_size_mm": [
+   449.4860478643022,
+   434.9600000656617,
+   423.45053103238126
+  ],
+  "padded_start_spare_mm": [
+   7.713952135697809,
+   22.2399999343383,
+   33.749468967618725
+  ],
+  "limit_parts": [
+   [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel"
+   ],
+   [
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ]
+  ]
+ },
+ "excluded": [
+  "K/Pack",
+  "K/Shoe_L",
+  "K/Shoe_L_seat0",
+  "K/Shoe_L_bolt0",
+  "K/Shoe_L_seat1",
+  "K/Shoe_L_bolt1",
+  "K/Shoe_R",
+  "K/Shoe_R_seat0",
+  "K/Shoe_R_bolt0",
+  "K/Shoe_R_seat1",
+  "K/Shoe_R_bolt1",
+  "K/StrapRoute",
+  "K/Cable_1",
+  "K/Cable_Fuse",
+  "K/Cable_R",
+  "K/Cable_2",
+  "K/Cable_XT",
+  "K/Cable_Mate",
+  "F/-1_16T_114.585",
+  "F/-1_REX_114.585",
+  "F/-1_bearing-1_114.585",
+  "F/-1_bearing1_114.585",
+  "F/-1_16T_134.585",
+  "F/-1_REX_134.585",
+  "F/-1_bearing-1_134.585",
+  "F/-1_bearing1_134.585",
+  "F/-1_120_5M_9",
+  "F/-1_cheek-1",
+  "F/-1_rod-1",
+  "F/-1_cheek1",
+  "F/-1_rod1",
+  "F/1_16T_114.585",
+  "F/1_REX_114.585",
+  "F/1_bearing-1_114.585",
+  "F/1_bearing1_114.585",
+  "F/1_16T_134.585",
+  "F/1_REX_134.585",
+  "F/1_bearing-1_134.585",
+  "F/1_bearing1_134.585",
+  "F/1_120_5M_9",
+  "F/1_cheek-1",
+  "F/1_rod-1",
+  "F/1_cheek1",
+  "F/1_rod1",
+  "R/32_-1_Gecko",
+  "R/32_-1_REX",
+  "R/32_-1_bearing",
+  "R/48_-1_Gecko",
+  "R/48_-1_REX",
+  "R/48_-1_bearing",
+  "R/32_1_Gecko",
+  "R/32_1_REX",
+  "R/32_1_bearing",
+  "R/48_1_Gecko",
+  "R/48_1_REX",
+  "R/48_1_bearing"
+ ],
+ "mesh_reserve_each_side_mm": 0.3,
+ "battery_installed": true,
+ "scope": "Static extent for scope-listed R98 Pollen-down/\u221220\u00b0 placement meshes plus exact overlay solids, not a proof of fit, ball transfer or collision freedom. Includes the P6 blade proxy only as an envelope alongside the P4 witness. Does not include full new P4 mechanism, motor mounts, restraint and wiring, final Flower ramp, or validated receiver; no production release."
+}
