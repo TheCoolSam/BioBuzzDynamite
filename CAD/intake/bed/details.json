@@ -1,0 +1,25 @@
+{
+  "upper_stop_edge_relative_degrees": [
+    34.62774658203125,
+    34.627777099609375
+  ],
+  "pickup_axis_Z_at_edge": 135.99998734837692,
+  "candidate_bed_bounding": [
+    [
+      -53.915,
+      -51.0,
+      1.2926310178526845
+    ],
+    [
+      275.7847378470711,
+      64.0,
+      67.0
+    ]
+  ],
+  "unchanged_r98_plus_only_bed_mm": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+  ],
+  "scope": "Known bounds of R98 overlaid with unmounted bed before paddle, hood or other replacement; no fabrication check"
+}

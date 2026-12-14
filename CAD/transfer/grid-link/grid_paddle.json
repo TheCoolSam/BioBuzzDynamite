@@ -1,0 +1,70 @@
+{
+  "sprocket": 330740080010,
+  "grid_link": 330800080003,
+  "exact_link_flat_volumes": [
+    0,
+    0
+  ],
+  "pitch_half_chord_mm": 12.310734148701016,
+  "wrap_sprocket_volumes": [
+    [
+      0,
+      0
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      36,
+      0
+    ],
+    [
+      54,
+      0
+    ],
+    [
+      72,
+      0
+    ],
+    [
+      90,
+      0
+    ],
+    [
+      108,
+      0
+    ],
+    [
+      126,
+      0
+    ],
+    [
+      144,
+      0
+    ],
+    [
+      162,
+      0
+    ],
+    [
+      180,
+      0
+    ]
+  ],
+  "variants": {
+    "0": {
+      "bodies": 17,
+      "bbox_error": 1.0000000116860974e-07
+    },
+    "45": {
+      "bodies": 17,
+      "bbox_error": 3.588240815588506e-13
+    },
+    "90": {
+      "bodies": 17,
+      "bbox_error": 4.796163466380676e-13
+    }
+  },
+  "scope": "Local exact paddle structure vs sprocket; no screws, other chain links, chassis, packaging or loaded pickup. Printed-fit test, jam cover, retention and driveway unresolved."
+}

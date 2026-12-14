@@ -1,0 +1,22 @@
+{
+  "Pollen": {
+    "total_objects": 520,
+    "tested_pairs": 1,
+    "clashes": [],
+    "min": [
+      20.524622328694644,
+      "225 mm 5M shared-drive loop envelope",
+      "K/Pack"
+    ]
+  },
+  "Nectar": {
+    "total_objects": 520,
+    "tested_pairs": 1,
+    "clashes": [],
+    "min": [
+      20.524622328694644,
+      "225 mm 5M shared-drive loop envelope",
+      "K/Pack"
+    ]
+  }
+}

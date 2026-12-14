@@ -1,0 +1,146 @@
+{
+  "P/Block-16_-16": {
+    "head_y": -142.0,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/Block"
+      ]
+    ],
+    "tested_pairs": 5
+  },
+  "P/Block-16_16": {
+    "head_y": -142.0,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/Block"
+      ]
+    ],
+    "tested_pairs": 4
+  },
+  "P/Block16_-16": {
+    "head_y": -142.0,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/Block"
+      ]
+    ],
+    "tested_pairs": 5
+  },
+  "P/Block16_16": {
+    "head_y": -142.0,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/Block"
+      ]
+    ],
+    "tested_pairs": 4
+  },
+  "P/LStopBolt0": {
+    "head_y": 140.56999980926514,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/LArm"
+      ],
+      [
+        -1.0,
+        "P/LBHead0"
+      ],
+      [
+        -1.0,
+        "P/LBridge"
+      ],
+      [
+        -1.0,
+        "P/LPost0"
+      ],
+      [
+        -1.0,
+        "P/LStop0"
+      ]
+    ],
+    "tested_pairs": 5
+  },
+  "P/LStopBolt1": {
+    "head_y": 140.56999980926514,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/LBHead1"
+      ],
+      [
+        -1.0,
+        "P/LBridge"
+      ],
+      [
+        -1.0,
+        "P/LPost1"
+      ],
+      [
+        -1.0,
+        "P/LStop1"
+      ]
+    ],
+    "tested_pairs": 5
+  },
+  "P/RStopBolt0": {
+    "head_y": -140.56999980926514,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/RArm"
+      ],
+      [
+        -1.0,
+        "P/RBHead0"
+      ],
+      [
+        -1.0,
+        "P/RBridge"
+      ],
+      [
+        -1.0,
+        "P/RPost0"
+      ],
+      [
+        -1.0,
+        "P/RStop0"
+      ]
+    ],
+    "tested_pairs": 5
+  },
+  "P/RStopBolt1": {
+    "head_y": -140.56999980926514,
+    "state": "Pollen-upstream access only",
+    "clashes": [
+      [
+        -1.0,
+        "P/RBHead1"
+      ],
+      [
+        -1.0,
+        "P/RBridge"
+      ],
+      [
+        -1.0,
+        "P/RPost1"
+      ],
+      [
+        -1.0,
+        "P/RStop1"
+      ]
+    ],
+    "tested_pairs": 6
+  }
+}

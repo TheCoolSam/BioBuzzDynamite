@@ -1,0 +1,14 @@
+item,qty,notes
+Existing J211/R98 floor intake,1,Keep modeled 48 mm Geckos + Vectors and split pivot
+5203-2402-0019,1 existing,Intake motor and existing block retained
+3412-0009-0245,2 existing,245 mm existing 16T-to-16T loops
+1502-0006-0240,4 existing,Stop pins including 2 physical low contacts
+3417-4008-0016,6 proposed,Four belt bed and two conditional shared-drive pulleys
+3412-0009-0485,2 proposed,9 mm 97T pickup-to-paddle bed
+3412-0009-0225,1 conditional,9 mm 45T shared low drive
+1611-0514-4008,4 provisional,Check flange capture
+8 mm REX stock shafts,2 provisional,Retention needed
+Flat 3.43 mm slotted bearing cheek,2 proposed,Front needs independent removable keeper
+Lead-in fork,2 modeled,Same flat-extruded geometry flipped
+Lift-off fence,2 nominal,No access articulation modeled
+Chassis landings and retainers,unresolved,No cuts released

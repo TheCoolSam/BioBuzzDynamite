@@ -1,0 +1,8 @@
+name,quantity,SKU or detail,status
+R102 RH and LH receiver rollers,2,goBILDA 3632-4008-0032,existing inventory unknown; choice unapproved
+R102 shafts,2,8 mm REX envelope; stock length TBD,hold
+R102 bearings,2,15 x 5 mm bounding cylinder; actual bearing TBD,hold
+R103 relieved outlet,2,trimmed R97 outlet with same mounting holes,hold
+R102 and R103 bearing bridge,2 per concept,stock existing 35X/163.43Z/187.43Z bolt-center envelope tests,both rejected
+coupled size setting,unmodeled,7.5 each side between selected mode hard positions,hold
+drive and cable,unmodeled,separate or coupled stage not chosen,hold

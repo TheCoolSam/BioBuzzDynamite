@@ -1,0 +1,29 @@
+{
+ "trials": 320,
+ "pass_count": 0,
+ "shortlist": [],
+ "rejections": {
+  "Pollen:K/RR_barrel": 95,
+  "Pollen:K/FR_barrel": 32,
+  "Pollen:K/RR_mount": 19,
+  "Pollen:Y/StopAnchor-1": 3,
+  "Pollen:K/Inner_R": 9,
+  "Pollen:K/RR_post2": 1,
+  "Pollen:K/RR_outpost2": 1,
+  "shaft_0_8mm_envelope": 52,
+  "pulley_0_1_16T_envelope": 10,
+  "belt_18.0_pitch_envelope": 22,
+  "guide_1": 36,
+  "Pollen:K/RL_axle": 3,
+  "Pollen:K/RL_barrel": 14,
+  "protected ball route 50.0": 4,
+  "Pollen:K/RL_inpost0": 3,
+  "Pollen:Y/YAxon": 2,
+  "protected ball route 77.0": 4,
+  "Pollen:K/FL_barrel": 3,
+  "Pollen:K/RL_mount": 3,
+  "Pollen:K/Inner_L": 1,
+  "Pollen:K/RL_post0": 1,
+  "Pollen:Y/GLR": 2
+ }
+}

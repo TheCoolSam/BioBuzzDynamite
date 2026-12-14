@@ -1,0 +1,63 @@
+{
+  "nominal_inner_tab_Z": 4.26,
+  "OEM_2802_0004_0008_stock_bbox": [
+    [
+      -3.8000000999999997,
+      -3.8000000999999997,
+      -10.2000001
+    ],
+    [
+      3.8000000999999997,
+      3.8000000999999997,
+      1.0000000160982338e-07
+    ]
+  ],
+  "checks": [
+    {
+      "under_tab_head_radius": 3.5,
+      "height": 1.5,
+      "maximum_overlap_mm3": 0.0
+    },
+    {
+      "under_tab_head_radius": 3.5,
+      "height": 2.0,
+      "maximum_overlap_mm3": 0.0
+    },
+    {
+      "under_tab_head_radius": 3.5,
+      "height": 2.5,
+      "maximum_overlap_mm3": 0.05985184401411731
+    },
+    {
+      "under_tab_head_radius": 3.8,
+      "height": 1.5,
+      "maximum_overlap_mm3": 0.0
+    },
+    {
+      "under_tab_head_radius": 3.8,
+      "height": 2.0,
+      "maximum_overlap_mm3": 0.03334466275812411
+    },
+    {
+      "under_tab_head_radius": 3.8,
+      "height": 2.5,
+      "maximum_overlap_mm3": 0.30963882868225967
+    },
+    {
+      "under_tab_head_radius": 4.0,
+      "height": 1.5,
+      "maximum_overlap_mm3": 0.0
+    },
+    {
+      "under_tab_head_radius": 4.0,
+      "height": 2.0,
+      "maximum_overlap_mm3": 0.06302291904375598
+    },
+    {
+      "under_tab_head_radius": 4.0,
+      "height": 2.5,
+      "maximum_overlap_mm3": 0.4853729903807481
+    }
+  ],
+  "scope": "Head envelope only, no washers/nuts, exact 10T sprocket, no neighboring links or printed-fit assertion"
+}
