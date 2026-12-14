@@ -1,0 +1,16 @@
+# RAGNAR fixed-gap roller witness (HOLD)
+
+This is an editable rejection/fit witness, not a cassette ready to build. Same interface as the paddle study: yaw X/Y=0, deck top Z=155.43, Rhino X90/Z248. The aged R53/Nectar-sized throat components are intentionally replaced, not retained invisibly. The closest straight centerline test uses two OEM 48 mm stock opposed pairs, at Z130 and Z175, shared 66 mm undeformed gap. The lower pair is chassis-fixed and the upper rotates. Bearings and shafts are envelopes; no architecture for a powered connection across this independent yaw joint has passed.
+
+The gap gives modeled squeeze 2.56 mm/side Pollen, 12.72–12.974 Nectar. These are geometric deflections, **not traction**. The optimistic rigid tangent-to-tangent centerline contact pitch for 48 mm tires is 34.55 mm, less than chosen 45 mm: at least about 10 mm of uncontrolled centerline even before grip allowance. Closing the centers to ~34.55 mm puts the same-side wheel swept envelopes into each other when the pairs align at some stop angle, so the same pair cannot simply be moved closer. 72 mm needs ~38 mm max pitch vs 72 mm OD. 32 mm has worse Nectar core clearance. A phased axial stagger or additional center transport could alter this outcome, but each adds complexity and needs a new architecture, not a quiet claim that fixed gap passes. The hard-hub result is size-dependent and a separate issue from traction.
+
+The candidate does not model a fully routed ball from intake to Rhino, any mounted torque path, jam opening, the complete harness, loaded traction, or re-certify start size. Its geometry stays around robot center but this alone is not a full Pollen-down start recheck. Legacy hood obstruction is retained in the screen. No print, machining or release.
+
+Run from the existing project workspace with `bash /opt/ragnar-workbench/staging/ragnar_opt_roller/run.sh`. This necessarily depends on the same frozen RAGNAR fixture collection and OEM model cache. The STEP is the local witness geometry, not the full assembled robot.
+
+## Evidence files
+
+- `envelope.py` runs with Build123d and NumPy alone; it rebuilds both small envelope STEP files and reads each back as 10 solids.
+- `analytic.json`: ideal circular rim at radius 72.5 with 3.43 mm deck thickness gives a 48 mm minimum straddle separation of 40.077 mm before any tolerance, fastener or extra bearing stack. The 34.548 mm Pollen tangent-contact upper bound is optimistic. These opposed 48s cannot straddle the existing aperture with continuous Pollen wheel contact. A 72 mm pair needs ≥75.089 mm straddle versus ≤37.939 mm contact.
+- `audit_envelope.json`: old K/Y/H scene from the aligned project CAD, plus the size-independent 48 mm candidate envelopes, 42 sampled size/yaw/pitch states. Exactly 1,500 narrow comparisons (3 mm broad-phase cutoff). Each scene had two named RingInner collisions from the fixed wheels. This is an interference witness, not a full clearance check, and analyses fine tire lug shape, ball feed and support hardware separately.
+- `roller.py` uses the preserved exact OEM tread model and the existing project's fixtures; it is not required to replay the envelope study. Some full-resolution OEM geometry is intentionally kept out of the small package. No source or outputs are a manufacturing release.

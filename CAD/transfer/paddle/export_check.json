@@ -1,0 +1,17 @@
+{
+  "Paddle-centered-HOLD": {
+    "bodies": 22,
+    "delta_volume_mm3": 8.731149137020111e-11,
+    "max_bbox_delta_mm": 0.0
+  },
+  "Paddle-forward-HOLD": {
+    "bodies": 22,
+    "delta_volume_mm3": 8.731149137020111e-11,
+    "max_bbox_delta_mm": 0.0
+  },
+  "Conditional-yaw-receiver-HOLD": {
+    "bodies": 6,
+    "delta_volume_mm3": 5.093170329928398e-11,
+    "max_bbox_delta_mm": 5.7127635955112055e-12
+  }
+}

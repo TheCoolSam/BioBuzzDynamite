@@ -2,6 +2,10 @@
 
 **Engineering review snapshot. Not a fabrication release.** The editable source for the design studies is here, together with selected measured CAD results. The drivetrain code and default branch are not part of this change.
 
+## Latest: lead paddle lift, still HOLD
+
+Read [current status](transfer/REVIEW-STATUS.md) for the latest findings and runnable local comparison models.
+
 ## Start here
 
 - `studies/foundation` — Astra's recovered assembly, shared inputs, and coordinate system.

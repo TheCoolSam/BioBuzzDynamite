@@ -1,0 +1,884 @@
+{
+  "Pollen/-20/-145": {
+    "broad_fixture_count": 158,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/-90": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/-45": {
+    "broad_fixture_count": 155,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/0": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/45": {
+    "broad_fixture_count": 155,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/90": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/-20/145": {
+    "broad_fixture_count": 158,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/-145": {
+    "broad_fixture_count": 141,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/-90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/-45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/0": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/0/145": {
+    "broad_fixture_count": 141,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/-145": {
+    "broad_fixture_count": 142,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/-90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/-45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/0": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Pollen/20/145": {
+    "broad_fixture_count": 142,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/-145": {
+    "broad_fixture_count": 158,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/-90": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/-45": {
+    "broad_fixture_count": 155,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/0": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/45": {
+    "broad_fixture_count": 155,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/90": {
+    "broad_fixture_count": 166,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/-20/145": {
+    "broad_fixture_count": 158,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/-145": {
+    "broad_fixture_count": 141,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/-90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/-45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/0": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/0/145": {
+    "broad_fixture_count": 141,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/-145": {
+    "broad_fixture_count": 142,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/-90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/-45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/0": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/45": {
+    "broad_fixture_count": 139,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/90": {
+    "broad_fixture_count": 151,
+    "distance_pair_count": 34,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  },
+  "Nectar/20/145": {
+    "broad_fixture_count": 142,
+    "distance_pair_count": 37,
+    "minimum": [
+      -1.0,
+      "130/-1/wheel",
+      "Y/RingInner"
+    ],
+    "clashes": [
+      [
+        -1.0,
+        "130/-1/wheel",
+        "Y/RingInner"
+      ],
+      [
+        -1.0,
+        "130/1/wheel",
+        "Y/RingInner"
+      ]
+    ]
+  }
+}

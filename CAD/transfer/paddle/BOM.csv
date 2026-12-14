@@ -1,0 +1,10 @@
+item,quantity,size_or_constraint,notes
+timing_pulley,4,16T HTD5M nominal OD envelope,stock candidate exact teeth and flange absent
+timing_belt,2,360 mm pitch length by geometry and 9 mm wide,catalog and real tension unverified
+shaft,2,8 mm REX candidate,nominal 65 long with fixed centers
+bearing,4,sized 8 mm ID rough allowance,mounts and keepers not modeled
+paddle,2 shown,flat 4 mm prototype body,needs actual belt attachment cradle and phase
+back_spine,1,flat 4 mm clearance study,mounted landing and structure not proven
+guide_segments,4,flat geometry envelopes,retention and no-tool opening unresolved
+motor_location_reserve,1,nominal 5203 packaging envelope,not exact motor model or drive
+yaw_follower_48mm_roller,2,conditional only,no validated power or compliance

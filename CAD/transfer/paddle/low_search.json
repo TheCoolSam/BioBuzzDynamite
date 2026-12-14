@@ -1,0 +1,76 @@
+{
+  "X-51.5 Z37.0": {
+    "pulley right": [
+      "K/Pack",
+      "K/StrapRoute"
+    ],
+    "pulley left": [
+      "K/Pack",
+      "K/Shoe_L"
+    ],
+    "motor reserve": [
+      "K/RL_barrel",
+      "K/RL_output",
+      "K/RL_mount",
+      "K/RL_pilot",
+      "K/RL_pilot_tube",
+      "K/RL_motorbolt0",
+      "K/RL_motorbolt2",
+      "K/Pack",
+      "K/Shoe_L"
+    ]
+  },
+  "X-51.5 Z65.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": [
+      "K/RL_barrel",
+      "K/RL_output",
+      "K/RL_mount",
+      "K/RL_pilot",
+      "K/RL_motorbolt0"
+    ]
+  },
+  "X-51.5 Z75.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": [
+      "K/RL_barrel",
+      "K/RL_mount"
+    ]
+  },
+  "X-51.5 Z112.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": []
+  },
+  "X-39.5 Z37.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": [
+      "K/RL_barrel",
+      "K/RL_output",
+      "K/Shoe_L"
+    ]
+  },
+  "X-39.5 Z65.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": [
+      "K/RL_barrel",
+      "K/RL_output"
+    ]
+  },
+  "X-39.5 Z75.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": [
+      "K/RL_barrel"
+    ]
+  },
+  "X-39.5 Z112.0": {
+    "pulley right": [],
+    "pulley left": [],
+    "motor reserve": []
+  }
+}

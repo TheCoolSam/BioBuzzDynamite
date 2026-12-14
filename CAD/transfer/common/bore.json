@@ -1,0 +1,186 @@
+{
+  "source": "R98 Pollen-down start, pitch -20, CAD approximation. Only previous throat belts (F/) and receiver rollers (R/) removed. Mesh contact, not proof of exact BREP clearance; capped at R80.",
+  "placements": 803,
+  "sections": [
+    {
+      "z_mm": [
+        42.0,
+        60.0
+      ],
+      "sampled_clear_radius_mm": 63.666678276629234,
+      "limiting_mesh": "K/StrapRoute",
+      "comparisons": 3
+    },
+    {
+      "z_mm": [
+        60.0,
+        76.0
+      ],
+      "sampled_clear_radius_mm": 80.0,
+      "limiting_mesh": null,
+      "comparisons": 4
+    },
+    {
+      "z_mm": [
+        76.0,
+        92.0
+      ],
+      "sampled_clear_radius_mm": 80.0,
+      "limiting_mesh": null,
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        92.0,
+        104.0
+      ],
+      "sampled_clear_radius_mm": 75.49916609541376,
+      "limiting_mesh": "Y/BaseBolt0",
+      "comparisons": 6
+    },
+    {
+      "z_mm": [
+        104.0,
+        112.0
+      ],
+      "sampled_clear_radius_mm": 72.9509814453125,
+      "limiting_mesh": "Y/YawBase",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        112.0,
+        124.0
+      ],
+      "sampled_clear_radius_mm": 73.45866699218752,
+      "limiting_mesh": "Y/RingInner",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        124.0,
+        136.0
+      ],
+      "sampled_clear_radius_mm": 72.462822265625,
+      "limiting_mesh": "Y/RingInner",
+      "comparisons": 4
+    },
+    {
+      "z_mm": [
+        136.0,
+        148.0
+      ],
+      "sampled_clear_radius_mm": 80.0,
+      "limiting_mesh": null,
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        148.0,
+        152.0
+      ],
+      "sampled_clear_radius_mm": 72.462822265625,
+      "limiting_mesh": "I/Deck",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        152.0,
+        155.43
+      ],
+      "sampled_clear_radius_mm": 72.462822265625,
+      "limiting_mesh": "I/Deck",
+      "comparisons": 1
+    },
+    {
+      "z_mm": [
+        155.43,
+        164.0
+      ],
+      "sampled_clear_radius_mm": 78.7297918218192,
+      "limiting_mesh": "H/FootPost_L_0_8",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        164.0,
+        176.0
+      ],
+      "sampled_clear_radius_mm": 78.75185242518516,
+      "limiting_mesh": "H/FootPost_L_0_8",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        176.0,
+        188.0
+      ],
+      "sampled_clear_radius_mm": 78.7297918218192,
+      "limiting_mesh": "H/FootPost_L_0_32",
+      "comparisons": 2
+    },
+    {
+      "z_mm": [
+        188.0,
+        200.0
+      ],
+      "sampled_clear_radius_mm": 78.75185242518516,
+      "limiting_mesh": "H/FootPost_L_0_32",
+      "comparisons": 4
+    },
+    {
+      "z_mm": [
+        200.0,
+        212.0
+      ],
+      "sampled_clear_radius_mm": 19.149356934720018,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 5
+    },
+    {
+      "z_mm": [
+        212.0,
+        224.0
+      ],
+      "sampled_clear_radius_mm": 19.627604541485404,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 5
+    },
+    {
+      "z_mm": [
+        224.0,
+        236.0
+      ],
+      "sampled_clear_radius_mm": 22.820842927046215,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 5
+    },
+    {
+      "z_mm": [
+        236.0,
+        248.0
+      ],
+      "sampled_clear_radius_mm": 24.693744179071548,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 4
+    },
+    {
+      "z_mm": [
+        248.0,
+        260.0
+      ],
+      "sampled_clear_radius_mm": 24.693744179071548,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 4
+    },
+    {
+      "z_mm": [
+        260.0,
+        272.0
+      ],
+      "sampled_clear_radius_mm": 22.820842927046215,
+      "limiting_mesh": "H/Outlet_-1",
+      "comparisons": 5
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "Pollen": [
+    {
+      "pitch": -20,
+      "yaw": -145,
+      "comparisons": 16,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": -90,
+      "comparisons": 14,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": -45,
+      "comparisons": 19,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -45,
+      "comparisons": 15,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -45,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 0,
+      "comparisons": 14,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 0,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 0,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 45,
+      "comparisons": 19,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 45,
+      "comparisons": 15,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 45,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 90,
+      "comparisons": 14,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 145,
+      "comparisons": 16,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    }
+  ],
+  "Nectar": [
+    {
+      "pitch": -20,
+      "yaw": -145,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": -90,
+      "comparisons": 12,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": -45,
+      "comparisons": 17,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": -45,
+      "comparisons": 15,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": -45,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 0,
+      "comparisons": 12,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 0,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 0,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 45,
+      "comparisons": 17,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 45,
+      "comparisons": 15,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 45,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 90,
+      "comparisons": 12,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 90,
+      "comparisons": 10,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": -20,
+      "yaw": 145,
+      "comparisons": 13,
+      "collision_names": [
+        "H/Gray_-1",
+        "H/Gray_1",
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 0,
+      "yaw": 145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    },
+    {
+      "pitch": 20,
+      "yaw": 145,
+      "comparisons": 11,
+      "collision_names": [
+        "H/Spine",
+        "H/Tower_L"
+      ],
+      "paddle_local_collisions": []
+    }
+  ]
+}

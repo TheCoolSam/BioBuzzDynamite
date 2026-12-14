@@ -1,0 +1,1915 @@
+{
+  "summary": {
+    "Pollen": {
+      "distinct_clashes": [
+        [
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        [
+          "low_motor_reserve",
+          "K/RL_output"
+        ],
+        [
+          "low_motor_reserve",
+          "K/Shoe_L"
+        ]
+      ],
+      "closest_rhino": [
+        6.439999999999998,
+        248.0,
+        "H/Rhino_L"
+      ],
+      "checks": 903
+    },
+    "Nectar-nominal": {
+      "distinct_clashes": [
+        [
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        [
+          "low_motor_reserve",
+          "K/RL_output"
+        ],
+        [
+          "low_motor_reserve",
+          "K/Shoe_L"
+        ]
+      ],
+      "closest_rhino": [
+        -1.0,
+        222.0,
+        "H/Rhino_L"
+      ],
+      "checks": 903
+    },
+    "Nectar-field-STEP": {
+      "distinct_clashes": [
+        [
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        [
+          "low_motor_reserve",
+          "K/RL_output"
+        ],
+        [
+          "low_motor_reserve",
+          "K/Shoe_L"
+        ]
+      ],
+      "closest_rhino": [
+        -1.0,
+        221.0,
+        "H/Rhino_L"
+      ],
+      "checks": 903
+    }
+  },
+  "states": {
+    "Pollen": [
+      {
+        "pitch": -20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          6.439999999999998,
+          248.0,
+          "H/Rhino_L"
+        ]
+      }
+    ],
+    "Nectar-nominal": [
+      {
+        "pitch": -20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          222.0,
+          "H/Rhino_L"
+        ]
+      }
+    ],
+    "Nectar-field-STEP": [
+      {
+        "pitch": -20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": -20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 0,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": -45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 0,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 45,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 90,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      },
+      {
+        "pitch": 20,
+        "yaw": 145,
+        "narrowphase_pairs": 43,
+        "overlaps": [
+          [
+            "low_motor_reserve",
+            "K/RL_barrel"
+          ],
+          [
+            "low_motor_reserve",
+            "K/RL_output"
+          ],
+          [
+            "low_motor_reserve",
+            "K/Shoe_L"
+          ]
+        ],
+        "nearest": [
+          -1.0,
+          "low_motor_reserve",
+          "K/RL_barrel"
+        ],
+        "nearest_rhino": [
+          -1.0,
+          221.0,
+          "H/Rhino_L"
+        ]
+      }
+    ]
+  },
+  "transfer_vertical_only": true,
+  "unmodeled": [
+    "drive attachment",
+    "belt tooth/clamp geometry",
+    "lower intake to lift",
+    "fasteners",
+    "ball restraint during turnover",
+    "powered Rhino handoff",
+    "wiring"
+  ]
+}

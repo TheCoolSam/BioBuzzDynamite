@@ -1,0 +1,7 @@
+Item,Quantity,Role,Disposition
+3632-4008-0048,4,48 mm Gecko two per opposed nip,OEM STEP not uploaded separately
+8 mm REX shaft envelope,4,Axles,geometry only
+15x5 bearing envelopes,8,Axle supports,geometry only
+Deck and retained assembly,1,Existing rotating aperture and stationary chassis,Referenced in audit not bundled in STEP
+Positive drive,0,Needed,No mounted drive claim
+Keeper and structural cheeks,0,Needed,No fabrication release

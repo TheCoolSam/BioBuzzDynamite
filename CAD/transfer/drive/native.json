@@ -1,0 +1,453 @@
+{
+  "cases": [
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 225,
+        "angle": 35,
+        "center": [
+          19.888523210951902,
+          78.58429163545084
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 4,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 225,
+        "angle": 40,
+        "center": [
+          16.03822212612591,
+          83.6021017022741
+        ],
+        "nearest": [
+          2.2178979926971554,
+          "Y/YawBase",
+          "motor shell",
+          "Nectar"
+        ],
+        "comparisons": 6
+      },
+      "comparison_count": 5,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 50,
+        "center": [
+          -7.360619515673029,
+          75.3022221559489
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 6,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 49,
+        "center": [
+          -6.6970485504746335,
+          74.73547901113861
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 8,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/GRR"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/GRR"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 51,
+        "center": [
+          -8.033980447508124,
+          75.85729807284855
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 6,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 47,
+        "center": [
+          -5.400081996875073,
+          73.56768508095853
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 8,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/GRR"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/GRR"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 53,
+        "center": [
+          -9.40924884239758,
+          76.93177550236464
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 5,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 200,
+        "angle": 47,
+        "center": [
+          1.4199016037499064,
+          80.88122209715023
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 4
+      },
+      "comparison_count": 5,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    },
+    {
+      "candidate": {
+        "inboard": true,
+        "side": -1,
+        "plane": 39.0,
+        "nominal_belt_mm": 180,
+        "angle": 55,
+        "center": [
+          -10.821178182447692,
+          77.9576022144496
+        ],
+        "nearest": [
+          4.0,
+          "capped \u22654; no closer pair",
+          null,
+          null
+        ],
+        "comparisons": 2
+      },
+      "comparison_count": 5,
+      "nearest": [
+        -1.0,
+        "motor body",
+        "Pollen:Y/YawBase"
+      ],
+      "clashes": [
+        [
+          "motor body",
+          "Pollen",
+          "Y/YawBase"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "belt_-18.0_pitch_envelope"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "end_wall_-1"
+        ],
+        [
+          "motor body",
+          "cassette",
+          "spine"
+        ]
+      ]
+    }
+  ],
+  "legacy_cam_components": [
+    "shaft_0_8mm_envelope",
+    "pulley_0_0_16T_envelope",
+    "pulley_0_1_16T_envelope",
+    "bearing_0_-1_envelope",
+    "bearing_0_1_envelope",
+    "shaft_1_8mm_envelope",
+    "pulley_1_0_16T_envelope",
+    "pulley_1_1_16T_envelope",
+    "bearing_1_-1_envelope",
+    "bearing_1_1_envelope",
+    "belt_-18.0_pitch_envelope",
+    "belt_18.0_pitch_envelope",
+    "paddle_67",
+    "paddle_157",
+    "spine",
+    "guide_-1",
+    "end_wall_-1",
+    "guide_1",
+    "end_wall_1"
+  ],
+  "scope": "OEM donor bodies and block only. No landed mount or structural/traction claim."
+}

@@ -1,0 +1,100 @@
+{
+ "totals": {
+  "frame": 500,
+  "tower": 19,
+  "hood": 261,
+  "land": 23,
+  "fixed": 26,
+  "receiver": 12
+ },
+ "mesh_pollen_start": {
+  "entries": 841,
+  "minmax": [
+   [
+    -146.0,
+    -219.50000005566162,
+    0.004822324218750396
+   ],
+   [
+    302.8860479043293,
+    214.86,
+    422.85535336035923
+   ]
+  ],
+  "limit_parts": [
+   "K/Inner_L",
+   "P/RStem",
+   "K/FL_wheel",
+   "P/Gecko-3",
+   "K/RailL0_O0",
+   "H/Gray_-1"
+  ],
+  "size": [
+   448.8860479043293,
+   434.36000005566166,
+   422.85535336035923
+  ],
+  "start_spare": [
+   8.313952095670686,
+   22.83999994433833,
+   34.34464663964076
+  ]
+ },
+ "omitted_or_replaced_H12": {
+  "H/Sleeve_0": "H_004",
+  "H/Post_0": "H_005",
+  "H/Bearing_0_-1": "H_006",
+  "H/Roller_spacer_0_-1": "H_007",
+  "H/Anchor_0_-1": "H_008",
+  "H/Bearing_0_1": "H_006",
+  "H/Roller_spacer_0_1": "H_007",
+  "H/Anchor_0_1": "H_008",
+  "H/Sleeve_1": "H_004",
+  "H/Post_1": "H_005",
+  "H/Bearing_1_-1": "H_006",
+  "H/Roller_spacer_1_-1": "H_007",
+  "H/Anchor_1_-1": "H_008",
+  "H/Bearing_1_1": "H_006",
+  "H/Roller_spacer_1_1": "H_007",
+  "H/Anchor_1_1": "H_008",
+  "H/Sleeve_2": "H_004",
+  "H/Post_2": "H_005",
+  "H/Bearing_2_-1": "H_006",
+  "H/Roller_spacer_2_-1": "H_007",
+  "H/Anchor_2_-1": "H_008",
+  "H/Bearing_2_1": "H_006",
+  "H/Roller_spacer_2_1": "H_007",
+  "H/Anchor_2_1": "H_008",
+  "H/Sleeve_3": "H_004",
+  "H/Post_3": "H_005",
+  "H/Bearing_3_-1": "H_006",
+  "H/Roller_spacer_3_-1": "H_007",
+  "H/Anchor_3_-1": "H_008",
+  "H/Bearing_3_1": "H_006",
+  "H/Roller_spacer_3_1": "H_007",
+  "H/Anchor_3_1": "H_008",
+  "H/Gray_-1": "H_063",
+  "H/Gray_1": "H_064",
+  "H/Bridge12": "H_107"
+ },
+ "existing_cables": {
+  "K/Cable_1": "",
+  "K/Cable_Fuse": "",
+  "K/Cable_R": "",
+  "K/Cable_2": "",
+  "K/Cable_XT": "",
+  "K/Cable_Mate": "",
+  "H/Tilt_lead": "8.5 \u00d7 4.5 mm at actual servo gland; R10 and short end. Routing past this volume unverified.",
+  "H/Motor_lead": "28 \u00d7 28 \u00d7 25 mm spatial allowance behind the can; no measured terminal block or flex route.",
+  "H/Hood_lead": "Envelope at gland only."
+ },
+ "unmodeled": [
+  "fixed transfer bracket, powertrain, nuts and wire routes",
+  "actual receiver bearing plates and shaft retention",
+  "complete harnesses, slack, wire covers and connections",
+  "Flower ramp and deployment",
+  "Limelight and odometry unless separately supplied",
+  "size actuators",
+  "full roller train between front pickup and R53"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "32": {
+    "window": 32.0894749100075,
+    "spacing45_gap": 12.910525089992497,
+    "deck_spacing_nominal_for_tires_only": null
+  },
+  "48": {
+    "window": 34.548146115240414,
+    "spacing45_gap": 10.451853884759586,
+    "deck_spacing_nominal_for_tires_only": 40.07696440361739
+  },
+  "72": {
+    "window": 37.93856085831406,
+    "spacing45_gap": 7.061439141685938,
+    "deck_spacing_nominal_for_tires_only": 75.08891430938652
+  }
+}

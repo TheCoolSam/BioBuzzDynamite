@@ -1,0 +1,28 @@
+part,quantity,dimensions_mm,material,disposition
+1145-0010-0080,1,8 x 8 x 80 M4 threaded,stock,HOLD
+1204-0002-0001,2,43 x 43 x 7 upright,stock,HOLD
+R94 web,1,X -68.43 to -65 Y66 to 127 Z155.43 to 309,3.43 mm 6061,HOLD
+R94 deck,1,added tab X -75 to -20 Y72 to127,3.43 mm 6061,HOLD
+R94 end stop,1,14 x 12 x 3.43,3.43 mm 6061,HOLD
+2800-0004-0008,5,M4x8,stock,HOLD
+2800-0004-0010,2,M4x10,stock,HOLD
+2802-0004-0008,4,M4x8 low head,stock,HOLD
+R95 guide,1,28 stroke 8.30 square slot 7.30 AF by 5.10 locknut sockets,unselected,HOLD
+R93 keeper,1,30 x 12 x 3,unselected,HOLD
+2800-0004-0014,2,M4x14,stock,HOLD
+2812-0004-0007,2,M4 locknut 7AF,stock,HOLD
+R97 arms,2,6 thick rear H12 frame V+116 and original pivot seats,rigid side plate stock unverified,HOLD
+R97 Bridge12,1,3.43 original plus two 4.4 holes at Y0 and V0 V8,6061,HOLD
+R97 outlet,2,6 thick R115 contact arc -21 to +21 deg 4.4 through,unselected,HOLD
+1145-0008-0064,1,8 x 8 x 64 M4 threaded beam,stock,HOLD
+2800-0004-0010,6,H12 outlet and beam screws M4x10,stock,HOLD
+3417-4008-0016,4,16 tooth HTD 5 mm pitch R53,stock,HOLD
+1611-0514-4008,8,R53 flange bearing 14 mm nominal seat,stock,HOLD
+R53 cheek,4,3.43 wall 14 nominal seat with sliding boss,unselected,HOLD
+R53 loop,2,120-5M-9 backing and tooth space envelope,unverified,HOLD
+R53 rods,4,6 x 24.414 nominal,unverified,HOLD
+R53 shaft,4,50 x 9.32 envelope 8 REX provisional,unverified,HOLD
+3632-4008-0032,2,R66 center height 169 axis Y,stock,HOLD
+3632-4008-0048,2,R62 nominal 48 mm slanted second pair,stock,HOLD
+R66 and R62 supports,4,shaft diameter 9.32 swept and bearing 15 x 5 envelope,unverified,HOLD
+R99 self-interference,1,R53 belt pulleys cheeks shafts and supports,do not fabricate,REJECTED
