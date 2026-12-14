@@ -1,5 +1,7 @@
 # RAGNAR V2 | Current build candidates
 
+[I35–I36 combined CAD review](integration/I35-I36-HOLD/README.md) is the latest scoped evidence: 956 placed parts, integrated upper ball departure, and a module interface register. Powered feeding, lower capture, final mounts, wiring, and fabrication remain on HOLD.
+
 **No production print or cut release.** These are the candidates to integrate, not five modules already proven to fit together. R99's 841-piece snapshot still includes the rejected R53 drive. Its sizing and yaw runs cannot qualify the new transfer.
 
 | Module | Current candidate | Next gate before release |

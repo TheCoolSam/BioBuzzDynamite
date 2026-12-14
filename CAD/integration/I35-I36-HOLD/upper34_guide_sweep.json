@@ -1,0 +1,25 @@
+{
+ "scope": "Native +Y receiver bearing 42 local relative positions; cylinder sweep covers all intermediate Y. This is a guide trim study, not a check of opposed guide contact, negative side, hardware or fabrication.",
+ "results": [
+  {
+   "target_margin": 1.5,
+   "orig_vol": 11825.693045343462,
+   "revised_vol": 11825.003335945154,
+   "rail_before": 5174.2441970229975,
+   "rail_after": 5174.2441970229975,
+   "min_bearing_gap": 1.499999999999967,
+   "samples": 42,
+   "valid": true
+  },
+  {
+   "target_margin": 2.0,
+   "orig_vol": 11825.693045343462,
+   "revised_vol": 11823.638157870504,
+   "rail_before": 5174.2441970229975,
+   "rail_after": 5174.2441970229975,
+   "min_bearing_gap": 1.9999999999999722,
+   "samples": 42,
+   "valid": true
+  }
+ ]
+}

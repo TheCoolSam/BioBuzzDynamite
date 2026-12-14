@@ -8,6 +8,8 @@ Start with [CURRENT.md](CURRENT.md) for the lead configuration, open build gates
 
 The [I33 common receiver slider](shooter/P11-upper-handoff/whole-path/I33-slider/I33-COMMON-SLIDER-HOLD.md) includes editable BREP, source, and mode-change checks. Both endpoints clear in CAD; intermediate clearance is only 0.615 mm. Review only.
 
+The [I35–I36 integrated review](integration/I35-I36-HOLD/README.md) puts the current subsystems in one model and checks the upper ball departure in it. This is not a print or assembly release.
+
 ## Start here
 
 - `studies/foundation` — Astra's recovered assembly, shared inputs, and coordinate system.

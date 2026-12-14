@@ -6,7 +6,7 @@ cd "$here"
 sha256sum -c SHA256SUMS
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
-cp -R replay_guide.py studies transfer shooter "$work/"
+cp -R replay_guide.py studies transfer shooter integration "$work/"
 cd "$work"
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OCP_NUM_THREADS=2
 unset PYTHONPATH
@@ -39,4 +39,5 @@ python -B transfer/rear-idler/verify_lower09.py
 python -B transfer/rear-idler/verify_mount13.py
 python -B shooter/P11-upper-handoff/whole-path/verify_handoff21.py
 python -B shooter/P11-upper-handoff/whole-path/I33-slider/verify_recorded_i33.py
+python -B integration/I35-I36-HOLD/verify_records.py
 echo 'Public geometry replay passed. P7–P9, full R99, and P10/P11 hardware mesh checks still require the matching CAD fixture bank. No fabrication approval.'

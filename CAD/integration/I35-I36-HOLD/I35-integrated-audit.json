@@ -1,0 +1,2296 @@
+{
+ "status": "HOLD",
+ "excluded": {
+  "legacy hood, guide and outlet": "replaced by R98 raised H and I21/I34 guide/outlets",
+  "original underside yaw plate": "superseded by represented I06 drilled yaw plate",
+  "I06 left/right single bed blocks and old fork": "I10 shared bearing bridges and I08B eight-fastener moving carrier",
+  "R53 fixed and rotating feeders": "rejected architecture, replaced by I08B and I33 candidate",
+  "original battery strap, battery shoe and harness": "do not match relocated pack; real restraints and wiring unmodeled"
+ },
+ "missing": [
+  "receiver drive, keeper, final pin/actuator and stop",
+  "lift top shaft support and drive stops/sensors",
+  "front bed belt drive and lower anti-double-feed sensor/positive containment",
+  "secured battery and full withdrawal/strap",
+  "complete new harnesses and strain relief",
+  "Flower ramp deployment and fastening, complete tooling/guards",
+  "part tolerance, physical fit, rigid load, repeatable feed and repair"
+ ],
+ "states": [
+  "Pollen-0",
+  "Pollen-133",
+  "Nectar-0",
+  "Nectar-128.25"
+ ],
+ "samples": [
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9867659635007782,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0600158046381203,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    525.9800764092988,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -68.78007640929883,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0291519539454783,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    525.9800764092988,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -68.78007640929883,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9839816965540993,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    525.9800764092988,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -68.78007640929883,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0568180522495367,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    454.7660479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    2.4339520956706906,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0426883380316179,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    454.7660479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    2.4339520956706906,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9983164374482212,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    454.7660479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    2.4339520956706906,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0690570929573644,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0426883380316179,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9983164374482212,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0690570929573644,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    504.9948530358576,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -47.794853035857614,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0292042080697064,
+    "nearest_pair": [
+     "05B/-1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    504.9948530358576,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -47.794853035857614,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9840356863517853,
+    "nearest_pair": [
+     "05B/-1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    504.9948530358576,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -47.794853035857614,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0568720420472228,
+    "nearest_pair": [
+     "05B/-1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9867659635007782,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0600158046381203,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 66.5,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 10,
+    "nearest_mm": 0.9867659635007782,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 133.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    448.8860479043293,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    8.313952095670686,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 8,
+    "nearest_mm": 1.0600158046381203,
+    "nearest_pair": [
+     "05B/1/27",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.000697305262347,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 0.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9702703935699124,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    536.3726538171873,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -79.17265381718727,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0291519539454783,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    536.3726538171873,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -79.17265381718727,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.998103145436853,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -145.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    536.3726538171873,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -79.17265381718727,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9678370949030168,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.667162883856257,
+    "nearest_pair": [
+     "H/FootDeck_R_1_24",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    465.15862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -7.958625312217748,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0426883380316179,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    465.15862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -7.958625312217748,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0124786416090898,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": -90.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    465.15862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -7.958625312217748,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/Tilt_lead",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9830305486723813,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 1,
+    "nearest_mm": 34.43000030517578,
+    "nearest_pair": [
+     "H/Spine",
+     "K/REV_Expansion"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0426883380316179,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0124786416090898,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 90.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9830305486723813,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 4,
+    "nearest_mm": 36.28015986734347,
+    "nearest_pair": [
+     "I/Deck",
+     "K/Inner_L"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    515.3874304437461,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -58.18743044374611,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0292042080697064,
+    "nearest_pair": [
+     "05B/-1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    515.3874304437461,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -58.18743044374611,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9981553995610806,
+    "nearest_pair": [
+     "05B/-1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "yaw": 145.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    515.3874304437461,
+    439.1265009765473,
+    422.85053103614047
+   ],
+   "cube_spare": [
+    -58.18743044374611,
+    18.07349902345271,
+    34.34946896385952
+   ],
+   "limit_parts": [
+    "H/DriveGuard",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "H/Tilt_lead",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9678893490272445,
+    "nearest_pair": [
+     "05B/-1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 2,
+    "nearest_mm": 29.30000000000001,
+    "nearest_pair": [
+     "I/DeckBolt1_0",
+     "K/Inner_R"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.000697305262347,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "yaw": 0.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    488.53195854865197
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -31.331958548651983
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9702703935699124,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 0.0,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.0319111352132049,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 64.125,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 1.000697305262347,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "yaw": 0.0,
+   "lift_rise": 128.25,
+   "counts": {
+    "frame/yaw/intake": 502,
+    "bed/rear": 25,
+    "lift/lower bridge": 6,
+    "lift/motor mount": 7,
+    "lift/power": 5,
+    "lift/retention": 6,
+    "lift/carrier and phased chains": 107,
+    "raised hood and stock receiver": 298
+   },
+   "extents": [
+    459.27862531221774,
+    434.36000005566166,
+    525.6840849263364
+   ],
+   "cube_spare": [
+    -2.0786253122177527,
+    22.83999994433833,
+    -68.48408492633638
+   ],
+   "limit_parts": [
+    "K/Inner_L",
+    "P/RStem",
+    "K/FL_wheel",
+    "P/Gecko-3",
+    "K/RailL0_O0",
+    "H/Gray_-1"
+   ],
+   "lift_vs_upper": {
+    "pairs": 31886,
+    "narrow": 12,
+    "nearest_mm": 0.9702703935699124,
+    "nearest_pair": [
+     "05B/1/26",
+     "I/Deck"
+    ],
+    "flags": []
+   },
+   "upper_vs_frame_intake": {
+    "pairs": 115028,
+    "narrow": 9,
+    "nearest_mm": 23.76151911724664,
+    "nearest_pair": [
+     "H/DriveGuard",
+     "P/LFoot"
+    ],
+    "flags": []
+   }
+  }
+ ],
+ "scope": "Placed review scene with named parts. Not complete. Not a full self-collision scan. Physical feed, tolerances, exact fit, stiffness and fabrication unverified. Some geometric hardware is provisional."
+}
