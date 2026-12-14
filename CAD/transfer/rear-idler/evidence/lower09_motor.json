@@ -1,0 +1,2165 @@
+{
+ "n": 144,
+ "ranked": [
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 12.144461674631188,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 12.144460270443895,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 11.83165042508439,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 11.831648983772467,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 11.762575278758952,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 11.762575194867114,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 11.440895224323539,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 11.440895138072943,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 11.172144186923742,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 11.172143920012719,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 10.838168490335672,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 10.838168399288552,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.67692855700034,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.676928277709491,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 10.559441394807918,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 10.559441301357516,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 10.257967867176225,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 10.257966576915328,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.182180566517408,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.182180566517408,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.182180273655932,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.182180273655932,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.132016683082295,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.132016683082295,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.13201664694737,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 10.13201664694737,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.927579392190708,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.927579377572238,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.905098979177755,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.90509768669568,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.567312709168533,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.567312681582717,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.22180792434035,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 9.221806576557674,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 9.194389400330811,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 9.194389076006019,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 9.138805032497888,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 9.138804992435796,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.890683845884045,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.890682454836359,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.853771648401239,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.85377158047864,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.701539755858786,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.701539413164443,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.642786304189416,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.642786261828117,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.57579510379518,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.57579510379518,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.57579366167056,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.57579366167056,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.570737376357636,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.570736902398428,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.510298393564794,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.510298322900859,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.324489716816625,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.324489614909975,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 52.5,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.209554908803911,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.209554908803911,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.20955454557247,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.20955454557247,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.182975320321422,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.182975320321422,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.182975246830893,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 8.182975246830893,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.167468493315885,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 8.167467995954933,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.1472543091375,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.1472543091375,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.147254264199704,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 8.147254264199704,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.002766177510445,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 8.002764632124121,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 7.9086744439381,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 7.908674336673493,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 53.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.748823711165394,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.748822115134054,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.585044349504184,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.585044270220378,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 7.51959249703951,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 7.51959249703951,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 7.519590852353901,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 7.519590852353901,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 7.396454989989151,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 7.396454440782815,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.31907126139808,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.319071179233122,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 7.228885609581687,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 7.228885197074333,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 7.158054773016923,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 7.158054721868998,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 7.109650926017913,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 7.109650806698292,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 54.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.078468088145995,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.078468088145995,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.07846800318818,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 6,
+   "nearest_mm": 7.07846800318818,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 7.0326061196223195,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 7.0326055420014635,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 6.827819399251386,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 6.8278189817609505,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 6.729511478397722,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 1,
+   "nearest_mm": 6.729511398580234,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 54.5,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 6.678947148737016,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 6.678947148737016,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 6.678945859094588,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 6.678945859094588,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 6.532072994126745,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 6.532072953082888,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 3,
+   "nearest_mm": 6.353839619975739,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 3,
+   "nearest_mm": 6.353839619975739,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 3,
+   "nearest_mm": 6.353839605708493,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 70.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 3,
+   "nearest_mm": 6.353839605708493,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 55.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.254341093366112,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -75.13484845854285,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.254340616582312,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -75.13484845854285,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.172336955259423,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -75.13484845854285,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.172336895943211,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 170.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -75.13484845854285,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.070002322124594,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -77.70876540224809,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 8,
+   "nearest_mm": 6.070002322124594,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_bridge"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -77.70876540224809,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.981455614853198,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.9814542670705,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 5.801591123271358,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -77.70876540224809,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 7,
+   "nearest_mm": 5.801591084321272,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 175.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -77.70876540224809,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.645048363132458,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.645046999879449,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.630409208479948,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.630409189767827,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 56.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.326027923032165,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.326027923032165,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.32602647812249,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.32602647812249,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.272541565516747,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 5.272541524339332,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 56.5,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.9331126994606285,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.9331126994606285,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.933112655449951,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 72.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.933112655449951,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 57.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.781901114258437,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.781899504934164,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.400748015528023,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -80.2749935930288,
+   "roll": 0.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.400746266818545,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -80.2749935930288,
+   "roll": 180.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.348265584866638,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 4.348265534936471,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 58.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 3.934364788309733,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -80.2749935930288,
+   "roll": 270.0
+  },
+  {
+   "pairs": 813,
+   "narrow": 5,
+   "nearest_mm": 3.9343647331268397,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RL_axle"
+   ],
+   "flags": [],
+   "pitch": 180.0,
+   "plane": 74.0,
+   "face": 59.0,
+   "x": -80.2749935930288,
+   "roll": 90.0
+  }
+ ]
+}

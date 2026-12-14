@@ -35,4 +35,5 @@ cmp shooter/P11-upper-handoff/handoff.json handoff-expected.json
 cp transfer/fork-bed/geometry.json fork-expected.json
 python -B transfer/fork-bed/geometry.py
 cmp transfer/fork-bed/geometry.json fork-expected.json
+python -B transfer/rear-idler/verify_lower09.py
 echo 'Public geometry replay passed. P7–P9, full R99, and P10/P11 hardware mesh checks still require the matching CAD fixture bank. No fabrication approval.'

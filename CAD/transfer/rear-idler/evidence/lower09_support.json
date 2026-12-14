@@ -1,0 +1,724 @@
+{
+ "results": {
+  "80.0": {
+   "yaw_hole_datum": [
+    {
+     "x": -47.5,
+     "y": -80.0,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 9.568602295939815
+    },
+    {
+     "x": -15.5,
+     "y": -80.0,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.460616857364631
+    },
+    {
+     "x": -47.5,
+     "y": 80.0,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 10.011709354105022
+    },
+    {
+     "x": -15.5,
+     "y": 80.0,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.460616857364631
+    }
+   ],
+   "groups": [
+    {
+     "pairs": 3248,
+     "narrow": 4,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Post-1/16.0",
+      "J/Block_R"
+     ],
+     "flags": [
+      [
+       "Support/Post-1/16.0",
+       "J/Block_R",
+       0.0
+      ],
+      [
+       "Support/Post1/16.0",
+       "J/Block_L",
+       0.0
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 8,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Block1",
+      "J/Block_L"
+     ],
+     "flags": [
+      [
+       "Support/Block1",
+       "J/Leg_L0",
+       3.0517577442878974e-07
+      ],
+      [
+       "Support/Block1",
+       "J/Block_L",
+       0.0
+      ],
+      [
+       "Support/Block-1",
+       "J/Block_R",
+       0.0
+      ],
+      [
+       "Support/Block-1",
+       "J/Leg_R0",
+       3.0517577442878974e-07
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 4,
+     "nearest_mm": 10.02000368164061,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   ],
+   "drive": {
+    "posts": {
+     "pairs": 16,
+     "narrow": 2,
+     "nearest_mm": 0.00015211105346679688,
+     "nearest_pair": [
+      "Support/Post1/-16.0",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": [
+      [
+       "Support/Post1/-16.0",
+       "Drive/Pulley_Lift",
+       0.00015211105346679688
+      ],
+      [
+       "Support/Post1/16.0",
+       "Drive/Pulley_Lift",
+       0.00015211105346679688
+      ]
+     ]
+    },
+    "blocks": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Block1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": [
+      [
+       "Support/Block1",
+       "Drive/Pulley_Lift",
+       0.0
+      ]
+     ]
+    },
+    "bearings": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 1.4999999999999998,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    }
+   },
+   "lift_motion": [
+    {
+     "rise": 0.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 5.999999999999999,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 2.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 6.0,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 4.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 5.999999999999999,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 6.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 5.999999999999999,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 8.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 6.0,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 12.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 5.999999999999999,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 24.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 6.0,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 64.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 6.0,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    }
+   ]
+  },
+  "81.5": {
+   "yaw_hole_datum": [
+    {
+     "x": -47.5,
+     "y": -81.5,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 8.107764064044147
+    },
+    {
+     "x": -15.5,
+     "y": -81.5,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.576375507558906
+    },
+    {
+     "x": -47.5,
+     "y": 81.5,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 8.593516572461448
+    },
+    {
+     "x": -15.5,
+     "y": 81.5,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.576375507558906
+    }
+   ],
+   "groups": [
+    {
+     "pairs": 3248,
+     "narrow": 4,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Post1/16.0",
+      "J/Block_L"
+     ],
+     "flags": [
+      [
+       "Support/Post1/16.0",
+       "J/Block_L",
+       0.0
+      ],
+      [
+       "Support/Post-1/16.0",
+       "J/Block_R",
+       0.0
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 8,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Block-1",
+      "J/Block_R"
+     ],
+     "flags": [
+      [
+       "Support/Block-1",
+       "J/Leg_R0",
+       3.0517577442878974e-07
+      ],
+      [
+       "Support/Block-1",
+       "J/Block_R",
+       0.0
+      ],
+      [
+       "Support/Block1",
+       "J/Leg_L0",
+       3.0517577442878974e-07
+      ],
+      [
+       "Support/Block1",
+       "J/Block_L",
+       0.0
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 4,
+     "nearest_mm": 8.52000368164061,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   ],
+   "drive": {
+    "posts": {
+     "pairs": 16,
+     "narrow": 2,
+     "nearest_mm": 1.5001521110534668,
+     "nearest_pair": [
+      "Support/Post1/-16.0",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    },
+    "blocks": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 1.5,
+     "nearest_pair": [
+      "Support/Block1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    },
+    "bearings": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 2.9999999999999996,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    }
+   },
+   "lift_motion": [
+    {
+     "rise": 0.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 7.499999999999999,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 2.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 7.499999999999999,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 4.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 7.499999999999999,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 6.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 7.499999999999999,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 8.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 7.5,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 12.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 7.499999999999999,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 24.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 7.5,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 64.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 7.5,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    }
+   ]
+  },
+  "83.0": {
+   "yaw_hole_datum": [
+    {
+     "x": -47.5,
+     "y": -83.0,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 6.660022573334677
+    },
+    {
+     "x": -15.5,
+     "y": -83.0,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.91570650349236
+    },
+    {
+     "x": -47.5,
+     "y": 83.0,
+     "hole_volume": 52.154207960774954,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.1407708461347035
+    },
+    {
+     "x": -15.5,
+     "y": 83.0,
+     "hole_volume": 52.15420796077497,
+     "ideal": 52.15420796077488,
+     "nearest_native_edge": 7.915706503492361
+    }
+   ],
+   "groups": [
+    {
+     "pairs": 3248,
+     "narrow": 4,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Post1/16.0",
+      "J/Block_L"
+     ],
+     "flags": [
+      [
+       "Support/Post1/16.0",
+       "J/Block_L",
+       0.0
+      ],
+      [
+       "Support/Post-1/16.0",
+       "J/Block_R",
+       0.0
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 8,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Support/Block-1",
+      "J/Block_R"
+     ],
+     "flags": [
+      [
+       "Support/Block-1",
+       "J/Block_R",
+       0.0
+      ],
+      [
+       "Support/Block-1",
+       "J/Leg_R0",
+       3.0517577442878974e-07
+      ],
+      [
+       "Support/Block1",
+       "J/Block_L",
+       0.0
+      ],
+      [
+       "Support/Block1",
+       "J/Leg_L0",
+       3.0517577442878974e-07
+      ]
+     ]
+    },
+    {
+     "pairs": 1624,
+     "narrow": 2,
+     "nearest_mm": 7.02000368164061,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   ],
+   "drive": {
+    "posts": {
+     "pairs": 16,
+     "narrow": 2,
+     "nearest_mm": 3.000152111053467,
+     "nearest_pair": [
+      "Support/Post1/-16.0",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    },
+    "blocks": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 3.0,
+     "nearest_pair": [
+      "Support/Block1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    },
+    "bearings": {
+     "pairs": 8,
+     "narrow": 1,
+     "nearest_mm": 4.499999999999999,
+     "nearest_pair": [
+      "Support/Bearing1",
+      "Drive/Pulley_Lift"
+     ],
+     "flags": []
+    }
+   },
+   "lift_motion": [
+    {
+     "rise": 0.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 2.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 4.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 6.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 8.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 4,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 12.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 24.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 8.999999999999998,
+      "nearest_pair": [
+       "Support/Post1/16.0",
+       "Lift/Beam1"
+      ],
+      "flags": []
+     }
+    },
+    {
+     "rise": 64.0,
+     "check": {
+      "pairs": 856,
+      "narrow": 2,
+      "nearest_mm": 9.0,
+      "nearest_pair": [
+       "Support/Post-1/16.0",
+       "Lift/Beam-1"
+      ],
+      "flags": []
+     }
+    }
+   ]
+  }
+ },
+ "scope": "Simple removable support feasibility, nominal frozen frame. No fasteners, inserts, tension, shaft axial retention, removal or load qualifications. Existing I06 front bed hardware included. HOLD."
+}

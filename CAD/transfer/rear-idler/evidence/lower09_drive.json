@@ -1,0 +1,923 @@
+{
+ "results": [
+  {
+   "lead": {
+    "pairs": 813,
+    "narrow": 7,
+    "nearest_mm": 12.144461674631188,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RL_axle"
+    ],
+    "flags": [],
+    "pitch": 170.0,
+    "plane": 70.0,
+    "face": 52.5,
+    "x": -75.13484845854285,
+    "roll": 0.0
+   },
+   "static": {
+    "Drive/Pulley_Drive": {
+     "pairs": 301,
+     "narrow": 1,
+     "nearest_mm": 7.000147068939221,
+     "nearest_pair": [
+      "Drive/Pulley_Drive",
+      "K/RL_axle"
+     ],
+     "flags": []
+    },
+    "Drive/Pulley_Lift": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.692281705692267,
+     "nearest_pair": [
+      "Drive/Pulley_Lift",
+      "J/Block_L"
+     ],
+     "flags": []
+    },
+    "Drive/REX168": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 8.737937432204893,
+     "nearest_pair": [
+      "Drive/REX168",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    },
+    "Drive/5M_Belt": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.249726278140997,
+     "nearest_pair": [
+      "Drive/5M_Belt",
+      "J/Block_L"
+     ],
+     "flags": []
+    }
+   },
+   "motion": [
+    {
+     "rise": 0.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 17.41672381666789,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 2,
+       "nearest_mm": 3.929726418542297,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Tab58"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 2,
+       "nearest_mm": 3.53338133077553,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 2.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 17.536831147040054,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/38"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 3.9424827219310044,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.496754294329513,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 4.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 17.805409462654467,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 3.8079086256517383,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.358286256724045,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 6.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 17.42578644066976,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 4.6000050024414065,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 4.3708038763136665,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 8.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 17.41669658474876,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 4.6000050024414065,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 3,
+       "nearest_mm": 5.250322751123085,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 12.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 17.805582255977857,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 4.6000050024414065,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 6.667483151951911,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 24.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 17.41669658474876,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 4.600005002441399,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 7.693107098618933,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "lead": {
+    "pairs": 813,
+    "narrow": 8,
+    "nearest_mm": 10.67692855700034,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RL_bridge"
+    ],
+    "flags": [],
+    "pitch": 170.0,
+    "plane": 72.0,
+    "face": 54.5,
+    "x": -75.13484845854285,
+    "roll": 180.0
+   },
+   "static": {
+    "Drive/Pulley_Drive": {
+     "pairs": 301,
+     "narrow": 1,
+     "nearest_mm": 5.000147068939221,
+     "nearest_pair": [
+      "Drive/Pulley_Drive",
+      "K/RL_axle"
+     ],
+     "flags": []
+    },
+    "Drive/Pulley_Lift": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.692281705692267,
+     "nearest_pair": [
+      "Drive/Pulley_Lift",
+      "J/Block_L"
+     ],
+     "flags": []
+    },
+    "Drive/REX168": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 8.737937432204893,
+     "nearest_pair": [
+      "Drive/REX168",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    },
+    "Drive/5M_Belt": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.249726278140997,
+     "nearest_pair": [
+      "Drive/5M_Belt",
+      "J/Block_L"
+     ],
+     "flags": []
+    }
+   },
+   "motion": [
+    {
+     "rise": 0.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 18.72055907328642,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 3.9857955006209442,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 3.53338133077553,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 2.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 18.83251803413785,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/38"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.9424827219310044,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.496754294329513,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 4.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 19.08323983108092,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.8079086256517383,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.358286256724045,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 6.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 18.729015878747802,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 4.814986402337717,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 4.3708038763136665,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 8.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 18.720533708073578,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 3,
+       "nearest_mm": 5.685694057966933,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 5.250322751123086,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 12.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 19.0834016158167,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 6.6000050024414065,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 6.667483151951911,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 24.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 18.720533708073578,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 6.600005002441399,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 9.464878067919662,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "lead": {
+    "pairs": 813,
+    "narrow": 8,
+    "nearest_mm": 8.701539755858786,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RL_bridge"
+    ],
+    "flags": [],
+    "pitch": 170.0,
+    "plane": 74.0,
+    "face": 56.5,
+    "x": -75.13484845854285,
+    "roll": 180.0
+   },
+   "static": {
+    "Drive/Pulley_Drive": {
+     "pairs": 301,
+     "narrow": 1,
+     "nearest_mm": 3.0001470689392207,
+     "nearest_pair": [
+      "Drive/Pulley_Drive",
+      "K/RL_axle"
+     ],
+     "flags": []
+    },
+    "Drive/Pulley_Lift": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.692281705692267,
+     "nearest_pair": [
+      "Drive/Pulley_Lift",
+      "J/Block_L"
+     ],
+     "flags": []
+    },
+    "Drive/REX168": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 8.737937432204893,
+     "nearest_pair": [
+      "Drive/REX168",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    },
+    "Drive/5M_Belt": {
+     "pairs": 301,
+     "narrow": 2,
+     "nearest_mm": 4.249726278140997,
+     "nearest_pair": [
+      "Drive/5M_Belt",
+      "J/Block_L"
+     ],
+     "flags": []
+    }
+   },
+   "motion": [
+    {
+     "rise": 0.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 20.13752401596072,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 3.9857955006209442,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 3.53338133077553,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 2.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 20.241746320933533,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/38"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.9424827219310026,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.496754294329513,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 4.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 20.4752802491102,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.8079086256517383,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 3.358286256724045,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 6.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 20.14541168066825,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 4.814986402337717,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 4.3708038763136665,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 8.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 20.13750043169882,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 5.685694057966933,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 5.250322751123086,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 12.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 41,
+       "narrow": 4,
+       "nearest_mm": 20.47543087053799,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/40"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 41,
+       "narrow": 3,
+       "nearest_mm": 7.085596111476817,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 41,
+       "narrow": 1,
+       "nearest_mm": 6.667483151951911,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Lift/Beam1"
+       ],
+       "flags": []
+      }
+     }
+    },
+    {
+     "rise": 24.0,
+     "cases": {
+      "Drive/Pulley_Drive": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 20.13750043169882,
+       "nearest_pair": [
+        "Drive/Pulley_Drive",
+        "05B/1/39"
+       ],
+       "flags": []
+      },
+      "Drive/Pulley_Lift": {
+       "pairs": 43,
+       "narrow": 1,
+       "nearest_mm": 8.6000050024414,
+       "nearest_pair": [
+        "Drive/Pulley_Lift",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      },
+      "Drive/5M_Belt": {
+       "pairs": 43,
+       "narrow": 4,
+       "nearest_mm": 11.312998579083809,
+       "nearest_pair": [
+        "Drive/5M_Belt",
+        "Sprocket/1/37"
+       ],
+       "flags": []
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "scope": "Exact stock triangulated parts plus smooth belt bound. Frame and idler. Chain candidate low stroke poses. Axis not paired to rotating sprockets intentionally; brackets and load not installed. HOLD."
+}
