@@ -17,6 +17,10 @@ A chassis-fixed **paddle lift** is the lead; the fixed-gap opposed roller test i
 
 The [P4 comparison](grid-link/P3-NOTES.md) models stock loop lengths, verifies receiver hits during continuous turnover, and presents a straight-return single-paddle alternative. This is still a HOLD witness with motor, capture and stops unresolved.
 
+## Direct flywheel comparison
+
+The [P5 check](../shooter/P5-direct/README.md) screens exact 96 and 120 mm Rhino wheels against the present paddle stroke and shooter. The 120 mm swap hits pitch hardware and gives little Pollen margin. Moving the 96 mm pair rearward shifts the hard problem to the stock mounting and both-size compression. Neither is a build release.
+
 ## Reproduce local geometry without the fixture bank
 
 From CAD/ in Python 3.11 or 3.12, install requirements.txt and run:

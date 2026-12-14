@@ -1,0 +1,668 @@
+[
+  {
+    "diameter_mm": 96,
+    "axle_X": 90.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 221.8573451998463,
+            "paddle_ref_Z": 169.6373451998463,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 225.70653907532522,
+            "paddle_ref_Z": 173.48653907532523,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 230.32067874606042,
+            "paddle_ref_Z": 178.10067874606042,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 236.59305474721654,
+            "paddle_ref_Z": 184.37305474721654,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 220.96090467489717,
+            "paddle_ref_Z": 168.48690467489718,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 224.67266247511304,
+            "paddle_ref_Z": 172.19866247511305,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 229.0469876800547,
+            "paddle_ref_Z": 176.57298768005472,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 234.72337859242805,
+            "paddle_ref_Z": 182.24937859242806,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": null,
+            "paddle_ref_Z": null,
+            "reachable_by_P4_top": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "diameter_mm": 96,
+    "axle_X": 78.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 218.02878714499528,
+            "paddle_ref_Z": 175.96878714499528,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 220.9416630222772,
+            "paddle_ref_Z": 178.8816630222772,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 224.1665445224575,
+            "paddle_ref_Z": 182.1065445224575,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 227.85270241446756,
+            "paddle_ref_Z": 185.79270241446756,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 232.32219403105142,
+            "paddle_ref_Z": 190.26219403105142,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 196.04388005249047,
+            "paddle_ref_Z": 143.82388005249047,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 197.87018452058695,
+            "paddle_ref_Z": 145.65018452058695,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 199.74486141352406,
+            "paddle_ref_Z": 147.52486141352406,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 201.67378280066458,
+            "paddle_ref_Z": 149.45378280066458,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 203.66402814869173,
+            "paddle_ref_Z": 151.44402814869173,
+            "reachable_by_P4_top": true
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 195.5870943755262,
+            "paddle_ref_Z": 143.1130943755262,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 197.40193011586314,
+            "paddle_ref_Z": 144.92793011586315,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 199.26380527780202,
+            "paddle_ref_Z": 146.78980527780203,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 201.1783311275645,
+            "paddle_ref_Z": 148.7043311275645,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 203.15225004529213,
+            "paddle_ref_Z": 150.67825004529215,
+            "reachable_by_P4_top": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "diameter_mm": 96,
+    "axle_X": 76.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 213.2685502750029,
+            "paddle_ref_Z": 171.2085502750029,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 215.74858762782628,
+            "paddle_ref_Z": 173.68858762782628,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 218.40213521214747,
+            "paddle_ref_Z": 176.34213521214747,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 221.28083833650464,
+            "paddle_ref_Z": 179.22083833650464,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 224.4671803644357,
+            "paddle_ref_Z": 182.4071803644357,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 193.1598832969878,
+            "paddle_ref_Z": 140.9398832969878,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 194.8869281626453,
+            "paddle_ref_Z": 142.6669281626453,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 196.6525716320671,
+            "paddle_ref_Z": 144.4325716320671,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 198.4609406629476,
+            "paddle_ref_Z": 146.2409406629476,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 200.31689607418576,
+            "paddle_ref_Z": 148.09689607418576,
+            "reachable_by_P4_top": true
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 192.726926302222,
+            "paddle_ref_Z": 140.25292630222202,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 194.44475118160688,
+            "paddle_ref_Z": 141.9707511816069,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 196.2002251356244,
+            "paddle_ref_Z": 143.72622513562442,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 197.99731331218294,
+            "paddle_ref_Z": 145.52331331218295,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 199.84067404956753,
+            "paddle_ref_Z": 147.36667404956754,
+            "reachable_by_P4_top": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "diameter_mm": 96,
+    "axle_X": 74.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 209.1892592186132,
+            "paddle_ref_Z": 167.12925921861319,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 211.39189160855207,
+            "paddle_ref_Z": 169.33189160855207,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 213.70665370658617,
+            "paddle_ref_Z": 171.64665370658616,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 216.1579900131917,
+            "paddle_ref_Z": 174.0979900131917,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 218.7802532522953,
+            "paddle_ref_Z": 176.7202532522953,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 190.48966701539626,
+            "paddle_ref_Z": 138.26966701539627,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 192.13410342615094,
+            "paddle_ref_Z": 139.91410342615094,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 193.80997877837655,
+            "paddle_ref_Z": 141.58997877837655,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 195.52030487893438,
+            "paddle_ref_Z": 143.30030487893438,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 197.26856595758406,
+            "paddle_ref_Z": 145.04856595758406,
+            "reachable_by_P4_top": true
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 190.076665531066,
+            "paddle_ref_Z": 137.602665531066,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 191.71354802441357,
+            "paddle_ref_Z": 139.23954802441358,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 193.38116921793366,
+            "paddle_ref_Z": 140.90716921793367,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 195.08243509003842,
+            "paddle_ref_Z": 142.60843509003843,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 196.8207007081965,
+            "paddle_ref_Z": 144.34670070819652,
+            "reachable_by_P4_top": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "diameter_mm": 120,
+    "axle_X": 90.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 215.87970112218753,
+            "paddle_ref_Z": 173.81970112218752,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 218.98976732254633,
+            "paddle_ref_Z": 176.92976732254633,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 222.4368703011544,
+            "paddle_ref_Z": 180.3768703011544,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 226.3816374348102,
+            "paddle_ref_Z": 184.32163743481019,
+            "reachable_by_P4_top": false
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 231.1704545515929,
+            "paddle_ref_Z": 189.1104545515929,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 192.531825341012,
+            "paddle_ref_Z": 140.311825341012,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 194.46236463944265,
+            "paddle_ref_Z": 142.24236463944266,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 196.44577223932066,
+            "paddle_ref_Z": 144.22577223932066,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 198.4884013588735,
+            "paddle_ref_Z": 146.2684013588735,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 200.5979072191955,
+            "paddle_ref_Z": 148.3779072191955,
+            "reachable_by_P4_top": true
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 192.0492298891249,
+            "paddle_ref_Z": 139.5752298891249,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 193.96722590871354,
+            "paddle_ref_Z": 141.49322590871355,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 195.9366474763678,
+            "paddle_ref_Z": 143.4626474763678,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 197.96356651398906,
+            "paddle_ref_Z": 145.48956651398908,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 200.05527478439367,
+            "paddle_ref_Z": 147.58127478439368,
+            "reachable_by_P4_top": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "diameter_mm": 120,
+    "axle_X": 87.0,
+    "paths": [
+      {
+        "mode": "Pollen",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 208.4688274901945,
+            "paddle_ref_Z": 166.4088274901945,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 210.95146966477617,
+            "paddle_ref_Z": 168.89146966477617,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 213.58381775966427,
+            "paddle_ref_Z": 171.52381775966427,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 216.4032659915617,
+            "paddle_ref_Z": 174.3432659915617,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 219.46522122041245,
+            "paddle_ref_Z": 177.40522122041244,
+            "reachable_by_P4_top": false
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-nominal",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 187.93571443861168,
+            "paddle_ref_Z": 135.71571443861168,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 189.71382325113441,
+            "paddle_ref_Z": 137.49382325113442,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 191.53019922117664,
+            "paddle_ref_Z": 139.31019922117665,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 193.38866051816711,
+            "paddle_ref_Z": 141.16866051816712,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 195.2936588255265,
+            "paddle_ref_Z": 143.0736588255265,
+            "reachable_by_P4_top": true
+          }
+        ]
+      },
+      {
+        "mode": "Nectar-field",
+        "nominal_intercept": [
+          {
+            "radial_overlap_mm": 0.0,
+            "ball_Z": 187.4897638742006,
+            "paddle_ref_Z": 135.01576387420062,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 1.0,
+            "ball_Z": 189.2586970181968,
+            "paddle_ref_Z": 136.78469701819682,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 2.0,
+            "ball_Z": 191.0650136032334,
+            "paddle_ref_Z": 138.59101360323342,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 3.0,
+            "ball_Z": 192.91239090321673,
+            "paddle_ref_Z": 140.43839090321674,
+            "reachable_by_P4_top": true
+          },
+          {
+            "radial_overlap_mm": 4.0,
+            "ball_Z": 194.80510667366653,
+            "paddle_ref_Z": 142.33110667366654,
+            "reachable_by_P4_top": true
+          }
+        ]
+      }
+    ]
+  }
+]

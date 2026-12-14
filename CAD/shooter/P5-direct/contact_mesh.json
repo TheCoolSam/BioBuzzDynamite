@@ -1,0 +1,584 @@
+[
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        11.359069353869515,
+        11.36972479179073
+      ]
+    ],
+    "last_precontact": [
+      218.06
+    ],
+    "bilateral_contact_count": 0
+  },
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        11.359069353869522,
+        11.359069353869508
+      ]
+    ],
+    "last_precontact": [
+      218.06
+    ],
+    "bilateral_contact_count": 0
+  },
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        11.369724791790738,
+        11.359069353869508
+      ]
+    ],
+    "last_precontact": [
+      218.06
+    ],
+    "bilateral_contact_count": 0
+  },
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      220.974
+    ],
+    "bilateral_contact_count": 30
+  },
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      220.974
+    ],
+    "bilateral_contact_count": 30
+  },
+  {
+    "diam": 96,
+    "x": 90,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      220.974
+    ],
+    "bilateral_contact_count": 30
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        0.011899448970538629
+      ]
+    ],
+    "last_precontact": [
+      217.81
+    ],
+    "bilateral_contact_count": 0
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      217.81
+    ],
+    "bilateral_contact_count": 1
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        0.011899448970531523,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      217.81
+    ],
+    "bilateral_contact_count": 0
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 78,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      209.06
+    ],
+    "bilateral_contact_count": 36
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      209.06
+    ],
+    "bilateral_contact_count": 36
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      209.06
+    ],
+    "bilateral_contact_count": 36
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 74,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      205.56
+    ],
+    "bilateral_contact_count": 50
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      205.56
+    ],
+    "bilateral_contact_count": 50
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      205.56
+    ],
+    "bilateral_contact_count": 50
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 96,
+    "x": 72,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      216.06
+    ],
+    "bilateral_contact_count": 8
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      216.06
+    ],
+    "bilateral_contact_count": 8
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      216.06
+    ],
+    "bilateral_contact_count": 8
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 90,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Pollen",
+    "y": -1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      208.56
+    ],
+    "bilateral_contact_count": 38
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Pollen",
+    "y": 0.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      208.56
+    ],
+    "bilateral_contact_count": 38
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Pollen",
+    "y": 1.0,
+    "top": [
+      218.06,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [
+      208.56
+    ],
+    "bilateral_contact_count": 38
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Nectar",
+    "y": -1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Nectar",
+    "y": 0.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  },
+  {
+    "diam": 120,
+    "x": 87,
+    "mode": "Nectar",
+    "y": 1.0,
+    "top": [
+      228.474,
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "last_precontact": [],
+    "bilateral_contact_count": 89
+  }
+]
