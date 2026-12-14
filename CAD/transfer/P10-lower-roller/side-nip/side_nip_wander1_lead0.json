@@ -1,0 +1,23 @@
+{
+  "contact_rows": "Y per side, min overlap, max overlap, vertical release to +1mm gap above lift start",
+  "by_od": {
+    "32": {
+      "fixed_common_y_passes": 0,
+      "same_x_z_with_independent_y": 0
+    },
+    "48": {
+      "fixed_common_y_passes": 0,
+      "same_x_z_with_independent_y": 0
+    },
+    "72": {
+      "fixed_common_y_passes": 0,
+      "same_x_z_with_independent_y": 0
+    }
+  },
+  "tested_y_entries_per_two_modes": 284445,
+  "wander_mm": 1.0,
+  "lead_before_first_lip_mm": 0.0,
+  "fixed_common_candidates": [],
+  "adjustable_candidates": [],
+  "scope": "Centered hard spheres on finite P6C-to-P4 support path; compressible tire overlap assumed. Wheel retains 2 mm from max nominal paddle width. Wheel axial face or side can contribute in the ideal gap result; not proof of tangential grip. True ball wander, fixtures, gear/motor, guides, mounting and assembly remain open."
+}

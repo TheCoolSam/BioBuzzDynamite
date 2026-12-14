@@ -1,0 +1,45 @@
+{
+ "candidate": {
+  "diameter": 48,
+  "width": 16,
+  "X": 18.0,
+  "Z": 72.0,
+  "Pollen": [
+   55.0,
+   1.5375880538756377,
+   4.430512998580447,
+   11.0
+  ],
+  "Nectar": [
+   61.75,
+   3.4622235293963826,
+   5.984566188804614,
+   11.0
+  ],
+  "rank": [
+   6.75,
+   11.0,
+   -1.5375880538756377,
+   5.984566188804614
+  ]
+ },
+ "checked": {
+  "Pollen:-1": {
+   "geometry_nearby_pairs": 0,
+   "fixture_pairs_within_2mm": []
+  },
+  "Pollen:1": {
+   "geometry_nearby_pairs": 0,
+   "fixture_pairs_within_2mm": []
+  },
+  "Nectar:-1": {
+   "geometry_nearby_pairs": 0,
+   "fixture_pairs_within_2mm": []
+  },
+  "Nectar:1": {
+   "geometry_nearby_pairs": 0,
+   "fixture_pairs_within_2mm": []
+  }
+ },
+ "scope": "Exact plain OD48x16 wheel reservation (matches OEM gross box, not exact tire reliefs). Original chassis, intake and turret fixtures at yaw zero. Tape, motor, mounts, independent rotary drive and settings unmodeled. Positive intersection is an envelope warning, not by itself exact stock clash."
+}

@@ -1,0 +1,357 @@
+{
+  "results": [
+    {
+      "diameter": 48,
+      "X": 18.0,
+      "Z": 72.0,
+      "Y": 55.0,
+      "mode": "Pollen",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 1.5375880538756377,
+          "max_overlap": 4.430512998580447,
+          "max_ball_to_contact_normal_elevation_deg": 5.616267294558714,
+          "max_radial_direction_off_lateral_deg": 18.574616607252402
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 1.063416457109021,
+          "max_overlap": 4.92842350022822,
+          "max_ball_to_contact_normal_elevation_deg": 5.707197072160146,
+          "max_radial_direction_off_lateral_deg": 18.733186602800586
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 0.5888181873230209,
+          "max_overlap": 5.426265261217658,
+          "max_ball_to_contact_normal_elevation_deg": 5.801105748615623,
+          "max_radial_direction_off_lateral_deg": 18.894387670511243
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 0.11380346377035977,
+          "max_overlap": 5.924034830294929,
+          "max_ball_to_contact_normal_elevation_deg": 5.898141509163368,
+          "max_radial_direction_off_lateral_deg": 19.058283225519805
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": -0.36161780951321987,
+          "max_overlap": 6.421728521392858,
+          "max_ball_to_contact_normal_elevation_deg": 5.9984624919062695,
+          "max_radial_direction_off_lateral_deg": 19.224938644319774
+        }
+      ]
+    },
+    {
+      "diameter": 48,
+      "X": 18.0,
+      "Z": 72.0,
+      "Y": 61.75,
+      "mode": "Nectar",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 3.4622235293963826,
+          "max_overlap": 5.984566188804614,
+          "max_ball_to_contact_normal_elevation_deg": 19.600998908682666,
+          "max_radial_direction_off_lateral_deg": 16.251296782464408
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 3.0065373953984817,
+          "max_overlap": 6.456625423651992,
+          "max_ball_to_contact_normal_elevation_deg": 19.842993859314525,
+          "max_radial_direction_off_lateral_deg": 16.37687828351979
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 2.5500405186848667,
+          "max_overlap": 6.927995776054274,
+          "max_ball_to_contact_normal_elevation_deg": 20.090784753949993,
+          "max_radial_direction_off_lateral_deg": 16.504361381755018
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 2.0927546328787585,
+          "max_overlap": 7.398679289891156,
+          "max_ball_to_contact_normal_elevation_deg": 20.344572618392437,
+          "max_radial_direction_off_lateral_deg": 16.633788307199644
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": 1.6347007183494426,
+          "max_overlap": 7.868664819384804,
+          "max_ball_to_contact_normal_elevation_deg": 20.604567376371225,
+          "max_radial_direction_off_lateral_deg": 16.765202508210354
+        }
+      ]
+    },
+    {
+      "diameter": 48,
+      "X": 18.0,
+      "Z": 73.0,
+      "Y": 55.0,
+      "mode": "Pollen",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 1.5375908659107083,
+          "max_overlap": 4.504933585727269,
+          "max_ball_to_contact_normal_elevation_deg": 3.7873610869447707,
+          "max_radial_direction_off_lateral_deg": 18.574616607252402
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 1.0634192304913554,
+          "max_overlap": 5.0040411597443715,
+          "max_ball_to_contact_normal_elevation_deg": 3.848900284712368,
+          "max_radial_direction_off_lateral_deg": 18.733186602800586
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 0.5888209230674377,
+          "max_overlap": 5.503119232070993,
+          "max_ball_to_contact_normal_elevation_deg": 3.9124666908032406,
+          "max_radial_direction_off_lateral_deg": 18.894387670511243
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 0.11380616285304512,
+          "max_overlap": 6.002166312965638,
+          "max_ball_to_contact_normal_elevation_deg": 3.978161915267531,
+          "max_radial_direction_off_lateral_deg": 19.058283225519805
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": -0.36161514615280055,
+          "max_overlap": 6.501180810623907,
+          "max_ball_to_contact_normal_elevation_deg": 4.046094459775118,
+          "max_radial_direction_off_lateral_deg": 19.224938644319774
+        }
+      ]
+    },
+    {
+      "diameter": 48,
+      "X": 18.0,
+      "Z": 73.0,
+      "Y": 62.25,
+      "mode": "Nectar",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 3.309555286892227,
+          "max_overlap": 5.821628125208939,
+          "max_ball_to_contact_normal_elevation_deg": 18.02303664170432,
+          "max_radial_direction_off_lateral_deg": 16.12757582595981
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 2.8498506514632993,
+          "max_overlap": 6.297932355901281,
+          "max_ball_to_contact_normal_elevation_deg": 18.245303868041457,
+          "max_radial_direction_off_lateral_deg": 16.251296782464408
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 2.3894190685570607,
+          "max_overlap": 6.773674111439007,
+          "max_ball_to_contact_normal_elevation_deg": 18.473017716193066,
+          "max_radial_direction_off_lateral_deg": 16.37687828351979
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 1.9282798811532942,
+          "max_overlap": 7.248842470627437,
+          "max_ball_to_contact_normal_elevation_deg": 18.706297694774296,
+          "max_radial_direction_off_lateral_deg": 16.504361381755018
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": 1.466451761549564,
+          "max_overlap": 7.723383766540849,
+          "max_ball_to_contact_normal_elevation_deg": 18.945321633419336,
+          "max_radial_direction_off_lateral_deg": 16.633788307199644
+        }
+      ]
+    },
+    {
+      "diameter": 72,
+      "X": 17.0,
+      "Z": 64.0,
+      "Y": 67.0,
+      "mode": "Pollen",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 1.5472326402522256,
+          "max_overlap": 3.8046166723985984,
+          "max_ball_to_contact_normal_elevation_deg": 12.810361076860577,
+          "max_radial_direction_off_lateral_deg": 16.213502758373636
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 1.070289195114654,
+          "max_overlap": 4.292756729949463,
+          "max_ball_to_contact_normal_elevation_deg": 13.012886437169836,
+          "max_radial_direction_off_lateral_deg": 16.328936485676124
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 0.5929833129522919,
+          "max_overlap": 4.780519446756845,
+          "max_ball_to_contact_normal_elevation_deg": 13.22180055731718,
+          "max_radial_direction_off_lateral_deg": 16.44597998907818
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 0.11532400952874866,
+          "max_overlap": 5.267912742446754,
+          "max_ball_to_contact_normal_elevation_deg": 13.437404713575438,
+          "max_radial_direction_off_lateral_deg": 16.56466618101193
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": -0.36268002245765274,
+          "max_overlap": 5.754934115502795,
+          "max_ball_to_contact_normal_elevation_deg": 13.660019027849318,
+          "max_radial_direction_off_lateral_deg": 16.685028847867205
+        }
+      ]
+    },
+    {
+      "diameter": 72,
+      "X": 17.0,
+      "Z": 64.0,
+      "Y": 72.25,
+      "mode": "Nectar",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 3.9461173285083504,
+          "max_overlap": 5.86138849382192,
+          "max_ball_to_contact_normal_elevation_deg": 25.71231976882707,
+          "max_radial_direction_off_lateral_deg": 14.625024513884936
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 3.502908840774012,
+          "max_overlap": 6.314887261531425,
+          "max_ball_to_contact_normal_elevation_deg": 26.024340572608644,
+          "max_radial_direction_off_lateral_deg": 14.722528062793971
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 3.0585975056604795,
+          "max_overlap": 6.767382250188788,
+          "max_ball_to_contact_normal_elevation_deg": 26.343478462433065,
+          "max_radial_direction_off_lateral_deg": 14.82131111572919
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 2.613214448466586,
+          "max_overlap": 7.218864199548577,
+          "max_ball_to_contact_normal_elevation_deg": 26.66995921680642,
+          "max_radial_direction_off_lateral_deg": 14.921398425743593
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": 2.1667896782674134,
+          "max_overlap": 7.669254456548735,
+          "max_ball_to_contact_normal_elevation_deg": 27.004017212399397,
+          "max_radial_direction_off_lateral_deg": 15.02281537202386
+        }
+      ]
+    },
+    {
+      "diameter": 72,
+      "X": 18.0,
+      "Z": 65.0,
+      "Y": 67.0,
+      "mode": "Pollen",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 1.6385194372990952,
+          "max_overlap": 4.0284917317628945,
+          "max_ball_to_contact_normal_elevation_deg": 11.028956933246032,
+          "max_radial_direction_off_lateral_deg": 15.421894643637502
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 1.1631833099085682,
+          "max_overlap": 4.5201833475128375,
+          "max_ball_to_contact_normal_elevation_deg": 11.204530561310726,
+          "max_radial_direction_off_lateral_deg": 15.53227003025734
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 0.6874026459150144,
+          "max_overlap": 5.011636231287344,
+          "max_ball_to_contact_normal_elevation_deg": 11.385706296940464,
+          "max_radial_direction_off_lateral_deg": 15.644197005412565
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 0.2111904422538089,
+          "max_overlap": 5.502811671513978,
+          "max_ball_to_contact_normal_elevation_deg": 11.572752726712537,
+          "max_radial_direction_off_lateral_deg": 15.757707645024862
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": -0.2654408490665148,
+          "max_overlap": 5.993695946157363,
+          "max_ball_to_contact_normal_elevation_deg": 11.765955620666835,
+          "max_radial_direction_off_lateral_deg": 15.87283488942607
+        }
+      ]
+    },
+    {
+      "diameter": 72,
+      "X": 18.0,
+      "Z": 65.0,
+      "Y": 72.75,
+      "mode": "Nectar",
+      "cases": [
+        {
+          "wander_mm": 0,
+          "min_overlap": 3.689171800158256,
+          "max_overlap": 5.888335305120123,
+          "max_ball_to_contact_normal_elevation_deg": 24.10298215248987,
+          "max_radial_direction_off_lateral_deg": 13.897176315015358
+        },
+        {
+          "wander_mm": 0.5,
+          "min_overlap": 3.241651674760334,
+          "max_overlap": 6.3483431310873755,
+          "max_ball_to_contact_normal_elevation_deg": 24.396225448520653,
+          "max_radial_direction_off_lateral_deg": 13.989585677333562
+        },
+        {
+          "wander_mm": 1.0,
+          "min_overlap": 2.793137329505349,
+          "max_overlap": 6.8074003518899175,
+          "max_ball_to_contact_normal_elevation_deg": 24.696236574418823,
+          "max_radial_direction_off_lateral_deg": 14.083207211108006
+        },
+        {
+          "wander_mm": 1.5,
+          "min_overlap": 2.3436564558252044,
+          "max_overlap": 7.265473772463281,
+          "max_ball_to_contact_normal_elevation_deg": 25.00323545475108,
+          "max_radial_direction_off_lateral_deg": 14.178064414706903
+        },
+        {
+          "wander_mm": 2.0,
+          "min_overlap": 1.8932357537013047,
+          "max_overlap": 7.722617688019135,
+          "max_ball_to_contact_normal_elevation_deg": 25.317450767711073,
+          "max_radial_direction_off_lateral_deg": 14.274181383803448
+        }
+      ]
+    }
+  ],
+  "scope": "Off-center sensitivity on same vertical path. High elevation means low tread-normal component; no claim of active controllability or known compression tolerance."
+}

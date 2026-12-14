@@ -1,0 +1,11 @@
+{
+  "wander_mm": 1.0,
+  "cases": 0,
+  "options": [],
+  "best_by_diameter": {
+    "32": null,
+    "48": null,
+    "72": null
+  },
+  "scope": "Same ideal geometric gate as side_nip.py. Holds X/Y while allowing all wheel shafts to move vertically together. Does not model guide seating, transmissions, clearance or size-detection choice."
+}
