@@ -1,5 +1,7 @@
 # P9 | One short rear drive made possible by a separate battery bay (HOLD)
 
+**Battery placement rejected after the 06:00 review.** In the original fixture bank, exact solid intersection of the real K/Pack case with H/DriveGuard is 2,071 mm³ at +45° yaw and 3,998 mm³ at +55°, both at Pollen/−20° and Nectar/+20°. The numbers below describe the earlier six-pose screen only; do not build this bay. The motor route is a candidate only if the battery is rerouted and the combined layout rechecked. `pack_spot.py` uses the local fixture bank and the checked-in `witness.json` pose.
+
 P8 could not package the paddle drive with the existing battery directly behind it. P9 changes one physical choice instead of stretching the belt around the turret: stand the existing battery upright in a separate outboard bay and reserve a short parallel-axis drive behind the P4 cassette. The previous pack, shoes, strap and cable reserves are explicitly exchanged for the proposed pack case; a new real restraint and harness are still required. The **outer guard is not a structural mount**.
 
 ## Preferred candidate, six representative CAD poses

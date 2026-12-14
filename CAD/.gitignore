@@ -4,3 +4,5 @@ __pycache__/
 *.brep
 *.step
 *.stl
+/transfer/P10-lower-roller/transfer.json
+/transfer/P10-lower-roller/floating.json
