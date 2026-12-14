@@ -1,0 +1,10 @@
+{
+ "vertical_pack_positive_cases": 0,
+ "pair_positive_cases": 0,
+ "shortlist": [],
+ "limitations": [
+  "New anchor strap containment and cable are not yet modeled",
+  "No drive-shaft extension check, reversibility test or plate load check",
+  "All distances are conservative box lower bounds at six discrete poses"
+ ]
+}

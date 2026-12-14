@@ -1,0 +1,1392 @@
+[
+ {
+  "motor_face": [
+   228.0,
+   64.0,
+   160.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 82.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 668.8471788163716,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLF_Top1",
+    "H/MotorMount",
+    "H/Spine_Lock",
+    "H/DriveGuard",
+    "H/Spine"
+   ],
+   "P+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF_Top1"
+   ],
+   "P-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF_Top1"
+   ],
+   "N0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLF_Top1",
+    "H/MotorMount",
+    "H/Spine_Lock",
+    "H/DriveGuard",
+    "H/Spine"
+   ],
+   "N+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF_Top1"
+   ],
+   "N-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF_Top1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   64.0,
+   160.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 82.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 616.6460658571905,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Foot_R_1",
+    "H/FootPost_R_1_8",
+    "H/FootPost_R_1_32",
+    "H/Output",
+    "H/MotorMount",
+    "H/Motor_HTD",
+    "H/Spine_Slide_L",
+    "H/Spine_Lock",
+    "H/Belt",
+    "H/Cap_pillar_1",
+    "H/Cap_base_1",
+    "H/DriveGuard",
+    "H/Spine"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_-1"
+   ],
+   "N0": [
+    "Y/Deck",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Foot_R_1",
+    "H/FootPost_R_1_8",
+    "H/FootPost_R_1_32",
+    "H/Output",
+    "H/MotorMount",
+    "H/Motor_HTD",
+    "H/Spine_Slide_L",
+    "H/Spine_Lock",
+    "H/Belt",
+    "H/Cap_pillar_1",
+    "H/Cap_base_1",
+    "H/DriveGuard",
+    "H/Spine"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_L",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_-1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   80.0,
+   160.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 98.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 668.8471788163716,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLF",
+    "Y/GLF_Top1",
+    "H/DriveGuard"
+   ],
+   "P+": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF",
+    "Y/GLF_Top1"
+   ],
+   "P-": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF",
+    "Y/GLF_Top1"
+   ],
+   "N0": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLF",
+    "Y/GLF_Top1",
+    "H/DriveGuard"
+   ],
+   "N+": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF",
+    "Y/GLF_Top1"
+   ],
+   "N-": [
+    "K/FL_barrel",
+    "K/RL_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLF",
+    "Y/GLF_Top1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   80.0,
+   160.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 98.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 616.6460658571905,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Foot_R_1",
+    "H/FootDeck_R_1_24",
+    "H/Cap_pillar_1",
+    "H/Cap_screw_1",
+    "H/DriveGuard"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawBolt_2",
+    "Y/YawGear",
+    "H/Gray_-1"
+   ],
+   "N0": [
+    "Y/Deck",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Foot_R_1",
+    "H/FootDeck_R_1_24",
+    "H/Cap_pillar_1",
+    "H/Cap_screw_1",
+    "H/DriveGuard"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_L",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawBolt_2",
+    "Y/YawGear",
+    "H/Gray_-1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   96.0,
+   176.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 114.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 654.7112318373463,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ],
+   "P+": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ],
+   "P-": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ],
+   "N0": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ],
+   "N+": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ],
+   "N-": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "P/LHub"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   96.0,
+   176.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 114.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 583.0993937583308,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "H/Foot_R_0",
+    "H/Foot_R_1",
+    "H/Cap_screw_1"
+   ],
+   "P+": [
+    "H/Foot_L_0",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "P-": [
+    "H/Gray_-1"
+   ],
+   "N0": [
+    "H/Foot_R_0",
+    "H/Foot_R_1",
+    "H/Cap_screw_1"
+   ],
+   "N+": [
+    "H/Sector_L",
+    "H/Foot_L_0",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "N-": [
+    "H/Gray_-1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 1.8603680884697837
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   96.0,
+   192.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 114.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 670.854466006647,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "H/FootDeck_R_1_40"
+   ],
+   "P+": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0"
+   ],
+   "P-": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0"
+   ],
+   "N0": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0",
+    "H/FootDeck_R_1_40"
+   ],
+   "N+": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0"
+   ],
+   "N-": [
+    "K/RL_barrel",
+    "K/RL_output",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GLR",
+    "Y/GLF",
+    "Y/GLF_Top0"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   96.0,
+   192.0
+  ],
+  "axis": "parallelY+",
+  "outboard_plane": 114.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 583.4808834504047,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "H/Foot_R_0",
+    "H/Foot_R_1",
+    "H/Cap_screw_1"
+   ],
+   "P+": [
+    "H/Foot_L_0",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "P-": [
+    "H/Gray_-1"
+   ],
+   "N0": [
+    "H/Foot_R_0",
+    "H/Foot_R_1",
+    "H/Cap_screw_1"
+   ],
+   "N+": [
+    "H/Sector_L",
+    "H/Foot_L_0",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Gray_-1",
+    "H/Tower_L"
+   ],
+   "N-": [
+    "H/Gray_-1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   -80.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -98.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 668.8471788163716,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "P+": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "P-": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N0": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N+": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N-": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   -80.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -98.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 616.6460658571905,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Foot_L_1",
+    "H/FootDeck_L_1_24"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawBolt_1",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Gray_1",
+    "H/Spine"
+   ],
+   "N0": [
+    "Y/Deck",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Foot_L_1",
+    "H/FootDeck_L_1_24"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawBolt_1",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_R",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Gray_1",
+    "H/Spine"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   -64.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -82.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 668.8471788163716,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1",
+    "H/Tower_L"
+   ],
+   "P+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "P-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "N0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1",
+    "H/Tower_L"
+   ],
+   "N+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "N-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   228.0,
+   -64.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -82.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 616.6460658571905,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Tower_L"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Gray_1",
+    "H/Spine"
+   ],
+   "N0": [
+    "Y/Deck",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Tower_L"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_R",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Gray_1",
+    "H/Spine"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   -80.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -98.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 639.933031710043,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "P+": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "P-": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N0": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N+": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ],
+   "N-": [
+    "K/FR_barrel",
+    "K/RR_barrel",
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Lid"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   -80.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -98.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 584.7504333826768,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Foot_L_1",
+    "H/FootDeck_L_1_24"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawBolt_1",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Gray_1",
+    "H/Spine"
+   ],
+   "N0": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootDeck_L_0_24",
+    "H/Foot_L_1",
+    "H/FootDeck_L_1_24"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawBolt_1",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_R",
+    "H/Foot_R_0",
+    "H/FootDeck_R_0_24",
+    "H/Gray_1",
+    "H/Spine"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   -64.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -82.0,
+  "driving_P4_Z": 37,
+  "equal16T_pitch_length": 639.933031710043,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1",
+    "H/Tower_L"
+   ],
+   "P+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "P-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "N0": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/YawBase",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1",
+    "H/Tower_L"
+   ],
+   "N+": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ],
+   "N-": [
+    "Y/RingInner",
+    "Y/RingOuter",
+    "Y/Deck",
+    "Y/YawBase",
+    "Y/YawGear",
+    "Y/GRF_Top1",
+    "Y/Encoder_Housing",
+    "Y/Encoder_Hexrotor",
+    "Y/Encoder_Rotor",
+    "Y/Encoder_Body",
+    "Y/Encoder_Lid",
+    "Y/Encoder_Bearing0",
+    "Y/Encoder_Bearing1",
+    "Y/Encoder_Disc",
+    "Y/Encoder_Insert1",
+    "Y/Encoder_Insert2",
+    "Y/Encoder_Insert3",
+    "Y/Encoder_Insert4",
+    "Y/Encoder_Clamp0",
+    "Y/Encoder_Clamp1",
+    "Y/Encoder_Seat0",
+    "Y/Encoder_Seat1"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ },
+ {
+  "motor_face": [
+   212.0,
+   -64.0,
+   160.0
+  ],
+  "axis": "parallelY-",
+  "outboard_plane": -82.0,
+  "driving_P4_Z": 181,
+  "equal16T_pitch_length": 584.7504333826768,
+  "parts_within_bound_2mm": {
+   "P0": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Tower_L"
+   ],
+   "P+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "P-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Gray_1",
+    "H/Spine"
+   ],
+   "N0": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Foot_L_0",
+    "H/FootPost_L_0_8",
+    "H/FootPost_L_0_32",
+    "H/Foot_L_1",
+    "H/FootPost_L_1_8",
+    "H/FootPost_L_1_32",
+    "H/Tower_L"
+   ],
+   "N+": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Gray_1"
+   ],
+   "N-": [
+    "Y/Deck",
+    "Y/YawGear",
+    "H/Sector_R",
+    "H/Foot_R_0",
+    "H/FootPost_R_0_8",
+    "H/FootPost_R_0_32",
+    "H/Gray_1",
+    "H/Spine"
+   ]
+  },
+  "minimum_conservative_bound": {
+   "P0": 0.0,
+   "P+": 0.0,
+   "P-": 0.0,
+   "N0": 0.0,
+   "N+": 0.0,
+   "N-": 0.0
+  }
+ }
+]

@@ -1,0 +1,1539 @@
+{
+ "samples": [
+  "P0",
+  "P+",
+  "P-",
+  "N0",
+  "N+",
+  "N-"
+ ],
+ "fixture_counts_by_state": {
+  "P0": 671,
+  "P+": 666,
+  "P-": 660,
+  "N0": 627,
+  "N+": 622,
+  "N-": 617
+ },
+ "orientations": {
+  "parallelY+": {
+   "candidates": 1296,
+   "clearance_at_least_2": 8,
+   "top": [
+    {
+     "face_XYZ": [
+      228.0,
+      64.0,
+      160.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       206.499,
+       -43.67100000000001,
+       138.499
+      ],
+      [
+       249.501,
+       87.501,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        11.370164121703581,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        37.535981365863286,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        16.594390309173477,
+        "P/Gecko3"
+       ]
+      },
+      "P+": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        16.594390309173477,
+        "P/Gecko3"
+       ]
+      },
+      "P-": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        16.594390309173477,
+        "P/Gecko3"
+       ]
+      },
+      "N0": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-2"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko3"
+       ]
+      },
+      "N+": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-2"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko3"
+       ]
+      },
+      "N-": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-2"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko3"
+       ]
+      }
+     },
+     "minBound": 6.993016357412472
+    },
+    {
+     "face_XYZ": [
+      228.0,
+      80.0,
+      160.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       206.499,
+       -27.671000000000006,
+       138.499
+      ],
+      [
+       249.501,
+       103.501,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        11.370164121703581,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        50.15112449069871,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.999122197299722,
+        "P/LStem"
+       ],
+       "mount": [
+        16.49899994433838,
+        "P/LStem"
+       ]
+      }
+     },
+     "minBound": 4.999122197299722
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      96.0,
+      176.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       190.499,
+       -11.671000000000006,
+       154.499
+      ],
+      [
+       233.501,
+       119.501,
+       197.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        26.508713089181136,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        71.98424116324495,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      },
+      "P+": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      },
+      "P-": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      },
+      "N0": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      },
+      "N+": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      },
+      "N-": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        11.65009589907813,
+        "P/LClip"
+       ]
+      }
+     },
+     "minBound": 3.778999981994616
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      96.0,
+      192.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       190.499,
+       -11.671000000000006,
+       170.499
+      ],
+      [
+       233.501,
+       119.501,
+       213.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        42.49134284536196,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        82.1328463975693,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        12.13471166992187,
+        "H/DriveGuard"
+       ]
+      },
+      "P+": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        18.369,
+        "P/LStopBolt0"
+       ]
+      },
+      "P-": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        18.369,
+        "P/LStopBolt0"
+       ]
+      },
+      "N0": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        12.13471166992187,
+        "H/DriveGuard"
+       ]
+      },
+      "N+": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        18.369,
+        "P/LStopBolt0"
+       ]
+      },
+      "N-": {
+       "motor": [
+        3.778999981994616,
+        "P/Motor"
+       ],
+       "mount": [
+        18.369,
+        "P/LStopBolt0"
+       ]
+      }
+     },
+     "minBound": 3.778999981994616
+    }
+   ]
+  },
+  "parallelY-": {
+   "candidates": 1296,
+   "clearance_at_least_2": 4,
+   "top": [
+    {
+     "face_XYZ": [
+      228.0,
+      -80.0,
+      160.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       206.499,
+       -103.501,
+       138.499
+      ],
+      [
+       249.501,
+       27.671000000000006,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        11.370164121703581,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        50.15112449069871,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P+": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P-": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N0": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N+": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N-": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      }
+     },
+     "minBound": 9.743016357412472
+    },
+    {
+     "face_XYZ": [
+      228.0,
+      -64.0,
+      160.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       206.499,
+       -87.501,
+       138.499
+      ],
+      [
+       249.501,
+       43.67100000000001,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        11.370164121703581,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        37.53598136586327,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P+": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P-": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N0": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko-3"
+       ]
+      },
+      "N+": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko-3"
+       ]
+      },
+      "N-": {
+       "motor": [
+        9.743016357412472,
+        "P/Gecko-3"
+       ],
+       "mount": [
+        6.993016357412472,
+        "P/Gecko-3"
+       ]
+      }
+     },
+     "minBound": 6.993016357412472
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      -80.0,
+      160.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       190.499,
+       -103.501,
+       138.499
+      ],
+      [
+       233.501,
+       27.671000000000006,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        10.52840538840858,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        49.67174834122711,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        5.248999999999995,
+        "H/Tower_L"
+       ],
+       "mount": [
+        2.5629595495657016,
+        "H/Tower_L"
+       ]
+      },
+      "P+": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P-": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N0": {
+       "motor": [
+        5.248999999999995,
+        "H/Tower_L"
+       ],
+       "mount": [
+        2.5629595495657016,
+        "H/Tower_L"
+       ]
+      },
+      "N+": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N-": {
+       "motor": [
+        11.999051942636312,
+        "P/RStem"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      }
+     },
+     "minBound": 2.5629595495657016
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      -64.0,
+      160.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       190.499,
+       -87.501,
+       138.499
+      ],
+      [
+       233.501,
+       43.67100000000001,
+       181.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        10.52840538840858,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        36.98503397965802,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        5.248999999999995,
+        "H/Tower_L"
+       ],
+       "mount": [
+        2.4989999999999952,
+        "H/Tower_L"
+       ]
+      },
+      "P+": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "P-": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N0": {
+       "motor": [
+        5.248999999999995,
+        "H/Tower_L"
+       ],
+       "mount": [
+        2.4989999999999952,
+        "H/Tower_L"
+       ]
+      },
+      "N+": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      },
+      "N-": {
+       "motor": [
+        12.82975512720759,
+        "P/Motor"
+       ],
+       "mount": [
+        10.07975512720759,
+        "P/Motor"
+       ]
+      }
+     },
+     "minBound": 2.4989999999999952
+    }
+   ]
+  },
+  "vertical-down": {
+   "candidates": 900,
+   "clearance_at_least_2": 3,
+   "top": [
+    {
+     "face_XYZ": [
+      212.0,
+      80.0,
+      112.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       190.499,
+       58.498999999999995,
+       88.499
+      ],
+      [
+       233.501,
+       101.501,
+       219.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        14.007687370308247,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        13.353478779729407,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko3"
+       ]
+      },
+      "P+": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko3"
+       ]
+      },
+      "P-": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko3"
+       ]
+      },
+      "N0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        18.698668656760283,
+        "P/LClip"
+       ]
+      },
+      "N+": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        18.698668656760283,
+        "P/LClip"
+       ]
+      },
+      "N-": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        18.698668656760283,
+        "P/LClip"
+       ]
+      }
+     },
+     "minBound": 5.248999999999995
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      80.0,
+      128.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       190.499,
+       58.498999999999995,
+       104.499
+      ],
+      [
+       233.501,
+       101.501,
+       235.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        17.374411940856113,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        19.527081930766137,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      },
+      "P+": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      },
+      "P-": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      },
+      "N0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      },
+      "N+": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      },
+      "N-": {
+       "motor": [
+        9.74899994433838,
+        "P/LStem"
+       ],
+       "mount": [
+        7.5327290826874425,
+        "P/LStem"
+       ]
+      }
+     },
+     "minBound": 5.248999999999995
+    },
+    {
+     "face_XYZ": [
+      212.0,
+      64.0,
+      128.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       190.499,
+       42.498999999999995,
+       104.499
+      ],
+      [
+       233.501,
+       85.501,
+       235.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        2.539483494463468,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        6.128024027952868,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        2.214982949074084,
+        "H/Pinion_R"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko2"
+       ]
+      },
+      "P+": {
+       "motor": [
+        15.350438949524033,
+        "P/Gecko2"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko2"
+       ]
+      },
+      "P-": {
+       "motor": [
+        15.350438949524033,
+        "P/Gecko2"
+       ],
+       "mount": [
+        12.600438949524033,
+        "P/Gecko2"
+       ]
+      },
+      "N0": {
+       "motor": [
+        2.214982949074084,
+        "H/Pinion_R"
+       ],
+       "mount": [
+        22.993016357412472,
+        "P/Gecko2"
+       ]
+      },
+      "N+": {
+       "motor": [
+        25.743016357412472,
+        "P/Gecko2"
+       ],
+       "mount": [
+        22.993016357412472,
+        "P/Gecko2"
+       ]
+      },
+      "N-": {
+       "motor": [
+        25.743016357412472,
+        "P/Gecko2"
+       ],
+       "mount": [
+        22.993016357412472,
+        "P/Gecko2"
+       ]
+      }
+     },
+     "minBound": 2.214982949074084
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       40.498999999999995
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       171.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        8.677295639548696,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        10.940912505284125,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      }
+     },
+     "minBound": 0.0
+    }
+   ]
+  },
+  "vertical-up": {
+   "candidates": 1080,
+   "clearance_at_least_2": 1,
+   "top": [
+    {
+     "face_XYZ": [
+      212.0,
+      80.0,
+      192.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       190.499,
+       58.498999999999995,
+       84.329
+      ],
+      [
+       233.501,
+       101.501,
+       215.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        13.787775986067452,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        75.82757469162675,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        2.4989999999999952,
+        "H/Spine"
+       ]
+      },
+      "P+": {
+       "motor": [
+        6.178998474121087,
+        "K/FL_bridge"
+       ],
+       "mount": [
+        25.60075587917507,
+        "P/LStopBolt0"
+       ]
+      },
+      "P-": {
+       "motor": [
+        6.178998474121087,
+        "K/FL_bridge"
+       ],
+       "mount": [
+        25.60075587917507,
+        "P/LStopBolt0"
+       ]
+      },
+      "N0": {
+       "motor": [
+        5.248999999999995,
+        "H/Spine"
+       ],
+       "mount": [
+        2.4989999999999952,
+        "H/Spine"
+       ]
+      },
+      "N+": {
+       "motor": [
+        6.178998474121087,
+        "K/FL_bridge"
+       ],
+       "mount": [
+        25.60075587917507,
+        "P/LStopBolt0"
+       ]
+      },
+      "N-": {
+       "motor": [
+        6.178998474121087,
+        "K/FL_bridge"
+       ],
+       "mount": [
+        25.60075587917507,
+        "P/LStopBolt0"
+       ]
+      }
+     },
+     "minBound": 2.4989999999999952
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      112.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       4.3289999999999935
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       135.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        8.677295639548696,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        4.836171114229785,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      128.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       20.328999999999994
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       151.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        8.677295639548696,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        4.836171114229785,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      144.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       36.32899999999999
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       167.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "protected_paths_box_to_swept_spheres": {
+       "motor": [
+        8.677295639548696,
+        "P6-bed plus P4-lift, modeled"
+       ],
+       "mount": [
+        4.836171114229785,
+        "P6-bed plus P4-lift, modeled"
+       ]
+      },
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/Deck"
+       ]
+      }
+     },
+     "minBound": 0.0
+    }
+   ]
+  }
+ },
+ "count": 4572,
+ "limitations": [
+  "Geometry only, not a validated stock bracket bolt pattern in chassis",
+  "P4 cassette, P7, R102, test bay wiring and extraction motion omitted",
+  "Any zero AABB bound is unresolved, not an actual hard clash",
+  "Not a check of transmission or motor output speed"
+ ]
+}

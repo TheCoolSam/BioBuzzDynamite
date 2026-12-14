@@ -1,0 +1,1379 @@
+{
+ "samples": [
+  "P0",
+  "P+",
+  "P-",
+  "N0",
+  "N+",
+  "N-"
+ ],
+ "fixture_counts_by_state": {
+  "P0": 496,
+  "P+": 491,
+  "P-": 485,
+  "N0": 462,
+  "N+": 457,
+  "N-": 452
+ },
+ "orientations": {
+  "parallelY+": {
+   "candidates": 308,
+   "clearance_at_least_2": 7,
+   "top": [
+    {
+     "face_XYZ": [
+      100.0,
+      64.0,
+      64.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       78.499,
+       -43.67100000000001,
+       42.498999999999995
+      ],
+      [
+       121.501,
+       87.501,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      }
+     },
+     "minBound": 4.249026112060534
+    },
+    {
+     "face_XYZ": [
+      116.0,
+      64.0,
+      64.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       94.499,
+       -43.67100000000001,
+       42.498999999999995
+      ],
+      [
+       137.501,
+       87.501,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        15.749026112060534,
+        "K/FL_barrel"
+       ]
+      }
+     },
+     "minBound": 4.249026112060534
+    },
+    {
+     "face_XYZ": [
+      100.0,
+      64.0,
+      80.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       78.499,
+       -43.67100000000001,
+       58.498999999999995
+      ],
+      [
+       121.501,
+       87.501,
+       101.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      }
+     },
+     "minBound": 3.068999694824214
+    },
+    {
+     "face_XYZ": [
+      116.0,
+      64.0,
+      80.0
+     ],
+     "orientation": "parallelY+",
+     "bounds": [
+      [
+       94.499,
+       -43.67100000000001,
+       58.498999999999995
+      ],
+      [
+       137.501,
+       87.501,
+       101.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.249026112060534,
+        "K/FL_barrel"
+       ],
+       "mount": [
+        3.068999694824214,
+        "Y/YawBase"
+       ]
+      }
+     },
+     "minBound": 3.068999694824214
+    }
+   ]
+  },
+  "parallelY-": {
+   "candidates": 308,
+   "clearance_at_least_2": 4,
+   "top": [
+    {
+     "face_XYZ": [
+      100.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       78.499,
+       -87.501,
+       42.498999999999995
+      ],
+      [
+       121.501,
+       43.67100000000001,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      }
+     },
+     "minBound": 4.348696937255866
+    },
+    {
+     "face_XYZ": [
+      116.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       94.499,
+       -87.501,
+       42.498999999999995
+      ],
+      [
+       137.501,
+       43.67100000000001,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "P+": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "P-": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N0": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N+": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      },
+      "N-": {
+       "motor": [
+        4.348696937255866,
+        "K/FR_barrel"
+       ],
+       "mount": [
+        14.768996643066401,
+        "Y/Encoder_Axial"
+       ]
+      }
+     },
+     "minBound": 4.348696937255866
+    },
+    {
+     "face_XYZ": [
+      36.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       14.498999999999999,
+       -87.501,
+       42.498999999999995
+      ],
+      [
+       57.501000000000005,
+       43.67100000000001,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "P+": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "P-": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N0": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N+": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N-": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      }
+     },
+     "minBound": 2.3034760689010794
+    },
+    {
+     "face_XYZ": [
+      84.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "parallelY-",
+     "bounds": [
+      [
+       62.498999999999995,
+       -87.501,
+       42.498999999999995
+      ],
+      [
+       105.501,
+       43.67100000000001,
+       85.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "P+": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "P-": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N0": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N+": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      },
+      "N-": {
+       "motor": [
+        2.3034760689010794,
+        "Y/GRF"
+       ],
+       "mount": [
+        12.998999999999995,
+        "Y/GRF"
+       ]
+      }
+     },
+     "minBound": 2.3034760689010794
+    }
+   ]
+  },
+  "vertical-down": {
+   "candidates": 352,
+   "clearance_at_least_2": 0,
+   "top": [
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      64.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       40.498999999999995
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       171.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      80.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       56.498999999999995
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       187.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      96.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       72.499
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       203.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "K/Pack"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      112.0
+     ],
+     "orientation": "vertical-down",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       88.499
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       219.671
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/YawBase"
+       ]
+      }
+     },
+     "minBound": 0.0
+    }
+   ]
+  },
+  "vertical-up": {
+   "candidates": 88,
+   "clearance_at_least_2": 0,
+   "top": [
+    {
+     "face_XYZ": [
+      -52.0,
+      -64.0,
+      112.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       -85.501,
+       4.3289999999999935
+      ],
+      [
+       -30.499,
+       -42.498999999999995,
+       135.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      64.0,
+      112.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       42.498999999999995,
+       4.3289999999999935
+      ],
+      [
+       -30.499,
+       85.501,
+       135.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/Pack"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      -80.0,
+      112.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       -101.501,
+       4.3289999999999935
+      ],
+      [
+       -30.499,
+       -58.498999999999995,
+       135.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/RR_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    },
+    {
+     "face_XYZ": [
+      -52.0,
+      80.0,
+      112.0
+     ],
+     "orientation": "vertical-up",
+     "bounds": [
+      [
+       -73.501,
+       58.498999999999995,
+       4.3289999999999935
+      ],
+      [
+       -30.499,
+       101.501,
+       135.501
+      ]
+     ],
+     "nearest_bound_by_state": {
+      "P0": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P+": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "P-": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N0": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N+": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      },
+      "N-": {
+       "motor": [
+        0.0,
+        "K/RL_barrel"
+       ],
+       "mount": [
+        0.0,
+        "Y/RingInner"
+       ]
+      }
+     },
+     "minBound": 0.0
+    }
+   ]
+  }
+ },
+ "count": 1056,
+ "limitations": [
+  "Geometry only, not a validated stock bracket bolt pattern in chassis",
+  "P4 cassette, P7, R102, test bay wiring and extraction motion omitted",
+  "Any zero AABB bound is unresolved, not an actual hard clash",
+  "Not a check of transmission or motor output speed"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "real_motor_sku": "5203-2402-0005",
+ "motor_face_XYZ": [
+  100.0,
+  64.0,
+  64.0
+ ],
+ "field_nectar_radius": 45.974,
+ "ball_center": [
+  100.0,
+  0.0,
+  88.01298701298701
+ ],
+ "scoped_OEM_compound_solid_overlap_mm3": [
+  [
+   0,
+   11452.602854851028
+  ],
+  [
+   1,
+   3116.080240572135
+  ],
+  [
+   3,
+   4751.68152555208
+  ],
+  [
+   4,
+   3210.0657029304116
+  ],
+  [
+   5,
+   1535.6721450708822
+  ]
+ ],
+ "method": "Exact rigid nominal sphere against up to six largest placed vendor solids; positive intersections disqualify this bay, no implication for other orientations."
+}
