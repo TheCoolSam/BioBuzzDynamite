@@ -1,0 +1,38 @@
+{
+ "original_volume": 13437.53243780149,
+ "result_volumes": [
+  11825.693045129781
+ ],
+ "valid": true,
+ "seat_box_retention_mm3": [
+  5174.244197023755,
+  5174.244197023755
+ ],
+ "native_ball_witnesses": [
+  {
+   "mode": "Pollen",
+   "witness": -20.0,
+   "ball_overlap_mm3": 0,
+   "gap_mm": 0.9557578706099576
+  },
+  {
+   "mode": "Pollen",
+   "witness": 20.0,
+   "ball_overlap_mm3": 0,
+   "gap_mm": 0.9271293927778643
+  },
+  {
+   "mode": "Nectar",
+   "witness": -20.0,
+   "ball_overlap_mm3": 0,
+   "gap_mm": 0.9890362787522946
+  },
+  {
+   "mode": "Nectar",
+   "witness": 20.0,
+   "ball_overlap_mm3": 0,
+   "gap_mm": 0.9890362787522946
+  }
+ ],
+ "scope": "Relief feasibility only. Cut subtracts +2 mm path overbounds in guide-local coordinates of both size modes. Both mode strips and attachments will require a new strength and end-to-end feed check. No part gets silently removed. HOLD."
+}

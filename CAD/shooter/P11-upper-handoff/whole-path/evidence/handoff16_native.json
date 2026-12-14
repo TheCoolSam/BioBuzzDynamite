@@ -1,0 +1,121 @@
+{
+ "witnesses": {
+  "Pollen": [
+   {
+    "pitch": -20.0,
+    "witness": {
+     "mm": -16.993326011430543,
+     "part": "H/Outlet_-1",
+     "yaw": 60.0,
+     "drift_y": -1.0,
+     "xyz": [
+      -1.0422465070727658,
+      -0.19477609573877447,
+      214.70948670415916
+     ]
+    },
+    "target_bbox": [
+     [
+      -51.14427475606399,
+      -10.0,
+      208.60625331068405
+     ],
+     [
+      -15.858058147030633,
+      -3.9999999999998863,
+      366.94107502175495
+     ]
+    ],
+    "exact_distance_to_ball_center_minus_radius_mm": -16.99332488307186,
+    "solid_overlap_mm3": 1021.9886180278526
+   },
+   {
+    "pitch": 20.0,
+    "witness": {
+     "mm": -12.495961226844052,
+     "part": "I/Guide",
+     "yaw": -5.0,
+     "drift_y": 1.0,
+     "xyz": [
+      -0.438256800323077,
+      0.9654773358019336,
+      214.70948670415916
+     ]
+    },
+    "target_bbox": [
+     [
+      -77.5,
+      -10.0,
+      207.20975674250695
+     ],
+     [
+      -5.162317638848236,
+      38.0,
+      305.1499999999999
+     ]
+    ],
+    "exact_distance_to_ball_center_minus_radius_mm": -12.495961504323617,
+    "solid_overlap_mm3": 767.6951454466611
+   }
+  ],
+  "Nectar": [
+   {
+    "pitch": -20.0,
+    "witness": {
+     "mm": -7.576951444964905,
+     "part": "I/Guide",
+     "yaw": -60.0,
+     "drift_y": 1.0,
+     "xyz": [
+      -0.8672326140056985,
+      0.4979090505613615,
+      220.89559674255972
+     ]
+    },
+    "target_bbox": [
+     [
+      -77.5,
+      18.0,
+      207.20975674250695
+     ],
+     [
+      -5.162317638848236,
+      66.0,
+      305.1499999999999
+     ]
+    ],
+    "exact_distance_to_ball_center_minus_radius_mm": -7.576952357849919,
+    "solid_overlap_mm3": 762.5297861165617
+   },
+   {
+    "pitch": 20.0,
+    "witness": {
+     "mm": -7.576951444964905,
+     "part": "I/Guide",
+     "yaw": -60.0,
+     "drift_y": 1.0,
+     "xyz": [
+      -0.8672326140056985,
+      0.4979090505613615,
+      220.89559674255972
+     ]
+    },
+    "target_bbox": [
+     [
+      -77.5,
+      18.0,
+      207.20975674250695
+     ],
+     [
+      -5.162317638848236,
+      66.0,
+      305.1499999999999
+     ]
+    ],
+    "exact_distance_to_ball_center_minus_radius_mm": -7.576952357849919,
+    "solid_overlap_mm3": 762.5297861165617
+   }
+  ]
+ },
+ "scope": "Exact positive volumes confirm CAD interference to the nominal hard ball across modes at sampled pitch extremes. Guide is a retained structural part, not permission to remove it. HOLD."
+}

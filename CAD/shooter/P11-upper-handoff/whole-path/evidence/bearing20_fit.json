@@ -1,0 +1,525 @@
+{
+ "rows": [
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 9.16400551959686,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 8.53636451566197,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.967387572245887,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -20.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.473963238913717,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -10.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 9.16400551959686,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -10.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 8.53636451566197,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -10.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.967387572245887,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": -10.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.473963238913717,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 9.16400551959686,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 8.53636451566197,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.967387572245887,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 0.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.473963238913717,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 10.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 9.16400551959686,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 10.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 8.53636451566197,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 10.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.967387572245887,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 10.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.473963238913717,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 9.16400551959686,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 8.53636451566197,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.967387572245887,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Pollen",
+   "pitch": 20.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 7.473963238913717,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 4.277807485018056,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 2.8781677990911154,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 1.4982783491284921,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -20.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 0.07684209862829572,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -10.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 4.277807485018056,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -10.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 2.8781677990911154,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -10.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 1.4982783491284921,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": -10.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 0.07684209862829572,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 4.277807485018056,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 2.8781677990911154,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 1.4982783491284921,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 0.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 0.07684209862829572,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 10.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 4.277807485018056,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 10.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 2.8781677990911154,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 10.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 1.4982783491284921,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 10.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 0.07684209862829572,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "bearing_axial_mm": 19.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 4.277807485018056,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "bearing_axial_mm": 21.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 2.8781677990911154,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "bearing_axial_mm": 23.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 1.4982783491284921,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  },
+  {
+   "mode": "Nectar",
+   "pitch": 20.0,
+   "bearing_axial_mm": 25.0,
+   "pairs": 1136,
+   "narrow": 6,
+   "nearest_mm": 0.07684209862829572,
+   "nearest_pair": [
+    "B20/1/bearing",
+    "I/Guide"
+   ],
+   "flags": []
+  }
+ ],
+ "scope": "Actual represented raised hood with I17 and existing R103 notch, against proposed shaft and bearing cylinders. Wear, stock fit, mounts, service, wires and arm actuation remain HOLD."
+}

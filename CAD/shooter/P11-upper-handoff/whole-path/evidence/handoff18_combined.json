@@ -1,0 +1,1331 @@
+{
+ "modes": {
+  "Pollen": [
+   {
+    "pitch": -20.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Rhino_R",
+     "H/Outlet_-1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 5133,
+      "pairs": 16170,
+      "negative": 122,
+      "min": {
+       "mm": -0.2998114900201543,
+       "part": "H/Outlet_1",
+       "yaw": 85.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -1.0269120603815574,
+        0.2639453148277607,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.721271457086139,
+       "part": "I/Guide",
+       "yaw": 145.0,
+       "drift_y": 1.0,
+       "xyz": [
+        13.354348865769161,
+        -0.6169994994210554,
+        223.4565273585126
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 5133,
+      "pairs": 10266,
+      "negative": 808,
+      "min": {
+       "mm": -3.261249156895495,
+       "part": "H/Rhino_R",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      },
+      "last_max": {
+       "mm": -1.246817605927447,
+       "part": "H/Rhino_L",
+       "yaw": 70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        11.431833720613856,
+        -0.010832802552083964,
+        223.4565273585126
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 5133,
+      "pairs": 5133,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.72276167515767,
+       "part": "I/Guide",
+       "yaw": -70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.311218962185672,
+        -0.6732074840992537,
+        223.4565273585126
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 5133,
+      "pairs": 14074,
+      "negative": 122,
+      "min": {
+       "mm": -0.2998114900201543,
+       "part": "H/Outlet_1",
+       "yaw": 85.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -1.0269120603815574,
+        0.2639453148277607,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 5.37643738060855,
+       "part": "Handoff/1/core reserve",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": -10.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Rhino_R",
+     "H/Outlet_-1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 5133,
+      "pairs": 12538,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.721271457086139,
+       "part": "I/Guide",
+       "yaw": 145.0,
+       "drift_y": 1.0,
+       "xyz": [
+        13.354348865769161,
+        -0.6169994994210554,
+        223.4565273585126
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 5133,
+      "pairs": 10266,
+      "negative": 808,
+      "min": {
+       "mm": -3.261249156895495,
+       "part": "H/Rhino_R",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      },
+      "last_max": {
+       "mm": -1.246817605927447,
+       "part": "H/Rhino_L",
+       "yaw": 70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        11.431833720613856,
+        -0.010832802552083964,
+        223.4565273585126
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 5133,
+      "pairs": 5133,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.72276167515767,
+       "part": "I/Guide",
+       "yaw": -70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.311218962185672,
+        -0.6732074840992537,
+        223.4565273585126
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 5133,
+      "pairs": 21908,
+      "negative": 0,
+      "min": {
+       "mm": 3.559213679829334,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -10.0,
+       "drift_y": -1.0,
+       "xyz": [
+        4.734158768337168,
+        -1.0460086999171558,
+        218.14582410408374
+       ]
+      },
+      "last_max": {
+       "mm": 5.37643738060855,
+       "part": "Handoff/1/core reserve",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 0.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Rhino_R",
+     "H/Outlet_-1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 5133,
+      "pairs": 5986,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.721271457086139,
+       "part": "I/Guide",
+       "yaw": 145.0,
+       "drift_y": 1.0,
+       "xyz": [
+        13.354348865769161,
+        -0.6169994994210554,
+        223.4565273585126
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 5133,
+      "pairs": 10266,
+      "negative": 808,
+      "min": {
+       "mm": -3.261249156895495,
+       "part": "H/Rhino_R",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      },
+      "last_max": {
+       "mm": -1.246817605927447,
+       "part": "H/Rhino_L",
+       "yaw": 70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        11.431833720613856,
+        -0.010832802552083964,
+        223.4565273585126
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 5133,
+      "pairs": 5133,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.72276167515767,
+       "part": "I/Guide",
+       "yaw": -70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.311218962185672,
+        -0.6732074840992537,
+        223.4565273585126
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 5133,
+      "pairs": 11658,
+      "negative": 0,
+      "min": {
+       "mm": 3.559213679829334,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -10.0,
+       "drift_y": -1.0,
+       "xyz": [
+        4.734158768337168,
+        -1.0460086999171558,
+        218.14582410408374
+       ]
+      },
+      "last_max": {
+       "mm": 5.37643738060855,
+       "part": "Handoff/1/core reserve",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 10.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Rhino_R",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 5133,
+      "pairs": 5986,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.721271457086139,
+       "part": "I/Guide",
+       "yaw": 145.0,
+       "drift_y": 1.0,
+       "xyz": [
+        13.354348865769161,
+        -0.6169994994210554,
+        223.4565273585126
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 5133,
+      "pairs": 10266,
+      "negative": 808,
+      "min": {
+       "mm": -3.261249156895495,
+       "part": "H/Rhino_R",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      },
+      "last_max": {
+       "mm": -1.246817605927447,
+       "part": "H/Rhino_L",
+       "yaw": 70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        11.431833720613856,
+        -0.010832802552083964,
+        223.4565273585126
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 5133,
+      "pairs": 5133,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.72276167515767,
+       "part": "I/Guide",
+       "yaw": -70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.311218962185672,
+        -0.6732074840992537,
+        223.4565273585126
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 5133,
+      "pairs": 11658,
+      "negative": 0,
+      "min": {
+       "mm": 3.559213679829334,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -10.0,
+       "drift_y": -1.0,
+       "xyz": [
+        4.734158768337168,
+        -1.0460086999171558,
+        218.14582410408374
+       ]
+      },
+      "last_max": {
+       "mm": 5.37643738060855,
+       "part": "Handoff/1/core reserve",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 20.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Rhino_R",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 5133,
+      "pairs": 5986,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.721271457086139,
+       "part": "I/Guide",
+       "yaw": 145.0,
+       "drift_y": 1.0,
+       "xyz": [
+        13.354348865769161,
+        -0.6169994994210554,
+        223.4565273585126
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 5133,
+      "pairs": 10266,
+      "negative": 808,
+      "min": {
+       "mm": -3.261249156895495,
+       "part": "H/Rhino_R",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      },
+      "last_max": {
+       "mm": -1.246817605927447,
+       "part": "H/Rhino_L",
+       "yaw": 70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        11.431833720613856,
+        -0.010832802552083964,
+        223.4565273585126
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 5133,
+      "pairs": 5133,
+      "negative": 0,
+      "min": {
+       "mm": 0.9058275812209686,
+       "part": "I/Guide",
+       "yaw": -65.0,
+       "drift_y": 1.0,
+       "xyz": [
+        -1.0552562997441322,
+        0.103197145439898,
+        214.70948670415916
+       ]
+      },
+      "last_max": {
+       "mm": 4.72276167515767,
+       "part": "I/Guide",
+       "yaw": -70.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.311218962185672,
+        -0.6732074840992537,
+        223.4565273585126
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 5133,
+      "pairs": 11658,
+      "negative": 0,
+      "min": {
+       "mm": 3.559213679829334,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -10.0,
+       "drift_y": -1.0,
+       "xyz": [
+        4.734158768337168,
+        -1.0460086999171558,
+        218.14582410408374
+       ]
+      },
+      "last_max": {
+       "mm": 5.37643738060855,
+       "part": "Handoff/1/core reserve",
+       "yaw": -110.0,
+       "drift_y": -1.0,
+       "xyz": [
+        13.552303630200397,
+        0.010832802552083853,
+        223.4565273585126
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "Nectar": [
+   {
+    "pitch": -20.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Weight_L",
+     "H/Rhino_R",
+     "H/Weight_R",
+     "H/Gray_-1",
+     "H/Outlet_-1",
+     "H/Gray_1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 1062,
+      "pairs": 4672,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 1062,
+      "pairs": 2124,
+      "negative": 863,
+      "min": {
+       "mm": -3.0682673372819593,
+       "part": "H/Rhino_L",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": -1.140312431787251,
+       "part": "H/Rhino_R",
+       "yaw": 90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        0.8430920996502316,
+        0.0024144204425197656,
+        222.18614372434956
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 1062,
+      "pairs": 1062,
+      "negative": 0,
+      "min": {
+       "mm": 0.9567556882888653,
+       "part": "I/Guide",
+       "yaw": 125.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -0.817767189615718,
+        0.5755542137923094,
+        220.89559674255972
+       ]
+      },
+      "last_max": {
+       "mm": 3.806271676104245,
+       "part": "I/Guide",
+       "yaw": 115.0,
+       "drift_y": 1.0,
+       "xyz": [
+        2.7504202648574108,
+        -0.4204300536924631,
+        222.18614372434956
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 1062,
+      "pairs": 3610,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": -10.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Weight_L",
+     "H/Rhino_R",
+     "H/Weight_R",
+     "H/Gray_-1",
+     "H/Outlet_-1",
+     "H/Gray_1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 1062,
+      "pairs": 4344,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 1062,
+      "pairs": 2124,
+      "negative": 863,
+      "min": {
+       "mm": -3.0682673372819593,
+       "part": "H/Rhino_L",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": -1.140312431787251,
+       "part": "H/Rhino_R",
+       "yaw": 90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        0.8430920996502316,
+        0.0024144204425197656,
+        222.18614372434956
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 1062,
+      "pairs": 1062,
+      "negative": 0,
+      "min": {
+       "mm": 0.9567556882888653,
+       "part": "I/Guide",
+       "yaw": 125.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -0.817767189615718,
+        0.5755542137923094,
+        220.89559674255972
+       ]
+      },
+      "last_max": {
+       "mm": 3.806271676104245,
+       "part": "I/Guide",
+       "yaw": 115.0,
+       "drift_y": 1.0,
+       "xyz": [
+        2.7504202648574108,
+        -0.4204300536924631,
+        222.18614372434956
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 1062,
+      "pairs": 3282,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 0.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Weight_L",
+     "H/Rhino_R",
+     "H/Weight_R",
+     "H/Gray_-1",
+     "H/Outlet_-1",
+     "H/Gray_1",
+     "H/Outlet_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 1062,
+      "pairs": 2548,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 1062,
+      "pairs": 2124,
+      "negative": 863,
+      "min": {
+       "mm": -3.0682673372819593,
+       "part": "H/Rhino_L",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": -1.140312431787251,
+       "part": "H/Rhino_R",
+       "yaw": 90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        0.8430920996502316,
+        0.0024144204425197656,
+        222.18614372434956
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 1062,
+      "pairs": 1062,
+      "negative": 0,
+      "min": {
+       "mm": 0.9567556882888653,
+       "part": "I/Guide",
+       "yaw": 125.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -0.817767189615718,
+        0.5755542137923094,
+        220.89559674255972
+       ]
+      },
+      "last_max": {
+       "mm": 3.806271676104245,
+       "part": "I/Guide",
+       "yaw": 115.0,
+       "drift_y": 1.0,
+       "xyz": [
+        2.7504202648574108,
+        -0.4204300536924631,
+        222.18614372434956
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 1062,
+      "pairs": 1486,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 10.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Weight_L",
+     "H/Rhino_R",
+     "H/Weight_R",
+     "H/Gray_-1",
+     "H/Gray_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 1062,
+      "pairs": 2548,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 1062,
+      "pairs": 2124,
+      "negative": 863,
+      "min": {
+       "mm": -3.0682673372819593,
+       "part": "H/Rhino_L",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": -1.140312431787251,
+       "part": "H/Rhino_R",
+       "yaw": 90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        0.8430920996502316,
+        0.0024144204425197656,
+        222.18614372434956
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 1062,
+      "pairs": 1062,
+      "negative": 0,
+      "min": {
+       "mm": 0.9567556882888653,
+       "part": "I/Guide",
+       "yaw": 125.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -0.817767189615718,
+        0.5755542137923094,
+        220.89559674255972
+       ]
+      },
+      "last_max": {
+       "mm": 3.806271676104245,
+       "part": "I/Guide",
+       "yaw": 115.0,
+       "drift_y": 1.0,
+       "xyz": [
+        2.7504202648574108,
+        -0.4204300536924631,
+        222.18614372434956
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 1062,
+      "pairs": 1486,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     }
+    }
+   },
+   {
+    "pitch": 20.0,
+    "total_hood_parts": 290,
+    "near_classes": [
+     "H/Rhino_L",
+     "H/Weight_L",
+     "H/Rhino_R",
+     "H/Weight_R",
+     "H/Gray_-1",
+     "H/Gray_1",
+     "I/Guide",
+     "Handoff/-1/core reserve",
+     "Handoff/-1/shaft reserve",
+     "Handoff/-1/bearing reserve",
+     "Handoff/1/core reserve",
+     "Handoff/1/shaft reserve",
+     "Handoff/1/bearing reserve"
+    ],
+    "ref_rhino": [
+     "H/Rhino_L",
+     "H/Rhino_R"
+    ],
+    "results": {
+     "any_except_Rhino": {
+      "n": 1062,
+      "pairs": 2548,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     },
+     "intended_Rhino": {
+      "n": 1062,
+      "pairs": 2124,
+      "negative": 863,
+      "min": {
+       "mm": -3.0682673372819593,
+       "part": "H/Rhino_L",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": -1.140312431787251,
+       "part": "H/Rhino_R",
+       "yaw": 90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        0.8430920996502316,
+        0.0024144204425197656,
+        222.18614372434956
+       ]
+      }
+     },
+     "guide_only": {
+      "n": 1062,
+      "pairs": 1062,
+      "negative": 0,
+      "min": {
+       "mm": 0.9567556882888653,
+       "part": "I/Guide",
+       "yaw": 125.0,
+       "drift_y": -1.0,
+       "xyz": [
+        -0.817767189615718,
+        0.5755542137923094,
+        220.89559674255972
+       ]
+      },
+      "last_max": {
+       "mm": 3.806271676104245,
+       "part": "I/Guide",
+       "yaw": 115.0,
+       "drift_y": 1.0,
+       "xyz": [
+        2.7504202648574108,
+        -0.4204300536924631,
+        222.18614372434956
+       ]
+      }
+     },
+     "other_than_guide_and_Rhino": {
+      "n": 1062,
+      "pairs": 1486,
+      "negative": 166,
+      "min": {
+       "mm": -0.24475060069699595,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": 5.0,
+       "drift_y": -1.0,
+       "xyz": [
+        1.7535311240587708,
+        -0.9959842674847726,
+        222.18614372434956
+       ]
+      },
+      "last_max": {
+       "mm": 0.8104151880558632,
+       "part": "Handoff/-1/bearing reserve",
+       "yaw": -90.0,
+       "drift_y": -1.0,
+       "xyz": [
+        2.8430920996502316,
+        -0.002414420442519888,
+        222.18614372434956
+       ]
+      }
+     }
+    }
+   }
+  ]
+ },
+ "scope": "Measured against represented raised-hood parts with exact restored R103 outlets and I17 guide relief, plus provisional wheel core/shaft/bearing allowances; Rhino tire treated separately as intended contact. Actual upper rotor traction, installed mounts, wiring and timing still omitted. Hard-sphere gaps use mesh. Diagnostic groups only isolate known interference; no actual part is removed. HOLD."
+}
