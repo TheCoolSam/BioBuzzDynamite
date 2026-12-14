@@ -1,0 +1,654 @@
+{
+ "axes_XZ": [
+  [
+   211.0,
+   136.0
+  ],
+  [
+   234.740084975,
+   22.0
+  ]
+ ],
+ "ideal_equal16T_pitch_mm": 312.89131915655616,
+ "trials": [
+  {
+   "Y": -88,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.0,
+       "K/FR_bridge"
+      ],
+      [
+       0.0,
+       "K/FR_clipshim"
+      ],
+      [
+       0.0,
+       "K/FR_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FR_inpost0"
+      ],
+      [
+       0.0,
+       "K/FR_inpost1"
+      ],
+      [
+       0.0,
+       "K/FR_inpost3"
+      ],
+      [
+       0.0,
+       "K/FR_post0"
+      ],
+      [
+       0.0,
+       "K/FR_post1"
+      ],
+      [
+       0.0,
+       "K/FR_post3"
+      ]
+     ]
+    },
+    {
+     "intake": "Nectar",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.0,
+       "K/FR_bridge"
+      ],
+      [
+       0.0,
+       "K/FR_clipshim"
+      ],
+      [
+       0.0,
+       "K/FR_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FR_inpost0"
+      ],
+      [
+       0.0,
+       "K/FR_inpost1"
+      ],
+      [
+       0.0,
+       "K/FR_inpost3"
+      ],
+      [
+       0.0,
+       "K/FR_post0"
+      ],
+      [
+       0.0,
+       "K/FR_post1"
+      ],
+      [
+       0.0,
+       "K/FR_post3"
+      ]
+     ]
+    },
+    {
+     "intake": "raised",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.0,
+       "K/FR_bridge"
+      ],
+      [
+       0.0,
+       "K/FR_clipshim"
+      ],
+      [
+       0.0,
+       "K/FR_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FR_inpost0"
+      ],
+      [
+       0.0,
+       "K/FR_inpost1"
+      ],
+      [
+       0.0,
+       "K/FR_inpost3"
+      ],
+      [
+       0.0,
+       "K/FR_post0"
+      ],
+      [
+       0.0,
+       "K/FR_post1"
+      ],
+      [
+       0.0,
+       "K/FR_post3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Y": -80,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost0"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost3"
+      ],
+      [
+       2.5,
+       "K/FR_clipshim"
+      ],
+      [
+       3.5,
+       "K/FR_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FR_bridge"
+      ],
+      [
+       5.359615611104911,
+       "K/FR_inpost2"
+      ],
+      [
+       12.822402443555028,
+       "K/FR_mount"
+      ]
+     ]
+    },
+    {
+     "intake": "Nectar",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost0"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost3"
+      ],
+      [
+       2.5,
+       "K/FR_clipshim"
+      ],
+      [
+       3.5,
+       "K/FR_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FR_bridge"
+      ],
+      [
+       5.359615611104911,
+       "K/FR_inpost2"
+      ],
+      [
+       12.822402443555028,
+       "K/FR_mount"
+      ]
+     ]
+    },
+    {
+     "intake": "raised",
+     "near": [
+      [
+       0.0,
+       "K/FR_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost0"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FR_inpost3"
+      ],
+      [
+       2.5,
+       "K/FR_clipshim"
+      ],
+      [
+       3.5,
+       "K/FR_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FR_bridge"
+      ],
+      [
+       5.359615611104911,
+       "K/FR_inpost2"
+      ],
+      [
+       12.822402443555028,
+       "K/FR_mount"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Y": -72,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": -64,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": -56,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": 56,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": 64,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": 72,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": []
+    },
+    {
+     "intake": "Nectar",
+     "near": []
+    },
+    {
+     "intake": "raised",
+     "near": []
+    }
+   ]
+  },
+  {
+   "Y": 80,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost2"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost3"
+      ],
+      [
+       2.5,
+       "K/FL_clipshim"
+      ],
+      [
+       3.5,
+       "K/FL_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FL_bridge"
+      ],
+      [
+       5.359615611104909,
+       "K/FL_inpost0"
+      ],
+      [
+       12.822402443555028,
+       "K/FL_mount"
+      ]
+     ]
+    },
+    {
+     "intake": "Nectar",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost2"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost3"
+      ],
+      [
+       2.5,
+       "K/FL_clipshim"
+      ],
+      [
+       3.5,
+       "K/FL_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FL_bridge"
+      ],
+      [
+       5.359615611104909,
+       "K/FL_inpost0"
+      ],
+      [
+       12.822402443555028,
+       "K/FL_mount"
+      ]
+     ]
+    },
+    {
+     "intake": "raised",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost1"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost2"
+      ],
+      [
+       0.06999999999999318,
+       "K/FL_inpost3"
+      ],
+      [
+       2.5,
+       "K/FL_clipshim"
+      ],
+      [
+       3.5,
+       "K/FL_inboard_brg"
+      ],
+      [
+       4.069999694824219,
+       "K/FL_bridge"
+      ],
+      [
+       5.359615611104909,
+       "K/FL_inpost0"
+      ],
+      [
+       12.822402443555028,
+       "K/FL_mount"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "Y": 88,
+   "intake_checks": [
+    {
+     "intake": "Pollen",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.0,
+       "K/FL_bridge"
+      ],
+      [
+       0.0,
+       "K/FL_clipshim"
+      ],
+      [
+       0.0,
+       "K/FL_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FL_inpost1"
+      ],
+      [
+       0.0,
+       "K/FL_inpost2"
+      ],
+      [
+       0.0,
+       "K/FL_inpost3"
+      ],
+      [
+       0.0,
+       "K/FL_post1"
+      ],
+      [
+       0.0,
+       "K/FL_post2"
+      ],
+      [
+       0.0,
+       "K/FL_post3"
+      ]
+     ]
+    },
+    {
+     "intake": "Nectar",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.0,
+       "K/FL_bridge"
+      ],
+      [
+       0.0,
+       "K/FL_clipshim"
+      ],
+      [
+       0.0,
+       "K/FL_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FL_inpost1"
+      ],
+      [
+       0.0,
+       "K/FL_inpost2"
+      ],
+      [
+       0.0,
+       "K/FL_inpost3"
+      ],
+      [
+       0.0,
+       "K/FL_post1"
+      ],
+      [
+       0.0,
+       "K/FL_post2"
+      ],
+      [
+       0.0,
+       "K/FL_post3"
+      ]
+     ]
+    },
+    {
+     "intake": "raised",
+     "near": [
+      [
+       0.0,
+       "K/FL_axle"
+      ],
+      [
+       0.0,
+       "K/FL_bridge"
+      ],
+      [
+       0.0,
+       "K/FL_clipshim"
+      ],
+      [
+       0.0,
+       "K/FL_inboard_brg"
+      ],
+      [
+       0.0,
+       "K/FL_inpost1"
+      ],
+      [
+       0.0,
+       "K/FL_inpost2"
+      ],
+      [
+       0.0,
+       "K/FL_inpost3"
+      ],
+      [
+       0.0,
+       "K/FL_post1"
+      ],
+      [
+       0.0,
+       "K/FL_post2"
+      ],
+      [
+       0.0,
+       "K/FL_post3"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "scope": "P7 front power proxy only with updated P6 front reference unchanged. Conservative tube boxes compare retained fixture bounds; overlaps may be false positives. No stock loop confirmed, motor, shafts, or loads. HOLD."
+}

@@ -1,0 +1,95 @@
+{
+ "results": [
+  {
+   "size_pose": "Pollen",
+   "body": [
+    1,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "Pollen",
+   "body": [
+    2,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "Pollen",
+   "body": [
+    3,
+    "shared rear shaft reserve"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "Nectar",
+   "body": [
+    1,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "Nectar",
+   "body": [
+    2,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "Nectar",
+   "body": [
+    3,
+    "shared rear shaft reserve"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "raised",
+   "body": [
+    1,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "raised",
+   "body": [
+    2,
+    "belt"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  },
+  {
+   "size_pose": "raised",
+   "body": [
+    3,
+    "shared rear shaft reserve"
+   ],
+   "pairs": 0,
+   "hits": [],
+   "measured_gaps": []
+  }
+ ],
+ "scope": "Lower bed and shortened shared rear axle reserve against unmodified K/Y/P in three intake postures, turret at zero. Excludes H, retired pack/seat/cable, new plate mounts and P4 whole stroke against chassis; includes named clash pairs where actual solid comparison was possible. No release."
+}

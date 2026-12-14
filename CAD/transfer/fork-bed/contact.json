@@ -1,0 +1,83 @@
+{
+ "results": [
+  {
+   "mode": "Pollen",
+   "wander_y_mm": -1.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    1.0726507337668565,
+    31.5,
+    83.21717400640205
+   ],
+   "some_exact_hit_volumes_mm3": []
+  },
+  {
+   "mode": "Pollen",
+   "wander_y_mm": 0.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    0.7795562872334969,
+    31.5,
+    82.9235505042634
+   ],
+   "some_exact_hit_volumes_mm3": []
+  },
+  {
+   "mode": "Pollen",
+   "wander_y_mm": 1.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    1.0726507337668565,
+    31.5,
+    83.21717400640205
+   ],
+   "some_exact_hit_volumes_mm3": []
+  },
+  {
+   "mode": "Nectar",
+   "wander_y_mm": -1.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    1.3732886431940514,
+    32.0,
+    93.92085350449015
+   ],
+   "some_exact_hit_volumes_mm3": []
+  },
+  {
+   "mode": "Nectar",
+   "wander_y_mm": 0.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    1.1503690518138896,
+    32.0,
+    93.69757175150053
+   ],
+   "some_exact_hit_volumes_mm3": []
+  },
+  {
+   "mode": "Nectar",
+   "wander_y_mm": 1.0,
+   "positions": 73,
+   "mesh_flags": 0,
+   "first_last_flags": [],
+   "nearest": [
+    1.3732886431940514,
+    32.0,
+    93.92085350449015
+   ],
+   "some_exact_hit_volumes_mm3": []
+  }
+ ],
+ "scope": "Hard ball against the real slotted paddle at the low stop, half mm X steps, using whichever bed rail supports the ball higher. Nominal; no compliance, momentum, or full feed cycle."
+}
