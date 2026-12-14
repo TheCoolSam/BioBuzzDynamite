@@ -1,0 +1,482 @@
+{
+ "results": {
+  "Pollen": {
+   "hood": [
+    {
+     "pitch": -20.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -17.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -15.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -12.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -10.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -7.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -5.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": -2.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 0.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 2.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 5.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 7.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 10.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 12.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 15.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 17.5,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    },
+    {
+     "pitch": 20.0,
+     "considered": 284,
+     "narrow_pairs": 9,
+     "closest_positive": [
+      7.535687587213854,
+      "I/Guide",
+      "left wheel"
+     ],
+     "collision_flags": []
+    }
+   ],
+   "frame_samples": 291,
+   "frame_counts": {},
+   "frame_clash_count": 0,
+   "frame_first_hits": [],
+   "frame_closest_positive": null
+  },
+  "Nectar": {
+   "hood": [
+    {
+     "pitch": -20.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -17.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -15.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -12.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -10.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -7.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -5.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": -2.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 0.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 2.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 5.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 7.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 10.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 12.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 15.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 17.5,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    },
+    {
+     "pitch": 20.0,
+     "considered": 284,
+     "narrow_pairs": 11,
+     "closest_positive": [
+      3.646767974388826,
+      "I/Guide",
+      "left shaft"
+     ],
+     "collision_flags": [
+      [
+       "I/Guide",
+       "left bearing"
+      ]
+     ]
+    }
+   ],
+   "frame_samples": 291,
+   "frame_counts": {},
+   "frame_clash_count": 0,
+   "frame_first_hits": [],
+   "frame_closest_positive": null
+  }
+ },
+ "scope": "3632-4008-0032 real OEM 32 mm tire carried at P11 datums plus cylindrical shaft and bearing envelopes. R98 raised hood in model at 2.5-degree pitch steps. Fixed scene sampled at 1-degree yaw, original K/P/Y only; excludes P9 new battery fixture, completed wire harness, and any drive or mounting hardware. Mesh clearance is nominal not loaded."
+}

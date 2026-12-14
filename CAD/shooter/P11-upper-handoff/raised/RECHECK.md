@@ -1,0 +1,11 @@
+# P11 upper receiver: raised fixtures and inward bearing position (HOLD)
+
+The earlier clash with the printed Gray supports was real **in the older H/Y fixture**, but is not reproduced in the raised R98 hood model. Do not pocket or relocate the new supports based on the older run. The actual blocking pair for the 45° candidate is the Nectar-side left bearing reserve against the R95 sliding guide.
+
+- With the wheel datums unchanged, the current Ø15 × 5 mm bearing reserve has **0.02255 mm³ of exact intersection** with the guide at the Nectar endpoint. This very small positive overlap still leaves no clearance.
+- Shift both bearing centers 6 mm toward their respective wheels along the existing axles, from 23 to 17 mm from wheel center. The left bearing then has **3.156 mm exact nominal gap** to the guide in Nectar and **9.798 mm** in Pollen. The bearing inner face remains 6.5 mm from the nominal tire face. This does not change the 45° wheel axes, capture spacing or paddle heights.
+- The shortest shaft envelope now extends 20.5 mm from wheel center along the outward portion of the axle. This is only a geometry boundary, not a cut length or retention spec. The next mounting version needs actual bearing and collar dimensions, a grounded bearing seat, a practical shaft drive and the old guide's physical sliding fit; 3.156 mm is not spare structural thickness.
+- The inward position had **zero modeled hood intersections** across 17 pitch samples in each size, with actual wheel mesh and shaft/bearing reserves (340 near pairs). The closest positive gaps were 7.536 mm Pollen and 3.156 mm Nectar. The 291 sampled yaw positions in each mode were also screened against retained K/P/Y. Their 5 mm broad phase found 0 near pairs; that test excludes the final stationary lift mounts, battery restraint and full harness. Neither test certifies continuous pitch or printed fit.
+- This remains unpowered geometry: no positive transfer under load, no proven top pitch control, no mounted size selector, no tool-access test, and no full robot rerun. No production print or machining approval.
+
+Script inputs are the original fixture bank and the local R98 assembly source. No vendor solids are redistributed. The prior P11 report is retained as a negative test of its stated configuration.

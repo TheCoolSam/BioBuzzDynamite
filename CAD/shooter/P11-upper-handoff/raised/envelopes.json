@@ -1,0 +1,468 @@
+{
+ "results": {
+  "Pollen": [
+   {
+    "pitch": -20.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -17.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -15.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -12.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -10.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -7.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -5.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": -2.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 0.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 2.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 5.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 7.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 10.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 12.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 15.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 17.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   },
+   {
+    "pitch": 20.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     6.604108135338134,
+     "I/Guide",
+     "L tire envelope"
+    ],
+    "collision_flags": []
+   }
+  ],
+  "Nectar": [
+   {
+    "pitch": -20.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -17.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -15.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -12.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -10.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -7.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -5.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": -2.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 0.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 2.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 5.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 7.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 10.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 12.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 15.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 17.5,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   },
+   {
+    "pitch": 20.0,
+    "all_hood_placements": 284,
+    "narrow_pairs": 9,
+    "positive_mesh_gap": [
+     3.2301231655528255,
+     "I/Guide",
+     "L shaft"
+    ],
+    "collision_flags": [
+     [
+      "I/Guide",
+      "L bearing envelope"
+     ]
+    ]
+   }
+  ]
+ },
+ "scope": "P11 X10/Z216 45 degree option with padded \u00d832 wheel, shaft and bearing cylinders at selected widths. Diagnostic mesh flags do not certify exact OEM overlap. All compared parts move with yaw; by scope no fixed chassis or wiring. Check compression and mounting separately."
+}
