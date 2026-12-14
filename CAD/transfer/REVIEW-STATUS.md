@@ -13,6 +13,10 @@ A chassis-fixed **paddle lift** is the lead; the fixed-gap opposed roller test i
 - [Powered intake bed](../intake/bed/README.md): preserves the existing wide roller and actual low stop. The compact powered bed has nominal Nectar lift reserve of about 2 mm. Floor snags, final paddle catch and mount/access still need validation.
 - [Shooter capture study](../shooter/R102-R103/README.md): exact capture roller hardware and relieved outlets are new. Mount candidates failed and the existing positive-control gap at the upper pitch extreme remains. Clearance alone is not proof that a ball is held through the transition.
 
+## Latest: why the paddle should reverse before wrapping
+
+The [P4 comparison](grid-link/P3-NOTES.md) models stock loop lengths, verifies receiver hits during continuous turnover, and presents a straight-return single-paddle alternative. This is still a HOLD witness with motor, capture and stops unresolved.
+
 ## Reproduce local geometry without the fixture bank
 
 From CAD/ in Python 3.11 or 3.12, install requirements.txt and run:
