@@ -1,0 +1,402 @@
+{
+ "boredata": [
+  {
+   "z": 32.0,
+   "available_removed_volume_mm3": 52.15420796077494,
+   "axis_to_nearest_edge": 6.916157097903542,
+   "ideal": 52.15420796077488
+  },
+  {
+   "z": 64.0,
+   "available_removed_volume_mm3": 52.154207960774954,
+   "axis_to_nearest_edge": 7.175730384010465,
+   "ideal": 52.15420796077488
+  }
+ ],
+ "fixed": {
+  "plate": {
+   "pairs": 812,
+   "narrow": 1,
+   "nearest_mm": 20.96089189120685,
+   "nearest_pair": [
+    "Mount/Flat6061",
+    "Y/YAxon"
+   ],
+   "flags": []
+  },
+  "posts": {
+   "pairs": 1624,
+   "narrow": 2,
+   "nearest_mm": 0.4170339698467893,
+   "nearest_pair": [
+    "Mount/Square32.0",
+    "K/RL_inpost2"
+   ],
+   "flags": []
+  },
+  "bracebolts": {
+   "pairs": 3248,
+   "narrow": 10,
+   "nearest_mm": 1.6163664484984026,
+   "nearest_pair": [
+    "Mount/BridgeScrew32.0",
+    "K/RL_post2"
+   ],
+   "flags": []
+  }
+ },
+ "poses": [
+  {
+   "dx": -2.0,
+   "ideal_belt_pitch_length_mm": 173.88374500059467,
+   "static": {
+    "plate": {
+     "pairs": 3,
+     "narrow": 1,
+     "nearest_mm": 7.430000305175781,
+     "nearest_pair": [
+      "Mount/Flat6061",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "posts": {
+     "pairs": 6,
+     "narrow": 2,
+     "nearest_mm": 1.6573329865703372,
+     "nearest_pair": [
+      "Mount/Square32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "bracebolts": {
+     "pairs": 12,
+     "narrow": 2,
+     "nearest_mm": 6.262741419167426,
+     "nearest_pair": [
+      "Mount/PlateScrew32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    }
+   },
+   "posts_vs_motor": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 0.5929704914673988,
+    "nearest_pair": [
+     "Mount/PlateScrew32.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "motor_face_contact_probe": {
+    "pairs": 1,
+    "narrow": 1,
+    "nearest_mm": 2.0169488124111012e-06,
+    "nearest_pair": [
+     "Mount/Flat6061",
+     "Drive/Motor"
+    ],
+    "flags": [
+     [
+      "Mount/Flat6061",
+      "Drive/Motor",
+      2.0169488124111012e-06
+     ]
+    ]
+   }
+  },
+  {
+   "dx": -1.0,
+   "ideal_belt_pitch_length_mm": 171.94062642634287,
+   "static": {
+    "plate": {
+     "pairs": 3,
+     "narrow": 1,
+     "nearest_mm": 7.430000305175781,
+     "nearest_pair": [
+      "Mount/Flat6061",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "posts": {
+     "pairs": 6,
+     "narrow": 2,
+     "nearest_mm": 2.299964963879246,
+     "nearest_pair": [
+      "Mount/Square64.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "bracebolts": {
+     "pairs": 12,
+     "narrow": 2,
+     "nearest_mm": 6.842152903829152,
+     "nearest_pair": [
+      "Mount/PlateScrew32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    }
+   },
+   "posts_vs_motor": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 0.8806359401953265,
+    "nearest_pair": [
+     "Mount/PlateScrew32.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "motor_face_contact_probe": {
+    "pairs": 1,
+    "narrow": 1,
+    "nearest_mm": 2.0169488124111012e-06,
+    "nearest_pair": [
+     "Mount/Flat6061",
+     "Drive/Motor"
+    ],
+    "flags": [
+     [
+      "Mount/Flat6061",
+      "Drive/Motor",
+      2.0169488124111012e-06
+     ]
+    ]
+   }
+  },
+  {
+   "dx": 0.0,
+   "ideal_belt_pitch_length_mm": 170.0,
+   "static": {
+    "plate": {
+     "pairs": 4,
+     "narrow": 1,
+     "nearest_mm": 7.430000305175781,
+     "nearest_pair": [
+      "Mount/Flat6061",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "posts": {
+     "pairs": 8,
+     "narrow": 4,
+     "nearest_mm": 2.5560554170363603,
+     "nearest_pair": [
+      "Mount/Square32.0",
+      "Drive/5M_Belt"
+     ],
+     "flags": []
+    },
+    "bracebolts": {
+     "pairs": 16,
+     "narrow": 4,
+     "nearest_mm": 7.485265754014374,
+     "nearest_pair": [
+      "Mount/PlateScrew64.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    }
+   },
+   "posts_vs_motor": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 1.3285021565577257,
+    "nearest_pair": [
+     "Mount/PlateScrew32.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "motor_face_contact_probe": {
+    "pairs": 1,
+    "narrow": 1,
+    "nearest_mm": 2.0169488124111012e-06,
+    "nearest_pair": [
+     "Mount/Flat6061",
+     "Drive/Motor"
+    ],
+    "flags": [
+     [
+      "Mount/Flat6061",
+      "Drive/Motor",
+      2.0169488124111012e-06
+     ]
+    ]
+   }
+  },
+  {
+   "dx": 1.0,
+   "ideal_belt_pitch_length_mm": 168.0620304804043,
+   "static": {
+    "plate": {
+     "pairs": 3,
+     "narrow": 1,
+     "nearest_mm": 7.430000305175781,
+     "nearest_pair": [
+      "Mount/Flat6061",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "posts": {
+     "pairs": 6,
+     "narrow": 2,
+     "nearest_mm": 3.7263820403425494,
+     "nearest_pair": [
+      "Mount/Square64.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "bracebolts": {
+     "pairs": 12,
+     "narrow": 4,
+     "nearest_mm": 8.156243874623977,
+     "nearest_pair": [
+      "Mount/PlateScrew32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    }
+   },
+   "posts_vs_motor": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 1.916182549213728,
+    "nearest_pair": [
+     "Mount/PlateScrew64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "motor_face_contact_probe": {
+    "pairs": 1,
+    "narrow": 1,
+    "nearest_mm": 2.0169488124111012e-06,
+    "nearest_pair": [
+     "Mount/Flat6061",
+     "Drive/Motor"
+    ],
+    "flags": [
+     [
+      "Mount/Flat6061",
+      "Drive/Motor",
+      2.0169488124111012e-06
+     ]
+    ]
+   }
+  },
+  {
+   "dx": 2.0,
+   "ideal_belt_pitch_length_mm": 166.12689721952898,
+   "static": {
+    "plate": {
+     "pairs": 3,
+     "narrow": 1,
+     "nearest_mm": 7.430000305175781,
+     "nearest_pair": [
+      "Mount/Flat6061",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "posts": {
+     "pairs": 6,
+     "narrow": 2,
+     "nearest_mm": 4.460272889455695,
+     "nearest_pair": [
+      "Mount/Square32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    },
+    "bracebolts": {
+     "pairs": 12,
+     "narrow": 4,
+     "nearest_mm": 8.833310530622787,
+     "nearest_pair": [
+      "Mount/PlateScrew32.0",
+      "Drive/Pulley_Drive"
+     ],
+     "flags": []
+    }
+   },
+   "posts_vs_motor": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 2.59685809107164,
+    "nearest_pair": [
+     "Mount/PlateScrew32.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "motor_face_contact_probe": {
+    "pairs": 1,
+    "narrow": 1,
+    "nearest_mm": 2.0169488124111012e-06,
+    "nearest_pair": [
+     "Mount/Flat6061",
+     "Drive/Motor"
+    ],
+    "flags": [
+     [
+      "Mount/Flat6061",
+      "Drive/Motor",
+      2.0169488124111012e-06
+     ]
+    ]
+   }
+  }
+ ],
+ "scope": "Local motor and flat plate study with drilled load-bearing aluminum bridge. No motor screw selection, bracket fatigue, axial shaft retention, service or loaded tension proof. HOLD.",
+ "service": {
+  "pairs": 3268,
+  "narrow": 10,
+  "nearest_mm": 0.0,
+  "nearest_pair": [
+   "Tool/Outer32.0",
+   "K/RL_crown"
+  ],
+  "flags": [
+   [
+    "Tool/Outer32.0",
+    "K/RL_crown",
+    0.0
+   ],
+   [
+    "Tool/Outer64.0",
+    "K/RL_crown",
+    0.0
+   ],
+   [
+    "Tool/Outer64.0",
+    "K/RL_wheel",
+    0.0
+   ],
+   [
+    "Tool/Outer32.0",
+    "K/Inner_L",
+    0.0
+   ],
+   [
+    "Tool/Outer32.0",
+    "K/RL_wheel",
+    0.0
+   ],
+   [
+    "Tool/Outer64.0",
+    "K/Inner_L",
+    0.0
+   ]
+  ]
+ }
+}

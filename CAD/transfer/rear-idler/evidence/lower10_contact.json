@@ -1,0 +1,46 @@
+{
+ "L": {
+  "Backstop": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Bearing_L": {
+   "new_common_mm3": 0,
+   "old_common_mm3": 0
+  },
+  "ReleaseM4_L1": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Leg_L0": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Leg_L1": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  }
+ },
+ "R": {
+  "Backstop": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Bearing_R": {
+   "new_common_mm3": 0,
+   "old_common_mm3": 0
+  },
+  "ReleaseM4_R1": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Leg_R0": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  },
+  "Leg_R1": {
+   "new_common_mm3": 0.0,
+   "old_common_mm3": 0.0
+  }
+ }
+}

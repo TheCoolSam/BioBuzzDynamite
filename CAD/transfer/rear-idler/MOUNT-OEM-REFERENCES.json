@@ -1,0 +1,15 @@
+{
+  "note": "OEM solids are not shipped with this source; local CAD also requires the matching retained robot fixture bank. Offline verification checks the recorded findings only.",
+  "parts": {
+    "1145-0004-0032": {
+      "url": "https://www.gobilda.com/content/step_files/1145-0004-0032.zip",
+      "filename": "1145-0004-0032.step",
+      "sha256": "62d099995d55c5bfd66adfd7b66d64e7d063637fd084c4e449c5c6d154684ffe"
+    },
+    "2106-4008-1920": {
+      "url": "https://www.gobilda.com/content/step_files/2106-4008-1920.zip",
+      "filename": "2106-4008-1920.step",
+      "sha256": "1796869592fa0600edf6d98c2fbef1afd9aae8374083e2e68ea9dcb5af5c69b1"
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+ "posts": {
+  "pairs": 1624,
+  "narrow": 2,
+  "nearest_mm": 2.3691733241081416,
+  "nearest_pair": [
+   "Mount/Square34.0",
+   "K/RL_inpost3"
+  ],
+  "flags": []
+ },
+ "plate": {
+  "pairs": 812,
+  "narrow": 2,
+  "nearest_mm": 18.5,
+  "nearest_pair": [
+   "Mount/HeelPlate",
+   "K/Across0"
+  ],
+  "flags": []
+ },
+ "bracebolts": {
+  "pairs": 3248,
+  "narrow": 1,
+  "nearest_mm": 2.850707508783424,
+  "nearest_pair": [
+   "Mount/BridgeScrew34.0",
+   "K/RL_post3"
+  ],
+  "flags": []
+ },
+ "inner_tool": {
+  "pairs": 1634,
+  "narrow": 2,
+  "nearest_mm": 2.1649131197713753,
+  "nearest_pair": [
+   "Tool/Inboard34.0",
+   "Drive/Motor"
+  ],
+  "flags": []
+ },
+ "outer_tool": {
+  "pairs": 1634,
+  "narrow": 8,
+  "nearest_mm": 0.0,
+  "nearest_pair": [
+   "Tool/Outer34.0",
+   "K/RL_hub"
+  ],
+  "flags": [
+   [
+    "Tool/Outer34.0",
+    "K/RL_hub",
+    0.0
+   ],
+   [
+    "Tool/Outer62.0",
+    "K/Inner_L",
+    0.0
+   ],
+   [
+    "Tool/Outer34.0",
+    "K/Inner_L",
+    0.0
+   ],
+   [
+    "Tool/Outer34.0",
+    "K/RL_wheel",
+    0.0
+   ],
+   [
+    "Tool/Outer34.0",
+    "K/RL_crown",
+    0.0
+   ],
+   [
+    "Tool/Outer62.0",
+    "K/RL_crown",
+    0.0
+   ],
+   [
+    "Tool/Outer62.0",
+    "K/RL_hub",
+    0.0
+   ],
+   [
+    "Tool/Outer62.0",
+    "K/RL_wheel",
+    0.0
+   ]
+  ]
+ },
+ "retraction": [
+  {
+   "inboard_retraction_mm": 1.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 1.0000003051757744,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square62.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 2.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 2.0000003051757744,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square34.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 4.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 4.000000305175774,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square62.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 6.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 6.000000305175774,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square34.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 8.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 8.000000305175774,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square34.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 10.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 10.000000305175774,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square34.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 12.0,
+   "pairs": 1632,
+   "narrow": 5,
+   "nearest_mm": 12.000000305175774,
+   "nearest_pair": [
+    "Mount/HeelPlate",
+    "Mount/Square62.0"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 16.0,
+   "pairs": 1632,
+   "narrow": 4,
+   "nearest_mm": 12.625237053787876,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_axle"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 20.0,
+   "pairs": 1632,
+   "narrow": 3,
+   "nearest_mm": 8.669994924579512,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_axle"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 24.0,
+   "pairs": 1632,
+   "narrow": 3,
+   "nearest_mm": 4.6699949245795125,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_axle"
+   ],
+   "flags": []
+  },
+  {
+   "inboard_retraction_mm": 30.0,
+   "pairs": 1632,
+   "narrow": 1,
+   "nearest_mm": 0.0,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_axle"
+   ],
+   "flags": [
+    [
+     "Drive/Motor",
+     "K/RR_axle",
+     0.0
+    ]
+   ]
+  },
+  {
+   "inboard_retraction_mm": 36.0,
+   "pairs": 1632,
+   "narrow": 5,
+   "nearest_mm": 0.0,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_bridge"
+   ],
+   "flags": [
+    [
+     "Drive/Motor",
+     "K/RR_bridge",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_axle",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_inboard_brg",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_mount",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_clipshim",
+     0.0
+    ]
+   ]
+  },
+  {
+   "inboard_retraction_mm": 42.0,
+   "pairs": 1632,
+   "narrow": 8,
+   "nearest_mm": 0.0,
+   "nearest_pair": [
+    "Drive/Motor",
+    "K/RR_clipshim"
+   ],
+   "flags": [
+    [
+     "Drive/Motor",
+     "K/RR_clipshim",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_inboard_brg",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_pinion",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_mount",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_axle",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_spacer12",
+     0.0
+    ],
+    [
+     "Drive/Motor",
+     "K/RR_bridge",
+     0.0
+    ]
+   ]
+  }
+ ],
+ "scope": "Candidate must be installed before drive wheel. Unbelted partial retraction checks with fixed structure, not full removal from robot. No motor bolt stack, no slot extremes for changed heel, no dynamically released testing. HOLD."
+}

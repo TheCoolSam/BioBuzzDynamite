@@ -1,0 +1,1215 @@
+{
+ "paths": {
+  "stand_down": [
+   {
+    "delta": [
+     0,
+     -24,
+     -2.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.47894079995794,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -4.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -6.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -8.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.470231582703874,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -10.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.6699949245795125,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -12.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 4.6699949245795125,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -14.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 4.673621483552305,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -16.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 4.907883141020298,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -18.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 5.505614864036191,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -20.0
+    ],
+    "pairs": 1634,
+    "narrow": 4,
+    "nearest_mm": 6.086019853533109,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -22.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -24.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -26.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -28.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -30.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -32.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -34.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -36.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.104847077694172,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -38.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.239999966693759,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -40.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.239999966693759,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -42.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 6.239999966693759,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -44.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 6.452187894244948,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -46.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 7.098182864845319,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -48.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 8.122430684626856,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -50.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 9.414894743120193,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -52.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 10.8663789333127,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -54.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 12.307083863535475,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -56.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 13.383880631960622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -58.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 14.64765275719599,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -60.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 16.057550249902174,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -62.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 17.579054768592176,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -64.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 19.1883482953229,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -66.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 20.8640012249176,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -68.0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 22.59030716620025,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -70.0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 24.358153137642685,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -72.0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 26.159439651902392,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -74.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 27.987728409540388,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -76.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 29.837911782675413,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -78.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 31.706195293410133,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_bridge"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -80.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 33.57372795862657,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -82.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 35.2022046048236,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -84.0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 36.86726473499036,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -86.0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 38.564170016219244,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     -88.0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 40.28889684565542,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   }
+  ],
+  "up_25": [
+   {
+    "delta": [
+     0,
+     -24,
+     2.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.843286973174002,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     4.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 5.386638402587997,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     6.0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 6.206482245290567,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     8.0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 6.239999966693759,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     10.0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 6.239999966693759,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     12.0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 6.104847077694173,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     14.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     16.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     18.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     20.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     22.0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     0,
+     -24,
+     24.0
+    ],
+    "pairs": 1634,
+    "narrow": 4,
+    "nearest_mm": 6.040000157428622,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_inpost2"
+    ],
+    "flags": []
+   }
+  ],
+  "to_rear": [
+   {
+    "delta": [
+     -2.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.478082089572299,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -4.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -6.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -8.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -10.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -12.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -14.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.469995115314376,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -16.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 2.5,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -18.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 0.5,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     -20.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 0.0,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "K/Across0"
+    ],
+    "flags": [
+     [
+      "Mount/HeelPlate",
+      "K/Across0",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "to_front": [
+   {
+    "delta": [
+     2.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 4.843286973174002,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     4.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 5.386638510508923,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     6.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 3,
+    "nearest_mm": 6.209395123913688,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     8.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 7.275681627722531,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     10.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 5,
+    "nearest_mm": 8.636782579147834,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     12.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 7,
+    "nearest_mm": 10.162373653297431,
+    "nearest_pair": [
+     "Drive/Motor",
+     "K/RR_axle"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     14.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 4,
+    "nearest_mm": 9.136931446189283,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     16.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 7.291367510792219,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     18.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 5.503999507294181,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     20.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 3.7377772571283336,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     22.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 1.987659619190495,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     24.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 1,
+    "nearest_mm": 0.2556090686712047,
+    "nearest_pair": [
+     "Drive/Motor",
+     "Drive/REX168"
+    ],
+    "flags": []
+   },
+   {
+    "delta": [
+     26.0,
+     -24,
+     0
+    ],
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 0.0,
+    "nearest_pair": [
+     "Mount/HeelPlate",
+     "Drive/REX168"
+    ],
+    "flags": [
+     [
+      "Mount/HeelPlate",
+      "Drive/REX168",
+      0.0
+     ],
+     [
+      "Drive/Motor",
+      "Drive/REX168",
+      0.0
+     ]
+    ]
+   }
+  ]
+ },
+ "scope": "Two rigid parts together on a sampled path after manual power-off pinion removal and 24 mm inboard retraction. No wiring, gripping envelope or instrumented bench test. Existing bridge retained as a conservative body. HOLD."
+}

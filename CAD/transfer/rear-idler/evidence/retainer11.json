@@ -1,0 +1,256 @@
+{
+ "shafts": {
+  "2106-4008-1680": [
+   {
+    "shift_y": 0.0,
+    "axle": [
+     -84.0000001,
+     84.0000001
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 8.737937432204893,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   },
+   {
+    "shift_y": -2.0,
+    "axle": [
+     -86.0000001,
+     82.0000001
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 1,
+     "nearest_mm": 6.755558597109905,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RR_barrel"
+     ],
+     "flags": []
+    }
+   },
+   {
+    "shift_y": 2.0,
+    "axle": [
+     -82.0000001,
+     86.0000001
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 1,
+     "nearest_mm": 6.75600789575402,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   },
+   {
+    "shift_y": -4.0,
+    "axle": [
+     -88.0000001,
+     80.0000001
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 1,
+     "nearest_mm": 4.776208155455379,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RR_barrel"
+     ],
+     "flags": []
+    }
+   },
+   {
+    "shift_y": 4.0,
+    "axle": [
+     -80.0000001,
+     88.0000001
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 1,
+     "nearest_mm": 4.7763383699669975,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": []
+    }
+   }
+  ],
+  "2106-4008-1920": [
+   {
+    "shift_y": 0.0,
+    "axle": [
+     -96.00000010000002,
+     96.00000010000002
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": [
+      [
+       "Axle/Stock",
+       "K/RL_barrel",
+       0.0
+      ],
+      [
+       "Axle/Stock",
+       "K/RR_barrel",
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "shift_y": -2.0,
+    "axle": [
+     -98.00000010000002,
+     94.00000010000002
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": [
+      [
+       "Axle/Stock",
+       "K/RL_barrel",
+       0.0
+      ],
+      [
+       "Axle/Stock",
+       "K/RR_barrel",
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "shift_y": 2.0,
+    "axle": [
+     -94.00000010000002,
+     98.00000010000002
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": [
+      [
+       "Axle/Stock",
+       "K/RL_barrel",
+       0.0
+      ],
+      [
+       "Axle/Stock",
+       "K/RR_barrel",
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "shift_y": -4.0,
+    "axle": [
+     -100.00000010000002,
+     92.00000010000002
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RR_barrel"
+     ],
+     "flags": [
+      [
+       "Axle/Stock",
+       "K/RR_barrel",
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "shift_y": 4.0,
+    "axle": [
+     -92.00000010000002,
+     100.00000010000002
+    ],
+    "result": {
+     "pairs": 529,
+     "narrow": 2,
+     "nearest_mm": 0.0,
+     "nearest_pair": [
+      "Axle/Stock",
+      "K/RL_barrel"
+     ],
+     "flags": [
+      [
+       "Axle/Stock",
+       "K/RL_barrel",
+       0.0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "collar_bounding_box": [
+  [
+   -38.854687251124396,
+   -10.058314740899428,
+   8.846697998656234
+  ],
+  [
+   -18.854687051124397,
+   -0.5583145408994298,
+   28.818533536245802
+  ]
+ ],
+ "sprockets_y_spans": [
+  [
+   -59.39999499755859,
+   -48.59999576049805
+  ],
+  [
+   48.59999576049805,
+   59.39999499755859
+  ]
+ ],
+ "bearing_y_spans": [
+  [
+   78.9999999,
+   84.0000001
+  ],
+  [
+   -84.0000001,
+   -78.9999999
+  ]
+ ],
+ "scope": "Fixed K/P/Y and I06 old bed except edited support; stock shaft only, no collar/clip or rotation. Spot pass does not verify axial retention. HOLD."
+}

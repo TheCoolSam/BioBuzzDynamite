@@ -1,0 +1,287 @@
+{
+ "static": {
+  "posts": {
+   "pairs": 1592,
+   "narrow": 5,
+   "nearest_mm": 3.5,
+   "nearest_pair": [
+    "Support/Post1/-16.0",
+    "Y/GLR"
+   ],
+   "flags": []
+  },
+  "bearings": {
+   "pairs": 1592,
+   "narrow": 4,
+   "nearest_mm": 8.52000368164061,
+   "nearest_pair": [
+    "Support/Bearing1",
+    "K/RL_barrel"
+   ],
+   "flags": []
+  },
+  "bridge": {
+   "pairs": 1592,
+   "narrow": 4,
+   "nearest_mm": 0.0,
+   "nearest_pair": [
+    "Shared/Bridge-1",
+    "J/Backstop"
+   ],
+   "flags": [
+    [
+     "Shared/Bridge-1",
+     "J/Backstop",
+     0.0
+    ],
+    [
+     "Shared/Bridge1",
+     "J/Backstop",
+     0.0
+    ]
+   ]
+  }
+ },
+ "drive": {
+  "posts": {
+   "pairs": 8,
+   "narrow": 1,
+   "nearest_mm": 1.5001521110534668,
+   "nearest_pair": [
+    "Support/Post1/-16.0",
+    "Drive/Pulley_Lift"
+   ],
+   "flags": []
+  },
+  "bearings": {
+   "pairs": 8,
+   "narrow": 1,
+   "nearest_mm": 2.9999999999999996,
+   "nearest_pair": [
+    "Support/Bearing1",
+    "Drive/Pulley_Lift"
+   ],
+   "flags": []
+  },
+  "bridge": {
+   "pairs": 8,
+   "narrow": 2,
+   "nearest_mm": 1.5,
+   "nearest_pair": [
+    "Shared/Bridge1",
+    "Drive/Pulley_Lift"
+   ],
+   "flags": []
+  }
+ },
+ "expected_contact_probe": {
+  "pairs": 28,
+  "narrow": 10,
+  "nearest_mm": 0.0,
+  "nearest_pair": [
+   "Shared/Bridge1",
+   "J/Bearing_L"
+  ],
+  "flags": [
+   [
+    "Shared/Bridge1",
+    "J/Leg_L0",
+    3.0517577442878974e-07
+   ],
+   [
+    "Shared/Bridge1",
+    "J/Bearing_L",
+    0.0
+   ],
+   [
+    "Shared/Bridge1",
+    "J/Leg_L1",
+    3.0517577442878974e-07
+   ],
+   [
+    "Shared/Bridge-1",
+    "J/Leg_R0",
+    3.0517577442878974e-07
+   ],
+   [
+    "Shared/Bridge1",
+    "J/ReleaseM4_L1",
+    0.0
+   ],
+   [
+    "Shared/Bridge-1",
+    "J/Leg_R1",
+    3.0517577442878974e-07
+   ],
+   [
+    "Shared/Bridge-1",
+    "J/Bearing_R",
+    0.0
+   ],
+   [
+    "Shared/Bridge-1",
+    "J/ReleaseM4_R1",
+    0.0
+   ]
+  ]
+ },
+ "motion": [
+  {
+   "rise": 0.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.0,
+    "nearest_pair": [
+     "Shared/Bridge-1",
+     "Lift/Beam-1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 1.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.0,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 2.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.0,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 3.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.0,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 4.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.023046142222491,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 5.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.247929009859137,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 6.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 4.680267244843439,
+    "nearest_pair": [
+     "Shared/Bridge-1",
+     "Lift/Beam-1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 7.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 5.2692411307043026,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 8.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 5.968660042577188,
+    "nearest_pair": [
+     "Shared/Bridge-1",
+     "Lift/Beam-1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 12.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 2,
+    "nearest_mm": 9.330857685404046,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Lift/Beam1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 24.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 10,
+    "nearest_mm": 18.163286691860556,
+    "nearest_pair": [
+     "Shared/Bridge-1",
+     "Sprocket/-1/37"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "rise": 64.0,
+   "checks": {
+    "pairs": 642,
+    "narrow": 4,
+    "nearest_mm": 18.16328673257414,
+    "nearest_pair": [
+     "Shared/Bridge1",
+     "Sprocket/1/37"
+    ],
+    "flags": []
+   }
+  }
+ ],
+ "scope": "6 stock/new candidate placements. I10 brackets rendered with real bearing parts; both shafts and tested drive geometry represented except their intended bore contacts. The removed I06 blocks are replaced with shared supports. No block strength, fit, shaft thrust retention, backing hardware, motor mount, loaded or removal proof. HOLD."
+}

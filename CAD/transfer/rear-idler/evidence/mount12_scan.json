@@ -1,0 +1,812 @@
+{
+ "ranked": [
+  {
+   "x": -94.0,
+   "z": [
+    34.0,
+    62.0
+   ],
+   "span": 14.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 3,
+    "nearest_mm": 2.3691733241081416,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 3.5150700049219044,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4347809585412086,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 5,
+    "nearest_mm": 2.9982047121309665,
+    "nearest_pair": [
+     "Mount/BridgeScrew62.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 2.3691733241081416,
+   "native_hole": [
+    {
+     "z": 34.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 7.290643792355894,
+     "removed_mm3": 52.15420796077494
+    },
+    {
+     "z": 62.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 6.9936592784017755,
+     "removed_mm3": 52.15420796077494
+    }
+   ],
+   "tools_inboard": {
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 0.9502193732292327,
+    "nearest_pair": [
+     "Tool/Inboard62.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "x": -95.5,
+   "z": [
+    34.0,
+    62.0
+   ],
+   "span": 14.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 2.3691733241081416,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 4.771504484763099,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.7180764045335555,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 2.850707508783424,
+    "nearest_pair": [
+     "Mount/BridgeScrew34.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 2.3691733241081416,
+   "native_hole": [
+    {
+     "z": 34.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 7.576436464376331,
+     "removed_mm3": 52.15420796077494
+    },
+    {
+     "z": 62.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 7.28539463928106,
+     "removed_mm3": 52.15420796077494
+    }
+   ],
+   "tools_inboard": {
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 2.1649131197713753,
+    "nearest_pair": [
+     "Tool/Inboard34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "x": -97.0,
+   "z": [
+    34.0,
+    62.0
+   ],
+   "span": 14.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 2.3691733241081416,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 6.059847208473673,
+    "nearest_pair": [
+     "Mount/Square62.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 4.388499593897235,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 2.8500000000000085,
+    "nearest_pair": [
+     "Mount/BridgeScrew34.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 2.3691733241081416,
+   "native_hole": [
+    {
+     "z": 34.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 7.0,
+     "removed_mm3": 52.15420796077494
+    },
+    {
+     "z": 62.0,
+     "point_to_solid": 0.0,
+     "axis_to_edge": 7.0,
+     "removed_mm3": 52.15420796077494
+    }
+   ],
+   "tools_inboard": {
+    "pairs": 1634,
+    "narrow": 2,
+    "nearest_mm": 3.432618784252584,
+    "nearest_pair": [
+     "Tool/Inboard62.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "x": -92.5,
+   "z": [
+    34.0,
+    62.0
+   ],
+   "span": 14.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 3,
+    "nearest_mm": 2.4492484570178252,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 2.286278814162528,
+    "nearest_pair": [
+     "Mount/Square62.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4300026273003534,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 7,
+    "nearest_mm": 2.9022307229991964,
+    "nearest_pair": [
+     "Mount/BridgeScrew62.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 2.286278814162528
+  },
+  {
+   "x": -91.135,
+   "z": [
+    34.0,
+    62.0
+   ],
+   "span": 14.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 3,
+    "nearest_mm": 2.3844127515747764,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "K/RL_inpost2"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 1.2180989391564234,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4300026273003534,
+    "nearest_pair": [
+     "Mount/Square34.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 7,
+    "nearest_mm": 2.8825681790481124,
+    "nearest_pair": [
+     "Mount/BridgeScrew62.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 1.2180989391564234
+  },
+  {
+   "x": -97.0,
+   "z": [
+    36.0,
+    60.0
+   ],
+   "span": 12.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.9184643375973894,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 5.163230764595753,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.892144586179249,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 2,
+    "nearest_mm": 1.8843837450384695,
+    "nearest_pair": [
+     "Mount/BridgeScrew60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 0.9184643375973894
+  },
+  {
+   "x": -92.5,
+   "z": [
+    36.0,
+    60.0
+   ],
+   "span": 12.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.8670515885766088,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 1.1743768355145032,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4300026273003534,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 0.9034490788175931,
+    "nearest_pair": [
+     "Mount/BridgeScrew60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 0.8670515885766088
+  },
+  {
+   "x": -94.0,
+   "z": [
+    36.0,
+    60.0
+   ],
+   "span": 12.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.8670515885766088,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 2.4796250087854554,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.430002627300354,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 1.0252793193907015,
+    "nearest_pair": [
+     "Mount/BridgeScrew60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 0.8670515885766088
+  },
+  {
+   "x": -95.5,
+   "z": [
+    36.0,
+    60.0
+   ],
+   "span": 12.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.8670515885766087,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 3.801097703221937,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.461757162138452,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 2,
+    "nearest_mm": 1.3871590536187388,
+    "nearest_pair": [
+     "Mount/BridgeScrew60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 0.8670515885766087
+  },
+  {
+   "x": -92.5,
+   "z": [
+    32.0,
+    64.0
+   ],
+   "span": 16.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.49295317533392286,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 3.547117599838231,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4434697483616556,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 8,
+    "nearest_mm": 1.8142543498315,
+    "nearest_pair": [
+     "Mount/BridgeScrew32.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 0.49295317533392286
+  },
+  {
+   "x": -91.135,
+   "z": [
+    32.0,
+    64.0
+   ],
+   "span": 16.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.41706547705878083,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "K/RL_inpost2"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 2.5561606225679703,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4391013362675373,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 10,
+    "nearest_mm": 1.6164428611603472,
+    "nearest_pair": [
+     "Mount/BridgeScrew32.0",
+     "K/RL_post2"
+    ],
+    "flags": []
+   },
+   "margin": 0.41706547705878083
+  },
+  {
+   "x": -95.5,
+   "z": [
+    32.0,
+    64.0
+   ],
+   "span": 16.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 1,
+    "nearest_mm": 0.36917332410814163,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 5.879388238096194,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 4.272656846436982,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 0.8521916759597301,
+    "nearest_pair": [
+     "Mount/BridgeScrew32.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 0.36917332410814163
+  },
+  {
+   "x": -97.0,
+   "z": [
+    32.0,
+    64.0
+   ],
+   "span": 16.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 1,
+    "nearest_mm": 0.36917332410814163,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 7.118810266936321,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 5.10300876914115,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 1,
+    "nearest_mm": 0.8500000000000085,
+    "nearest_pair": [
+     "Mount/BridgeScrew32.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 0.36917332410814163
+  },
+  {
+   "x": -94.0,
+   "z": [
+    32.0,
+    64.0
+   ],
+   "span": 16.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.3691733241081416,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "K/RL_inpost3"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 4.690080994851681,
+    "nearest_pair": [
+     "Mount/Square32.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.693274627550909,
+    "nearest_pair": [
+     "Mount/Square64.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 4,
+    "nearest_mm": 1.1248966669064968,
+    "nearest_pair": [
+     "Mount/BridgeScrew32.0",
+     "K/RL_post3"
+    ],
+    "flags": []
+   },
+   "margin": 0.3691733241081416
+  },
+  {
+   "x": -91.135,
+   "z": [
+    36.0,
+    60.0
+   ],
+   "span": 12.0,
+   "fixed": {
+    "pairs": 1624,
+    "narrow": 2,
+    "nearest_mm": 0.8670515885766088,
+    "nearest_pair": [
+     "Mount/Square60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "drive": {
+    "pairs": 6,
+    "narrow": 4,
+    "nearest_mm": 0.02122694974409806,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/5M_Belt"
+    ],
+    "flags": []
+   },
+   "motor": {
+    "pairs": 2,
+    "narrow": 2,
+    "nearest_mm": 3.4300026273003534,
+    "nearest_pair": [
+     "Mount/Square36.0",
+     "Drive/Motor"
+    ],
+    "flags": []
+   },
+   "bolts": {
+    "pairs": 3248,
+    "narrow": 3,
+    "nearest_mm": 0.8855008423452262,
+    "nearest_pair": [
+     "Mount/BridgeScrew60.0",
+     "K/RL_inboard_brg"
+    ],
+    "flags": []
+   },
+   "margin": 0.02122694974409806
+  }
+ ],
+ "scope": "Fixed K/P/Y pose, stock fastener heads ideal envelopes, no disassembly or slot offsets; do not select without actual service and mounting proof. HOLD."
+}
