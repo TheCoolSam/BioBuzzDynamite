@@ -1,0 +1,73 @@
+{
+  "start_sprocket_Z": 37.0,
+  "upper_sprocket_Z": 181.0,
+  "upper_paddle_limit": 176.0,
+  "last_front_straight_link_center": 177.0,
+  "nominal_travel_mm": 135.0,
+  "pollen_top_center_Z": 218.06,
+  "nectar_top_center_Z": 228.474,
+  "slides_per_sec_empty_assumptions": {
+    "312RPM": 1.5407407407407407,
+    "435RPM": 2.1481481481481484
+  },
+  "poses": {
+    "41.0": {
+      "bodies": 13,
+      "bounds": [
+        [
+          -30.62926595129,
+          -30.0000001,
+          33.5599999
+        ],
+        [
+          29.31073414871,
+          30.0,
+          184.05
+        ]
+      ],
+      "ball_center_at_this_pose": {
+        "Pollen": 83.06,
+        "Nectar": 93.47399999999999
+      }
+    },
+    "109.0": {
+      "bodies": 13,
+      "bounds": [
+        [
+          -30.62926595129,
+          -30.0,
+          101.55999990000001
+        ],
+        [
+          29.31073414871,
+          30.0,
+          184.05
+        ]
+      ],
+      "ball_center_at_this_pose": {
+        "Pollen": 151.06,
+        "Nectar": 161.474
+      }
+    },
+    "176.0": {
+      "bodies": 13,
+      "bounds": [
+        [
+          -30.62926595129,
+          -30.0000001,
+          168.5599999
+        ],
+        [
+          29.31073414871,
+          30.0000001,
+          186.9
+        ]
+      ],
+      "ball_center_at_this_pose": {
+        "Pollen": 218.06,
+        "Nectar": 228.474
+      }
+    }
+  },
+  "scope": "Flat reciprocating pre-turn witness. The stops are envelopes, not validated load-bearing members. Need separate driver or independent one-way decoupling from intake bed, reversing drivetrain/slack test, complete rail clamp and capture. Verify the ball proceeds to the Rhino at both sizes and all yaw before moving the paddle down."
+}

@@ -1,0 +1,120 @@
+{
+  "Pollen": [
+    {
+      "shaft_Z": 173.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 211.06,
+      "first_clash": [
+        "wrap",
+        25.0,
+        -125.0,
+        "4"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        25.0,
+        -125.0,
+        "4"
+      ],
+      "mesh_pair_checks": 7201,
+      "clash_pair_count": 1051
+    },
+    {
+      "shaft_Z": 181.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 219.06,
+      "first_clash": [
+        "wrap",
+        15.0,
+        -130.0,
+        "4"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        15.0,
+        -130.0,
+        "4"
+      ],
+      "mesh_pair_checks": 8572,
+      "clash_pair_count": 1395
+    },
+    {
+      "shaft_Z": 189.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 227.06,
+      "first_clash": [
+        "wrap",
+        10.0,
+        -135.0,
+        "4"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        10.0,
+        -135.0,
+        "4"
+      ],
+      "mesh_pair_checks": 9879,
+      "clash_pair_count": 1942
+    }
+  ],
+  "Nectar": [
+    {
+      "shaft_Z": 173.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 221.474,
+      "first_clash": [
+        "wrap",
+        65.0,
+        -145.0,
+        "0"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        65.0,
+        -145.0,
+        "0"
+      ],
+      "mesh_pair_checks": 5996,
+      "clash_pair_count": 874
+    },
+    {
+      "shaft_Z": 181.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 229.474,
+      "first_clash": [
+        "wrap",
+        55.0,
+        -145.0,
+        "0"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        55.0,
+        -145.0,
+        "0"
+      ],
+      "mesh_pair_checks": 7026,
+      "clash_pair_count": 1071
+    },
+    {
+      "shaft_Z": 189.0,
+      "first_P_or_N_ball_center_upper_flat_Z": 237.474,
+      "first_clash": [
+        "wrap",
+        50.0,
+        -145.0,
+        "0"
+      ],
+      "closest": [
+        -1.0,
+        "wrap",
+        50.0,
+        -145.0,
+        "0"
+      ],
+      "mesh_pair_checks": 7991,
+      "clash_pair_count": 1448
+    }
+  ]
+}
