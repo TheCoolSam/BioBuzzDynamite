@@ -1,0 +1,74 @@
+{
+  "P6A-stock-bed-square": {
+    "rear_axle_XZ": [
+      32.5,
+      27.0
+    ],
+    "front_axle_XZ": [
+      234.93826219368708,
+      22
+    ],
+    "nominal_5m_belt_pitch_length": 485.0,
+    "cad_pair_checks": [
+      {
+        "belt_plane_y": -15,
+        "overlap_mm3": 0.0,
+        "clearance_mm": 1.4097090548376783
+      },
+      {
+        "belt_plane_y": 15,
+        "overlap_mm3": 0.0,
+        "clearance_mm": 1.4097090548376783
+      }
+    ],
+    "step_readback_solids": 3
+  },
+  "P6B-raise-only": {
+    "rear_axle_XZ": [
+      32.5,
+      32.0
+    ],
+    "front_axle_XZ": [
+      234.75293570180878,
+      22
+    ],
+    "nominal_5m_belt_pitch_length": 485.0,
+    "cad_pair_checks": [
+      {
+        "belt_plane_y": -15,
+        "overlap_mm3": 92.28705960114382,
+        "clearance_mm": 0.0
+      },
+      {
+        "belt_plane_y": 15,
+        "overlap_mm3": 92.28705960114382,
+        "clearance_mm": 0.0
+      }
+    ],
+    "step_readback_solids": 3
+  },
+  "P6C-raised-shifted-bevel": {
+    "rear_axle_XZ": [
+      42.5,
+      32.0
+    ],
+    "front_axle_XZ": [
+      234.74008426964446,
+      22
+    ],
+    "nominal_5m_belt_pitch_length": 465.0,
+    "cad_pair_checks": [
+      {
+        "belt_plane_y": -15,
+        "overlap_mm3": 0.0,
+        "clearance_mm": 2.44343212449608
+      },
+      {
+        "belt_plane_y": 15,
+        "overlap_mm3": 0.0,
+        "clearance_mm": 2.44343212449608
+      }
+    ],
+    "step_readback_solids": 3
+  }
+}

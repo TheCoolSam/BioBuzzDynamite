@@ -1,0 +1,135 @@
+{
+  "units": "mm unless stated",
+  "tip_x": 29.310734148701016,
+  "paddle_top_z": 47.5,
+  "belt_rear_top_z": 41.415,
+  "cases": {
+    "Pollen": {
+      "square_front": {
+        "radius": 35.56,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 51.947982478691046,
+        "first_lip_contact_center_z": 74.92386894744,
+        "first_climb_angle_deg": 39.537192678413895,
+        "max_climb_angle_deg": 39.537192678413895,
+        "rise_to_flat_mm": 8.136131052560003,
+        "bed_support_delta_5mm_after_first_lip_contact": 3.330477717349538
+      },
+      "candidate_15mm_by_3p5mm_bevel": {
+        "radius": 35.56,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 46.63392996605116,
+        "first_lip_contact_center_z": 75.05512013619884,
+        "first_climb_angle_deg": 29.15277001513259,
+        "max_climb_angle_deg": 29.15277001513259,
+        "rise_to_flat_mm": 8.004879863801165,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.1778307498442757
+      },
+      "bevel_plus_5mm_rear_bed_raise": {
+        "radius": 35.56,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": -3.441330756293871,
+        "first_lip_contact_center_x": 30.10399322956178,
+        "first_lip_contact_center_z": 80.33009949677565,
+        "first_climb_angle_deg": 13.134022306817213,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 2.729900503224357,
+        "bed_support_delta_5mm_after_first_lip_contact": 1.675866447273762
+      },
+      "bevel_raised_and_shifted_rear_465mm_loop": {
+        "radius": 35.56,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 2.443432124496084,
+        "first_lip_contact_center_x": 33.482423047956914,
+        "first_lip_contact_center_z": 79.54179920581677,
+        "first_climb_angle_deg": 13.134022306817213,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 3.5182007941832296,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.393814819001804
+      }
+    },
+    "Nectar nominal": {
+      "square_front": {
+        "radius": 45.72,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 54.916014705703766,
+        "first_lip_contact_center_z": 85.37727560948883,
+        "first_climb_angle_deg": 34.05818855010509,
+        "max_climb_angle_deg": 34.05818855010509,
+        "rise_to_flat_mm": 7.842724390511165,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.812718077554578
+      },
+      "candidate_15mm_by_3p5mm_bevel": {
+        "radius": 45.72,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 48.41369972906847,
+        "first_lip_contact_center_z": 85.53787555996692,
+        "first_climb_angle_deg": 24.69666601004985,
+        "max_climb_angle_deg": 24.69666601004985,
+        "rise_to_flat_mm": 7.682124440033078,
+        "bed_support_delta_5mm_after_first_lip_contact": 1.829143468644034
+      },
+      "bevel_plus_5mm_rear_bed_raise": {
+        "radius": 45.72,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": -3.441330756293871,
+        "first_lip_contact_center_x": 29.738825793300414,
+        "first_lip_contact_center_z": 90.84821759827753,
+        "first_climb_angle_deg": 13.134022306817213,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 2.37178240172247,
+        "bed_support_delta_5mm_after_first_lip_contact": 1.6153896401854695
+      },
+      "bevel_raised_and_shifted_rear_465mm_loop": {
+        "radius": 45.72,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 2.443432124496084,
+        "first_lip_contact_center_x": 32.862600189218654,
+        "first_lip_contact_center_z": 90.1193369058966,
+        "first_climb_angle_deg": 13.134022306817213,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 3.100663094103396,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.2203981322168147
+      }
+    },
+    "Nectar field STEP": {
+      "square_front": {
+        "radius": 45.974,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 54.985838953232,
+        "first_lip_contact_center_z": 85.63656603938469,
+        "first_climb_angle_deg": 33.94931031594511,
+        "max_climb_angle_deg": 33.94931031594511,
+        "rise_to_flat_mm": 7.8374339606153,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.8026807497433737
+      },
+      "candidate_15mm_by_3p5mm_bevel": {
+        "radius": 45.974,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 1.4097090548376858,
+        "first_lip_contact_center_x": 48.456208630111306,
+        "first_lip_contact_center_z": 85.79784064855106,
+        "first_climb_angle_deg": 24.609432417834036,
+        "max_climb_angle_deg": 24.609432417834036,
+        "rise_to_flat_mm": 7.676159351448931,
+        "bed_support_delta_5mm_after_first_lip_contact": 1.8223984926121801
+      },
+      "bevel_plus_5mm_rear_bed_raise": {
+        "radius": 45.974,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": -3.441330756293871,
+        "first_lip_contact_center_x": 29.737403144511624,
+        "first_lip_contact_center_z": 91.10937235882093,
+        "first_climb_angle_deg": 13.134022306817213,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 2.364627641179055,
+        "bed_support_delta_5mm_after_first_lip_contact": 1.6135085322128475
+      },
+      "bevel_raised_and_shifted_rear_465mm_loop": {
+        "radius": 45.974,
+        "rear_belt_wrap_to_paddle_low_front_radial_clearance_mm": 2.443432124496084,
+        "first_lip_contact_center_x": 32.853416182919574,
+        "first_lip_contact_center_z": 90.38230264985908,
+        "first_climb_angle_deg": 13.134022306045031,
+        "max_climb_angle_deg": 13.134022306817213,
+        "rise_to_flat_mm": 3.0916973501409046,
+        "bed_support_delta_5mm_after_first_lip_contact": 2.2163658126821844
+      }
+    }
+  },
+  "scope": "Rigid centerline support envelopes only: no pinch, air gap, friction, damping, flexibility, finite rear paddle limit or positive traction proof. Negative conveyor/paddle interference is not inferred from same-height ball support. Field motion and geometry variation require physical witnesses."
+}

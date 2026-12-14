@@ -21,6 +21,10 @@ The [P4 comparison](grid-link/P3-NOTES.md) models stock loop lengths, verifies r
 
 The [P5 check](../shooter/P5-direct/README.md) screens exact 96 and 120 mm Rhino wheels against the present paddle stroke and shooter. The 120 mm swap hits pitch hardware and gives little Pollen margin. Moving the 96 mm pair rearward shifts the hard problem to the stock mounting and both-size compression. Neither is a build release.
 
+## Intake exit to paddle
+
+[P6 lower entry](P6-entry/README.md) found a steep square edge. A beveled paddle with a raised and shifted rear belt axle reduces the entry to 13.1 degrees and clears the local belt solids, but does not hold the ball under power as it leaves the bed. Not ready to fabricate.
+
 ## Reproduce local geometry without the fixture bank
 
 From CAD/ in Python 3.11 or 3.12, install requirements.txt and run:
