@@ -1,0 +1,1217 @@
+[
+ {
+  "anchor": [
+   72.0,
+   152.0
+  ],
+  "span": 56.0,
+  "normal_feed_angle": [
+   -19.39248846081545,
+   8.468678850968619
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 20.84117312164679,
+     "worst_Z": 152.00642857142856,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 134.16714285714286,
+     "first_Z_over_6mm": 134.64928571428572
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 8.575420222623187,
+     "worst_Z": 166.47071428571428,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 162.13142857142856,
+     "first_Z_over_6mm": 162.61357142857145
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -3.7498346452670503,
+     "worst_Z": 180.45285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -14.522719291330993,
+     "worst_Z": 191.54214285714286,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 31.167331071996387,
+     "worst_Z": 151.8132857142857,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 122.40257142857142,
+     "first_Z_over_6mm": 122.88471428571427
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 19.05330353342564,
+     "worst_Z": 166.75971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 147.95614285714285,
+     "first_Z_over_6mm": 148.4382857142857
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": 6.757970000056922,
+     "worst_Z": 180.25971428571427,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 178.33114285714285,
+     "first_Z_over_6mm": 178.8132857142857
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -3.993511984346682,
+     "worst_Z": 191.83114285714285,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   80.0,
+   152.0
+  ],
+  "span": 64.0,
+  "normal_feed_angle": [
+   -17.012342052165092,
+   7.404674372115782
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 16.761743484882842,
+     "worst_Z": 152.00642857142856,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 138.98857142857145,
+     "first_Z_over_6mm": 139.47071428571428
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 2.825178718449166,
+     "worst_Z": 168.39928571428572,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -11.041177446246216,
+     "worst_Z": 183.34571428571428,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -23.062776543496106,
+     "worst_Z": 196.36357142857145,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 27.083301386738015,
+     "worst_Z": 151.8132857142857,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 127.22399999999999,
+     "first_Z_over_6mm": 127.70614285714285
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 13.35518450893175,
+     "worst_Z": 168.20614285714285,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 157.11685714285713,
+     "first_Z_over_6mm": 157.599
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -0.617063997878688,
+     "worst_Z": 183.63471428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -12.621285318385972,
+     "worst_Z": 196.17042857142854,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   88.0,
+   152.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -15.16032977698015,
+   6.57892318830579
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 12.622160190945635,
+     "worst_Z": 152.00642857142856,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 143.81,
+     "first_Z_over_6mm": 144.29214285714286
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": -2.8996501434214963,
+     "worst_Z": 169.84571428571428,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -18.360885978530938,
+     "worst_Z": 186.72071428571428,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -31.697313696423926,
+     "worst_Z": 200.70285714285714,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 22.940109900060293,
+     "worst_Z": 151.8132857142857,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 132.04542857142854,
+     "first_Z_over_6mm": 132.52757142857143
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 7.437870691282633,
+     "worst_Z": 169.65257142857143,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 167.24185714285713,
+     "first_Z_over_6mm": 167.724
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -7.903905222493364,
+     "worst_Z": 186.52757142857143,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -21.281588789926957,
+     "worst_Z": 200.50971428571427,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   88.0,
+   160.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -21.20335133405118,
+   0.20672181660594974
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 12.461554653657231,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 152.00642857142856,
+     "first_Z_over_6mm": 152.48857142857145
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": -2.9859899740958866,
+     "worst_Z": 178.04214285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -18.41101490857661,
+     "worst_Z": 194.435,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -31.77085340052769,
+     "worst_Z": 208.41714285714286,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 23.084822047420822,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 140.24185714285713,
+     "first_Z_over_6mm": 140.724
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 7.567867582044634,
+     "worst_Z": 177.849,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 175.4382857142857,
+     "first_Z_over_6mm": 175.92042857142854
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -7.898621754272057,
+     "worst_Z": 194.724,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -21.231126762430975,
+     "worst_Z": 208.70614285714285,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   72.0,
+   144.0
+  ],
+  "span": 56.0,
+  "normal_feed_angle": [
+   -11.673845645843903,
+   16.81297682476199
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 20.69944511175519,
+     "worst_Z": 143.81,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 125.97071428571428,
+     "first_Z_over_6mm": 126.45285714285714
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 8.59083449162113,
+     "worst_Z": 158.75642857142856,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 154.41714285714286,
+     "first_Z_over_6mm": 154.89928571428572
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -3.7087225318547397,
+     "worst_Z": 172.25642857142856,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -14.459578085953076,
+     "worst_Z": 183.82785714285714,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 31.235092712674422,
+     "worst_Z": 144.099,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 114.68828571428571,
+     "first_Z_over_6mm": 115.17042857142856
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 19.09798312596037,
+     "worst_Z": 158.5632857142857,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 139.75971428571427,
+     "first_Z_over_6mm": 140.24185714285713
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": 6.677226585909814,
+     "worst_Z": 172.0632857142857,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 170.13471428571427,
+     "first_Z_over_6mm": 170.61685714285713
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -4.036800281392743,
+     "worst_Z": 183.63471428571427,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   80.0,
+   144.0
+  ],
+  "span": 64.0,
+  "normal_feed_angle": [
+   -10.246472985972957,
+   14.671557636785145
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 16.61533217462314,
+     "worst_Z": 143.81,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 130.79214285714286,
+     "first_Z_over_6mm": 131.27428571428572
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 2.887729960652635,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -11.079351498567029,
+     "worst_Z": 175.63142857142856,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -23.08742198428913,
+     "worst_Z": 188.16714285714286,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 27.153293202941498,
+     "worst_Z": 144.099,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 119.50971428571427,
+     "first_Z_over_6mm": 119.99185714285713
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 13.228938579903108,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 149.40257142857143,
+     "first_Z_over_6mm": 149.88471428571427
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -0.5357961646040224,
+     "worst_Z": 175.4382857142857,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -12.668764262394362,
+     "worst_Z": 187.974,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   88.0,
+   144.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -9.131774163556049,
+   13.01753406720338
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 12.472075363652536,
+     "worst_Z": 143.81,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 136.09571428571428,
+     "first_Z_over_6mm": 136.57785714285714
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": -3.02965285650896,
+     "worst_Z": 161.64928571428572,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -18.37073216612817,
+     "worst_Z": 178.52428571428572,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -31.747782344078097,
+     "worst_Z": 192.50642857142856,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 23.011851336435143,
+     "worst_Z": 144.099,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 123.84899999999999,
+     "first_Z_over_6mm": 124.33114285714285
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 7.572991435107866,
+     "worst_Z": 161.9382857142857,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 159.04542857142854,
+     "first_Z_over_6mm": 159.52757142857143
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -7.982374698271485,
+     "worst_Z": 178.8132857142857,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -21.227965193104268,
+     "worst_Z": 192.79542857142854,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   80.0,
+   160.0
+  ],
+  "span": 64.0,
+  "normal_feed_angle": [
+   -23.836264056399827,
+   0.23256118908610954
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 16.605066932410764,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 147.185,
+     "first_Z_over_6mm": 147.66714285714286
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 2.830392081352329,
+     "worst_Z": 176.11357142857145,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -10.9962452967197,
+     "worst_Z": 191.54214285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -23.10895204595527,
+     "worst_Z": 204.07785714285714,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 27.224471522272587,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 135.42042857142854,
+     "first_Z_over_6mm": 135.90257142857143
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 13.287599290000188,
+     "worst_Z": 176.40257142857143,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 165.3132857142857,
+     "first_Z_over_6mm": 165.79542857142854
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -0.5744086523251326,
+     "worst_Z": 191.349,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -12.600551927595632,
+     "worst_Z": 204.36685714285713,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   72.0,
+   136.0
+  ],
+  "span": 56.0,
+  "normal_feed_angle": [
+   -3.8319286274674473,
+   25.43058922166502
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 20.772283354488124,
+     "worst_Z": 136.09571428571428,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 118.25642857142857,
+     "first_Z_over_6mm": 118.73857142857143
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 8.63060797279173,
+     "worst_Z": 150.56,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 146.22071428571428,
+     "first_Z_over_6mm": 146.70285714285714
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -3.7894744482245457,
+     "worst_Z": 164.06,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -14.50287470184869,
+     "worst_Z": 175.63142857142856,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 31.236305949944693,
+     "worst_Z": 135.90257142857143,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 106.49185714285713,
+     "first_Z_over_6mm": 106.97399999999999
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 18.976449980765857,
+     "worst_Z": 150.36685714285713,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 132.04542857142854,
+     "first_Z_over_6mm": 132.52757142857143
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": 6.794503313168768,
+     "worst_Z": 164.349,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 162.42042857142854,
+     "first_Z_over_6mm": 162.90257142857143
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -3.9858177268400254,
+     "worst_Z": 175.92042857142854,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   80.0,
+   136.0
+  ],
+  "span": 64.0,
+  "normal_feed_angle": [
+   -3.3579784514576914,
+   22.11131705272966
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 16.690567675139626,
+     "worst_Z": 136.09571428571428,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 123.07785714285714,
+     "first_Z_over_6mm": 123.56
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 2.7614773283208223,
+     "worst_Z": 152.00642857142856,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -11.002561568646065,
+     "worst_Z": 167.435,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -23.13490829920314,
+     "worst_Z": 179.97071428571428,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 27.15454653038907,
+     "worst_Z": 135.90257142857143,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 111.31328571428571,
+     "first_Z_over_6mm": 111.79542857142856
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 13.382976439393943,
+     "worst_Z": 152.29542857142854,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 141.20614285714285,
+     "first_Z_over_6mm": 141.6882857142857
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -0.6208651213032255,
+     "worst_Z": 167.24185714285713,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -12.599849732357555,
+     "worst_Z": 180.25971428571427,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   88.0,
+   136.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -2.988423427318657,
+   19.573879825853055
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 12.549191563878225,
+     "worst_Z": 136.09571428571428,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 127.89928571428572,
+     "first_Z_over_6mm": 128.38142857142856
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": -2.8893928642477675,
+     "worst_Z": 153.935,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -18.44463846930507,
+     "worst_Z": 170.81,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -31.690172780458262,
+     "worst_Z": 184.79214285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 23.013136110095417,
+     "worst_Z": 135.90257142857143,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 116.13471428571427,
+     "first_Z_over_6mm": 116.61685714285713
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 7.4970033348633365,
+     "worst_Z": 153.74185714285713,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 151.33114285714285,
+     "first_Z_over_6mm": 151.8132857142857
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -7.863707242761706,
+     "worst_Z": 170.61685714285713,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -21.258602442808538,
+     "worst_Z": 184.599,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   72.0,
+   160.0
+  ],
+  "span": 56.0,
+  "normal_feed_angle": [
+   -27.254447153858802,
+   0.26578298678551987
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 20.689505437739022,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 141.88142857142856,
+     "first_Z_over_6mm": 142.36357142857145
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 8.668996325475668,
+     "worst_Z": 174.66714285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 170.32785714285714,
+     "first_Z_over_6mm": 170.81
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -3.745364936194335,
+     "worst_Z": 188.16714285714286,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -14.479196713595677,
+     "worst_Z": 199.73857142857145,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 31.303985561009547,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 130.599,
+     "first_Z_over_6mm": 131.08114285714285
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 19.042798949463005,
+     "worst_Z": 174.474,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 155.67042857142854,
+     "first_Z_over_6mm": 156.15257142857143
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": 6.712483846607924,
+     "worst_Z": 188.45614285714285,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 186.04542857142854,
+     "first_Z_over_6mm": 186.52757142857143
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -4.056641094432507,
+     "worst_Z": 199.54542857142854,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   72.0,
+   160.0
+  ],
+  "span": 64.0,
+  "normal_feed_angle": [
+   -26.321396241861887,
+   0.2444230019052216
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 20.8870801885506,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 143.32785714285714,
+     "first_Z_over_6mm": 143.81
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 7.619892051776944,
+     "worst_Z": 174.66714285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 172.25642857142856,
+     "first_Z_over_6mm": 172.73857142857145
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -5.516040125697124,
+     "worst_Z": 188.16714285714286,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -16.643427674403092,
+     "worst_Z": 199.73857142857145,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 31.52371575990812,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 132.52757142857143,
+     "first_Z_over_6mm": 133.00971428571427
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 17.97499033195632,
+     "worst_Z": 174.474,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 159.04542857142854,
+     "first_Z_over_6mm": 159.52757142857143
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": 4.958995847747616,
+     "worst_Z": 188.45614285714285,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -6.237517176577356,
+     "worst_Z": 200.02757142857143,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   80.0,
+   160.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -23.476646303330252,
+   0.2172645275921225
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 16.55573339460016,
+     "worst_Z": 160.20285714285714,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 148.14928571428572,
+     "first_Z_over_6mm": 148.63142857142856
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 1.5820506747593441,
+     "worst_Z": 176.11357142857145,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -12.889799991716096,
+     "worst_Z": 191.54214285714286,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -25.398480191440463,
+     "worst_Z": 204.07785714285714,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 27.19417355110292,
+     "worst_Z": 160.00971428571427,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 136.86685714285713,
+     "first_Z_over_6mm": 137.349
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 12.048607500409808,
+     "worst_Z": 176.40257142857143,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 168.20614285714285,
+     "first_Z_over_6mm": 168.6882857142857
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -2.4826215688739097,
+     "worst_Z": 191.349,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -14.867139917334455,
+     "worst_Z": 204.36685714285713,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ },
+ {
+  "anchor": [
+   96.0,
+   136.0
+  ],
+  "span": 72.0,
+  "normal_feed_angle": [
+   -1.581172176353199,
+   19.004127692163223
+  ],
+  "lifts": {
+   "Pollen": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 7.527979490435214,
+     "worst_Z": 136.09571428571428,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 133.685,
+     "first_Z_over_6mm": 134.16714285714286
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": -8.19587844592187,
+     "worst_Z": 155.38142857142856,
+     "angle_at_best_clearance_for_worst_Z": 55.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -24.327958066517674,
+     "worst_Z": 173.70285714285714,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -38.50240401322298,
+     "worst_Z": 189.13142857142856,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 218.06,
+     "first_Z_over_6mm": null
+    }
+   ],
+   "Nectar": [
+    {
+     "limit_deg": 32,
+     "worst_rigid_wheel_overlap_mm": 17.992059875358855,
+     "worst_Z": 135.90257142857143,
+     "angle_at_best_clearance_for_worst_Z": 32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 120.47399999999999,
+     "first_Z_over_6mm": 120.95614285714285
+    },
+    {
+     "limit_deg": 55,
+     "worst_rigid_wheel_overlap_mm": 2.238372521455048,
+     "worst_Z": 155.67042857142854,
+     "angle_at_best_clearance_for_worst_Z": -32.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 75,
+     "worst_rigid_wheel_overlap_mm": -13.936317103054634,
+     "worst_Z": 173.50971428571427,
+     "angle_at_best_clearance_for_worst_Z": 75.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    },
+    {
+     "limit_deg": 90,
+     "worst_rigid_wheel_overlap_mm": -28.074490501643368,
+     "worst_Z": 188.9382857142857,
+     "angle_at_best_clearance_for_worst_Z": 90.0,
+     "last_contiguous_center_Z_with_at_most_6mm_overlap": 228.474,
+     "first_Z_over_6mm": null
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,93 @@
+{
+ "feed": {
+  "pair_origin_XZ": [
+   19.17709299441384,
+   133.4059015954202
+  ],
+  "angle": -19.39248846081545,
+  "scoped_OEM_mesh_gap_mm_negative_is_surface_contact": [
+   [
+    "Y/Deck",
+    28.606281927428874
+   ],
+   [
+    "Y/RingInner",
+    25.346998792423967
+   ],
+   [
+    "Y/Deck",
+    28.841149311545234
+   ],
+   [
+    "Y/RingInner",
+    25.558367508455603
+   ]
+  ]
+ },
+ "escape65": {
+  "pair_origin_XZ": [
+   48.33337734252083,
+   202.75323607405238
+  ],
+  "angle": 65.0,
+  "scoped_OEM_mesh_gap_mm_negative_is_surface_contact": [
+   [
+    "H/Post_0",
+    -1.0
+   ],
+   [
+    "H/Sleeve_0",
+    -1.0
+   ],
+   [
+    "H/Rhino_L",
+    66.23128553700978
+   ],
+   [
+    "H/Post_0",
+    -1.0
+   ],
+   [
+    "H/Sleeve_0",
+    -1.0
+   ],
+   [
+    "H/Rhino_L",
+    72.6858732657569
+   ]
+  ]
+ },
+ "escape85": {
+  "pair_origin_XZ": [
+   67.11927840613114,
+   207.78690309313777
+  ],
+  "angle": 85.0,
+  "scoped_OEM_mesh_gap_mm_negative_is_surface_contact": [
+   [
+    "H/Post_0",
+    -1.0
+   ],
+   [
+    "H/Sleeve_0",
+    -1.0
+   ],
+   [
+    "H/Rhino_L",
+    82.86534569978734
+   ],
+   [
+    "H/Post_0",
+    3.2907131828060425
+   ],
+   [
+    "H/Sleeve_0",
+    -1.0
+   ],
+   [
+    "H/Rhino_L",
+    87.96699221207476
+   ]
+  ]
+ }
+}

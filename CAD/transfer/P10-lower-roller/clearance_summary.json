@@ -1,0 +1,774 @@
+{
+ "states_per_posture": 30,
+ "results": [
+  {
+   "anchor": [
+    72.0,
+    152.0
+   ],
+   "span": 56.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5322,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 588,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 624,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    80.0,
+    152.0
+   ],
+   "span": 64.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5808,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 686,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 701,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    88.0,
+    152.0
+   ],
+   "span": 72.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 6024,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 734,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 674,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    88.0,
+    160.0
+   ],
+   "span": 72.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5142,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 592,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 520,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Orange_-1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    72.0,
+    144.0
+   ],
+   "span": 56.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 4920,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 506,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 540,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    80.0,
+    144.0
+   ],
+   "span": 64.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5136,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 610,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 620,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    88.0,
+    144.0
+   ],
+   "span": 72.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5460,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawBase"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 686,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 652,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/FootPost_R_0_32"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "anchor": [
+    80.0,
+    160.0
+   ],
+   "span": 64.0,
+   "states": {
+    "normal feed": {
+     "near_pairs_count": 5004,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingInner"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/RingOuter"
+      ],
+      [
+       "48mm Gecko -12",
+       "Y/YawGear"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/Deck"
+      ],
+      [
+       "48mm Gecko 12",
+       "Y/RingInner"
+      ]
+     ]
+    },
+    "65 degree escape": {
+     "near_pairs_count": 562,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_1"
+      ]
+     ]
+    },
+    "85 degree escape": {
+     "near_pairs_count": 557,
+     "first_named_candidates": [
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Anchor_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_-1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Bearing_0_1"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Foot_R_0"
+      ],
+      [
+       "48mm Gecko -12",
+       "H/Gray_-1"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "meaning": "conservative AABB candidate flags only; no FCL/OCC narrowphase claim"
+}

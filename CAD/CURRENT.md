@@ -4,7 +4,7 @@
 
 | Module | Current candidate | Next gate before release |
 |---|---|---|
-| Intake and lower feed | [Intake bed](intake/bed/README.md), [P6C entry](transfer/P6-entry/README.md), [P7 rear takeoff](transfer/P7-bed-drive/README.md) | Real pivot drive and tension adjustment, accessible metal stops, floor pickup and positive control into the paddle with both sizes. |
+| Intake and lower feed | [Intake bed](intake/bed/README.md), [P6C entry](transfer/P6-entry/README.md), [P7 rear takeoff](transfer/P7-bed-drive/README.md) | Real pivot drive and tension adjustment, accessible metal stops, floor pickup and positive control into the paddle with both sizes. The [P10 top roller](transfer/P10-lower-roller/README.md) could not release cleanly to the lift. |
 | Paddle lift | [P4 straight-return Grid-Link](transfer/grid-link/P3-NOTES.md) | The [P9 package](transfer/P9-coupled-bay/README.md) identifies a short drive that fits with an outboard upright battery. Prove restraint, chassis mounting, service, and stability before committing to it. Model retained shaft, stops, end sensing, chain tension and service. No wrapped paddles. |
 | Upper feed | [R102/R103](shooter/R102-R103/README.md) | Stock-supported shaft drive, real mode change and continuous capture from P4 to the existing 96 mm Rhinos. Do not open compression to insert Pollen. |
 | Shooter and pitch | [H12 history](integration/R99/RESUME.md) and [R103 evidence](shooter/R102-R103/README.md) | Match actual metal load paths, hard stops and bearings to both ball sizes. Prove loaded hold and repeatability instead of assuming servo torque. |
