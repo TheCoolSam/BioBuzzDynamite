@@ -1,0 +1,18 @@
+{
+ "files": {
+  "evidence/native06.json": "69e95df41b37bec9f6e4d73ddf1786274f0448827b9c7727987809381e5c6997",
+  "evidence/service06.json": "f6b0a060eb1ee1438a3b7475cb83ceba2b07087b1bd8353eef94a193185dc4ab",
+  "evidence/path06.csv": "2b3614b64ccd02251e76e7956ba5f49ed70f4c00bf72fcfa75e3555cb335ba5c",
+  "evidence/pins03.json": "5b49b25e61b069c77bfca075c41ca67b7055643b117f584594121d0d333d61f3",
+  "evidence/approach05.json": "533f3613ae5c5595eac64a2f911fdc4073181ef30bc5acf6b8b67255bb3eeb99"
+ },
+ "matched": {
+  "evidence/native06.json": true,
+  "evidence/service06.json": true,
+  "evidence/path06.csv": true,
+  "evidence/pins03.json": true,
+  "evidence/approach05.json": true
+ },
+ "inputs": "ebac6438196577f493894e8064fba239aadebad026c599c832ad0b66b041c9f3",
+ "independent": true
+}

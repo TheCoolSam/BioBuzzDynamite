@@ -1,0 +1,115 @@
+{
+ "stock": {
+  "1145-0008-0064": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/1145-0008-0064.zip",
+   "zip_sha": "e604b4f5e10e5450694f080fa5351f43be67c33805ec8742cc6c6d5fd5fceab7",
+   "name": "1145-0008-0064.step",
+   "step_sha": "2f42a9af5b4b7040a804735467dea5fe3d1375a20fd4483e0d9d1b87f99dc019",
+   "size": 14086954,
+   "cache_sha": "0a8aa9a3b904e3c73332ae8707d48ae0578d4344b45e04ee09c1d9df0db45bd6"
+  },
+  "1611-0514-4008": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/1611-0514-4008.zip",
+   "zip_sha": "69ed711e3828fd5c6c3e3dfcb7ac878b66bf9ccad1ab07a8b1fc0e645ed2d8e2",
+   "name": "1611-0514-4008.STEP",
+   "step_sha": "0768583d0a71406622b0c7c5bbc7220b4fb6ef1c19cf5855b3fe72136432a54f",
+   "size": 225064,
+   "cache_sha": "9c9821346a566741f20e454a971aed07d5f9d783feb30f0207a3d9c4039b5cd2"
+  },
+  "3417-4008-0016": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/3417-4008-0016.zip",
+   "zip_sha": "236cf10cf370b0dfe145019ad11cc9e8a56202ac162f46aa66979954ee464c3c",
+   "name": "3417-4008-0016.step",
+   "step_sha": "c7a6b29d5c4c911653af1bb2d0410801c869b6a1ad563eac9999c78d5d7cc68c",
+   "size": 3728180,
+   "cache_sha": "63065ec15c5239ddf1d13b3b0937b2ead8084cd9e85fcda008198ed5d121a061"
+  },
+  "2106-4008-1680": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/2106-4008-1680.zip",
+   "zip_sha": "36ec69cf05afdc3f53d38fb12b085f02eb85b927dcd01b9937b6a62413d4fe70",
+   "name": "2106-4008-1680 assembly.STEP",
+   "step_sha": "f6fa7454a6b75de1bf5d9188a5c2c4f58db8ad461f8b8fde521aa9ef138cd694",
+   "size": 1580527,
+   "cache_sha": "e25de8e9d8497243c01874f6718a6fd49986a3a743e9ab4824522b0abebccffb"
+  },
+  "2910-0920-4008": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/2910-0920-4008.zip",
+   "zip_sha": "b363c3f71116c7614fdfa2d85e4094e40be22f51a0b8216e5ea02d3891f149df",
+   "name": "2910-0920-4008 assembly.STEP",
+   "step_sha": "298f045b4e94433c86b8df0e67b8980159eac135ead5c70b468ea85324e28fa4",
+   "size": 2319898,
+   "cache_sha": "14c7849137e09beaf26d0b099eb5e898059686bcd98fd1d7f198e9b4f2227893"
+  },
+  "2800-0004-0010": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/2800-0004-0010.zip",
+   "zip_sha": "eb11dc29c14f09f1887670c44e7ab4b2e083319b3c7d08d08839372abb8bab37",
+   "name": "2800-0004-0010.STEP",
+   "step_sha": "a5e23f8f27d35395fd0c162f64a8dc4d4377c077081d0a77c71c771afd1da4d6",
+   "size": 486103,
+   "cache_sha": "111e801bd3c98f00f81e60901d72a8c64df1a6e010fb5bb205adb2a0c096d493"
+  },
+  "2800-0004-0022": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/2800-0004-0022.zip",
+   "zip_sha": "0688141b81a300401aeb5e4b1fd90f64a54279335955e410d87e99c0d36de490",
+   "name": "2800-0004-0022.STEP",
+   "step_sha": "a441618507cbcdef6c6338f71bf8f53000fc94e38bc7ee1d7990bbf4d0505097",
+   "size": 958284,
+   "cache_sha": "485bec26a90775032f607c43844213846ff7fbfd82cda162bcec6231023388bc"
+  },
+  "1522-0010-0020": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/1522-0010-0020.zip",
+   "zip_sha": "ef7669064054350fbbf8b0389255ee6524897459f03d47a5281d5817dee52149",
+   "name": "1522-0010-0020.STEP",
+   "step_sha": "d5e8cdf44cb69717e9ccf7c3f2e53dd0f9bca59d7768d36e645eca1ec9463681",
+   "size": 32162,
+   "cache_sha": null
+  },
+  "3308-0008-0003": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/3308-0008-0003.zip",
+   "zip_sha": "373b9b3c3e426b0a3e100351cf31e54b87f6529829e83118d449bbff7d0a37e8",
+   "name": "3308-0008-0003.step",
+   "step_sha": "14d827edc08c24f25c35a7bef2a3fe697c88a088c069755066be1ee1971b670a",
+   "size": 274126,
+   "cache_sha": "97e0dc9b8f00a75cf44164e371cff569c8a1bbf8f014f1bfb2fa6a510f500e0e"
+  },
+  "3307-4008-0010": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/3307-4008-0010.zip",
+   "zip_sha": "30c1df1706891b4fb5f6bec286af7d8cc6e25e7fbbdf9a8fae8592701918d37e",
+   "name": "3307-4008-0010 assembly.STEP",
+   "step_sha": "aeb3e591b5e5e7bf2a94fd025f1efb530f73f65193b1a4c599be022358fbe1f7",
+   "size": 1485762,
+   "cache_sha": "24a37747f223a476e68cfc140f53ebc433475123c98270a03338d51eec27142a"
+  },
+  "3315-0008-0044": {
+   "oem_zip": "https://www.gobilda.com/content/step_files/3315-0008-0044.zip",
+   "zip_sha": "463500028c69852f357310611d417ae6c845f69f67fa0f1cb09c01b5eb16e902",
+   "name": "3315-0008-0044.step",
+   "step_sha": "c99ca9178df381624c8573715cae6133bb5941a52f539ba66f125dcaefa39216",
+   "size": 515902,
+   "cache_sha": "25db89c188cd8de5678222a1f1978fa2a6021aac348cb2d2005265d608e99b30"
+  }
+ },
+ "astra": {
+  "cadbank.py": "53bb471a052ab6a42846c05e97df4b5efbfa963299d2bd7a5c3a2b54b993e523",
+  "rig.py": "a0997fd9f427a7272547d97574ceb3d8965b8399c74263685dd0490416520301",
+  "updateframe.py": "f955ab7eba0d128c06374ffd201e2496910bf5a21d56d1a5e53fb95232edc59b",
+  "studio.py": "d6983a492fc7d5fee34bcf6f2a21cf863e90b1516402875605375bc3ce0e5605",
+  "stepio.py": "98cf64899f166cfa2c7f0404a8e8e41efbe10cda572e7f576498261253fbe2eb",
+  "vendor.json": "22d14fa3b616834670650dca06d40a3c68877fb72282004ffc2fd43951541fd6",
+  "stand/K.json": "a2a015036d2ada2f66ebe465bb706088427c3a759510259f13860de75ef9b8e6",
+  "stand/P.json": "7e56842f4591f231aaffbcfe84de95e39efbcc6715be8c87f4d3029ef8bbde44",
+  "stand/H.json": "97eabb6a115c97ba803732402efc7775c63914cf954673ff9d754badea0c3788",
+  "stand/Y.json": "72a935d0c3d85dc9473724a278b8a9c27576e265a6728aa71e3f66643d14876b",
+  "stand/G05.json": "54fc73b4c3e19addf66f277fef49030fac62e87cea00d1200ef9ba45f0b8e475",
+  "stand/Y_003.brepz": "7fb64b5a5cf732fa50011fd8a6c41a13721e94abf835586f23176817565b74a8"
+ },
+ "python": "3.12.16",
+ "libraries": {
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "build123d": "0.10.0",
+  "cadquery-ocp": "7.8.1.1.post1",
+  "python-fcl": "0.7.0.11",
+  "pillow": "13.0.0"
+ }
+}

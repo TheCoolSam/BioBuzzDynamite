@@ -1,0 +1,126 @@
+{
+ "prism_vs_covered": {
+  "pairs": 786,
+  "narrow": 7,
+  "nearest_mm": 24.331988174327424,
+  "nearest_pair": [
+   "Prism/MovingFork",
+   "H/Sleeve_0"
+  ],
+  "flags": []
+ },
+ "prism_vs_idler": {
+  "pairs": 27,
+  "narrow": 7,
+  "nearest_mm": 0.5,
+  "nearest_pair": [
+   "Prism/MovingFork",
+   "J/Rear16T_R"
+  ],
+  "flags": []
+ },
+ "driver": {
+  "pairs": 3240,
+  "narrow": 4,
+  "nearest_mm": 4.0,
+  "nearest_pair": [
+   "Checks/Driver26.16_80",
+   "J/Block_L"
+  ],
+  "flags": []
+ },
+ "driver_withdraw_except_contact_face": {
+  "pairs": 3228,
+  "narrow": 8,
+  "nearest_mm": 9.903212021679437,
+  "nearest_pair": [
+   "Checks/Withdraw26.16_80",
+   "J/Bearing_L"
+  ],
+  "flags": []
+ },
+ "driver_old_pack": {
+  "pairs": 72,
+  "narrow": 3,
+  "nearest_mm": 52.259955469239316,
+  "nearest_pair": [
+   "Checks/Driver-5.84_-80",
+   "K/Shoe_R"
+  ],
+  "flags": []
+ },
+ "mounted_vs_robot": {
+  "pairs": 14148,
+  "narrow": 2,
+  "nearest_mm": 5.750026112060539,
+  "nearest_pair": [
+   "J/Block_L",
+   "K/RL_barrel"
+  ],
+  "flags": []
+ },
+ "removal": {
+  "moves": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -14.0
+   ],
+   [
+    20.0,
+    -14.0
+   ],
+   [
+    20.0,
+    -65.0
+   ]
+  ],
+  "n": 171,
+  "pairs": 1633392,
+  "narrow": 2181,
+  "nearest": [
+   0.0,
+   0.0,
+   0.0,
+   0.4999999999999982,
+   "J/Rear16T_R",
+   "Prism/MovingFork",
+   0.0,
+   "J/Block_R",
+   "J/Leg_R1",
+   9552,
+   10
+  ],
+  "after_initial_separation": [
+   0.0,
+   -0.5,
+   0.06000400053341082,
+   0.4999999999999982,
+   "J/Rear16T_R",
+   "Prism/MovingFork",
+   0.4999998283386162,
+   "J/Block_R",
+   "J/Leg_R1",
+   9552,
+   10
+  ],
+  "min_length": 0.0,
+  "final": [
+   20.0,
+   -65.0,
+   28.197575752369175,
+   44.23595004201062,
+   "J/Block_L",
+   "K/RL_barrel",
+   58.83556301116943,
+   "J/Block_R",
+   "J/Leg_R1",
+   9552,
+   12
+  ]
+ },
+ "scope": "Continuous nominal vertical sweep with a filled bound of the moving fork including a rear 0.634 mm horizontal range. Slot widths held exactly, partial filling at the blind ends. No actual chain, motor, harness or flexible slack paths. Fixture at zero yaw Pollen-down, legacy hood. The 120 mm shafts, screw exits and rigid group lower-out are solid witnesses only."
+}

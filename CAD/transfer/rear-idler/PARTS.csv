@@ -1,0 +1,26 @@
+revision,item,quantity,mm,condition
+I00,Existing P4 fork,1,four 4.4 bores 135 stroke,HOLD
+I00,5M bed belt envelope,2,9 wide 530 inferred length,HOLD unconfirmed supply
+I00,Rear idler shaft broad envelope,1,90 length OD9.32,HOLD replace with retained OEM
+I01,Fixed yaw plate variant,1,3.43 thick add four holes Ø4.4 at XR±16 Y±80,HOLD compensating change only
+I01,1145-0008-0064,4,8 by 8 by 64,HOLD tapped posts
+I01,2800-0004-0010,4,M4x10,HOLD inside upper plate
+I01,2800-0004-0022,4,M4x22,HOLD service from underside
+I01,Flat idler block,2,46 by 12 stock with Ø14.04 seat,HOLD bearing fit unqualified
+I01,2106-4008-1680,1,8 REX length 168,HOLD replaces I00 reserve
+I01,3417-4008-0016,2,16T 5M,HOLD set screw retention and belt availability
+I01,1611-0514-4008,2,flanged body Ø14,HOLD
+I01,1522-0010-0020,2,2 long,HOLD
+I01,2910-0920-4008,2,split collar,HOLD 0.2 total endplay target
+I02,Provisional P4 top pad datum,2,7 x 5 x 3 lower face Z182.95,HOLD ungrounded location only
+I02,Access allowance,4,Ø8 by 120 from below,tool envelope only
+I03,3315-0008-0044,1,8 mm pitch donor straight link geometry only,HOLD chain sample not selected loop
+I03,3308-0008-0003,2,8 mm pitch Grid-Link at Y ±18,REJECTED centered loading on these lanes
+I04,Common rear pad centers,2,X -11.96481 Y ±5.5 Z48.95458 R1,integral test only
+I04,Forward pad centers,2,X 8 to 11 Y ±7.3 Z47.92 R1,HOLD early contact in sensitivity runs
+I05,Stationary cross member,1,Y width 172 by 8 height at feet with 6.4 wide tab R1,HOLD nominal transfer
+I05,2800-0004-0030,2,M4 by 30 replaces both rear M4 by 22,HOLD
+I05,Saddle four pads,1,X ±10.959774 Y ±7.3 Z47.404575 R1,REJECT old corner interference
+I06,Relieved saddle,1,3.0 tongue X -13.5 through slot corners Y ±16 on Z45.5,HOLD preserves four existing bores
+I06,Contact geometry,4,XY ±10.959774 ±7.3 with nose centers Z47.404575 and R1,HOLD symmetric pads
+I06,Tool sweep,4,Ø8 by 120 access below,HOLD rigid withdrawal only
